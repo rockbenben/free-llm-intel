@@ -186,7 +186,7 @@
 | 需求 | 直达入口 | 说明 |
 |---|---|---|
 | 筛选全部厂商免费额度并复制端点 | [免费额度与活动](https://free-llm-intel.aishort.top/?tab=quotas) | 支持按分区、有免费额度、免绑卡、长期或周期重置、OpenAI 兼容筛选，并可展开避坑提示 |
-| 读各厂商最新动态与双语全文 | [厂商动态](https://free-llm-intel.aishort.top/) | 支持多厂商关注、仅关注、精选/完整动态切换及个人 OPML 导出；文章行按可用语料给出**中 / EN**链接，可直接新开或复制分享 |
+| 读各厂商最新动态与双语全文 | [厂商动态](https://free-llm-intel.aishort.top/) | 手机点「筛选」，桌面点「厂商与关注」选择厂商。关注后可切换「只看关注」或导出 OPML。手机的「显示公告和案例」也在「筛选」里。点文章旁的 **中 / EN** 链接可打开或分享对应语言的全文 |
 | 按周 / 按月看重要内容 | [周报 / 月报](https://free-llm-intel.aishort.top/digest.html) ｜ [周报 RSS](https://free-llm-intel.aishort.top/feeds/llm-weekly.xml) ｜ [月报 RSS](https://free-llm-intel.aishort.top/feeds/llm-monthly.xml) | 周报每周一出上一周、月报次月 1 日出上个月，历史永久保留；收口额度变化、第一方原厂模型发布与 AI/Agent 策展精选，页面可直接复制 Markdown 对外发布 |
 | 跟踪额度与活动变动 | [额度变化](https://free-llm-intel.aishort.top/?tab=changes) ｜ [变化流 RSS](https://free-llm-intel.aishort.top/feeds/llm-intel-changes.xml) | 展示改前 → 改后字段对比，单独订阅不与新闻混流 |
 | RSS 阅读器订阅精选资讯 | [导入 OPML](llm-news-feeds.opml) ｜ [全厂商精选资讯（中文）](https://free-llm-intel.aishort.top/feeds/llm-news-all.xml) ｜ [英文镜像](https://free-llm-intel.aishort.top/feeds/llm-news-all.en.xml) | 关注多个厂商可按精选或完整动态导出个人 OPML；单厂商完整源地址：`https://free-llm-intel.aishort.top/feeds/llm-news-<厂商id>.xml`（英文加 `.en.xml`）；博文明细见 [`llm-news-feeds.md`](llm-news-feeds.md) |

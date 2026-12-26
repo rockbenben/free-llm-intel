@@ -301,7 +301,10 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     padding: var(--sp-8); display: flex; flex-direction: column; gap: var(--sp-6);
   }
   .vendor-picker:not([open]) .vendor-panel { display: none; }
+  .vendor-search { display:flex; align-items:center; gap:var(--sp-6); }
+  .vendor-search .reset-link { flex:none; width:var(--sp-40); min-height:var(--sp-40); font-size:var(--fs-xl); color:var(--muted); }
   .vendor-panel input[type=search] {
+    min-width:0;
     width: 100%; padding: var(--sp-6) var(--sp-10);
     font-size: var(--fs-sm); font-family: inherit;
     color: var(--fg); background: var(--surface-subtle);
@@ -320,14 +323,20 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     cursor: pointer; touch-action: manipulation;
   }
   .vendor-opt:hover { background: var(--surface-subtle); }
-  .vendor-modes { display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-4); }
+  .vendor-modes { display:flex; gap:var(--sp-4); border-top:1px solid var(--line); padding-top:var(--sp-6); }
+  .vendor-modes .vendor-opt { border:1px solid var(--line-strong); }
+  .vendor-modes .vendor-opt[aria-pressed="false"] { color:var(--accent); font-weight:600; }
   .vendor-modes .vendor-opt { justify-content:center; }
+  #active-follow { display:none; }
+  .vendor-follow[aria-pressed="false"] { color:var(--accent); border-color:var(--accent-line); }
+  .vendor-follow[aria-pressed="false"]::before { content:"＋"; }
+  .vendor-follow[aria-pressed="true"]::before { content:"✓ "; }
   .vendor-entry { display:flex; align-items:center; gap:var(--sp-4); }
   .vendor-entry .vendor-opt { flex:1; min-width:0; }
   .vendor-follow { flex:none; min-height:var(--sp-40); padding:var(--sp-4) var(--sp-8); border:1px solid var(--line); border-radius:var(--rd-control); background:var(--surface); color:var(--muted); font:inherit; font-size:var(--fs-xs); cursor:pointer; }
   .vendor-follow[aria-pressed="true"] { color:var(--accent); border-color:var(--accent-line); background:var(--accent-soft); }
   .vendor-follow:hover { border-color:var(--accent); }
-  .vendor-modes button:disabled { color:var(--muted); cursor:not-allowed; }
+  .vendor-modes[hidden], .vendor-modes .vendor-opt[hidden] { display:none; }
   @media (pointer:coarse) { .vendor-follow, .vendor-entry .vendor-opt, .vendor-modes .vendor-opt { min-height:var(--sp-48); } }
   .vendor-opt[aria-pressed="true"] {
     background: var(--accent-soft); color: var(--accent); font-weight: 600;
@@ -367,6 +376,15 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   .notice-filter[hidden], #single-rss-actions[hidden] { display:none; }
   .extra-toggle { display:inline-flex; align-items:center; gap:var(--sp-4); min-height:var(--sp-24); cursor:pointer; white-space:nowrap; }
   .extra-toggle input { accent-color:var(--accent); margin:0; }
+  @media (pointer:coarse) { .notice-filter .chip, .extra-toggle { min-height:var(--sp-48); } }
+  @media (max-width: 359px) {
+    .topbar .topbar-inner { gap:var(--sp-2); padding-inline:var(--sp-6); }
+    .topbar .nav-links a { padding-inline:var(--sp-2); }
+    .notice-filter, .notice-filter .chip { font-size:var(--fs-xs); }
+    .notice-filter .chip { padding-inline:var(--sp-6); }
+    .notice-filter { gap:var(--sp-4); }
+    .extra-toggle { gap:var(--sp-2); }
+  }
   .row-kind { color:var(--muted); font-size:var(--fs-xs); white-space:nowrap; margin-inline-end:var(--sp-6); }
   .active-bar {
     display: flex; align-items: center; gap: var(--sp-8); flex-wrap: wrap;
@@ -455,6 +473,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   .row-vendor[aria-pressed="true"] { color: var(--accent); font-weight: 600; }
 
   .row-main { min-width: 0; display: flex; flex-direction: column; gap: var(--sp-4); }
+  #pane-news .row-main { display:contents; }
   .row-title-line { display: block; min-width: 0; line-height: 1.5; }
   .row-title {
     color: var(--fg); font-size: var(--fs-base); font-weight: 500; line-height: 1.5;
@@ -704,6 +723,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     min-height: 52px; padding: var(--sp-8) var(--sp-16);
     background: var(--surface-subtle); border-bottom: 1px solid var(--line);
   }
+  .reader-step .step-label { display:none; }
   .reader-nav { display: inline-flex; align-items: center; gap: var(--sp-2); flex: 0 0 auto; }
   .reader-step, .reader-close {
     flex: 0 0 auto; appearance: none; cursor: pointer; font-family: inherit;
@@ -900,21 +920,83 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   }
   @media (max-width: 640px) {
     .wrap { padding: 0 var(--sp-12); }
-    .controls { padding: var(--sp-10) 0 var(--sp-8); gap: var(--sp-6); }
-    .toolbar { gap: var(--sp-6); }
-    .scope-tab { padding: var(--sp-4) var(--sp-10); font-size: var(--fs-xs); min-height: 30px; }
-    .toolbar-right { flex: 1 1 100%; justify-content: space-between; }
+    .controls { padding: var(--sp-6) 0 0; gap: var(--sp-4); }
+    .toolbar { position:relative; gap:var(--sp-4); margin-bottom:var(--sp-4); }
+    .scope-tabs { flex:1; min-width:0; }
+    .scope-tabs .scope-tab { flex:auto; padding:var(--sp-4); min-height:var(--sp-40); font-size:var(--fs-sm); }
+    .toolbar-right { flex:none; gap:var(--sp-4); }
+    .toolbar-right .search-wrap { flex:auto; min-width:var(--sp-40); width:var(--sp-40); }
+    .toolbar-right:has(.vendor-picker[data-active="true"], #q:focus, #q:not(:placeholder-shown)) {
+      flex:1 1 100%;
+    }
+    .vendor-picker[data-active="false"] + .search-wrap #q:placeholder-shown:not(:focus) {
+      padding:0; cursor:pointer;
+    }
+    .vendor-picker[data-active="false"] + .search-wrap #q:not(:focus)::placeholder { color:transparent; }
+    .toolbar-right .search-icon { width:18px; height:18px; }
+    .toolbar-right .vendor-picker { position:static; max-width:46vw; }
+    .toolbar-right .vendor-picker > summary {
+      display:block; overflow:hidden; text-overflow:ellipsis; max-width:100%; padding:var(--sp-4) var(--sp-8);
+      font-size:var(--fs-sm); min-height:var(--sp-40); line-height:30px;
+    }
+    .toolbar-right input[type=search] { min-height:var(--sp-40); font-size:var(--fs-lg); }
+    .toolbar-right input::placeholder { font-size:var(--fs-md); }
+    .vendor-panel { width:100%; max-height:max(240px, calc(100dvh - 172px)); }
+    .vendor-panel .extra-toggle { min-height:var(--sp-40); font-size:var(--fs-sm); }
+    .vendor-panel .extra-toggle[hidden] { display:none; }
+    .vendor-picker:has(.extra-toggle:not([hidden]) input:checked) > summary { color:var(--accent); background:var(--accent-soft); border-color:var(--accent-line); }
+    .vendor-picker:has(.extra-toggle:not([hidden]) input:checked) > summary::before { content:"✓ "; }
+    .vendor-list { max-height: min(45dvh, 360px); }
+    .vendor-entry .vendor-opt { font-size:var(--fs-md); overflow-wrap:anywhere; }
+    .vendor-opt .n { display:none; }
+    .vendor-entry .vendor-opt::after {
+      content:""; flex:none; width:7px; height:7px; margin-inline:var(--sp-8);
+      border-block-start:1.5px solid var(--muted); border-inline-end:1.5px solid var(--muted);
+      transform:rotate(45deg);
+    }
+    .vendor-entry .vendor-opt[aria-pressed="true"]::after { content:"×"; border:0; width:auto; height:auto; transform:none; }
+    #active-follow:not([hidden]) { display:inline-block; min-height:var(--sp-40); }
+    .active-bar:has(#active-follow:not([hidden])) .active-tag { display:none; }
+    .vendor-modes .vendor-opt[aria-pressed="true"] { display:none; }
+    .controls:has(.vendor-picker[open]) #active-follow { visibility:hidden; }
+    .vendor-modes .vendor-opt[aria-pressed="false"] { background:var(--accent-soft); border-color:var(--accent-line); }
+    .vendor-follow { min-width:64px; font-size:var(--fs-sm); }
+    .active-bar.only-followed, .active-bar.vendor-only .active-tag { display:none; }
+    .active-bar .reset-link { margin-inline-start:auto; min-height:var(--sp-40); }
+    .notice-filter { margin-bottom:0; justify-content:flex-end; }
+    .notice-filter:has(.chip[hidden]) { display:none; }
+    .notice-filter .chip { border-radius:var(--rd-control); min-height:var(--sp-40); margin-block:var(--sp-4); color:var(--accent); }
+    .extra-toggle input { width:16px; height:16px; }
+    #pane-news .stream { gap:var(--sp-8); }
+    #pane-news .day-group { gap:var(--sp-2); }
+    #pane-news .item {
+      min-height:var(--sp-48); padding:var(--sp-4) var(--sp-4) var(--sp-4) var(--sp-8); gap:var(--sp-2);
+    }
+    #pane-news .row-main {
+      display:block; grid-area:1 / 1; line-height:1.5; text-wrap:balance;
+    }
+    #pane-news .row-vendor {
+      display:inline-block; max-width:60%; margin-inline-end:var(--sp-4);
+      padding-inline:var(--sp-4); vertical-align:baseline;
+    }
+    #pane-news .row-title-line { display:inline; }
+    #pane-news .row-title { padding-block:var(--sp-4); }
+    #pane-news .row-actions { gap:0; }
+    #pane-news .row-act { min-width:var(--sp-32); min-height:var(--sp-40); padding-inline:var(--sp-4); }
+    #pane-releases, #pane-changes { padding-top:var(--sp-8); }
     .search-wrap { flex: 1 1 120px; min-width: 0; }
     .search-wrap input[type=search] { padding-right: var(--sp-10); }
     .search-kbd { display: none; }
-    .vendor-picker > summary { padding: var(--sp-4) var(--sp-10); font-size: var(--fs-xs); min-height: 36px; }
-    .vendor-panel { inset-inline-start: 0; inset-inline-end: auto; }
     .item {
       grid-template-columns: minmax(0, 1fr) auto; align-items: center;
       gap: var(--sp-4) var(--sp-8); padding: var(--sp-12);
     }
     .item .row-main { grid-column: 1 / -1; grid-row: 2; }
-    .item .row-vendor { grid-column: 1; grid-row: 1; padding: 0; min-height: 28px; font-size: var(--fs-xs); }
+    .item .row-vendor {
+      grid-column:1; grid-row:1; justify-self:start; padding:0 var(--sp-8); min-height:32px;
+      font-size:var(--fs-sm); background:var(--surface-subtle); color:var(--accent);
+    }
+    .item .row-vendor[aria-pressed="true"] { background:var(--accent-soft); }
     .item .row-actions { grid-column: 2; grid-row: 1; justify-content: flex-end; }
     .item.is-change {
       grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); padding: var(--sp-12);
@@ -923,10 +1005,28 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     .qrow { padding: var(--sp-12); }
     .quota-presets { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: 100%; }
     .quota-presets::-webkit-scrollbar { display: none; }
-    .reader-head { padding: var(--sp-8) var(--sp-12); gap: var(--sp-4); }
-    .reader-nav { display: none; }
-    .reader-body { padding: var(--sp-16) var(--sp-12) max(var(--sp-24), env(safe-area-inset-bottom, 0px)); }
-    .reader-article-title, .reader-body h1 { font-size: var(--fs-xl); }
+    .reader-head {
+      flex:none; min-height:var(--sp-48); padding:env(safe-area-inset-top, 0px) var(--sp-6) 0;
+      gap:var(--sp-4); background:var(--surface);
+    }
+    .reader-title, .reader-step > [aria-hidden], .reader-nav:has(:disabled + :disabled),
+    .reader-lang button[aria-pressed="true"], .reader-lang:has(:disabled),
+    .reader-meta-orig { display:none; }
+    .reader-step .step-label { display:inline; }
+    .reader-head .reader-lang:has(:disabled) + .reader-orig { margin-inline-start:auto; }
+    .reader-head .reader-close, .reader-head .reader-step, .reader-head .reader-orig, .reader-head .reader-lang button {
+      background:transparent; border:0; color:var(--accent); min-width:var(--sp-40);
+      min-height:var(--sp-40); padding:var(--sp-6); font-size:var(--fs-md);
+    }
+    .reader-head .reader-step:disabled { visibility:hidden; }
+    .reader-head .reader-close { font-size:var(--fs-lg); color:var(--fg); }
+    .reader-head .reader-lang { border:0; margin-inline-start:auto; }
+    .reader-body { padding:var(--sp-12) var(--sp-16) max(var(--sp-24), env(safe-area-inset-bottom, 0px)); }
+    .reader-article-head { padding:0; border:0; margin-bottom:var(--sp-12); }
+    .reader-meta-line { gap:var(--sp-6); margin-bottom:var(--sp-6); }
+    .reader-article-title, .reader-body h1 { font-size:var(--fs-xl); line-height:1.35; }
+    .reader-prose p { margin-block:var(--sp-12); line-height:1.8; }
+    .reader-prose > :first-child { margin-top:0; }
     .reader-body table { font-size: var(--fs-xs); }
     .reader-body th, .reader-body td { padding: var(--sp-4) var(--sp-6); }
   }
@@ -1194,32 +1294,40 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
         </div>
         <div class="toolbar-right">
           <details class="vendor-picker" id="vendor-picker">
-            <summary id="vendor-picker-label">全部厂商 <span aria-hidden="true">▾</span></summary>
+            <summary id="vendor-picker-label">厂商与关注 <span aria-hidden="true">▾</span></summary>
             <div class="vendor-panel">
-              <div class="vendor-modes" id="vendor-modes"><button type="button" class="vendor-opt" id="all-vendors">全部厂商</button><button type="button" class="vendor-opt" id="followed-vendors">仅关注</button></div>
-              <input type="search" id="vendor-q" name="vendor-q" placeholder="筛选厂商…" autocomplete="off" aria-label="筛选厂商列表">
+              <div class="vendor-search">
+                <input type="search" id="vendor-q" name="vendor-q" placeholder="搜索厂商" autocomplete="off" aria-label="搜索厂商">
+                <button type="button" class="reset-link" id="vendor-done" aria-label="关闭厂商列表">×</button>
+              </div>
               <div class="vendor-list" id="vendor-list"></div>
+              <div class="vendor-modes" id="vendor-modes" hidden><button type="button" class="vendor-opt" id="all-vendors">全部厂商</button><button type="button" class="vendor-opt" id="followed-vendors">只看关注</button></div>
             </div>
           </details>
           <div class="search-wrap">
             <svg class="search-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
               <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14" stroke-linecap="round"/>
             </svg>
-            <input type="search" id="q" name="q" placeholder="搜索动态…" autocomplete="off" aria-label="搜索动态或变化">
+            <input type="search" id="q" name="q" placeholder="搜索资讯" autocomplete="off" aria-label="搜索资讯">
             <kbd class="search-kbd" aria-hidden="true">/</kbd>
           </div>
         </div>
       </div>
       <div class="active-bar" id="feed-active-bar" hidden>
+        <button type="button" id="active-follow" class="vendor-follow" hidden></button>
         <button type="button" class="pill active-tag" id="active-vendor-tag" hidden></button>
         <span class="count" id="count" role="status" aria-live="polite"></span>
-        <button type="button" class="reset-link" id="feed-reset">重置筛选</button>
+        <button type="button" class="reset-link" id="feed-reset">清除筛选</button>
       </div>
     </search>
 
     <div class="pane" id="pane-news" role="tabpanel" aria-labelledby="tab-news" tabindex="0">
       <div class="notice-filter" id="notice-filter" hidden>
-        <label class="extra-toggle"><input type="checkbox" id="include-extras"> <span id="extra-label">显示非精选</span></label><span id="notice-count" class="notice-count" role="status" aria-live="polite"></span>
+        <label class="extra-toggle">
+          <input type="checkbox" id="include-extras" aria-labelledby="extra-label" aria-describedby="notice-count">
+          <span id="extra-label">显示公告和案例</span><span id="notice-count" role="status"></span>
+        </label>
+        <button type="button" class="pill chip" id="follow-quick" hidden>只看关注</button>
       </div>
       <div id="msg" class="msg" role="status" aria-live="polite" data-loading="加载中…">加载中…</div>
       <div class="stream" id="items"></div>
@@ -1233,7 +1341,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
 </noscript>
 <!-- SEO-SNAPSHOT:END -->
       <p class="more-wrap" id="more-wrap" hidden>
-        <button class="btn" id="more-btn" type="button">显示更早的条目</button>
+        <button class="btn" id="more-btn" type="button">查看更多资讯</button>
       </p>
     </div>
 
@@ -1285,8 +1393,8 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   <div class="reader-head">
     <button type="button" class="reader-close" id="reader-close" aria-label="关闭全文" autofocus>✕</button>
     <div class="reader-nav">
-      <button type="button" class="reader-step" id="reader-prev" aria-label="上一篇" title="上一篇 (k)">↑</button>
-      <button type="button" class="reader-step" id="reader-next" aria-label="下一篇" title="下一篇 (j)">↓</button>
+      <button type="button" class="reader-step" id="reader-prev" aria-label="上一篇" title="上一篇 (k)"><span aria-hidden="true">↑</span><span class="step-label">上一篇</span></button>
+      <button type="button" class="reader-step" id="reader-next" aria-label="下一篇" title="下一篇 (j)"><span aria-hidden="true">↓</span><span class="step-label">下一篇</span></button>
     </div>
     <div class="reader-title" id="reader-title-text"></div>
     <div class="reader-lang" role="group" aria-label="正文语言">
@@ -2038,9 +2146,12 @@ var FLI = (function () {
     count: document.getElementById('count'),
     msg: document.getElementById('msg'),
     noticeFilter: document.getElementById('notice-filter'),
+    extraToggle: document.querySelector('.extra-toggle'),
     noticeCount: document.getElementById('notice-count'),
+    followQuick: document.getElementById('follow-quick'),
     includeExtras: document.getElementById('include-extras'),
-    extraLabel: document.getElementById('extra-label'),
+    vendorModes: document.getElementById('vendor-modes'),
+    activeFollow: document.getElementById('active-follow'),
     q: document.getElementById('q'),
     moreWrap: document.getElementById('more-wrap'),
     moreBtn: document.getElementById('more-btn'),
@@ -2260,10 +2371,25 @@ var FLI = (function () {
   function followedFeeds() {
     return vendorList().filter(function(v) { return v.id && state.followed.has(v.id) && vendorFeed(v); });
   }
+  var compactFeed = window.matchMedia('(max-width: 640px)');
+  function placeExtras() {
+    if (compactFeed.matches) el.vendorList.before(el.extraToggle);
+    else el.noticeFilter.prepend(el.extraToggle);
+  }
+  placeExtras();
+  if (compactFeed.matches) el.vendorPickerLabel.textContent = '筛选 ▾';
+  compactFeed.addEventListener('change', function() {
+    placeExtras();
+    renderVendorPicker();
+  });
   el.includeExtras.checked = state.includeExtras;
   el.includeExtras.addEventListener('change', function() {
     state.includeExtras = el.includeExtras.checked;
     saveFollowPreferences(); updateSubscribe(); renderNews(true);
+    if (compactFeed.matches && el.vendorPicker.open) {
+      el.vendorPicker.open = false;
+      el.vendorPickerLabel.focus();
+    }
   });
   function xmlAttr(value) {
     return String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -2332,16 +2458,53 @@ var FLI = (function () {
     return (found && found.name) || state.brands[state.vendor] || state.vendor;
   }
 
+  function followedLabel() {
+    return '只看关注（' + state.followed.size + ' 家）';
+  }
+
+  function bindFollowButton(button, vendor) {
+    var selected = state.followed.has(vendor.key);
+    button.textContent = selected ? '已关注' : '关注';
+    button.setAttribute('aria-pressed', String(selected));
+    button.setAttribute('aria-label', (selected ? '取消关注 ' : '关注 ') + vendor.name);
+    button.onclick = function(ev) {
+      ev.stopPropagation();
+      if (selected) state.followed.delete(vendor.key);
+      else state.followed.add(vendor.key);
+      if (!state.followed.size) state.followOnly = false;
+      var scrollPosition = el.vendorList.scrollTop;
+      saveFollowPreferences();
+      renderFeedActiveScope();
+      renderVendorPicker();
+      updateSubscribe();
+      if (button === el.activeFollow) return;
+      el.vendorList.scrollTop = scrollPosition;
+      var replacement = Array.from(el.vendorList.querySelectorAll('.vendor-entry')).find(function(row) {
+        return row.querySelector('.vendor-opt').dataset.vendor === vendor.key;
+      });
+      if (replacement) replacement.querySelector('.vendor-follow').focus({preventScroll:true});
+    };
+  }
+
   function renderVendorPicker() {
     var list = vendorList();
     var q = state.vendorQuery.trim().toLowerCase();
     var currentName = activeVendorName();
     el.vendorPicker.dataset.active = state.vendor !== null || state.followOnly ? 'true' : 'false';
-    el.vendorPickerLabel.textContent = (currentName || (state.followOnly ? '仅关注 (' + state.followed.size + ')' : '全部厂商')) + ' ▾';
+    var hasFollows = state.followed.size > 0;
+    var defaultLabel = compactFeed.matches ? '筛选' : (hasFollows ? '全部厂商' : '厂商与关注');
+    var active = list.find(function(v) { return v.key === state.vendor && v.id; });
+    el.activeFollow.hidden = !active;
+    if (active) bindFollowButton(el.activeFollow, active);
+    el.vendorModes.hidden = !hasFollows && state.vendor === null;
+    el.vendorPickerLabel.textContent = (currentName || (state.followOnly ? followedLabel() : defaultLabel)) + ' ▾';
     el.allVendors.setAttribute('aria-pressed', String(state.vendor === null && !state.followOnly));
-    el.followedVendors.setAttribute('aria-pressed', String(state.vendor === null && state.followOnly));
-    el.followedVendors.textContent = '仅关注 (' + state.followed.size + ')';
-    el.followedVendors.disabled = state.followed.size === 0;
+    var onlyFollowed = state.vendor === null && state.followOnly;
+    el.followedVendors.setAttribute('aria-pressed', String(onlyFollowed));
+    el.followedVendors.textContent = followedLabel();
+    el.followedVendors.hidden = !hasFollows;
+    el.followQuick.hidden = !hasFollows;
+    el.followQuick.textContent = onlyFollowed ? '查看全部' : followedLabel();
     el.vendorList.replaceChildren();
     list.forEach(function (v) {
       if (q && (v.name + ' ' + v.id).toLowerCase().indexOf(q) < 0) return;
@@ -2354,7 +2517,7 @@ var FLI = (function () {
       nameSpan.textContent = v.name;
       var cnt = document.createElement('span');
       cnt.className = 'n';
-      cnt.textContent = String(v.n);
+      cnt.textContent = v.n + ' 条';
       b.append(nameSpan, cnt);
       b.onclick = function () {
         selectVendor(state.vendor === v.key ? null : v.key);
@@ -2366,37 +2529,35 @@ var FLI = (function () {
       if (v.id) {
         var follow = document.createElement('button');
         follow.type = 'button'; follow.className = 'vendor-follow';
-        var selected = state.followed.has(v.key);
-        follow.textContent = selected ? '已关注' : '关注';
-        follow.setAttribute('aria-pressed', String(selected));
-        follow.setAttribute('aria-label', (selected ? '取消关注 ' : '关注 ') + v.name);
-        follow.onclick = function(ev) {
-          ev.stopPropagation(); // The row is rebuilt below; do not treat the detached click as outside the picker.
-          if (state.followed.has(v.key)) state.followed.delete(v.key); else state.followed.add(v.key);
-          if (!state.followed.size) state.followOnly = false;
-          var scrollPosition = el.vendorList.scrollTop;
-          saveFollowPreferences(); renderFeedActiveScope(); renderVendorPicker(); updateSubscribe();
-          el.vendorList.scrollTop = scrollPosition;
-          var replacement = Array.from(el.vendorList.querySelectorAll('.vendor-entry')).find(function(row) { return row.querySelector('.vendor-opt').dataset.vendor === v.key; });
-          if (replacement) replacement.querySelector('.vendor-follow').focus({preventScroll:true});
-        };
+        bindFollowButton(follow, v);
         entry.appendChild(follow);
       }
       el.vendorList.appendChild(entry);
     });
+    if (q && !el.vendorList.childElementCount) el.vendorList.textContent = '未找到厂商，试试简称。';
   }
   function setFollowOnly(only) {
     state.followOnly = only && state.followed.size > 0;
     saveFollowPreferences(); selectVendor(null); el.vendorPicker.open = false;
   }
+  document.getElementById('vendor-done').onclick = function() {
+    el.vendorPicker.open = false;
+    el.vendorPickerLabel.focus();
+  };
   el.allVendors.onclick = function() { setFollowOnly(false); };
   el.followedVendors.onclick = function() { setFollowOnly(true); };
+  el.followQuick.onclick = function() { setFollowOnly(state.vendor !== null || !state.followOnly); };
 
   function selectVendor(vendorKey) {
     state.vendor = vendorKey;
     renderFeedActiveScope();
     renderVendorPicker();
     updateSubscribe();
+  }
+
+  function toggleRowVendor(key) {
+    selectVendor(state.vendor === key ? null : key);
+    if (compactFeed.matches) window.scrollTo(0, 0);
   }
 
   el.vendorQ.addEventListener('input', function () {
@@ -2419,26 +2580,36 @@ var FLI = (function () {
   });
   el.vendorPicker.addEventListener('toggle', function () {
     if (el.vendorPicker.open) {
+      renderVendorPicker();
+      if (!window.matchMedia('(pointer:coarse)').matches) el.vendorQ.focus();
+    } else {
       state.vendorQuery = '';
       el.vendorQ.value = '';
-      renderVendorPicker();
-      el.vendorQ.focus();
     }
   });
 
-  function syncFeedActiveBar(matchCount, totalCount, cacheInfo) {
-    var filtered = state.vendor !== null || state.followOnly || !!state.q;
+  function emptyFeedMessage(scope) {
+    var label = scopeTabs[scope].textContent;
+    if (state.q) return '没找到相关' + label + '，试试其他关键词。';
+    if (state.vendor !== null || state.followOnly) return '所选厂商暂无' + label + '，试试其他厂商。';
+    return '暂无' + label + '。';
+  }
+
+  function syncFeedActiveBar(matchCount, cacheInfo) {
+    var vendorFiltered = state.vendor !== null || state.followOnly;
+    var filtered = vendorFiltered || !!state.q;
+    el.activeBar.classList.toggle('only-followed', state.currentScope === 'news' && state.followOnly && state.vendor === null && !state.q && !(cacheInfo && cacheInfo.age));
+    el.activeBar.classList.toggle('vendor-only', vendorFiltered && !state.q);
     el.activeBar.hidden = !filtered && !(cacheInfo && cacheInfo.age);
-    if (state.vendor !== null || state.followOnly) {
+    if (vendorFiltered) {
       el.activeVendorTag.hidden = false;
-      el.activeVendorTag.textContent = (state.vendor !== null ? activeVendorName() : '仅关注 (' + state.followed.size + ')') + ' ×';
+      el.activeVendorTag.textContent = (state.vendor !== null ? activeVendorName() : followedLabel()) + ' ×';
     } else {
       el.activeVendorTag.hidden = true;
     }
     el.feedReset.hidden = !filtered;
-    el.count.textContent = (filtered
-      ? '命中 ' + matchCount + ' / ' + totalCount + ' 条'
-      : '') + cacheSuffix(cacheInfo);
+    el.feedReset.textContent = state.q ? (vendorFiltered ? '清除搜索和筛选' : '清空搜索') : '清除筛选';
+    el.count.textContent = (filtered ? '找到 ' + matchCount + ' 条' : '') + cacheSuffix(cacheInfo);
   }
 
   el.activeVendorTag.addEventListener('click', function () { if (state.vendor !== null) selectVendor(null); else setFollowOnly(false); });
@@ -2451,7 +2622,8 @@ var FLI = (function () {
     renderVendorPicker();
     updateSubscribe();
     renderFeedActiveScope();
-    el.q.focus();
+    if (window.matchMedia('(pointer:coarse)').matches) el.vendorPickerLabel.focus();
+    else el.q.focus();
   });
 
   // ---- 新闻行（反转费茨定律：点标题即就地打开中文全文抽屉） ----
@@ -2479,11 +2651,10 @@ var FLI = (function () {
     vBtn.title = '只看 ' + (it.vendor || FLI.UNKNOWN);
     var vk = FLI.vendorKey(it);
     vBtn.setAttribute('aria-pressed', state.vendor === vk ? 'true' : 'false');
-    vBtn.onclick = function () { selectVendor(state.vendor === vk ? null : vk); };
-    box.appendChild(vBtn);
-
+    vBtn.onclick = function () { toggleRowVendor(vk); };
     var main = document.createElement('div');
     main.className = 'row-main';
+    main.appendChild(vBtn);
     var titleLine = document.createElement('div');
     titleLine.className = 'row-title-line';
 
@@ -2565,24 +2736,21 @@ var FLI = (function () {
 
   function renderNews(resetShown) {
     if (state.articleError) {
-      syncFeedActiveBar(0, 0, null);
+      syncFeedActiveBar(0, null);
       failArticles(state.articleError);
       return;
     }
     var matches = FLI.visible(state.all, state.vendor, state.q, false, 0).filter(function(it) { return inVendorScope(FLI.vendorKey(it)); });
-    var rows = matches.filter(function(it) {
-      // Search is explicit intent, but still obeys the content preference.
-      return it.kind === 'news' || (state.includeExtras && (state.vendor !== null || state.followOnly || !!state.q || state.followed.has(it.vendorId)));
-    });
-    var hiddenNotices = matches.length - rows.length;
+    var selected = matches.filter(function(it) { return it.kind === 'news'; });
+    var noticeCount = matches.length - selected.length;
+    var includeExtras = state.includeExtras && !state.limitedFeed;
+    var rows = includeExtras ? matches : selected;
     el.noticeFilter.hidden = false;
-    el.includeExtras.checked = state.includeExtras;
-    var scoped = state.vendor !== null || state.followOnly || !!state.q;
-    var canInclude = scoped || state.followed.size > 0;
-    el.includeExtras.disabled = state.limitedFeed || !canInclude;
-    el.extraLabel.textContent = !canInclude ? '关注后可开启' : (scoped ? '显示非精选' : '含关注厂商非精选');
-    el.noticeCount.textContent = state.limitedFeed ? '仅加载精选 RSS' : (hiddenNotices ? '已隐藏 ' + hiddenNotices + ' 条' : (state.includeExtras ? '含公告与案例' : '仅精选'));
-    el.includeExtras.title = state.vendor !== null || state.followOnly || state.q ? '显示当前范围内的服务公告和企业案例' : '全部厂商视图中，仅显示已关注厂商的非精选动态';
+    el.extraToggle.hidden = state.currentScope !== 'news';
+    el.includeExtras.checked = includeExtras;
+    el.includeExtras.disabled = state.limitedFeed;
+    el.noticeCount.textContent = state.limitedFeed ? '仅加载精选 RSS' :
+      (noticeCount ? '（' + noticeCount + ' 条）' : '');
     state.rows = rows;
     if (resetShown !== false) state.shown = RENDER_CHUNK;
     var slice = rows.slice(0, Math.min(state.shown, rows.length));
@@ -2633,13 +2801,23 @@ var FLI = (function () {
     el.items.replaceChildren(frag);
     if (slice.length < rows.length) {
       el.moreWrap.hidden = false;
-      el.moreBtn.textContent = '显示更早的 ' + (rows.length - slice.length) + ' 条';
+      var remaining = rows.length - slice.length;
+      el.moreBtn.textContent = remaining > RENDER_CHUNK
+        ? '再显示 ' + RENDER_CHUNK + ' 条（还有 ' + remaining + ' 条未显示）'
+        : '显示剩余 ' + remaining + ' 条';
     } else {
       el.moreWrap.hidden = true;
     }
-    syncFeedActiveBar(rows.length, state.all.length, state.cache);
-    paintMsg(el.msg, rows.length,
-      hiddenNotices ? '该范围内只有非精选内容，可开启「显示非精选」或选择厂商。' : ((state.q || state.vendor !== null || state.followOnly) ? '没有匹配的动态，换个关键词或重置厂商试试。' : '还没有动态条目——首次巡检后会自动出现。'));
+    syncFeedActiveBar(rows.length, state.cache);
+    paintMsg(el.msg, rows.length, emptyFeedMessage('news'));
+    if (!rows.length && noticeCount) {
+      var reveal = document.createElement('button');
+      reveal.type = 'button';
+      reveal.className = 'btn';
+      reveal.textContent = '查看 ' + noticeCount + ' 条公告和案例';
+      reveal.onclick = function() { el.includeExtras.click(); };
+      el.msg.replaceChildren(reveal);
+    }
   }
 
   el.moreBtn.addEventListener('click', function () {
@@ -2699,7 +2877,7 @@ var FLI = (function () {
         vBtn.className = 'row-vendor';
         vBtn.textContent = r[2] || r[1];
         vBtn.setAttribute('aria-pressed', state.vendor === r[1] ? 'true' : 'false');
-        vBtn.onclick = function () { selectVendor(state.vendor === r[1] ? null : r[1]); };
+        vBtn.onclick = function () { toggleRowVendor(r[1]); };
         box.appendChild(vBtn);
 
         var main = document.createElement('div');
@@ -2759,9 +2937,9 @@ var FLI = (function () {
       frag.appendChild(section);
     });
     host.replaceChildren(frag);
-    if (state.currentScope === 'releases') syncFeedActiveBar(rows.length, all.length, releasesState.cache);
+    if (state.currentScope === 'releases') syncFeedActiveBar(rows.length, releasesState.cache);
     paintMsg(document.getElementById('releases-msg'), rows.length,
-      (state.q || state.vendor !== null || state.followOnly) ? '没有匹配的模型发布记录，换个关键词或重置厂商试试。' : '还没有模型发布记录——首次巡检后会自动出现。');
+      emptyFeedMessage('releases'));
   }
 
   function loadReleases() {
@@ -2914,7 +3092,7 @@ var FLI = (function () {
         vBtn.className = 'row-vendor';
         vBtn.textContent = r[3] || r[2];
         vBtn.setAttribute('aria-pressed', state.vendor === r[2] ? 'true' : 'false');
-        vBtn.onclick = function () { selectVendor(state.vendor === r[2] ? null : r[2]); };
+        vBtn.onclick = function () { toggleRowVendor(r[2]); };
         box.appendChild(vBtn);
 
         var main = document.createElement('div');
@@ -2961,9 +3139,9 @@ var FLI = (function () {
       frag.appendChild(section);
     });
     list.replaceChildren(frag);
-    if (state.currentScope === 'changes') syncFeedActiveBar(rows.length, all.length, changesState.cache);
+    if (state.currentScope === 'changes') syncFeedActiveBar(rows.length, changesState.cache);
     paintMsg(document.getElementById('changes-msg'), rows.length,
-      (state.q || state.vendor !== null || state.followOnly) ? '没有匹配的变化条目，换个关键词或重置厂商试试。' : '还没有变化条目——首次巡检采纳后会自动出现。');
+      emptyFeedMessage('changes'));
   }
 
   function loadChanges() {
@@ -3319,7 +3497,7 @@ var FLI = (function () {
       footWrap.hidden = true;
     }
     paintMsg(document.getElementById('quotas-msg'), rows.length,
-      hasActiveQuotaFilter() ? '没有匹配的免费平台，放宽筛选或换个关键词试试。' : '还没有厂商额度数据——首次巡检生成后会自动出现。');
+      hasActiveQuotaFilter() ? '没找到符合条件的平台，试试其他关键词或放宽筛选条件。' : '暂无免费额度信息。');
   }
 
   function loadQuotas() {
@@ -3388,6 +3566,9 @@ var FLI = (function () {
 
   function showScope(scope, keepUrl) {
     state.currentScope = scope;
+    el.extraToggle.hidden = scope !== 'news' || el.noticeFilter.hidden;
+    el.q.placeholder = '搜索' + scopeTabs[scope].textContent;
+    el.q.setAttribute('aria-label', el.q.placeholder);
     SCOPE_ORDER.forEach(function (k) {
       scopePanes[k].hidden = (k !== scope);
       scopeTabs[k].setAttribute('aria-selected', String(k === scope));
@@ -3590,7 +3771,7 @@ var FLI = (function () {
     renderVendorPicker();
     updateSubscribe();
     if (state.currentScope === 'news') renderNews(true);
-    if (reader.open && !reader.link) readerFillLinkFromState();
+    if (reader.open) readerFillLinkFromState();
   }).catch(function () {
     if (bootCache) {
       state.cache = { age: cacheAgeLabel(bootCache), stale: true };
@@ -3617,7 +3798,7 @@ var FLI = (function () {
 
   // ---- 右侧滑出阅读抽屉（含 ↑/↓ 连读 + 独立页 + 历史与焦点守卫） ----
   var reader = {
-    vendor: '', slug: '', lang: 'zh', langs: '', title: '', titleZh: '', titleEn: '',
+    vendor: '', slug: '', lang: 'zh', preferredLang: 'zh', langs: '', title: '', titleZh: '', titleEn: '',
     orig: '', link: '', date: '', vendorName: '', open: false, lastFocus: null,
     pushed: false, error: false, pendingClose: false, requestId: 0
   };
@@ -3651,10 +3832,13 @@ var FLI = (function () {
   function stepReader(delta) {
     var q = readableQueue();
     var idx = q.findIndex(function (it) { return it.vendorId === reader.vendor && it.slug === reader.slug; });
+    if (idx < 0) return;
     var target = q[idx + delta];
     if (!target) return;
-    openReader(target.vendorId, target.slug, primaryReadLang(target), target.title, {
-      push: false, link: target.link, langs: target.langs, orig: target.orig,
+    var available = FLI.langFlags(target.langs);
+    var lang = available && !available[reader.preferredLang] ? primaryReadLang(target) : reader.preferredLang;
+    openReader(target.vendorId, target.slug, lang, target.title, {
+      push: false, stepping: true, link: target.link, langs: target.langs, orig: target.orig,
       date: target.date, vendorName: target.vendor
     });
     var u = new URL(location.href);
@@ -3881,6 +4065,11 @@ var FLI = (function () {
     if (flags && !flags[want]) want = want === 'zh' ? 'en' : 'zh';
     FLI.loadBody(want, fetchText).then(function (got) {
       if (!isCurrent()) return;
+      if (reader.lang !== got.lang) {
+        var url = new URL(location.href);
+        url.searchParams.set('lang', got.lang);
+        history.replaceState(Object.assign({}, history.state, {lang:got.lang}), '', url);
+      }
       reader.lang = got.lang;
       var parsed = parseFrontmatterMeta(got.text);
       readerRenderMd(parsed.body, got.lang, parsed.meta);
@@ -3908,6 +4097,7 @@ var FLI = (function () {
     opts = opts || {};
     var was = reader.open;
     reader.vendor = vendor; reader.slug = slug; reader.lang = lang || 'zh';
+    if (!was || !opts.stepping) reader.preferredLang = reader.lang;
     reader.langs = opts.langs || '';
     reader.titleZh = title || '';
     reader.titleEn = opts.orig || '';
@@ -3964,7 +4154,7 @@ var FLI = (function () {
   function restoreReaderFocus() {
     var opener = reader.lastFocus;
     reader.lastFocus = null;
-    if (opener && opener !== document.body && opener.isConnected) opener.focus();
+    if (opener && opener !== document.body && opener.isConnected) opener.focus({preventScroll:true});
     else if (scopeTabs[state.currentScope]) scopeTabs[state.currentScope].focus();
   }
 
@@ -4021,7 +4211,7 @@ var FLI = (function () {
   });
   rdZh.addEventListener('click', function () {
     if (reader.lang === 'zh') return;
-    reader.lang = 'zh';
+    reader.preferredLang = reader.lang = 'zh';
     readerLoad();
     readerLangButtonsInit();
     var u = new URL(location.href);
@@ -4033,7 +4223,7 @@ var FLI = (function () {
   });
   rdEn.addEventListener('click', function () {
     if (reader.lang === 'en') return;
-    reader.lang = 'en';
+    reader.preferredLang = reader.lang = 'en';
     readerLoad();
     readerLangButtonsInit();
     var u = new URL(location.href);

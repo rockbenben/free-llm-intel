@@ -290,6 +290,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   @media (max-width: 1159px) {
     .article-toc { display: none; }
   }
+  .article-steps { display:none; }
   .article-head {
     margin: 0 0 var(--sp-28);
     padding-bottom: var(--sp-20); border-bottom: 1px solid var(--line);
@@ -484,15 +485,33 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     .article-card { padding: var(--sp-28) var(--sp-28) var(--sp-36); }
   }
   @media (max-width: 640px) {
-    .tools-inner { min-height: 48px; padding: var(--sp-4) var(--sp-12); gap: var(--sp-6); }
-    .tools-actions { gap: var(--sp-4); }
+    .tools-inner { min-height:var(--sp-48); padding:0 var(--sp-6); gap:var(--sp-2); }
+    .tools-actions { gap:0; margin-inline-start:auto; }
+    .back-link img, .tools-actions a.icon-btn, .article-orig-title,
+    .reader-lang:has(:disabled),
+    .article-foot > a, #foot-orig-link { display:none; }
+    .article-steps:not([hidden]) { display:flex; align-items:center; }
+    .article-steps a, .tools-inner .back-link, .tools-actions .reader-lang button, .tools-actions .orig-link {
+      display:inline-flex; align-items:center; justify-content:center; min-height:var(--sp-40);
+      padding:var(--sp-4) var(--sp-6); border:0; background:transparent;
+      font-size:var(--fs-sm); color:var(--accent); text-decoration:none; white-space:nowrap;
+    }
+    .tools-actions .orig-link[hidden], .tools-actions .reader-lang button[aria-pressed="true"] { display:none; }
+    .article-steps a:not([href]) { visibility:hidden; }
+    .tools-actions .reader-lang { border:0; }
+    .tools-actions .reader-lang button { min-width:var(--sp-40); }
+    .tools-inner .back-link { color:var(--fg); }
+    .reader-body .reader-prose p { margin-block:var(--sp-12); line-height:1.8; }
+    .reader-body .reader-prose > :first-child { margin-top:0; }
     .wrap { padding: 0 0 max(var(--sp-32), env(safe-area-inset-bottom, 0px)); }
     .article-card {
       max-width: none;
       border-left: 0; border-right: 0; border-top: 0; border-radius: 0;
-      box-shadow: none; padding: var(--sp-20) var(--sp-16);
+      box-shadow: none; padding: var(--sp-12) var(--sp-16);
     }
-    .article-head { margin-bottom: var(--sp-16); padding-bottom: var(--sp-12); }
+    .article-head { margin-bottom:var(--sp-12); padding:0; border:0; }
+    .article-meta { gap:var(--sp-6); margin-bottom:var(--sp-6); }
+    .article-meta .pill { padding:1px var(--sp-8); }
     .article-title { font-size: var(--fs-xl); }
     .reader-body h1 { font-size: var(--fs-xl); }
     .reader-body h2 { font-size: var(--fs-lg); }
@@ -683,6 +702,10 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
       <img src="./favicon.svg" width="20" height="20" alt="" aria-hidden="true">
       <span>← 动态</span>
     </a>
+    <nav class="article-steps" id="article-steps" aria-label="切换资讯" hidden>
+      <a id="article-prev" rel="prev">上一篇</a>
+      <a id="article-next" rel="next">下一篇</a>
+    </nav>
     <div class="tools-actions">
       <div class="reader-lang" role="group" aria-label="正文语言">
         <button type="button" id="lang-zh" aria-label="中文" aria-pressed="true">中</button>
@@ -1491,38 +1514,61 @@ var FLI_READ = (function () {
     els.body.replaceChildren(box);
   }
 
-  function lookupArticleFallback(reqId) {
-    fetch('feeds/articles.json', { cache: 'no-cache' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (data) {
-        if (!data || reqId !== state.requestId) return;
-        var fields = data.fields || [];
-        var iTitle = fields.indexOf('title'); if (iTitle < 0) iTitle = 0;
-        var iUrl = fields.indexOf('url'); if (iUrl < 0) iUrl = 1;
-        var iVendor = fields.indexOf('vendor'); if (iVendor < 0) iVendor = 2;
-        var iDate = fields.indexOf('date'); if (iDate < 0) iDate = 3;
-        var iSlug = fields.indexOf('slug'); if (iSlug < 0) iSlug = 5;
-        var iLink = fields.indexOf('link'); if (iLink < 0) iLink = 8;
-        var rows = data.articles || [];
-        for (var i = 0; i < rows.length; i++) {
-          var row = rows[i];
-          if (!Array.isArray(row)) continue;
-          if (String(row[iVendor] || '') === state.vendor && String(row[iSlug] || '') === state.slug) {
-            var link = FLI_READ.safeHttpUrl(row[iLink] || row[iUrl] || '');
-            var title = String(row[iTitle] || '');
-            var day = String(row[iDate] || '');
-            if (day) {
-              els.date.textContent = day;
-              els.date.hidden = false;
-            }
-            state.fallbackLink = link;
-            renderErrorState(link, title);
-            return;
-          }
+  var mobileReader = window.matchMedia('(max-width: 640px)');
+  var articleIndex;
+  function updateArticleLinks(failedRequest) {
+    if (!target || (!mobileReader.matches && !failedRequest)) return;
+    if (!articleIndex) {
+      articleIndex = fetch('feeds/articles.json', {priority:'low'})
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; });
+    }
+    articleIndex.then(function (data) {
+      if (!data || !Array.isArray(data.articles)) return;
+      var fields = data.fields || [];
+      function col(name, fallback) {
+        var pos = fields.indexOf(name);
+        return pos < 0 ? fallback : pos;
+      }
+      var vendor = col('vendor', 2), slug = col('slug', 5), kind = col('kind', 9);
+      var readable = col('readable', 6), langs = col('langs', 7);
+      var rows = data.articles;
+      var idx = rows.findIndex(function (r) {
+        return Array.isArray(r) && r[vendor] === state.vendor && r[slug] === state.slug;
+      });
+      if (idx < 0) return;
+      var current = rows[idx];
+      if (failedRequest === state.requestId) {
+        var day = current[col('date', 3)];
+        if (day) {
+          els.date.textContent = day;
+          els.date.hidden = false;
         }
-      })
-      .catch(function () {});
+        state.fallbackLink = FLI_READ.safeHttpUrl(current[col('link', 8)] || current[col('url', 1)] || '');
+        renderErrorState(state.fallbackLink, current[col('title', 0)] || '');
+      }
+      if (!mobileReader.matches) return;
+      var includeExtras = current[kind] === 'service' || current[kind] === 'company' ||
+        new URLSearchParams(location.search).get('extras') === '1';
+      function neighbor(delta) {
+        for (var i = idx + delta; i >= 0 && i < rows.length; i += delta) {
+          var r = rows[i];
+          if (!Array.isArray(r) || !r[vendor] || !r[slug] || String(r[readable]) === '0') continue;
+          if (!includeExtras && r[kind] && r[kind] !== 'news') continue;
+          var lang = r[langs] === 'zh' || r[langs] === 'en' ? r[langs] : state.lang;
+          var query = '?read=' + encodeURIComponent(r[vendor] + '/' + r[slug]) + '&lang=' + lang;
+          if (includeExtras) query += '&extras=1';
+          if (FLI_READ.parseTarget(query)) return query;
+        }
+        return '';
+      }
+      var prev = neighbor(-1), next = neighbor(1);
+      if (prev) document.getElementById('article-prev').href = prev;
+      if (next) document.getElementById('article-next').href = next;
+      document.getElementById('article-steps').hidden = !prev && !next;
+    });
   }
+  mobileReader.addEventListener('change', function () { updateArticleLinks(); });
 
   function syncUrlLang(lang) {
     var u = new URL(location.href);
@@ -1640,6 +1686,7 @@ var FLI_READ = (function () {
       if (fellBack) syncUrlLang(got.lang);
       var parsed = FLI_READ.parseFrontmatter(got.text);
       renderArticle(parsed, got.lang);
+      updateArticleLinks();
 
       setLangButtons(got.lang === 'zh', got.lang === 'en');
       if (fellBack) return;
@@ -1657,7 +1704,7 @@ var FLI_READ = (function () {
       if (reqId !== state.requestId) return;
       setLangButtons(false, false);
       renderErrorState(state.fallbackLink, '');
-      lookupArticleFallback(reqId);
+      updateArticleLinks(reqId);
     });
   }
 

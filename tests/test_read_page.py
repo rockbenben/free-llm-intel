@@ -591,6 +591,41 @@ class TestReadPage(unittest.TestCase):
         expect(self.page.locator("#article-title")).to_have_text("第一篇文章")
         expect(self.page.locator(".reader-prose")).to_contain_text("这是中文正文内容。")
 
+    def test_mobile_reader_steps_skip_external_links_and_notices(self):
+        from playwright.sync_api import expect
+
+        self.page.set_viewport_size({"width": 320, "height": 568})
+        self.articles_payload["articles"][1:] = [
+            ["外链", "", "demo", "", "", "external", "0", "zh", "", "news"],
+            ["公告", "", "demo", "", "", "notice", "1", "zh", "", "service"],
+            ["English", "", "demo", "", "", "only_en", "1", "en", "", "news"],
+        ]
+        self.page.goto(ORIGIN + "/read.html?read=demo/first&lang=zh")
+        expect(self.page.locator("#article-next")).to_be_visible()
+        expect(self.page.locator("#article-orig-title")).to_be_hidden()
+        self.assertIsNone(self.page.locator("#article-prev").get_attribute("href"))
+        self.assertLessEqual(self.page.locator(".tools-inner").evaluate("el => el.scrollWidth"), 320)
+        self.page.locator("#article-next").click()
+        expect(self.page.locator("#article-title")).to_have_text("English Only Post")
+        expect(self.page.locator(".reader-lang")).to_be_hidden()
+        self.page.locator("#article-prev").click()
+        expect(self.page.locator("#article-title")).to_have_text("First Article")
+
+    def test_mobile_reader_returns_to_notice_after_stepping_into_news(self):
+        from playwright.sync_api import expect
+
+        self.page.set_viewport_size({"width": 360, "height": 740})
+        self.articles_payload["articles"] = [
+            ["公告", "", "demo", "", "", "notice", "1", "zh", "", "service"],
+            ["资讯", "", "demo", "", "", "first", "1", "both", "", "news"],
+        ]
+        self.bodies["/articles/demo/notice.md"] = "# 公告\n\n服务变更。"
+        self.page.goto(ORIGIN + "/read.html?read=demo/notice&lang=zh")
+        self.page.locator("#article-next").click()
+        expect(self.page.locator("#article-title")).to_have_text("第一篇文章")
+        self.page.locator("#article-prev").click(timeout=3000)
+        expect(self.page.locator(".reader-prose")).to_contain_text("服务变更。")
+
     def test_mobile_viewport_no_overflow_and_buttons_visible(self):
         from playwright.sync_api import expect
 

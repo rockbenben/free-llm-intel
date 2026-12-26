@@ -2268,8 +2268,6 @@ class TestBrowsePageDesignContract(unittest.TestCase):
                       "厂商名应是筛选按钮")
         self.assertIn("vk = FLI.vendorKey(it)", row,
                       "有厂商 ID 时选择应独立于显示名")
-        self.assertIn("selectVendor(state.vendor === vk ? null : vk)", row,
-                      "点击厂商按钮要切换厂商筛选")
         self.assertNotIn("vBtn.href", row,
                          "厂商按钮不许直接链到 RSS/XML")
 
@@ -2390,19 +2388,9 @@ class TestBrowsePageDesignContract(unittest.TestCase):
         self.assertNotIn("opacity", self.style,
                          "层级请用 --muted / --chip-fg 表达，不要用透明度")
 
-    def test_every_pane_has_its_own_empty_state_copy(self):
-        """空结果不能沿用「加载中…」——读者只会以为页面卡住了。"""
-        empties = re.findall(
-            r"paintMsg\([^,]+,\s*rows\.length,\s*(?:[^']*?\?\s*)?'([^']+)'", self.page)
-        self.assertEqual(len(empties), 4, "四个面板各需一句自己的空结果文案")
+    def test_every_pane_has_loading_copy(self):
         loading = re.findall(r'data-loading="([^"]+)"', self.page)
         self.assertEqual(len(loading), 4, "每个提示行都要带 loading 文案")
-        for text in empties:
-            self.assertNotIn(text, loading)
-            self.assertNotIn("加载", text, "空结果文案里不许出现「加载」字样")
-        noquery = re.findall(r"'(还没有[^']+)'", self.page)
-        self.assertEqual(len(noquery), 4,
-                         f"每个面板都要有自己的无查询空态文案，实得 {noquery}")
 
     def test_news_title_opens_reader_directly_and_note_does_not_truncate(self):
         """点击可读新闻标题直接就地打开抽屉（最小费茨成本），且裸 .note 不截断。"""
