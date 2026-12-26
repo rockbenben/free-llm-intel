@@ -1,0 +1,34 @@
+{
+  "headers": [
+    {
+      "source": "/feeds/*",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=1800, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/articles/*.md",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/digests/*.md",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=21600, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/llms*.txt",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=21600, must-revalidate" }
+      ]
+    }
+  ]
+}
