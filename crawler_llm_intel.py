@@ -9258,7 +9258,8 @@ def _digest_changes_for(changelog_text: str, start: str, end: str,
     for e in rows:
         if ref_counts[e["ref"]] > 1:
             key = json.dumps([e["summary"], e.get("diffs") or []], ensure_ascii=False, sort_keys=True)
-            e["ref"] += ":" + fulltext.url_hash(key)
+            # Hash the content itself, not a normalized URL (it may contain #).
+            e["ref"] += ":" + hashlib.sha256(key.encode("utf-8")).hexdigest()[:12]
     rows.sort(key=lambda e: (e["date"], _digest_change_priority(e), e.get("vendor_id", "")),
               reverse=True)
     return rows

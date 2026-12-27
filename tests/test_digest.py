@@ -842,6 +842,24 @@ if __name__ == "__main__":
     unittest.main()
 
 class TestDigestDisplayBudget(unittest.TestCase):
+    def test_same_vendor_same_day_distinct_changes_have_unique_stable_refs(self):
+        first = "### Demo（`demo`）\n- 摘要：额度变化 #1\n- `free_quota`：A → B\n\n"
+        second = "### Demo（`demo`）\n- 摘要：额度变化 #2\n- `free_quota`：B → C\n\n"
+        other = "### Other（`other`）\n- 摘要：新增模型\n- `free_models`：X → Y\n\n"
+        def collect(blocks):
+            return crawler_llm_intel._digest_changes_for(
+                "# 情报变更日志\n\n## 2026-12-28\n\n" + blocks,
+                "2026-12-28", "2026-12-28")
+
+        rows = collect(first + second + first + other)
+        self.assertEqual(len(rows), 3)
+        refs = {row["summary"]: row["ref"] for row in rows}
+        self.assertEqual(len(set(refs.values())), 3)
+        self.assertRegex(refs["额度变化 #1"], r"^change:demo:2026-12-28:[0-9a-f]{12}$")
+        self.assertRegex(refs["额度变化 #2"], r"^change:demo:2026-12-28:[0-9a-f]{12}$")
+        self.assertEqual(refs["新增模型"], "change:other:2026-12-28")
+        self.assertEqual(refs, {row["summary"]: row["ref"] for row in collect(second + other + first)})
+
     def test_action_first_and_older_vendor_policy_does_not_replace_latest(self):
         rows = [
             {"date": "2026-12-08", "vendor_id": "plan", "summary": "旧价格下线"},
