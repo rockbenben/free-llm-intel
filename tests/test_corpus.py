@@ -773,6 +773,34 @@ class TestFulltextUrlIdentity(unittest.TestCase):
 
 
 class TestSiliconFlowReleaseCards(unittest.TestCase):
+    def test_article_publication_day_matches_china_display(self):
+        url = "https://www.siliconflow.cn/developer-talk/abc"
+        day, aliases = ft._publication_evidence({"2026-03-04T18:00:00Z"}, url)
+        self.assertEqual(day, "2026-03-05")
+        self.assertEqual(set(aliases), {"2026-03-04", "2026-03-05"})
+        self.assertEqual(ft._publication_evidence({"2026-03-04T18:00:00Z"}, "https://example.com/blog/abc")[0],
+                         "2026-03-04")
+
+    def test_article_related_widget_is_not_authored_content(self):
+        url = "https://www.siliconflow.cn/developer-talk/abc"
+        html = """<html><head><title>推荐官活动</title></head><body><main>
+        <div class="ArticlePage_backRow__abc"><a href="/developer-talk">返回</a></div>
+        <article><h1>推荐官活动</h1><p>官方规则与相关资讯的说明。""" + "有效的活动资格及领取规则。" * 30 + """</p>
+        <div class="markdown_codeBlock__abc"><div class="markdown_codeHeader__abc">bash 复制代码</div>
+        <div><div class="markdown_codeGutter__abc" aria-hidden="true"><div>1</div><div>2</div></div>
+        <pre><code>npm install
+pnpm dev</code></pre></div></div>
+        <div class="ArticlePage_related__abc"><h2>相关资讯</h2><p>无关推荐文本</p></div>
+        </article></main></body></html>"""
+        article = ft.extract_article_markdown(html, url)
+        self.assertFalse(article["reason"])
+        self.assertIn("官方规则与相关资讯的说明", article["markdown"])
+        self.assertNotIn("无关推荐文本", article["markdown"])
+        self.assertNotIn("返回", article["markdown"])
+        self.assertNotIn("复制代码", article["markdown"])
+        self.assertNotRegex(article["markdown"], r"(?m)^\d+$")
+        self.assertIn("npm install\npnpm dev", article["markdown"])
+
     def test_exact_card_nested_list_and_single_digit_date(self):
         url = "https://docs.siliconflow.cn/docs/release-notes/overview"
         html = """<article><div class="prose">

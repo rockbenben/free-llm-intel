@@ -1561,28 +1561,37 @@ class TestDeclaredSourceLanguage(unittest.TestCase):
         self.assertEqual(missing, [], "这些调用点没带 locale_cookie：%s" % missing)
 
     def test_shipped_locale_cookie_reaches_the_fetching_path(self):
-        """实产物扫描：`llm-intel.yaml` 里声明的每个 locale_cookie 都必须真的生效。
+        """Each configured cookie must reach its actual source and any derived body fetch.
 
-        守卫的是「写了不生效」这一类静默失效 —— 非 NEWS_TYPES 的源、或 URL 形状对不上
-        `_lang_match_key`，都会让声明凭空蒸发，而页面照旧按访客语言出，双份条目继续长。
+        News-derived URLs use the host/path lookup table; direct fact sources use
+        the per-source declaration. Multiple sources can share a lookup key.
         """
-        repo = ROOT
-        data = yaml.safe_load((repo / "llm-intel.yaml").read_text(encoding="utf-8"))
+        c = crawler_llm_intel
+        data = yaml.safe_load((ROOT / "llm-intel.yaml").read_text(encoding="utf-8"))
         srcs = data.get("sources") or []
-        declared = [(s.get("vendor_id"), s.get("url"), (s.get("locale_cookie") or "").strip())
-                    for s in srcs if (s.get("locale_cookie") or "").strip()]
-        self.assertGreaterEqual(len(declared), 1, "扫描没读到任何声明，疑似 yaml 结构变了")
-        table = crawler_llm_intel.news_source_locale_cookies(srcs)
-        self.assertEqual(len(table), len(declared),
-                         "有声明没进表（源不是 NEWS_TYPES 或 URL 解析不出键）：%s vs %s"
-                         % (declared, table))
-        for vid, url, cookie in declared:
-            self.assertEqual(crawler_llm_intel.declared_source_cookie(url, table), cookie,
-                             f"{vid} 声明的 {cookie} 在自己的源 URL 上都没命中")
-        # 决定性证人：siliconflow 那条公告条目（带中文锚点）要拿到 cookie
-        hit = crawler_llm_intel.declared_source_cookie(
-            "https://docs.siliconflow.cn/docs/release-notes/overview#%E4%BB%B7%E6%A0%BC",
-            table)
+        declared = [s for s in srcs if (s.get("locale_cookie") or "").strip()]
+        self.assertGreaterEqual(len(declared), 1, "扫描没读到任何声明")
+        table = c.news_source_locale_cookies(srcs)
+        for src in declared:
+            with self.subTest(url=src["url"]):
+                cookie = src["locale_cookie"].strip()
+                self.assertIn(src["type"], c.NEWS_TYPES | c.INTEL_TYPES | c.CONDITION_TYPES)
+                if src["type"] in c.NEWS_TYPES:
+                    self.assertEqual(c.declared_source_cookie(src["url"], table), cookie)
+                def fake_fetch(session, url, stype, **kwargs):
+                    return c.PageResult(url=url, stype=stype, ok=True, text="verified")
+                # Exercise direct crawl and the fact-only recheck, including
+                # dual-role news source conversion to lifecycle.
+                variants = [src] + [item for item in c.fact_sources([src]) if item != src]
+                for variant in variants:
+                    with mock.patch.object(c, "fetch_url", side_effect=fake_fetch) as fetch, \
+                         mock.patch.object(c, "extract_evidence", return_value={"free_tier": ["verified"]}), \
+                         mock.patch.object(c, "collect_news_articles"):
+                        c.crawl_vendor({"id": src["vendor_id"]}, [variant], mock.Mock(), delay=0)
+                    fetch.assert_called_once()
+                    self.assertEqual(fetch.call_args.kwargs["locale_cookie"], cookie)
+        hit = c.declared_source_cookie(
+            "https://docs.siliconflow.cn/docs/release-notes/overview#%E4%BB%B7%E6%A0%BC", table)
         self.assertEqual(hit, "FD_LOCALE=cn", "锚点条目 URL 拿不到 cookie，双份条目会回来")
 
 

@@ -2271,10 +2271,6 @@
         "url": "https://www.siliconflow.cn/pricing"
       },
       {
-        "quote": "新用户注册即得 14 元免费额度 (相当于 2 千万 Qwen1.5-14B Tokens)，点此链接立即体验。",
-        "url": "https://docs.siliconflow.com/cn/faqs/billing-rules"
-      },
-      {
         "quote": "Xing4.1-Preview\nXingChenAGI/Xing4.1-Preview\n免费\n免费\n免费",
         "url": "https://www.siliconflow.cn/pricing"
       },
@@ -2329,29 +2325,50 @@
       {
         "quote": "重要提示：开启该动态限流的模型，将不再沿用 L0–L5 用量等级分层限流，对应模型下已发放且未过期的用量等级权益自动失效；暂未接入动态限流的模型，限流逻辑保持不变，仍按用量等级执行。",
         "url": "https://docs.siliconflow.cn/docs/release-notes/overview"
+      },
+      {
+        "quote": "持续至 2026 年 12 月 31 日",
+        "url": "https://www.siliconflow.cn/developer-talk/od7wj9rr23p95uhihmhrombp"
+      },
+      {
+        "quote": "16 元/人",
+        "url": "https://www.siliconflow.cn/developer-talk/od7wj9rr23p95uhihmhrombp"
+      },
+      {
+        "quote": "180 天",
+        "url": "https://www.siliconflow.cn/developer-talk/od7wj9rr23p95uhihmhrombp"
+      },
+      {
+        "quote": "未完成实名认证的账户将无法使用平台功能",
+        "url": "https://docs.siliconflow.cn/docs/release-notes/overview"
       }
     ],
-    "_summary": "硅基流动国内站旧 Key 轮转截止 2027-01-01；DeepSeek-R1/V3/V3.1-Terminus 系列公告 2027-01-08 下线；动态限流按模型分批。",
-    "_updated": "2026-12-27 06:26:16",
+    "_summary": "修正国内站认证与推荐官优惠：实名领取及符合邀请资格双方各 16 元，活动截止 2026-12-31，已获券 180 天有效。保留已核实模型和限流事实。",
+    "_updated": "2026-12-28 07:12:00",
     "free_models": [
       "`PaddleOCR-VL-1.5`（OCR）、`Hunyuan-MT-7B`（翻译）、`GLM-Z1-9B-0414`（对话）—— 当前官方定价页标注免费；`Xing4.1-Preview` 为付费（输入 ¥0.30、输出 ¥1.20、缓存 ¥0.015/百万 tokens）。",
       "向量 `bge-m3`、`bge-large-zh-v1.5`、`bge-large-en-v1.5` 与重排 `bge-reranker-v2-m3` —— **0 元免费**（Pro 版标价 ¥0.07/M tokens）",
       "图像 `Kolors` —— 生成图片每图片免费；语音 `SenseVoiceSmall` —— 免费。XingChenASR 系列多款按 ¥0.000168/秒计费，其他语音模型以价目表为准。",
-      "付费旗舰（可用 14 元代金券抵扣）：DeepSeek-V4/V4.1 系列、GLM-5.3/5.2、Kimi-K2.7-Code、LongCat-2.0、Qwen3.x 等"
+      "付费旗舰（符合条件的代金券可抵扣）：DeepSeek-V4/V4.1 系列、GLM-5.3/5.2、Kimi-K2.7-Code、LongCat-2.0、Qwen3.x 等"
     ],
+    "free_quota": "国内站活动期内首次有效实名认证后，可在活动中心手动领取 16 元通用代金券（截止 2026-12-31）。",
+    "invite_reward": "邀请人先取得推荐官资格，新用户通过邀请注册并实名后双方各获 16 元券、邀请人数不限（截止 2026-12-31），重复认证不重复发券。",
     "notes": "免费模型清单随平台调整，以定价页「免费」标签为准；旗舰模型按 token 计费，可用代金券抵扣。 国内 siliconflow.cn 站：2026-12-09 20:00 前创建的旧版 API Key 需在 2027-01-01 前完成轮转，未轮转旧 Key 将失效；国际站及 tokenplus.cn 不受本次公告影响。",
     "openai_compat": {
       "api_key_label": "控制台申请",
       "api_key_url": "https://cloud.siliconflow.cn/account/ak",
       "base_url": "https://api.siliconflow.cn/v1",
       "models": "`THUDM/GLM-Z1-9B-0414`, `PaddlePaddle/PaddleOCR-VL-1.5`, `BAAI/bge-m3`, `Kolors`",
-      "summary": "众多 0 元模型 + 注册送 14 元券"
+      "summary": "指定免费模型可直接调用"
     },
+    "preconditions": "国内站注册并完成实名认证；指定免费模型不收取调用费用。",
+    "promotions": "推荐官计划截止 2026-12-31，符合邀请条件的双方各获 16 元通用券，可用于 API、批量推理、微调及 Pro 模型。",
     "tier_caveats": [
       "**0 元只覆盖指定对话/翻译、向量/重排、画图/OCR/语音模型**（PaddleOCR-VL、Hunyuan-MT、bge 系列、Kolors、SenseVoiceSmall 等）；Xing4.1-Preview 与 XingChenASR 系列多款已标价，DeepSeek-V4、GLM-5.x、Kimi-K2.7 等旗舰按量计费，可用赠券抵扣。",
       "免费模型清单随定价调整，接入前核对当前价目表和生命周期公告。官方公告明示 `XingChenAGI/Xing4.0-29B` 于 2026-12-04 下线，`XingChenAGI/XingChenGSR-V1.0` 于 2026-12-25 下线；旧 FAQ 免费示例不能证明当前可调用。各模型实际限流以平台模型详情为准。",
       "已开启动态限流的模型不再沿用 L0–L5 固定权益，未接入模型保持按等级限流；2027-01-08 计划下线 DeepSeek-R1、DeepSeek-V3、DeepSeek-V3.1-Terminus（含 Pro 版本）。"
-    ]
+    ],
+    "validity": "指定免费模型以价目表为准；已获得的推荐官活动代金券自获得日起 180 天有效，领取截止日不等于券失效日。"
   },
   "stability_ai": {
     "_evidence": [

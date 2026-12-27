@@ -94,6 +94,20 @@ class TestAiReviewValidatePatch(unittest.TestCase):
         self.assertEqual(res["summary"], "更新智谱额度")
         self.assertEqual(res["fields"]["free_quota"], "2000 万 tokens 资源包")
 
+    def test_explicit_tier_deadlines_are_validated_and_clearable(self):
+        patch = {"changed": True, "summary": "活动截止日期",
+                 "fields": {"free_quota": "活动期内领取额度"},
+                 "evidence": [{"quote": "新用户赠送 2000 万 tokens 资源包", "url": "https://bigmodel.cn"}],
+                 "guide_meta": {"tiers": ["permanent", "limited"], "tier_deadlines": {"limited": "2026-12-31"}}}
+        self.assertEqual(ai_review.validate_patch(patch, self.corpus)["guide_meta"]["tier_deadlines"],
+                         {"limited": "2026-12-31"})
+        patch["guide_meta"]["tier_deadlines"] = {}
+        self.assertEqual(ai_review.validate_patch(patch, self.corpus)["guide_meta"]["tier_deadlines"], {})
+        for deadlines in ({"limited": "2026-02-30"}, {"permanent": "2026-12-31"}, {"limited": "年底"}, []):
+            patch["guide_meta"]["tier_deadlines"] = deadlines
+            with self.assertRaises(ai_review.AiReviewError):
+                ai_review.validate_patch(patch, self.corpus)
+
     def test_unchanged_patch_returns_unchanged(self):
         res = ai_review.validate_patch({"changed": False}, self.corpus)
         self.assertFalse(res["changed"])

@@ -165,6 +165,19 @@ class TestArticleSitemap(unittest.TestCase):
         self.assertEqual([(a.url, a.date) for a in found], [(base + "/blog/one", "2026-12-20")])
         self.assertEqual(session.get.call_count, 3)
 
+    def test_sitemap_accepts_native_article_title_not_only_english(self):
+        base = "https://www.siliconflow.cn"
+        url = base + "/developer-talk/campaign"
+        page = crawler_llm_intel.PageResult(base + "/sitemap.xml", "article_sitemap",
+                    article_path_prefix="/developer-talk/", ok=True,
+                    raw=f"<urlset><url><loc>{url}</loc><lastmod>2026-12-28</lastmod></url></urlset>")
+        title = "硅基流动推荐官计划上线"
+        html = f'<html><head><title>{title} - 硅基流动</title><meta property="article:published_time" content="2026-01-15T00:00:00+08:00"><meta property="og:url" content="{url}"></head><body><article><h1>{title}</h1><time datetime="2026-01-15">2026-01-15</time><p>官方活动规则。' + "活动说明、资格和领取条件。" * 50 + '</p></article></body></html>'
+        session = mock.Mock()
+        session.get.return_value = mock.Mock(status_code=200, url=url, encoding="utf-8", text=html)
+        found = crawler_llm_intel.articles_from_sitemap(page, session)
+        self.assertEqual([(a.title, a.date, a.url) for a in found], [(title, "2026-01-15", url)])
+
     def test_missing_prefix_or_invalid_xml_does_not_fetch(self):
         session = mock.Mock()
         for raw, prefix in (("<notxml", "/blog/"), ("<urlset/>", ""), ("<sitemapindex/>", "/blog/")):

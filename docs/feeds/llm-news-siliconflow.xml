@@ -93,6 +93,62 @@
 <p>若您正在使用上述模型，请关注费用账单。 注：价格可能发生调整，请以平台实时展示价格信息为准。</p>]]></content:encoded>
     </item>
     <item>
+      <title>17K 星 Claude Motion 平替：让 Agent 一键复刻爆款视频</title>
+      <link>https://www.siliconflow.cn/developer-talk/d9e037a0-05b5-4325-a9a5-cd26dda40a04</link>
+      <guid isPermaLink="true">https://www.siliconflow.cn/developer-talk/d9e037a0-05b5-4325-a9a5-cd26dda40a04</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/fb4aea0654e0&amp;lang=zh">中文</a></p>
+<h1>17K 星 Claude Motion 平替：让 Agent 一键复刻爆款视频</h1>
+<p>技术实践</p>
+<p>2026-12-01</p>
+<p>作者：硅基流动</p>
+<p>Anthropic 推出的新功能 Claude Motion，以 Video-as-Code（代码即视频）的思路，把视频制作搬进了 Agent 对话窗口。不靠视频模型“抽卡”，直接让大模型写代码给素材加动效、做编排。但门槛也摆在眼前：该功能目前处于 Beta 阶段，仅向 Team 和 Enterprise 订阅用户开放，模型选择和创作链路也锁在了 Claude 闭源生态里。</p>
+<p>开源社区很快补上了这块空缺。OpenMotion，OpenDesign 团队最新推出的开源项目，是 Claude Motion 与 CapCut 的开源替代方案，目前 GitHub 标星 17k+。它同样走 Video-as-Code 路线：用 HTML、CSS 和 JavaScript 描述场景、转场、布局等等，还配置多模态模型产出多媒体素材，放进同一个编辑器中制作成视频。</p>
+<p>OpenMotion 也把 Agent 和 模型选择权交还给了用户。它通过 Skills 和 MCP 连接电脑上现有的本地 Agent，支持 Claude Code、Codex、OpenCode、DeepSeek Harness 等 22 款主流工具；同时内置 300 多份 Motion.md 指南、152 款设计风格，让视频复刻有据可循；从底层代码编排到多模态生成，每一层都支持 BYOK。</p>
+<p><img src="https://static02.siliconflow.cn/strapi_static/assets/content-studio/f796e0b6-5b6a-4c20-9dfe-3d6633c4c1e8.webp" alt=""></p>
+<p>在这套工作流中，OpenMotion 负责提供设计模板、剪辑、渲染与视频合成，模型则分两层发挥作用：本地 Agent 中的大语言模型负责拆解需求、编写代码，多模态模型进一步补充配图、音乐和旁白等媒体素材。</p>
+<p>硅基流动提供丰富的模型矩阵，只需接入一把 API 密钥，就能同时解锁模型这两层能力：既可以调用 DeepSeek、GLM、Qwen、Kimi 等主流大语言模型驱动本地 Agent 编写代码，也能使用平台上的生图、语音合成等模型补齐视频素材。下面，我们从零开始搭起这套全栈视频工作台。</p>
+<h2>在 Agent 中安装 OpenMotion</h2>
+<p>打开你想接入的本地 Agent，将下面这条指令发给它，Agent 会自动读取官方指引并完成安装与连接：</p>
+<pre><code>Read https://releases.open-design.ai/motion and follow the instructions to install and connect OpenMotion in the current agent.</code></pre>
+<p>通过 Skill 或本地源码安装 OpenMotion ，可参考 OpenMotion GitHub 仓库的快速开始指南。</p>
+<p>参考地址：<a href="https://github.com/nexu-io/openmotion">https://github.com/nexu-io/openmotion</a></p>
+<p>接下来，我们用 WorkBuddy 作为底层 Agent 来跑通整套流程。发送上面的指令后，WorkBuddy 会自动下载并配置好环境。安装完成后，右侧面板会自动弹出 OpenMotion 工作室界面；如果没有弹出，也可以直接在对话框中发送「帮我在右侧面板打开 OpenMotion」。</p>
+<p><img src="https://static03.siliconflow.cn/strapi_static/assets/content-studio/0d6fb508-3e8b-4689-a55a-da35f5cf48b8.webp" alt=""></p>
+<h2><strong>准备硅基流动 API Key</strong></h2>
+<ol><li>注册/登录 SiliconFlow 平台，完成实名认证：</li><li><a href="https://cloud.siliconflow.cn/models">https://cloud.siliconflow.cn/models</a></li><li>进入「API 密钥」管理页面，点击「新建 API 密钥」，复制并妥善保存</li></ol>
+<p><img src="https://static01.siliconflow.cn/strapi_static/assets/content-studio/36404127-fffa-4d01-a03f-fd6ca9dbfd6b.webp" alt=""></p>
+<h2>给 Agent 接入硅基流动：大语言模型编写视频代码</h2>
+<p>先为底层 Agent 接通硅基流动的大语言模型，让它负责理解需求、拆解模板并编写视频工程代码。</p>
+<p>在 WorkBuddy 中配置并切换模型</p>
+<p>参考 <a href="https://mp.weixin.qq.com/s?__biz=Mzk0NzYzNTMyMA==&amp;mid=2247490922&amp;idx=1&amp;sn=94e78235ec7357560ee24931ebe886d5&amp;scene=21#wechat_redirect">放弃折腾，WorkBuddy + 硅基流动就够了</a> 教程，完成配置后，选择你想使用的大模型即可。</p>
+<p><img src="https://static03.siliconflow.cn/strapi_static/assets/content-studio/ced42cf5-9e3f-4fa5-9518-5e30ea8aa9cd.webp" alt=""></p>
+<p>在 OpenMotion 中挑选模板，生成视频</p>
+<p>OpenMotion 模板库内置了现成的动态效果与提示词。你可以先选定一个参考模板，再结合想要制作的视频主题进行制片：</p>
+<ol><li>在 OpenMotion 模板库中挑选一个参考效果</li><li>点击 「复刻模板」 复制官方提示词，补充你的主题、数据与品牌要求后，直接发送给 WorkBuddy</li></ol>
+<p>想进一步了解模板的设计风格与制作要点，也可以展开对应面板或点击 「下载 motion.md」 查看完整规范。</p>
+<p><img src="https://static02.siliconflow.cn/strapi_static/assets/content-studio/4a16c45c-107e-4f4e-afc5-0e70238ae568.webp" alt=""></p>
+<p>例如，我们基于 Polymarket 数据可视化模板，在 WorkBuddy 中让 OpenMotion 制作一支健康科普视频，WorkBuddy 会调用配置好的大语言模型理解需求、拆解模版、制作脚本与动效，再通过 OpenMotion 渲染、合成视频。</p>
+<blockquote>使用 OpenMotion 参考模板 Polymarket · 中期选举总览（motion-797418c0-9781-4a86-a8fd-b3cbcb86037e），为一家健康研究中心制作「美国成人肥胖率总览」数据可视化视频（约 37 秒）。<br>主题定位：面向公众的健康数据科普，沿用模板「噪声→地图聚合→局部推近→新闻联动」的叙事语言。<br>数据口径：CDC BRFSS 成人肥胖率调查；具体数字经我确认前使用示意数据并标注&quot;示意&quot;。<br>重点呈现：全国州级热力地图、最高/最低州对比、逐年攀升趋势、一条健康新闻引发的地图与数字联动变化。<br>品牌：文字品牌「Center for Public Health Research」。<br>视频比例：16:9</blockquote>
+<p><img src="https://static03.siliconflow.cn/strapi_static/assets/content-studio/4c0c0984-ddf4-4999-8e03-f34adbb58227.webp" alt=""></p>
+<h2>在 OpenMotion 中接入硅基流动：补充多模态生成能力</h2>
+<p>在 OpenMotion 中填入新建的硅基流动 API Key，就能在制作过程中调用图片生成、语音合成等模型生成更多素材。</p>
+<p>添加硅基流动模型供应商</p>
+<ol><li>点击左上角 「账户菜单」 → 「账户」</li><li>左侧功能栏中选择 「模型供应商」→「添加供应商」，新建名为 「硅基流动」 的自定义供应商</li><li>粘贴刚才保存的 API 密钥，填入「API 基础地址」： <code>https://api.siliconflow.cn/v1</code></li><li>点击 「+」 号手动添加指定模型。以生图模型 MOSS-Image 为例：在模型名称栏填入 <code>OpenMOSS-Team/MOSS-Image</code>，类型选择 「图片」，点击 「保存模型」</li><li>点击 「使用模型」，绿色 「默认」 状态即配置生效</li></ol>
+<p>语音合成、向量嵌入等模型也是同样的添加方式。</p>
+<p><img src="https://static02.siliconflow.cn/strapi_static/assets/content-studio/03105169-6401-4f7a-a8a2-85102a603bc9.webp" alt=""></p>
+<p>注：OpenMotion 暂不支持接入自定义供应商的视频生成模型；如需加入实拍或 AI 视频，可在右侧编辑器中上传本地视频素材。</p>
+<p>配置好后，创作者就不用再切去其他平台生图、下载到本地、再手动传回视频工程了——上述所有动作都能留在当前对话框里让 Agent 自动搞定。例如，我们可以直接让 WorkBuddy 调用 OpenMotion 里配置好的 MOSS-Image 生成一枚 Logo，并自动替换进视频片尾。</p>
+<p>除了可以在对话框里让 Agent 持续迭代，OpenMotion 同样提供传统剪辑软件的功能支持。AI 生成初版视频后，你可以随时在右侧 OpenMotion 工作区，像使用 CapCut （剪映国际版） 一样对成片进行精细打磨：支持多轨道时间轴编排、片段磁吸对齐、图层与视觉属性调整，也能随时上传本地产品素材并一键导出 MP4。</p>
+<blockquote>请调用 OpenMotion 中已接入的硅基流动 moss-image 模型，为宣传片里的「Center for Public Health Research」设计一枚现代简约风 Logo，并将其替换到视频结尾的品牌露出画面中，再把成片发送给我。</blockquote>
+<p><img src="https://static03.siliconflow.cn/strapi_static/assets/content-studio/ba68996e-bf0e-422a-8bf8-16f93dfe1a86.webp" alt=""></p>
+<p>至此，一套全栈视频工作台就搭好了。选择你最顺手的本地 Agent 作为控制中枢，安装 OpenMotion，再接入硅基流动 API， 一个密钥就能按需调用文本与多模态模型，跑通从代码制片到多轨道精修的完整流程。</p>
+<p>不妨现在就选择一个模版，动手做出你的第一支视频。如果你做出了满意的成片，OpenMotion 也支持用户上传分享作品工程和 Motion.md，让更多人沿用你的设计风格、剪辑节奏进行创作。</p>
+<p>更多硅基流动使用场景与应用案例：</p>
+<p><a href="https://docs.siliconflow.cn/cn/usercases/awesome-user-cases">https://docs.siliconflow.cn/cn/usercases/awesome-user-cases</a></p>
+<p><img src="https://static03.siliconflow.cn/strapi_static/assets/content-studio/6f6d169d-39c7-4b31-bf1b-6d1a4215bd79.webp" alt="Image"></p>]]></content:encoded>
+    </item>
+    <item>
       <title>【模型服务调整】tencent/Hy4-preview 模型将下线</title>
       <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4tencenthy4-preview-%E6%A8%A1%E5%9E%8B%E5%B0%86%E4%B8%8B%E7%BA%BF</link>
       <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4tencenthy4-preview-%E6%A8%A1%E5%9E%8B%E5%B0%86%E4%B8%8B%E7%BA%BF</guid>
@@ -113,6 +169,75 @@
 <ul><li><strong>新建 API Key</strong>：创建成功时展示一次完整明文，请立即复制并妥善保管；此后无法再次查看。</li><li><strong>存量 API Key</strong>：不再支持查看或复制明文；已配置在客户端、环境变量或第三方工具中的 Key，调用不受影响。</li><li><strong>如何区分不同 Key</strong>：平台会保留每个 Key 的末尾几位，并保存在该 Key 的备注信息中。在 <a href="https://cloud.siliconflow.cn/account/ak">API 密钥</a> 管理界面与费用明细中，可据此分辨对应的 Key。</li></ul>
 <p>如已遗失某个 Key 的明文，请新建一个 API Key 替换旧 Key，确认替换完成后再删除旧 Key。创建方式参见<a href="https://docs.siliconflow.cn/docs/userguide/quickstart">快速入门</a>。</p>
 <p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#账户安全api-key-仅在新建时展示一次不再回显明文">原始公告</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>27K 星开源 Personal Agent：多 Bot 协作，直连 500+ 应用</title>
+      <link>https://www.siliconflow.cn/developer-talk/ab752c1d-fbc5-44db-98cd-10e0083fd897</link>
+      <guid isPermaLink="true">https://www.siliconflow.cn/developer-talk/ab752c1d-fbc5-44db-98cd-10e0083fd897</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/c5ae961e49af&amp;lang=zh">中文</a></p>
+<h1>27K 星开源 Personal Agent：多 Bot 协作，直连 500+ 应用</h1>
+<p>技术实践</p>
+<p>2026-11-25</p>
+<p>作者：硅基流动</p>
+<p>近期，Grok Bot、Meta Muse、Manus Cue 和 OpenAI dots 陆续登场。从被动响应的“工具”到主动分担的“私人助理”，Personal Agent（个人智能体）开始围绕“你这个人”展开工作。它能记住你的习惯，联动日常应用，主动跟进任务。就算你关机睡觉，也能用云电脑把事情办完。但这些闭源方案往往将你的数据、模型和控制权留在提供商手中。</p>
+<p>OpenMausBot 把这套体验搬回了你自己的电脑。OpenMausBot（也称 MausBot），是受 Grok Bot 启发的独立开源项目，目前在 GitHub 上已有约 27k Stars。打开它，多个 Bot 像微信联系人一样排在侧边栏，由“参谋长” MausBot 统一调度。你可以分别给它们设置角色、记忆、Agent 引擎，也可以按需配置云电脑。通过 Composio，它还能接入 500 多款应用，包括 Gmail、YouTube、Notion、GitHub、Semrush 等。</p>
+<p>模型这一层也完全由你做主。OpenMausBot 的 Bot 运行在电脑本地的命令行工具（CLI）上，支持 Claude Code、Codex、OpenCode、DeepSeek Harness、Hermes 等 16 款主流 Agent 引擎。你既可以使用工具里已有的订阅，也可以通过 API 接入模型，或连接本地模型。</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/16808b6c-534d-4e92-85fa-260d67fe81b7.webp" alt=""></p>
+<p>现在，你可以在 OpenMausBot 中接入硅基流动 API 调用平台上百款模型。我们从安装 OpenMausBot 开始，一步步接入硅基流动 API Key，给每个 Bot 配上适合的模型，拉起一支能干活的私人小队。</p>
+<h2>安装 OpenMausBot</h2>
+<p>OpenMausBot 提供了三种安装方式，你可以按自己的使用习惯选择：</p>
+<p>方式一：下载桌面版（推荐）</p>
+<p>最省事的办法是直接下载桌面客户端，开箱即用，无需自己折腾本地服务端。</p>
+<p>下载地址：</p>
+<ul><li>OpenMausBot 官网：<a href="https://mausbot.com/">https://mausbot.com/</a></li></ul>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/ef616f47-6d0e-4960-9191-c0dec8ffcee9.webp" alt=""></p>
+<p>方式二：源码运行</p>
+<p>如果你习惯从源码构建，请先确保本地环境满足以下条件：</p>
+<ul><li>操作系统为 macOS、Windows 或 Ubuntu 24.04 x64</li><li>已安装 Node.js 24+ 与 pnpm</li><li>至少安装并登录一个代理 CLI（例如 Claude Code、Codex 或 OpenCode 等）</li></ul>
+<pre><code>git clone https://github.com/milind-soni/OpenMausBot &amp;&amp; cd OpenMausBot  
+pnpm install  
+  
+pnpm dev:server    # harness server → 127.0.0.1:8799  
+pnpm dev           # app → http://127.0.0.1:5199  
+pnpm dev:desktop   # Electron shell; keep the two commands above running1</code></pre>
+<p>方式三：npm 命令行</p>
+<p>用户也可以通过 npm 全局安装。首次启动时，终端会通过交互式向导引导你选择 AI 接入方式、登录账号、挑选模型以及配对手机端：</p>
+<pre><code>npm install -g openmausbot  
+openmausbot</code></pre>
+<h2>接入硅基流动模型服务</h2>
+<p>安装完成后，就可以为它接上“大脑”。这里我们以桌面版为例，演示如何配置硅基流动 API。</p>
+<p>准备硅基流动 API Key</p>
+<ol><li>注册/登录 SiliconFlow 平台，完成实名认证：</li></ol>
+<p><a href="https://cloud.siliconflow.cn/models">https://cloud.siliconflow.cn/models</a></p>
+<ol start="2"><li>进入「API 密钥」管理页面，点击「新建 API 密钥」，复制并妥善保存</li></ol>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/9785ace0-2a0a-41b3-be67-2f414d76a5ab.webp" alt=""></p>
+<p>在 OpenMausBot 中添加硅基流动</p>
+<ol><li>点击主界面右上角的「设置」齿轮图标，左侧边栏点击「AI」，找到「其他服务」下的「兼容于 OpenAI 的 API 密钥」配置栏</li><li>把新建的硅基流动 API key 粘贴到目标栏中</li><li>填写 base URL：</li></ol>
+<p><code>https://api.siliconflow.cn/v1</code></p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/8d35224d-4995-42e1-82b2-ba6e35e1c42c.webp" alt=""></p>
+<p>给 Bot 选择适合模型</p>
+<ol><li>进入任意 Bot 的聊天界面，点击右上角的 Agent 引擎切换图标</li><li>在「API 密钥」分组下，选中刚刚完成的配置</li><li>右侧显示「就绪」，说明接入成功，系统会自动拉取硅基流动平台上可用的模型列表</li><li>滑动列表，或在搜索框里输入关键词，选择大模型</li></ol>
+<p>完成这一次全局配置后，后续你新建任何 Bot，都可以直接从列表里挑选模型，无需重复填写 API Key。</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/507b0bf3-f8c6-49a1-8afa-3851b8566400.webp" alt=""></p>
+<p>好消息是，如果你之前已经在本地的 Claude Code、Codex 或 DeepSeek Harness 等 CLI 工具里配好了硅基流动 API，在 OpenMausBot 中直接切换底层引擎，即可无缝复用已有配置，省去重复设置的步骤。</p>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/f274f557-f0b6-4806-91bb-500b9aa73a9f.webp" alt=""></p>
+<h2>搭建你的私人 Agent 团队</h2>
+<p>模型就位后，就可以给 Bot 安排具体工作了。OpenMausBot 支持创建多个独立的 Bot、群聊和虚拟部门，你可以从一个角色开始，再按任务需要慢慢扩充队伍。</p>
+<p>在「团队地图」中，点击任意 Bot 进入它的专属设置面板：安排角色，配置长期行为准则（SOUL.md），挂载专业 Skill 技能，调整权限等等。如果不想从零写起，也可以直接套用官方预设模板或社区分享的成熟配置。</p>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/6ae8a4f9-2f26-45ff-8e8b-d1002fe88712.webp" alt=""></p>
+<p>以邮件管理为例，我们可以用硅基流动平台丰富的模型矩阵，按“术业有专攻”的思路组建一支三人小队，在控制推理成本的同时把效率拉满：</p>
+<ul><li>邮件助手（Momo）：kev-4b、SemIf 等 Jev 类决策模型，负责分拣日常邮件。更多模型信息详见：<a href="https://mp.weixin.qq.com/s?__biz=Mzk0NzYzNTMyMA==&amp;mid=2247491380&amp;idx=1&amp;sn=df2b602c7c3dd71b15c6833e9ed925f1&amp;scene=21#wechat_redirect">首发限免｜硅基流动上线三款 Jev 开源平替模型</a></li><li>日程管家（Pebble）：GLM-5.3-Flash、Qwen3.8-27B 等响应快、性价比高的轻量级模型，提取邮件中的时间、地点、主题与参会人，帮你排期写入日历。</li><li>账单管家（Onyx）：DeepSeek-V4.1-Flash、GLM-5.3 等逻辑与分析能力强的模型，专门拆解订阅账单与费用变动，并配合定时任务按月或季度生成财务汇总。</li></ul>
+<p>配置好各自的角色与应用授权后，你只需要在主对话窗口向“参谋长” MausBot 下达这样一条指令：</p>
+<blockquote>作为参谋长，协调邮件助手 Momo 通过 Composio 读取已连接的 Gmail，调用大语言模型设计分类标签，再用已配置的决策模型完成分拣。让日程管家 Pebble 提取邮件中的会议、预约和截止事项，在 Google Calendar 中创建日程并避免重复。让账单管家 Onyx 整理订阅账单，分析费用变化、续费节点和可优化支出，生成洞察报告。同时设置季度定时任务，每季度自动分析上一季度的 Gmail 账单信息，并向我交付报告。</blockquote>
+<p>整支小队就会各司其职运转起来：Momo 负责把杂乱的收件箱分门别类，Pebble 默默帮你排好日程，Onyx 定期交出清晰的账单体检表，而 MausBot 则在后台统筹进度，把最终结果汇总呈现在你面前。</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/3b3a0c38-4519-4e63-8ea1-58fd58dc99e8.webp" alt=""></p>
+<p>从本地部署、接入硅基流动模型，到拉起一支多 Bot 协同小队，你已经把 Personal Agent 的核心能力握在了自己手里。借助 Composio 的 500+ 应用生态，这套工作流还能轻松延伸到社媒运营、代码仓库管理、资料归档等更多场景。</p>
+<p>你还可以尝探索更多玩法：下载 iOS 或 Android 版 MausBot App 并完成配对，出门在外也能随时派发任务、查看进度或处理审批；开启语音功能，像聊天一样直接口头布置工作、收听汇报；如果希望这支私人 Agent 团队全天在线，还可以将服务部署到持续运行的服务器，或付费使用官方 MausBot Cloud 订阅套餐，让任务在电脑关机后也能 24/7 持续推进。</p>
+<p>随着不断扩展的 Bot 队伍和更多的工具连接，你可以把重复琐碎的流程交给这支随叫随到的私人小队，你只需要在真正需要判断与创造力的事情上深耕。</p>
+<p>更多硅基流动使用场景与应用案例：</p>
+<p><a href="https://docs.siliconflow.cn/cn/usercases/awesome-user-cases">https://docs.siliconflow.cn/cn/usercases/awesome-user-cases</a></p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/2889e682-e0d5-44d1-9b57-520d854976d3.webp" alt="Image"></p>]]></content:encoded>
     </item>
     <item>
       <title>【模型服务调整】Xing4.0-29B 模型将下线</title>
@@ -136,6 +261,56 @@
 <p><strong>查看入口</strong>：访问<a href="https://cloud.siliconflow.cn/models">模型广场</a>，筛选动态限流的模型；进入模型详情页，在 Rate Limits 板块可查看实时限流值与动态限流规则说明。</p>
 <p><strong>重要提示</strong>：开启该动态限流的模型，将不再沿用 L0–L5 用量等级分层限流，对应模型下已发放且未过期的用量等级权益自动失效；暂未接入动态限流的模型，限流逻辑保持不变，仍按用量等级执行。</p>
 <p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#功能更新动态限流上线限流值随模型负载自动调整">原始公告</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>CC Switch 的 14 个月：两次重构、三种用法、三个教训</title>
+      <link>https://www.siliconflow.cn/developer-talk/46cd8a67-42bb-4e59-8fe5-cb351a3cd200</link>
+      <guid isPermaLink="true">https://www.siliconflow.cn/developer-talk/46cd8a67-42bb-4e59-8fe5-cb351a3cd200</guid>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/128c754e7b35&amp;lang=zh">中文</a></p>
+<h1>CC Switch 的 14 个月：两次重构、三种用法、三个教训</h1>
+<p>用户故事</p>
+<p>2026-11-04</p>
+<p>作者：硅基流动</p>
+<blockquote>一个工具从“能用”走到“可靠”，中间隔着什么？CC Switch 的作者杨津（Jason Young）用 14 个月回答这个问题。2025 年 8 月 4 日，他提交了第一个 commit，当时只做一件事：在 Claude Code 里切换模型。现在，CC Switch 管着 12 个 AI 编程工具（Claude Code, Claude Desktop, Codex, Gemini CLI, Grok Build, OpenCode, OpenClaw, Hermes Agent, Pi, MiniMax Code, Kimi Code &amp; Oh My Pi）、内置 90 多家供应商预设（<a href="https://mp.weixin.qq.com/s/0sSG-QZQhOxN_crabA67bQ?click_id=40&amp;scene=1">硅基流动</a>为其默认内置供应商，可一键切换调用硅基流动平台的 DeepSeek、Qwen、GLM、Kimi 等上百款模型）。这个开源项目现已获得 149K GitHub Star。<br>这篇文章整理自 Jason 在硅基流动「开发者说 Build with MaaS」线下 Meetup 活动上的分享，他没有讲怎么用 CC Switch，而是分享了在开发 CC Switch 过程中踩过的坑与积累的经验，内容有精简。</blockquote>
+<p><img src="https://static03.siliconflow.cn/strapi_static/assets/content-studio/e96f6faf-ace6-47e6-bbfa-541a3df16be3.webp" alt=""></p>
+<h2>痛点是自己的，才知道它有多烦</h2>
+<p>2025 年 5 月 Claude Code 发布，很多人第一次感受到“原来编程还可以这样”。但订阅难，一批人转去用中转站和国产模型。问题是每换一家模型供应商，就要手动改地址、模型名、Key，每次都要重填，就很痛苦；中转站有时候服务不稳定，今天宕、明天限流，手动改得更频繁。尤其是 Codex TOML 格式的配置，但凡少个引号或者空格，它就报错，非常难受。</p>
+<p>当时社区里的方案基本都是终端脚本：选一个供应商名字，脚本帮你把配置文件改个名、替换一下。能用，但不直观，你看不见自己改了什么。Jason 本来就在给开源项目做 PR，就想自己做个桌面版，起码切的时候看得见。第一版用 Electron + React，一个界面，点一下，改掉背后的配置。</p>
+<p>但问题是：一个只改几个配置文件的小软件，套一层 Electron，安装包 150MB，这就有点难以接受了。当时社区正在激烈讨论跨平台方案，他判断 Tauri 内存更安全、运行更快，最关键的是安装包小；Electron 跨平台更成熟，但体积太大。作为一个“只改配置”的小工具，应该用 Tauri + React，文件读写交给 Rust。</p>
+<p>他坦言，“现在看，这个决定有点鲁莽。”后面长出了很多功能，如果用 Electron 会方便很多。但改为 Tauri 版的收益也很实在，Mac 版本约 30MB，Windows 各版本至今都在 15MB 内。对一个工具类软件，这很关键。后来有用户明确说，150MB 的工具肯定是不会下载的。</p>
+<h2>两次重构：问题、时机与选择</h2>
+<p>第一次重构就是 Electron 到 Tauri。他在一天之内就完成了框架迁移，初始化 Tauri、写 Rust 后端、搬完全部命令、换掉前端调用层。</p>
+<p>但真正的代价不在写代码，第二天就开始修：配置读不出来、页面不渲染、目录不存在，边界情况一个个冒了出来。签名拖了半年，一直靠用户手动放行，今年 3 月才补上苹果签名和公证。用一句话总结这次重构：<strong>框架迁移一天写完，签名和发布用了半年</strong>。</p>
+<p>第二次重构只为解决一个问题：<strong>切换供应商时，用户的配置文件到底该动哪些内容？</strong>这一个问题，他前后回答了三次。</p>
+<p>2025 年的这个时候，各家参数五花八门，同样是地址、Key、模型名，每家放的位置、叫法不一样；支持的上下文长度、最大输出 Token 限制等都不一样。“关键字段”是哪几项都定不下来，只能整份替换。但这种方式带来一个问题，用户自己加的东西也会被覆盖掉，比如插件、hooks 这些参数希望跨供应商保留。</p>
+<p>于是，他说自己做了一个不太优雅的东西，叫“通用配置”，把通用字段从各家配置里抽出来，再在供应商之间传递。可以想象这个功能带来了一连串问题，后续的几十次提交、约 2 万行代码都在修这个配置问题。今年年初他尝试把全量替换重构为关键字段替换，但重构后用户报了一系列问题，这个版本发布两天后整体撤回。</p>
+<p>直到今年 10 月，这次终于成了，这次重构关掉了 500 个 issue。后续用户只需要改“地址、Key、模型名、协议”这几个关键项，除此之外，一个字节都不用碰。</p>
+<p>为什么现在才做成？他归结为时机到了。之前做不到归根结底还是各家 API 之间差距太大。到今年 9 月，DeepSeek、GLM、Qwen、MiniMax、Kimi 都已原生支持 Codex 的接口。开源模型和闭源模型的参数、格式虽然还有区别，但整体趋于一致，接口基本统一了，关键字段就可以收敛为固定几项。</p>
+<p>等的这一年，代价是 182 条问题报告，为此写了 78 个修复提交。也收获了一条经验，总结一句话：<strong>标准还没定，抽象就会抽错；标准定了，就该从根上修</strong>。</p>
+<h2>三种用法：直连、路由、聚合</h2>
+<p>Jason 介绍了 CC Switch 的三种用法。从“直连”到“路由”再到“聚合”，这三步并不是规划出来的，每一步都是由 AI 编程工具的变化推着走的。用打电话作为类比：直连就是直接拨对方的号码；路由是经过总机转接，总机能帮助翻译、对方占线时自动转给别人；聚合是通讯录里存着好几家，想找谁直接点谁。</p>
+<p><img src="https://static01.siliconflow.cn/strapi_static/assets/content-studio/ccd3ba2d-3956-41d7-a9ac-df294e53b5a2.webp" alt=""></p>
+<p>“直连”是最原生的连接方式，也是他最推荐的用法，CC Switch 只帮助配置，不会干预任何请求，因此不会有性能、缓存或者账号安全上的问题。缺陷是没有故障转移或者聚合多个供应商等高级功能。</p>
+<p>“路由”和“聚合”功能都要通过 CC Switch 的本地网关，因此可以实现故障转移、格式转换、整流等高级功能，不过不如直连的方式原生。</p>
+<p>“聚合”功能在 V4 版本推出，随着 Coding Agent 的发展应运而生，可以把多家供应商同时添加到用户的 Agent 里面，随时无感切换。<strong>新推出的 Agent 应用基本上都自带聚合功能，这会是未来的趋势</strong>。</p>
+<p>有一件他刻意不做的事情，就是不自动比价，也不替用户按任务挑模型。被问及对智能路由的看法时，他说：“<strong>至少对我自己，我需要清楚地知道这个任务正在用哪个模型</strong>。”</p>
+<h2>三个教训，其实是同一件事</h2>
+<p>Jason 分享了他在开发和维护 CC Switch 这个项目过程中的三个教训。</p>
+<p>第一个是健康检查。卡片上那个“检测”按钮最初真的会发一条消息去试。结果很多供应商把这种试探挡掉，检测结果一片红，用户以为服务挂了，其实平时用得好好的。中间他把探测请求伪装得更像真实使用，还是不稳；把按钮藏了；再放出来加弹窗写“仅供参考”。前后折腾半年，现在只测网络通不通，代码从两千多行删到三百多行。</p>
+<p>第二个是首页的路由开关。他说最开始为了设计上的“优雅”，把这个开关放在首页最显眼的位置：点一下，当前工具从直连切到路由，请求全进网关；再点一下切回去。看上去很顺，但背后全是技术债。直连写配置文件，路由写网关，用户在路由模式下编辑过，关掉时到底该写回哪一份？后来他把开关藏到设置很深的地方，还是有人莫名其妙翻出来点开。v4 版本彻底去掉了首页开关，改成顶部三选一，切换前弹窗说清会改哪里、会连到哪家。这里他总结了一条心得：<strong>设计时考虑的“方便”，也要看是对谁方便。影响大的操作，应该让需要的人主动打开</strong>。</p>
+<p>第三个教训就是前面分享过的配置文件替换思路。回头看，这三个教训其实是同一件事：不要替用户做他没要求、你又做不准的决定。</p>
+<h2>域名被抢注，用 SEO 抢回官网</h2>
+<p>Jason 还分享了一个教训，或许是很多人做开源项目时都想不到的一个坑。</p>
+<p>今年 4 月，有人抢注了 CC Switch 的 .ai 域名，做了个冒充官网的山寨站。这样做的还不止一家，有的诱导付费、骗账号，已经有人真的被骗了钱。而 CC Switch 完全免费、开源，从来不收钱，也不要账号密码。看到有用户被骗钱，这让Jason很焦虑。</p>
+<p>其实年初就有朋友提醒他买那个域名，两年六千多块，他当时觉得心疼，就没买。然后就出现了上面的情况，怎么办呢？他的做法是用一个多月靠 SEO 把真官网推到第一。</p>
+<p>做法看似有点笨但直接有效：定一个唯一官网 ccswitch.io；在他能说了算的地方反复声明，比如连续十几个版本的更新说明开头都写“唯一官方渠道”；GitHub 首页和软件里的链接全部统一，再让仓库和官网互相“作证”，GitHub 在搜索引擎眼里分量重、又明确是作者本人的，它指向谁，谁就能获得更高的搜索权重。他还说了一条反直觉的经验：别给山寨站任何链接，哪怕是“提醒大家别去”，也会帮它涨排名。</p>
+<p>他建议做开源项目时，一旦项目一有起色，就先把 .com、.ai、.io 都注册下来。<strong>开源项目的名字，也是需要守护的资产</strong>。</p>
+<h2>AI 能写 100% 代码，替不了人的判断</h2>
+<p>被问到这个项目有多少是 AI 写的，Jason 的答案是 100%。他没有开发背景，之前做外贸，2025 年开始学 AI 编程，相当 AI Native。但这个项目里，他认为真正难的部分是解决这些具体的事项：该动哪几个字段、这个开关该放在哪一层、这个检测值不值得存在等等。<strong>这些都不是代码问题，是判断问题</strong>。</p>
+<p>很多人希望他增加反向代理功能，来逆向破解某家订阅的额度，或者账号轮询功能，来用多个免费账号组号池。经过慎重考虑之后，他决定不做这些功能。他对这个项目有清晰的定义：帮用户把配置配好、把模型用上，降低这中间的复杂度，并管理好多个供应商的数据。</p>
+<p>这份清醒与克制，来自他在“实干”过程中积累的深刻认知与理性判断，最终指向的正是一个产品“可用”与“可靠”之间的那道分界线。</p>
+<p><strong>可用，是别人愿意试一次；可靠，是别人敢把每天的工作交给它</strong>。中间隔着的这 14 个月，两次重构，三种功能用法，大大小小踩了不少坑，一路上推翻再重来，这些都是 Jason 从“做出来”走到“敢交付”要交的学费，也是产品从“能用”长成“可信”的距离。</p>]]></content:encoded>
     </item>
     <item>
       <title>【模型服务调整】Wan2.2 系列、GLM-5.1 下线，MiniMax-H3 上线</title>
@@ -186,6 +361,67 @@
 <p>若您正在使用 Wan2.2 系列模型，请务必在 2026-11-10 前切换到 MiniMax-H3 或其他模型。完整可用模型列表请查看<a href="https://cloud.siliconflow.cn/models?types=to-video">模型广场</a>。</p>]]></content:encoded>
     </item>
     <item>
+      <title>2 万星 Magpie：任意 Agent 用任意模型，一处搞定</title>
+      <link>https://www.siliconflow.cn/developer-talk/uowy2we3sx2gzcdaelebt5sx</link>
+      <guid isPermaLink="true">https://www.siliconflow.cn/developer-talk/uowy2we3sx2gzcdaelebt5sx</guid>
+      <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/cdb5748e8902&amp;lang=zh">中文</a></p>
+<h1>2 万星 Magpie：任意 Agent 用任意模型，一处搞定</h1>
+<p>技术实践</p>
+<p>2026-10-27</p>
+<p>作者：硅基流动</p>
+<p>一份模型供应商配置，能不能让电脑上的多个 AI 编程工具一起用？</p>
+<p>比如，你在硅基流动创建了一把 API Key，想在多个编程工具中使用同一个供应商，但工具一多，密钥、接口地址和模型都需要在不同地方分别配置。</p>
+<p>专门用于 AI 工具进行模型与供应商切换的开源 Magpie 给出的方案是：先把模型来源接入自己的本地网关，再给不同的 Agent 分配模型。只需配置一次硅基流动 API Key，就可以在各类受支持的工具中选择并使用；换模型时，也能回到同一个界面进行管理。</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/984-original-01_9a73ef9962.png" alt="正文图片-01.png"></p>
+<p>它还提供路由组：把多个候选模型交给网关，根据设定的策略进行调度。如果你手里有多个 Agent、多个模型供应商，这套思路很有吸引力。</p>
+<p>熟悉 CC Switch 的朋友可能会觉得它很眼熟。两者都支持供应商管理、模型切换、本地路由和用量查看；不同的是，Magpie 把多 Agent 共用模型来源和网关路由放在了产品的核心位置，还支持导入 CC Switch 的供应商配置。</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/986-original-02_9499dd2606.png" alt="正文图片-02.png"></p>
+<p>Magpie 已经内置了硅基流动供应商预设。本文将介绍如何接入硅基流动，并用一个编程工具验证模型调用。</p>
+<p>配一次供应商，多个 Agent 都能选择</p>
+<p>Magpie 把模型供应商和 Agent 分开管理。你先在供应商页面添加硅基流动这样的模型来源，再到 Agent 页面给不同工具选模型。只要工具和模型组合受到支持，多个 Agent 就可以分别选择已经添加的任意平台模型。</p>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/988-original-03_610c737ab6.png" alt="正文图片-03.png"></p>
+<p>Magpie 官方列出的支持工具包括 Codex、Claude Code、Gemini CLI、OpenCode、Kimi Code、ZCode、WorkBuddy 和 CodeBuddy 等。它会在 Agent 页面展示检测到的已安装工具；打开一个界面，就能查看和调整各工具使用的模型。</p>
+<p>模型来源也不限于 API Key，Magpie 还支持部分订阅账号和本地模型作为来源。例如，已登录的受支持订阅可以作为模型来源供其他受支持的 Agent 选择。</p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/985-original-04_56cfcc3c9d.png" alt="正文图片-04.png"></p>
+<p>这套管理方式背后，是 Magpie 的本地网关在发挥作用。</p>
+<p>这样的请求路径可以使不同接口的工具和模型来源，有机会通过同一个入口配合起来。当你添加供应商后，可以在 Magpie 的模型列表中选择，而不用每次都从头处理接口地址和协议配置。</p>
+<p>多个模型组成路由组，按规则接力</p>
+<p>如果你平时使用多个模型或账号，Magpie 路由组可以帮你进一步减少手动切换模型的次数。</p>
+<p>如果想按任务来分配模型，可以为候选模型写明用途，比如“简单提问”或“编写、修复测试”。意图路由会在一轮对话开始时，请一个分类模型判断当前消息适合哪条规则，再交给对应的候选模型。</p>
+<p>这一轮中的工具调用通常沿用同一个决定；发生故障接力或满足特定上下文扩展条件时，可能切换模型。分类也会产生一次模型调用，效果取决于所选模型和规则描述。</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/987-original-05_b919abc34c.png" alt="正文图片-05.png"></p>
+<p>多个订阅或 API Key 还可以按额度进行路由。智能模式会在有剩余额度的订阅中优先选择最快重置的；“用量少的优先”会参考账号剩余额度，对 API Key 则参考 Magpie 近期发给各密钥的 Token 用量。也可以让候选项按顺序尝试，或轮流处理请求。</p>
+<p>候选项遇到限流或暂时无法响应时，网关可以按配置尝试下一个。</p>
+<p>路由组的意义在于，你可以先把选择规则安排好，后续由网关按配置处理。</p>
+<p>用量放在一起，知道请求去了哪里</p>
+<p>多工具、多模型一起使用，还有一个实际问题：调用分散之后，想看清流量和花费并不容易。</p>
+<p>Magpie 提供的用量视图列出了请求次数、Token、缓存读写及估算成本等。使用网关后，可以在这里查看不同 Agent 和模型的调用情况，排查请求实际走向，也能观察哪些任务消耗较多。</p>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/989-original-06_e9efcb1dd6.png" alt="正文图片-06.png"></p>
+<p>页面统计和平台账单的口径可能不同，实际费用仍以硅基流动等 Token 供应平台账单为准。先把调用接通，再结合请求记录确认模型来源，会比只看模型列表更可靠。</p>
+<p>接下来，我们从零开始接入硅基流动，再结合请求记录验证调用。</p>
+<p>接入硅基流动模型服务</p>
+<ol><li>安装 Magpie</li></ol>
+<p>Magpie 支持 macOS、Windows 和 Linux。打开 Magpie 官网（<a href="https://usemagpie.ai/%EF%BC%89%EF%BC%8C%E4%B8%8B%E8%BD%BD%E9%80%82%E5%90%88%E8%87%AA%E5%B7%B1%E7%B3%BB%E7%BB%9F%E7%9A%84%E7%89%88%E6%9C%AC%EF%BC%8C%E6%8C%89%E7%85%A7%E9%A1%B5%E9%9D%A2%E6%8F%90%E7%A4%BA%E5%AE%8C%E6%88%90%E5%AE%89%E8%A3%85%E3%80%82">https://usemagpie.ai/），下载适合自己系统的版本，按照页面提示完成安装。</a></p>
+<p>Magpie 官方也提供命令行安装方式；如果你更习惯图形界面，下载应用即可。</p>
+<p>接下来，请确认电脑上已安装了你要使用的 AI 编程工具。Magpie 官方说明，Agent 页面会展示它检测到的已安装工具；如果没有看到目标工具，先检查安装情况，再查看 Magpie 对应版本的提示。</p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/991-original-07_24cfe0f8e6.png" alt="正文图片-07.png"></p>
+<ol start="2"><li>准备硅基流动 API Key</li></ol>
+<ul><li>• 注册/登录 SiliconFlow 平台（<a href="https://cloud.siliconflow.cn/models%EF%BC%89%EF%BC%8C%E5%AE%8C%E6%88%90%E5%AE%9E%E5%90%8D%E8%AE%A4%E8%AF%81">https://cloud.siliconflow.cn/models），完成实名认证</a></li><li>• 进入 API 密钥 管理页面，点击「新建 API 密钥」，复制并妥善保存</li></ul>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/994-original-08_e3b09c2f76.png" alt="正文图片-08.png"></p>
+<ol start="3"><li>在 Magpie 添加硅基流动</li></ol>
+<p>打开 Magpie，进入供应商，选择添加供应商。在供应商预设中找到 SiliconFlow，填入刚才创建的 API Key，然后按界面提示保存。</p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/993-original-09_0743e9a1fc.png" alt="正文图片-09.png"></p>
+<ol start="4"><li>给 Agent 选择硅基流动模型</li></ol>
+<p>回到 Magpie 的 Agent 页面，找到想要使用的工具，在模型选择位置选择刚才添加的 SiliconFlow 供应商及所需模型。</p>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/990-original-10_099ecb1aab.png" alt="正文图片-10.png"></p>
+<p>选择好模型后，重新启动 Codex，发起一次真实请求，确认所选 Agent 确实使用了目标供应商和模型。</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/992-original-11_4e2aa362d9.png" alt="正文图片-11.png"></p>
+<p>配置完成后，还能做什么？</p>
+<p>当你把 Token 供应商硅基流动添加到 Magpie，后续想给其他受支持的 Agent 选择模型，就可以继续在 Agent 页面配置，不必从头建立一套模型供应商信息。</p>
+<p>对于想从一个 Agent 开始尝试的用户，先完成一次模型调用就足够了。等需要在更多工具之间切换模型时，再逐步探索 Magpie 的路由和用量功能。</p>]]></content:encoded>
+    </item>
+    <item>
       <title>【模型升级】DeepSeek-V4.1-Flash 升级至 DeepSeek-V4.1-Flash-1017</title>
       <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E5%8D%87%E7%BA%A7deepseek-v41-flash-%E5%8D%87%E7%BA%A7%E8%87%B3-deepseek-v41-flash-1017</link>
       <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E5%8D%87%E7%BA%A7deepseek-v41-flash-%E5%8D%87%E7%BA%A7%E8%87%B3-deepseek-v41-flash-1017</guid>
@@ -194,6 +430,73 @@
 <p>为进一步优化模型服务质量，平台已于 <strong>2026-10-21</strong> 将 <code>deepseek-ai/DeepSeek-V4.1-Flash</code> 升级至 <code>DeepSeek-V4.1-Flash-1017</code> 版本。</p>
 <p>升级后模型 ID 保持不变，您对 <code>deepseek-ai/DeepSeek-V4.1-Flash</code> 的请求将直接由 <code>1017</code> 版本提供服务，无需修改模型名称或调用代码。</p>
 <p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#模型升级deepseek-v41-flash-升级至-deepseek-v41-flash-1017">原始公告</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>超级峰的 AI 开发实践：从做出功能到持续交付</title>
+      <link>https://www.siliconflow.cn/developer-talk/zoibpl7umvy2tr5dhkyw86d8</link>
+      <guid isPermaLink="true">https://www.siliconflow.cn/developer-talk/zoibpl7umvy2tr5dhkyw86d8</guid>
+      <pubDate>Wed, 21 Oct 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/98feec77d364&amp;lang=zh">中文</a></p>
+<h1>超级峰的 AI 开发实践：从做出功能到持续交付</h1>
+<p>用户故事</p>
+<p>2026-10-21</p>
+<p>作者：硅基流动</p>
+<p>本期「开发者说」邀请到超级峰。2019 年，他独立开发的微信小程序积累了 200 多万用户；2024 年底，他开始使用 Cursor，并开发了“芝士相机”；如今，他正在探索面向办公与企业业务的 AI 工作台。这是一条有代表性的个人开发者实践路径，但它并不是简单的“从小产品走向大产品”。贯穿始终的是同一个问题：当 AI 能够生成代码，开发者如何继续保有对产品的价值，并为它后续的使用与迭代负责？以下是他的叙述。</p>
+<p>从手工写小程序，到用 Cursor 做芝士相机，再到现在探索 AI 工作台，我越来越在意一个问题：东西做出来之后，能不能继续改、继续用，持续服务真实用户？</p>
+<p>我有软件工程背景，也做过八九年的 ToB 产品。AI 让我跨过了不少技术门槛，但没有替我决定什么值得做、做到什么程度才算合格。这次分享尽量呈现我做产品背后的真实问题与思考，希望为同样在探索的伙伴开拓一些用 AI 做产品的解题思路。</p>
+<h2>一、拿场景找实现，不要拿工具找需求</h2>
+<p>我的百万级用户产品是由微信小程序、Python 技术实现的 GIF 制作工具，早期不懂这些代码，只能在实现功能过程中不断查代码、复制粘贴、拼进去，再看报不报错。那时的顺序是：先解决开发问题，把产品做出来，再考虑怎么服务用户。</p>
+<p>后来想做 iOS 产品，我不想再从头学一门开发技术。恰好 2024 年 AI 编程工具兴起，我找到了 Cursor 这款工具，直接帮我省去了学习跟编写 iOS 代码的阶段，可以更专注于产品设计本身。</p>
+<p>芝士相机缘起于生活中很具体的一个场景，如何拍好照片：参考网红姿势，不一定适合自己的体型和习惯；想重现自己以前拍得好看的一张照片，又很难向拍摄者描述清楚。能不能直接导入旧照片，提取人物轮廓，再照着轮廓引导拍摄？</p>
+<p>AI 帮我跨过了 iOS 开发和轮廓提取算法两道门槛。到现在，我也不知道里面的代码具体怎么写，但我知道自己要解决什么问题。可以说，AI 重构了我做独立产品的思路和顺序：以前是拿技术实现产品，技术决定自己能做什么；现在是拿场景去模型里“换”一个产品，先从具体问题出发，再验证 AI 能否实现。</p>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/951-original-640_a66e7b298f.png" alt="640.png"></p>
+<p>当下，AI 前沿工具和技术层出不穷，但我会更慎重地采纳。除非它相对成熟，或者正好能补进我的工作流，否则不会轻易加入。先有场景，才知道该比较速度、稳定性，还是成本；没有场景，拿五十个工具来试，可能只是挨个玩了一遍。最终很难衡量它在自己的产品场景里是否带来提升，以及提升多少、成本是否划算。只有基于具体场景验证，工具和技术才可评估，否则很容易陷入“感觉不错，落地效果却不佳”的困境。</p>
+<h2>二、看不懂每段代码，也要有办法发现偏差</h2>
+<p>我很早就发现目录结构的重要性。做芝士相机时，首页、拍摄页面、抠图功能等等，我都会放到不同目录。比如我要求优化抠图逻辑，AI 却开始修改首页目录，即使不知道代码细节，我也能发现它可能走偏了。目录不只是方便找文件，也是上下文和控制手段。原本完全看不见的实现过程，可以通过修改发生的位置，获得一点间接判断。</p>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/945-original-2_0fab8ca5ad.png" alt="2.png"></p>
+<p>这跟我以前写产品方案的习惯有关。写需求时，我会把列表怎样排序、默认展示多少条、跳转到哪里，以及特殊情况处理和边界写清楚。目的不是文档越长越好，而是减少后续执行过程中的反复沟通和返工。</p>
+<p>跟 AI 协作，我也是一轮一轮推进：提出需求，看执行结果，指出不符合预期的地方，再调整。如果它整理不好文档，我会看它是不是不知道规范在哪里，或者缺了某个工具，而不是反复说“你再做好一点”。</p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/949-original-3_cafd16c32a.png" alt="3.png"></p>
+<p>我更愿意把 Agent 当“员工”：先给目标，看它能做到什么程度，再补约束。如果一开始就替它想完所有步骤，就很难发现它真正的能力边界。AI 编程的核心，是“提出需求—AI 执行—人工验收”的 Human in the Loop 循环。我关注目标，AI 负责落地执行，最终由我验收结果并提出改进意见。这就像带一个实习生，而 AI 大概率是个很强的实习生。放开手让 AI 去做，结果往往远超预期。</p>
+<p>但不参与细节的代码编写与审查，并不意味着对整体产品没有掌控。我现在做产品，更像是在搭积木：从场景、流程到模块架构，更关注产品该包含哪些模块、每个模块有哪些流程、每个流程又对应哪些场景。</p>
+<p>我一直认为，技术架构或技术语言是产品语言的翻译，而好的模块分类和场景定义，正是 AI 实现时的优质原始材料。也正因这些原始材料由我自己设计，所以除了代码细节，我对产品的整体模式与架构仍有很强的掌控力。</p>
+<h2>三、客户会告诉你，“跑通”离“能用”还有多远</h2>
+<p>我在做 AI 工作台产品 MotiClaw 的过程中，最近对接了一个电商客户，他的诉求是：已经有了一张商品图，要把商品图案稳定地替换到展示图片上。</p>
+<p>我的思路是，先把待替换区域变成绿幕模板，再把新图案放上去。流程跑通了，我肉眼看效果也不错。但客户要对接工厂，会盯图案纹路里的细节。有些地方我看不出问题，他会指出不够精准。以前他们用 Photoshop 和 3D 来做，就是因为可控性更高。</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/946-original-4_10043e772d.png" alt="4.png"></p>
+<p>目前这个问题还没有完全解决，我们在尝试图像编辑模式，看能不能更好地保留细节。不过，这个案例已经推动我把工作流能力搭了起来。它让我更明确：真实用户不仅给你需求，还会给你一个比“看起来不错”严格得多的验收标准。场景驱动的产品设计，价值远大于闭门造车。</p>
+<p>再举个例子，以博主的角色做内容，一个功能跑出来，就可以成为一篇文章的亮点；但用创业的心态做产品，你要继续面对真实用户使用中的问题。无论产品多小，都可能有 Bug。用户提出十个功能，要不要全加？只加两个，先加哪两个？这些都是做产品时真实的细节，以及在各种限制条件下的产品决策，这些才是长出真正能持续提供服务产品的关键。</p>
+<p>我也在做自媒体，为了多平台发布的便捷性，给自己做了一款发布工具。正因为持续高频的使用，才有机会在自己的场景里不断打磨产品细节。自己就是用户，这是一种很好的产品起点。从用户反馈（也就是自己）到需求分析，再到开发验收，都是最短路径。</p>
+<p>多平台发布需要稳定的发布组合，所以我设计了“先创建组合、再发布”的流程，并支持不同组合之间快速切换发布。各平台的运营流量标签通常需要自己记录，既然有了发布工具，自然也可以帮我持续管理这些标签。于是，就有了“预设内容标签”这个功能。这些需求不会自动出现在一段通用提示词里，得有人在真实工作中遇见它们。如果我自己不长期做内容，很难想到这些。产品经验的价值，往往就在这里：你知道哪些地方会让用户反复难受并且感同身受。</p>
+<h2>四、从人工到自动，AI 自动化才是当前版本答案</h2>
+<p>我把自己的开发实践分成三个阶段：手工编程、AI 辅助编程，再到以 AI 为主的自动化编程。</p>
+<p>第三阶段，不是同时开更多对话窗口，而是把已经验证的能力放进一个持续运行的场景。比如每日复盘，我会让 AI 定时回看前一天的工作：产品做了什么，内容做了什么，有哪些需要注意，下一步有什么建议。</p>
+<p>那 AI 怎么能知道我做了什么？产品这一块，可以看代码变更；内容这一块，我每次创作都有对应文件夹，里面有文稿、原片、成片。AI 从这些记录中提取信息，而不是等我重新写一份“今天做了什么”交给它。</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/947-original-5_60dd842f1e.png" alt="5.png"></p>
+<p>所以，自动化之前有很多基础工作。文件放在哪里，目录怎么命名，什么算完成，这些都影响它能不能稳定执行。一个“生成日报”的 Skill，只解决了被调用时做什么。完整场景还要确定：什么时候触发，从哪里拿数据，用什么能力，结果交到哪里。</p>
+<p>我在做的一个社群付费服务也完成了自动化，也是类似循环：用户给场景，我先跑通，再让 AI 按规范整理成教程，生成分享消息，发到群里。而且，通过 AI 自动化，我只需在社群里表达观点，剩下的交给 AI：自动读取社群信息，整理并沉淀到知识库，甚至生成发布文案，我直接复制粘贴回社群，就能进一步提供更深度的服务。有些问题只需要一段提示词，不必硬做成工作流；有些可以沉淀成工具，再反复使用。</p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/948-original-6_abef85d4dc.png" alt="6.png"></p>
+<p>如何最大化 AI 的效果并让它持续发生？我的建议是，不妨先问自己：这件事怎样才能自动运行？这个问题会逼你梳理业务、定标准，而不只是不断找工具、试工具。</p>
+<h2>五、Agent 越强，越要想清楚哪些事情需要稳定</h2>
+<p>我正在做的 AI 工作台，早期产品偏通用，主要解决本地 Agent 的配置和使用。后来发现，还得往具体业务里走，于是增加内容工作台、工作流等能力。</p>
+<p>我的想法是：把选题、生图、发布等能力封装成服务，用工作流组合，由 AI 员工执行，再向上打包成不同用户需要的解决方案。普通用户不应该先记住 CLI 指令或底层调用方式，才知道怎么做事，而是可以直接选择要用的服务。比如记录日历，选中相应服务，把沟通内容交给它，说“帮我记一下”，就应该能执行。</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/950-original-7_82f2c2939c.png" alt="7.png"></p>
+<p>我不觉得 Agent 变强，工作流就过时了。A 做完交给 B，这种业务关系没有消失，只是某些执行者变成了 AI。工作流首先解决稳定性；需要灵活时，可以组合服务、嵌套工作流；遇到特殊情况，再让 AI 结合上下文处理。我的探索是，把稳定的部分固定下来，让模型承担一部分例外和复杂度，而不是把一切都交给临场发挥。</p>
+<p>这款产品还在内测，目前已有部分用户开始付费，后续我会更侧重企业里的垂类应用场景。我并不打算做通用 AI，那是大厂的赛道；而垂类企业场景结合我自己的过往经验，是一个比较契合自己背景的方向。</p>
+<p>很多人好奇我用了哪些模型，其实模型选择同样要落到场景里。我自己开发时，默认倾向使用能力最好的模型。如果 AI 模型是要放进产品里用的，这些场景就会考虑成本、稳定性和响应速度等因素。有的环节我会用 DeepSeek 系列模型，因为 DeepSeek 依然很有性价比，智能水平也完全够普通用户使用。如果大家想用，推荐试试硅基流动，接入很方便。总之，用户需要的是合适的服务，不一定是模型排行榜上的第一名。</p>
+<h2>六、能复制一份能力，不代表解决了维护问题</h2>
+<p>我对 Skill 的一个顾虑，是它太容易做出来、复制出去，却不一定有清晰有效的维护方式。你给别人一份 Skill，对方加了数据、改了逻辑。你更新之后，怎么同步？他的改动要不要保留？谁负责后续问题？</p>
+<p>原先软件里的管理和工程问题，并不会因为封装形式变轻就消失。需要区分什么适合做 Skill，什么适合做插件，什么应该成为有人持续维护的软件。AI 带来的低门槛没有取消这些工程问题，只是让它们更晚才出现。</p>
+<p>这也是我对“每个人都自己开发一个工作台”持保留态度的原因。用 AI 做出系统之后，还有部署、故障处理、持续迭代，以及从自己用到多人用的一系列问题。愿不愿意承担这些，跟能不能生成第一版，是两回事。</p>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/952-original-8_d67af1ef17.png" alt="8.png"></p>
+<p>我也不追求让 AI 二十四小时一直跑。现在更多是定时运行一些后果不太严重的任务。模型执行长程任务的能力对我的价值，是原来三到五轮沟通的事情，可能一到两轮就完成了，而不是它运行得足够久。如果两秒就能做出来，我为什么一定要长程？最终要看它有没有减少我的介入，有没有更稳定地解决问题。</p>
+<p>我觉得人的经验像一个筛选漏斗：你知道什么好、什么不好，才能从模型里提炼出符合自己要求的产品。没有这个漏斗，得到的可能只是模型的平均值。</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/953-original-9_0151f072af.png" alt="9.png"></p>
+<p>眼下那个电商客户的图像纹路问题，还需要继续试。对我来说，持续做产品就是这样：流程跑通不是结束，用户指出哪里不够好，下一轮工作就从那里开始。基于场景驱动的循环，才是与 AI 最好的协同方式，它帮你不断蒸馏出真实世界属于你自己的最优解。</p>
+<p>关于如何用 AI 持续做出有价值的产品，我认为：代码与执行可以交给 AI，但关键决策与判断仍需自己把控方向盘，这是我们对真实世界的感知与品味。好在，我们可以基于场景建立“实践—沉淀—AI 自动化”的飞轮，让有依据的决策沉淀进 AI 自动化工作流，让长期经验与观察形成的直觉在关键环节掌舵。这种双轮驱动，一方面放大 AI 的能力，另一方面也放大人的能力，最终一起驶向充满可能性与创造力的未来。</p>
+<h2>结语</h2>
+<p>从“拿技术实现产品”，到“拿场景去换一个产品”，再到把验证过的能力沉淀成自动运行的飞轮，超级峰走的这条路径也是很多 AI 应用探索者正在走或将要走的路，是一条共同进化路线。</p>
+<p>硅基流动一直在做的是让这条路上比较“重”的几步变“轻”：模型不必自己部署，选型不必一次定终身，验证过的场景可以更快、更稳地跑起来。开发者可以把精力放在产品判断上，这个场景值不值得做、要解决什么问题。</p>]]></content:encoded>
     </item>
     <item>
       <title>【模型服务调整】systemone 接口 diffusiongemma 模型将停止服务</title>
@@ -205,6 +508,86 @@
 <p>为进一步优化资源配置，提供更先进、优质的技术服务，systemone 接口（<code>/v1/systemone</code>）中的 <code>diffusiongemma</code> 模型将于 <strong>2026-10-17</strong> 停止服务。</p>
 <p>自停止服务之日起，<code>model</code> 指定为 <code>diffusiongemma</code> 的请求将无法继续使用。systemone 接口的其余模型（<code>Kev-4b</code>、<code>SemIf</code>）不受影响，若您正在使用 <code>diffusiongemma</code>，建议您尽快切换，以免服务受到影响。</p>
 <p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#模型服务调整systemone-接口-diffusiongemma-模型将停止服务">原始公告</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>10 万星，巨省 Token，极简 Agent Pi 上手指南</title>
+      <link>https://www.siliconflow.cn/developer-talk/k1ozp6ifqp9oc7sgantxi0jp</link>
+      <guid isPermaLink="true">https://www.siliconflow.cn/developer-talk/k1ozp6ifqp9oc7sgantxi0jp</guid>
+      <pubDate>Tue, 29 Sep 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/ce529872c76d&amp;lang=zh">中文</a></p>
+<h1>10 万星，巨省 Token，极简 Agent Pi 上手指南</h1>
+<p>技术实践</p>
+<p>2026-09-29</p>
+<p>作者：硅基流动</p>
+<p>Agent 功能越堆越重，开发者反而越来越想要自由。</p>
+<p>拿 Claude Code、Codex 这些明星 Agent 来说，它们像精装房：子 Agent、MCP、计划模式、记忆、搜索一应俱全，拎包入住。但对不少开发者而言，功能越多，往往意味着臃肿，以及更少的自由。用游戏框架 libGDX 作者 Mario Zechner 的话说：“Claude Code 变成了一个 80% 功能都用不上的宇宙飞船。”</p>
+<p>于是 Mario 干脆自己动手，写了一个极简 Agent——Pi。</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/960-original-01_996f40576e.gif" alt="正文图片-01.gif"></p>
+<p>Pi（<a href="https://github.com/earendil-works/pi%EF%BC%89%E6%98%AF%E4%B8%80%E4%B8%AA">https://github.com/earendil-works/pi）是一个</a> minimal agent harness：默认没有 MCP、子 Agent、Plan 模式、内置 Todo、后台 Bash 等，先直接开工，再随着项目推进，把最顺手的工具、模型和工作流一点点装上去。它是一个干净的内核，让 Agent 反过来适应你的工作流，上面长成什么样，由你决定。内核足够轻巧，让它在多轮任务中更省 Token 埋下伏笔。</p>
+<p>这种理念在开发者群体里攒下了不少口碑：GitHub 上获得 10 万+ Star，OpenClaw 把它当作底层框架，Databricks CTO Matei Zaharia 也公开点赞过它在 Terminal-Bench 2.0 上的表现。</p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/956-original-02_c4ce1138af.png" alt="正文图片-02.png"></p>
+<p>现在，我们就来拆解 Pi 区别于其他 Agent 的地方，以及怎么让它接入硅基流动 API 跑起来。</p>
+<h3>从“用 Agent 产品”到“拥有 Agent 外壳”</h3>
+<p>很多 Coding Agent 的逻辑是：给你一套已经设计好的工作流，你来适应它。Pi 的逻辑反了过来。</p>
+<p>它的核心只有四个工具：read、write、edit、bash，系统提示词加工具定义加起来不到 1000 Token，在所有主流 Agent 里是最短的。Pi 作者的判断很直接：前沿模型已经被大量 RL 训练过，天然就懂 Coding Agent 的基本套路，用不着上万 Token 的提示词教它怎么做事。</p>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/961-original-03_86e33c560f.png" alt="正文图片-03.png"></p>
+<p>极简不等于简陋，Pi 只是把控制权交还给你：</p>
+<p>• <strong>不绑定模型</strong>：支持硅基流动等任意第三方 API 提供商，对话中途按 Ctrl+L 就能切换模型。</p>
+<p>• <strong>对话可“分叉”</strong>：每次对话存为本地的树形文件，你可以在任意历史节点重试，像用 Git 管理代码一样管理对话（/tree 看全貌，/export 导出 HTML，/share 一键分享）。</p>
+<p>• <strong>按需扩展</strong>：Extensions、Skills、Packages 三层机制，MCP、权限弹窗等“缺失”能力都可以后补（官方给出 50+ 示例），而不是默认塞给你。</p>
+<p>• <strong>四种运行模式</strong>：支持交互式终端、print/JSON 脚本输出、RPC 进程通信、SDK 嵌入。</p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/959-original-04_3e67b76ef6.png" alt="正文图片-04.png"></p>
+<p>也就是说，你先拿到的是一个“毛坯房”，项目规范、编码习惯、常用命令可以全部写进全局 AGENTS.md，Pi 每次启动自动加载。</p>
+<p>我们试着让它实现一个 pr-review-lite 项目，你可以在项目根目录放一个 AGENTS.md，规定模块分层、测试要求等局部规则。这些都不是产品预设的，而是你自己添加的。</p>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/958-original-05_54ec8fd379.png" alt="正文图片-05.png"></p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/957-original-06_afe6405f42.png" alt="正文图片-06.png"></p>
+<p>你也可以在 settings.json 里自行写全局配置，用 Extensions 注册自定义工具，深度改造 TUI 来定义自己的终端体验。</p>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/963-original-07_5c6679139e.png" alt="正文图片-07.png"></p>
+<p>需要新能力时，装一个 Extension 然后执行 /reload，立刻生效。</p>
+<p>Pi 的产品理念有点像 Vim：一开始什么都不配，用着可能有点别扭；可一旦配置好了，它或许比任何开箱即用的 IDE 都更贴合你的习惯。</p>
+<h3>上下文工程：Pi 更省 Token</h3>
+<p>模型价格当然重要，但 Agent 到底烧多少 Token，还取决于另一件事：每次调用模型时，到底带了多少无关上下文。</p>
+<p>Pi 的提示词和工具定义几乎固定不变，四个工具、不到 1000 Token 的系统提示词。这意味着，Prompt Caching 的命中率可以拉得很高，实际跑起来既省钱又快。</p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/966-original-08_4db675c981.png" alt="正文图片-08.png"></p>
+<p>更关键的是，Pi 把上下文管理的控制权交还给了开发者：AGENTS.md 放在项目根目录，启动时自动读取，项目级 SYSTEM.md 可以替换或追加默认系统提示，还能在局部目录放 AGENTS.md 按需加载；Skills 在模型用到时才加载进上下文，不用就不占空间；长会话则有 Context Compaction 自动压缩旧消息，保留关键信息、丢掉中间过程的冗余。</p>
+<p>于是模型拿到的上下文，能更集中地服务于当前项目和当前任务。</p>
+<p>这里拿 pr-review-lite 项目做了一组小对照：让 Pi 和 WorkBuddy 在同一模型、同一项目规则下，连续完成创建、优化、验收三轮开发任务。在这轮连续开发里，Pi 的上下文与工作流设计，确实让总 Token 消耗更低。</p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/964-original-09_37ba663329.png" alt="正文图片-09.png"></p>
+<p>当然，这并不是严格 Benchmark：工具调用轨迹、输出长度和交付物规模都会影响结果。更准确的说法是：Pi 提供了控制上下文与工作流的能力，而在这轮测试里，这种控制与更低的总 Token 消耗同时出现。</p>
+<p>因此，Pi 的优势在于“在多轮开发任务中减少上下文消耗的潜力更明显”，你不必替无关信息买单。</p>
+<h2>快速上手：在 Pi 中接入硅基流动 API</h2>
+<h3>第 1 步：安装 Pi</h3>
+<p>npm install -g --ignore-scripts @earendil-works/pi-coding-agent</p>
+<p>装好之后进入你的工作空间，终端输入 pi 就能启动。</p>
+<h3>第 2 步：获取硅基流动 API Key</h3>
+<h3>打开硅基流动官网：</h3>
+<h3><a href="https://www.siliconflow.cn/models">https://www.siliconflow.cn/models</a></h3>
+<h3>注册/登录后进「API 密钥」页面，新建一个 Key，复制保存。</h3>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/965-original-10_7483ca8cc1.png" alt="正文图片-10.png"></p>
+<h3>第 3 步：配置 models.json</h3>
+<p>这是关键一步。</p>
+<p>创建配置目录：</p>
+<p>mkdir -p ~/.pi/agent</p>
+<p>编辑：</p>
+<p>nano ~/.pi/agent/models.json</p>
+<p>写入：</p>
+<p>{ &quot;providers&quot;: { &quot;siliconflow&quot;: { &quot;name&quot;: &quot;SiliconFlow Key&quot;, &quot;baseUrl&quot;: &quot;<a href="https://api.siliconflow.cn/v1">https://api.siliconflow.cn/v1</a>&quot;, &quot;api&quot;: &quot;openai-completions&quot;, &quot;apiKey&quot;: &quot;$SILICONFLOW_NEW_API_KEY&quot;, &quot;models&quot;: [ { &quot;id&quot;: &quot;deepseek-ai/deepseek-ai/DeepSeek-V4-Flash&quot; }, { &quot;id&quot;: &quot;moonshotai/Kimi-K2.7-Code&quot; } ] } } }</p>
+<p>保存 nano 文件：</p>
+<ol><li>Ctrl+O</li><li>回车</li><li>Ctrl+X</li></ol>
+<h3>第 4 步：启动验证</h3>
+<h3>重新启动 Pi，进入后执行 /model 或者按 Ctrl+L，就能看到你刚配置的硅基流动模型。选一个，发条消息试试是否能正常运行。</h3>
+<h3>不止是极简底座，还能开箱即用</h3>
+<p>Pi 的生态比你想的要成熟一些。</p>
+<p>如果说 Pi 是极简主义底座，Oh-My-Pi（omp）就是其开箱即用版本。它内置了 LSP、DAP 调试器、MCP 支持、AST 工具，定位类似 LazyVim 之于 Neovim。如果你觉得裸 Pi 太折腾，omp 是一个折中选择。</p>
+<p>地址：</p>
+<p><a href="https://github.com/can1357/oh-my-pi">https://github.com/can1357/oh-my-pi</a></p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/962-original-11_b663b6f84e.jpg" alt="正文图片-11.jpg"></p>
+<p>还有人专门夸 Pi 的 Harness SDK 是“目前用过最好的 AI SDK”，事件驱动的设计让搭建复杂的 UI 或自定义流程特别舒服，如果你想做二次开发，也许用起来会很顺手。</p>
+<p>总体来说，Pi 从不急着定义你应该怎样写代码、怎样规划任务、怎样调用工具，它把定义工作方式的权力交还给你。如果你觉得现在手头的 Agent 太“重”了，这是一个很值得尝试的选择。</p>
+<h3>一个彩蛋：在终端里玩 DOOM</h3>
+<p>Yes, Doom runs.</p>
+<p>没错，等 Pi 响应的时候，你可以直接在终端里玩《毁灭战士》。官网用 DOOM Extension 展示它可扩展的 TUI 能力：一个能渲染《毁灭战士》的 TUI，渲染加载动画、进度条这些自定义组件自然也不在话下。</p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/970-original-12_39d64839cd.gif" alt="正文图片-12.gif"></p>]]></content:encoded>
     </item>
     <item>
       <title>【模型服务调整】ERNIE-Image-Turbo 模型将下线</title>
@@ -254,6 +637,78 @@
 <p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#模型服务调整nex-n2-proqwen35-397b-a17bminimax-m25-等模型将下线">原始公告</a></p>]]></content:encoded>
     </item>
     <item>
+      <title>放弃折腾，WorkBuddy + 硅基流动就够了</title>
+      <link>https://www.siliconflow.cn/developer-talk/npyurx4kai745gxyyctxdjiy</link>
+      <guid isPermaLink="true">https://www.siliconflow.cn/developer-talk/npyurx4kai745gxyyctxdjiy</guid>
+      <pubDate>Tue, 25 Aug 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/5a1d59f51f70&amp;lang=zh">中文</a></p>
+<h1>放弃折腾，WorkBuddy + 硅基流动就够了</h1>
+<p>技术实践</p>
+<p>2026-08-25</p>
+<p>作者：硅基流动</p>
+<p>Claude Code、Codex、OpenClaw 这些 Agent 产品确实强，但一个扎心的事实是：这些海外应用桌面版下载有门槛，而且 CLI 版得会配 Node 环境、会改 config.yaml，绝大多数类似的 Agent 对国内大多数用户并不友好。</p>
+<p>直到 WorkBuddy 出现。它不要求你先变成半个开发者，再来享受 AI 的便利；它的爆火靠的不仅是功能比别人强，而是门槛比别人低，生态比别人深。简单来说，足够好用。</p>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/886-original-_2452b1be0b.png" alt="足够好用.png"></p>
+<p>下载、安装、微信扫码，三步进主界面。没有终端命令，没有复杂配置文件，你看到的就是项目空间、聊天区、资料库，而且易用性极高。易观数据佐证了这种产品亲和力，WorkBuddy 在国内 PC 端原生办公智能体市场，6 月单月访问量破 2000 万，比第二、第三名加起来还多。</p>
+<p>不过，用户面临的现实问题是：WorkBuddy 内置模型有限，积分烧得也快，重度使用的话免费用量很快就不够用了。</p>
+<p>好消息是，它支持通过 BYOK 模式接上硅基流动这样的 Token 供应平台 API ，你可以一键切换上百种模型，包括部分免费模型。</p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/882-original-_3c2348accf.png" alt="免费模型.png"></p>
+<p>下面我们介绍 WorkBuddy 怎么接入硅基流动 API Key，再介绍它区别于其他 Agent 的实用能力。</p>
+<h2>三步接入硅基流动模型 API</h2>
+<h3>第一步：获取硅基流动 API Key</h3>
+<p>登录硅基流动官网（<a href="https://cloud.siliconflow.cn/models%EF%BC%89%EF%BC%8C%E6%B3%A8%E5%86%8C%E5%AE%8C%E6%88%90%E5%AE%9E%E5%90%8D%E8%AE%A4%E8%AF%81%E5%90%8E%E7%9B%B4%E6%8E%A5%E9%A2%86%E5%85%8D%E8%B4%B9">https://cloud.siliconflow.cn/models），注册完成实名认证后直接领免费</a> Token 代金券。然后点「API 密钥」→「新建密钥」，复制好密钥备用。</p>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/890-original-640_8b4b60afac.png" alt="640.png"></p>
+<h3>第二步：填入 WorkBuddy，连接硅基流动</h3>
+<p>打开 WorkBuddy 客户端，点击左下角头像选择「设置」→ 切到「模型」标签页。点击「+ 添加模型」，按下面填写：</p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/877-original-_90cde00836.png" alt="第二步.png"></p>
+<p>提供商：选择「自定义 / Custom」</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/884-original-_42d4298597.png" alt="提供商.png"></p>
+<p>接口地址：<a href="https://api.siliconflow.cn/v1%EF%BC%88%E5%8A%A1%E5%BF%85%E5%8C%85%E5%90%AB%E6%9C%AB%E5%B0%BE%E7%9A%84">https://api.siliconflow.cn/v1（务必包含末尾的</a> /v1） API Key：粘贴刚刚复制的 sk-xxxxx 密钥</p>
+<p>模型名称去硅基流动模型广场复制完整名称，比如 deepseek-ai/DeepSeek-V4-Pro 或 zai-org/GLM-5.2。高级设置里的推理模式、图片输入和工具调用等能力，需要以模型详情页的说明为准来选择性勾选，自定义协议通常保持关闭。</p>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/883-original-_f2179341fa.png" alt="通常关闭.png"></p>
+<p>点击保存，配置成功。</p>
+<p>💡 更简单的方法：一句话搞定</p>
+<p>如果你不想手动填这些字段，直接在 WorkBuddy 对话里告诉它就行。比如： “帮我把硅基流动的 moonshotai/Kimi-K2.7-Code 接进来” “我要配置硅基流动的 API，模型是 deepseek-ai/DeepSeek-V4-Pro，密钥是 sk-xxxxx”</p>
+<p>WorkBuddy 会直接帮你改配置文件、填好模型 ID 和 API 地址。你只需要提前准备好 API Key，对话时告诉它即可。</p>
+<p>配完之后完全退出 WorkBuddy 再重新打开，新模型就会出现在下拉菜单里了。</p>
+<h3>第三步：切换硅基流动模型跑任务</h3>
+<p>对话区底部有个模型选择器（默认显示 Auto 或某个内置模型），点开，拉到最下方「自定义模型」分组，选中你刚配好的硅基流动模型。</p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/879-original-_e7e4fc2e66.png" alt="流动模型.png"></p>
+<p>配置完之后，来看看它到底能做什么。</p>
+<h2>让 WorkBuddy 变得好用的四件事</h2>
+<h3>第一件，它懂国内办公生态。</h3>
+<p>微信、钉钉、腾讯文档、腾讯会议，这些你每天都在用的工具，WorkBuddy 原生打通了。</p>
+<p>你在手机上发条微信给 WorkBuddy 说“帮我更新一下上次那份方案的数据，做成 PPT”，它自己在电脑那边就开始干活了：查文件、改内容、做 PPT。</p>
+<p>它不是要你迁移到某个新平台，而是直接长在了你已经在用的工具上面。</p>
+<h3>第二件，它提供了可以直接调用的专家团和技能市场。</h3>
+<p>很多 Agent 的逻辑是：我给你一个超级大脑，你自己想办法教它做你的工作。写提示词、调参数、试错再调整，折腾半天发现不如自己干。这对技术背景的人没问题，对运营、市场、产品这些岗位的用户来说，这就像给你一辆 F1 赛车然后让你自学驾驶。</p>
+<p>WorkBuddy 的做法简单得多，它提前帮你配好了一批垂直场景的专家和技能。</p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/888-original-_6e66650626.png" alt="专家和技能.png"></p>
+<p>最近，个人工作台搭建的分享在社交平台上爆火。很多人想要一个自己的&quot;工作台&quot;，把记账、日程、健身、读书笔记等等这些日常琐事集中到一个地方管理。</p>
+<p>WorkBuddy 把这件事变得特别简单。想搭建个人工作台，直接召唤工作台搭建师专家，用大白话说“帮我搭一个包含记账理财、减脂健身、每周日程、书影音收藏的生活工作台”，它就能生成一个完整的 HTML 页面，你甚至能添加到手机桌面像 App 一样用。</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/887-original-app_d0a6314d04.gif" alt="app一样用.gif"></p>
+<p>你不用写一行代码，不用折腾框架，只需要想清楚：我到底要把哪些东西装进这个工作台。</p>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/891-original-_e2064749cf.gif" alt="工作台.gif"></p>
+<p>你还可以用内容创作专家团做小红书种草图文，把产品介绍和卖点扔进去，告诉它“为我的新品生成一组小红书风格的种草图文”，它自己就完成了素材读取、卖点提炼、配图生成和文案撰写，一步到位。</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/885-original-_50fd219c60.gif" alt="一步到位.gif"></p>
+<p>如果你需要开发一个网页，切换到设计创意场景，点击网页设计，然后输入“制作一个主题为「AI 发展趋势·2025-2026 最新趋势分析」的网站”，它会生成一个可预览、可编辑的页面。</p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/880-original-_98d04f51b8.gif" alt="可编辑的页面.gif"></p>
+<p>你还可以在自带的编辑器中可以直接修改设计稿，画布自动同步，选中任意元素就能让 Agent 精准调整。</p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/881-original-_610a155ee4.png" alt="精准调整.png"></p>
+<p>更重要的是，你可以在 WorkBuddy 里直接拉起一个完整的研发团队，交付总监统筹、产品经理拆需求、架构师定方案、工程师写代码、测试做验证，全流程并行推进。一个人活成一支队伍。</p>
+<h3>第三件，它打通了 AI 的记忆问题。</h3>
+<p>很多人用 AI 最烦的一点是，每次开新对话都像在和一个失忆的同事合作。上次做过的方案、确认过的口径、写过的文章，全散落在各个聊天记录和文件夹里。下次做同类任务，还是得从头把背景讲一遍。</p>
+<p>WorkBuddy 接上 ima 知识库之后，把这件事变成了一个闭环：取、用、存。做任务的时候从 ima 调出之前沉淀的资料，让 WorkBuddy 基于这些背景写文章、做表格、出 PPT，跑完再把确认好的产物存回 ima。几次迭代之后，你打开的不再是一个空白的聊天框，而是一个越来越了解你做事方式的搭档。</p>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/889-original-_d4f5f10737.png" alt="方式的搭档.png"></p>
+<p>比如日常周报的场景，你只需要把运营数据表放进工作空间，告诉它“分析这些数据，输出本周核心指标和异常原因，生成可视化周报，再给三条下周行动建议”，它就能完成从数据读取、指标分析、图表生成到文档输出的全流程。</p>
+<h3>第四件，它解决了 AI 做完第一版之后的事情。</h3>
+<p>很多产品到“生成内容”这一步就结束了，你只能手动复制粘贴到 Word 或 PPT 里，自己改格式、补数据、处理批注。一旦文件传出去，AI 就彻底失去了上下文。</p>
+<p>WorkBuddy 的做法是在腾讯文档里直接嵌入编辑能力。你打开一份文档，想自己改就自己改，想让 AI 改就选中文字、表格或图片，直接说“帮我把这页的图表换成柱状图”或者“把这部分的语气改得更正式一点”。而且文件传到腾讯文档后，你的同事也能带着他自己的 AI 一起来协作。以后再也不用在群里反复问“最新版到底是哪份”了。</p>
+<p>一个工具真正成熟的标志，是它不再要求用户先成为专家。WorkBuddy 做到了这一点。</p>
+<p>如果你也想试试“一个人活成一支队伍”是什么感觉，下载、扫码、说一句话让它帮你接上硅基流动的模型，然后从一件最小的事开始：“帮我整理一下桌面上的那份 Excel。”</p>
+<p>更多硅基流动使用场景与应用案例：<a href="https://docs.siliconflow.cn/cn/usercases/awesome-user-cases">https://docs.siliconflow.cn/cn/usercases/awesome-user-cases</a></p>]]></content:encoded>
+    </item>
+    <item>
       <title>【模型价格调整】DeepSeek-V4-Flash 模型分时段定价调整</title>
       <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E4%BB%B7%E6%A0%BC%E8%B0%83%E6%95%B4deepseek-v4-flash-%E6%A8%A1%E5%9E%8B%E5%88%86%E6%97%B6%E6%AE%B5%E5%AE%9A%E4%BB%B7%E8%B0%83%E6%95%B4</link>
       <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E4%BB%B7%E6%A0%BC%E8%B0%83%E6%95%B4deepseek-v4-flash-%E6%A8%A1%E5%9E%8B%E5%88%86%E6%97%B6%E6%AE%B5%E5%AE%9A%E4%BB%B7%E8%B0%83%E6%95%B4</guid>
@@ -278,6 +733,155 @@
 <p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#接口服务调整userinfo-接口将停止服务">原始公告</a></p>]]></content:encoded>
     </item>
     <item>
+      <title>OPC 南川：超级个体的疯狂探索</title>
+      <link>https://www.siliconflow.cn/developer-talk/b56thjrf4dfpzg1wynejke5j</link>
+      <guid isPermaLink="true">https://www.siliconflow.cn/developer-talk/b56thjrf4dfpzg1wynejke5j</guid>
+      <pubDate>Wed, 05 Aug 2026 00:00:00 +0000</pubDate>
+      <category domain="news-kind">企业动态</category>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/1a7ee803c95d&amp;lang=zh">中文</a></p>
+<h1>OPC 南川：超级个体的疯狂探索</h1>
+<p>用户故事</p>
+<p>2026-08-05</p>
+<p>作者：硅基流动</p>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/859-original-1280_X1280_2_ef4515501d.PNG" alt="1280X1280 (2).PNG"></p>
+<p>AI 时代让“超级个体”充满想象，很多人都在实践 OPC（一人公司）模式，南川是其中一个。作为「手工川工作室」主理人，他做了几十款 AI 产品，却不追风口，也不急着商业化。他的打法朴素而有张力：一直在一线，碰到问题，解决问题，把解决方案做成产品，卖出去。以下是硅基流动与南川的对话，听他聊一人公司的机会、壁垒、痛苦与快乐。</p>
+<h2>1. 从“教不会”这件事说起</h2>
+<h4>硅基流动：你最近做了很多线下的事，有什么新感受？</h4>
+<p>南川：最大的感受是，信息差真的很割裂。我过去一直做 AI 产品，现在组织手工川 AI 创造营，对接一些几乎完全不懂 AI 的人，才发现想让大家用好 AI，门槛特别高。</p>
+<p>我们做了四期课程。第一期实操部分全是 PPT 演示，信息密度很大，讲到一半就有同学跟不上；第二期优先实操，结果选了 Codex，很多人卡在环境上；第三期让没配好环境的提前三小时到场，写了文档，增加了 WorkBuddy 选项，最终所有人都跑通了 Skill。整体还算成功，但离“让大家都能成为被 AI 赋能的超级个体”这个初始目标，还有很大距离。刚刚结束的第四期，终于初步实现了 AI 赋能超级个体的目标。</p>
+<h4>硅基流动：你觉得问题出在哪？</h4>
+<p>南川：每个人都参差不齐，现在的产品力又没那么好。最近有朋友说他有个需求：把一位 90 岁老师十几个 G 的资料整理成一个 Agent。这需求前两年就有了，到现在都没有好方案，我跟一些做主流知识库的工程师聊过，就是没人能解决得很好。</p>
+<p>他的一位技术同事给的方案是：装一个 Obsidian，里面再装一个 Claudian 就搞定了。我很明确地知道这个技术同学没真做过类似的事。你面对一个 90 岁的老爷爷，让他装 Obsidian、右边跟 AI 聊、左边自动整理知识库，你在想什么呢？</p>
+<p>所以 get hands dirty 对创业者很重要。技术创业者往往有自己的 Ego，关注的是“我怎么解决、怎么实现”；但用户视角应该是先看到需求，再拉资源实现它。从供应视角到用户需求视角，隔着好多层鸿沟。我做 Lovecode 转型时招了个兼职，她四小时内从用户角度指出哪里用起来不顺，我才意识到搜索和查看是两件事，我的产品叙事没弄清楚。我们自己觉得行云流水的东西，别人是一脸茫然的。</p>
+<h4>硅基流动：你怎么处理放下 Ego 这件事？</h4>
+<p>南川：Ego 从来不是放下的，Ego 是被消解掉的。你没法跟自己说放下，一定是有外部的东西给你刺激或反馈，突然有一天，你觉得之前坚持的东西不重要了，认知就 break through 了。这东西没法自己悟出来，还是得去跟这个世界撞，去见人、去做事。</p>
+<p>我喜欢昆德拉《不能承受的生命之轻》里的观点：向着伟大的媚俗进军。就是破除对人生应该怎样的理想化想象，开始去听人民（用户）在看什么、在想什么。把自己丢进熔炉里燃烧，你会发现能听进更多声音、能换位思考了。这个过程会走过否定之否定的螺旋，从“见山是山”到“见山不是山”，再到“见山还是山”。</p>
+<h4>硅基流动：回到割裂和参差，你的收获是？</h4>
+<p>南川：创业给我的第一大教训：弄清楚你的用户到底是谁。先选定用户，才能给他交付质量好的产品。不要教育那些本就不属于你这个产品的用户，先承认巨大的参差性。</p>
+<h2>2. 创业的机会到底在哪？</h2>
+<p>硅基流动：很多人谈风口，你不相信“超一流赛道”这种说法？ 南川：至少在我的视角里，没有“超一流赛道”。或者说，这种机会不属于大多数创业者。像共享上下文、具身智能这种大赛道，所有人都能看到，但现实是你上不了那个台子。</p>
+<p>那机会在哪？机会在自己手上，每个创业者真正的核心壁垒还是你自己。像做会议笔记的 Granola，早期就是跟 100 个用户反复迭代。我对创业的本质就是这么理解的：先找到你要解决的问题域，慢慢建立口碑、滚起来。就算社交洁癖的人，微信里至少有几百个人，你把几百人甚至几十人的共性问题解决好，就能做成一笔生意。</p>
+<h4>硅基流动：举个例子讲讲为什么核心壁垒还是自己？</h4>
+<p>南川：前段时间我去奥迪中国分享 AI 组织转型。为什么我能讲这个？因为我确实积累了不少网上搜不到的东西，都来自过去几年零零散散见的人、遇的事。没有这些经历，就没有我对这个话题的认知。</p>
+<p>能把零散经历串起来，兴趣驱动很重要。我学编程就是这样：从 B 站轻松幽默的视频入门，看完所有 Python 教学视频，刷慕课，自己写代码，系统看书，然后打比赛。我一个非科班的，在只有科班参加的比赛里名次很高。现在回头看，学新技能、做产品，我的方法几乎都一样：兴趣先行，暴力破解，跑在一线。</p>
+<h2>3. OPC 的商业化路径</h2>
+<h4>硅基流动：你的写书 Skill 付费人数最多，是怎么做到的？</h4>
+<p>南川：写书是个高价值沉淀场景。人们著书立说，是想把思想传递出去，这种人要么有地位，要么有实践，属于供给端。通过一个 Skill 从 0 到 1 帮大家把价值沉淀下来，商业价值非常显著。</p>
+<p>我入驻的孵化器里所有人都在做 AI 实践，为什么只有我把这个做出来了？因为我在疯狂尝试各种事情，把所有 action、decision 全部做 A/B test。某一刻有人找我写书，我第一反应就是用 Skill 完成，去做了，才有了“做成”。</p>
+<p>这么说好像平平无奇，但真正能用 AI 做出点事的人，背后要经过“五道筛子”：</p>
+<p>第一，AI 到底强不强大？这一问筛掉一批人，现在依然有很多人不相信 AI 带来的变化。</p>
+<p>第二，AI 这么强大，为什么还需要 Skill？又筛掉一批。只有实践了，才能理解 AI 的能力边界，知道哪些新概念真有价值、哪些只是炒作。</p>
+<p>第三，知道 Skill 能解决问题，但自己用不溜。到这里就不是认知问题了，得下场真干。AI 降低了学习门槛，但门槛没消失，人与人的差距甚至拉大了。</p>
+<p>第四，还要能第一时间想到用 Skill 当基础，这筛掉浅尝辄止的人。有些东西得熟练到成为肌肉记忆，遇到问题才能自然想到。</p>
+<p>第五，做出来之后，还要正好有真实需求找上门，否则没有反馈。从来没有一个 Skill 是一劳永逸的，得真有人用，不断迭代。</p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/858-original-640_2a2f2a6449.jpeg" alt="640.jpeg"></p>
+<p>讲完这五道筛子就理解了：即便身处浪潮之中，真正下海游泳的依然是一小部分人。我能走通付费，底层逻辑还是：一直在一线，疯狂探索，碰到问题，解决问题，再把解决方案卖出去。</p>
+<h4>硅基流动：你的产品矩阵很大，整体商业化进度怎么样？</h4>
+<p>南川：目前几乎不怎么考虑商业化，先把想到的东西构建好。很多人问我做这么多东西到底在干嘛，我的答案来自《毛选》：“你打你的，我打我的。”划定自己的战场，把自己的游戏定义好、玩好就行。</p>
+<p>创业者每天都有互相矛盾的输入，有人劝你商业化，有人劝你别急。我后来想清楚了：对创业者最高级的要求是愿力，即不被任何东西打断的愿景；第二高的是精准的战略分析，这种判断能力非常稀缺。</p>
+<p>从 IKIGAI 的四个维度看：喜欢做的、擅长做的、社会需要的、社会能给你价值反馈的。我目前更倾向前两个。有人拿了资本的钱，必须先考虑后两个维度，那是他的游戏规则。每个人都有自己的约束条件，没有对错，只有适不适合。</p>
+<h4>硅基流动：那你怎么看商业化本身？</h4>
+<p>南川：说出来好笑，“商业化”这个词我 2024 年才知道。之前有大学同学在头部大厂商业化部门，酒会上说商业化很重要，我当时还觉得他在 defense 自己，后来才意识到是真的重要。商业化要考虑交付、客户维系、增长资源，不是做出产品就行。</p>
+<p>这几年我认清自己的长板是私域影响力。做软件就直接说 299/年，来不来？用户来了，用了，给反馈，然后迭代。这算商业化吗？不算，但也迈出了第一步。我现在还是按自己的节奏走。</p>
+<h2>4. Skill 的尽头，是“懂你的 SOP”</h2>
+<h4>硅基流动：你对 Skill 商业化最新的认知是什么？</h4>
+<p>南川：我们写过一篇《Skill 商业化三角不可能定理》：你要么做平台，让大家在里面用；要么自己做私域分发；要么直接交付结果。比如写书 Skill，比较好的商业模式不是卖 Skill，而是以它为依据直接出书，卖给需要书的人。所以 Skill 商业化最终无非两步：产品 Skill 化，Skill 产品化。</p>
+<h2>硅基流动：写书 Skill 接下来怎么迭代？</h2>
+<p>南川：我希望把它变成产品。因为产品 Skill 化是有代价的：AI 不再来烦你了，但这个智能把某些路径“坍塌”掉了，大部分情况是有损失的。如果对精准性有要求，就得把写书拆成数十个 Skills，每个解决一个功能，再封装成产品，精准调控封面、文风、内容，写出真正出版级别的书。</p>
+<p>还有一个被忽略的东西是 Trust。所有 Skill 都标榜自己解决了问题，我为什么选你？最终还是靠品牌和迭代能力。还有很多事要做：专属页面、导入教程、用户案例、留言评价，是完整的 Skill 配套服务。说白了，商业化之外还有 Skill 生态，有点像“让天下没有难交易的 Skill”。</p>
+<h4>硅基流动：怎样才算好 Skill？</h4>
+<p>南川：最好的还是你自己造自己的 Skill。Skill 发挥的是智能 SOP 的能力，真正的核心是拥有一整套懂你的 SOP。你公司的品牌信息、设计语言、各种偏好，放到 Skill 这个级别，有需求就能端到端生成，答案不用再改，直接可复用。</p>
+<h2>5. 痛苦和快乐，是一体两面</h2>
+<h4>硅基流动：做 OPC 最开心的地方是什么？</h4>
+<p>南川：核心就是被看见。被大企业看见，比如去奥迪中国讲课；被政府看见，比如浦东区长会在线下一对一听你讲 OPC 碰到什么问题。从被看见，到被理解，再到被认可，甚至到被追随——这四件事囊括了作为 OPC 最宏观的开心体验。</p>
+<h4>硅基流动：有没有痛苦？</h4>
+<p>南川：痛苦是因为你有想法、有想改变的东西，但现实没达到预期。只要期望大于所获得的，就会痛苦；反过来就会快乐。这就是马斯克的快乐计算公式：收获减去期望。期望高、获得也高的人像马斯克，痛苦但也幸福；期望高、收获小的是普罗大众；期望小、收获高的像佛家道家；期望小、收获也小的是出世避世的人。</p>
+<p>痛苦和快乐是一体两面，有多少快乐就有多少痛苦。痛苦可以转化成动力，快乐也可能转化成懒惰，这是需要警惕的。</p>
+<h4>硅基流动：应该怎么办？</h4>
+<p>南川：还是去经历，见很多人，看很多地方，内心就会有平衡。顶层也好底层也罢，每一层都有不同的快乐和痛苦，这些是客观的，如影随形。认清这一点，人就容易平和。没有什么事情是“不得不”的，大多可以放下。说个小事儿，我以前会非常认真地回复微信信息，现在基本不怎么回了，发现好像也没什么问题。</p>
+<h2>6. 修平常心，做本分事，成就一些东西</h2>
+<h4>硅基流动：你会给自己定目标吗？</h4>
+<p>南川：我有一个远景，但近景不那么明确。我说过我人生就像在迷雾中追寻一道绿光。绿光来自《了不起的盖茨比》，很多人这辈子就为了这个绿光，但它其实是一种幻觉，真的得到那一刻，你会发现好像也就那样。后来才发现，人生的意义或许在于经历这个过程，在于你能否被一个东西 drive。</p>
+<p>我现在就有这种被 drive 的感觉。目的地在哪里我不知道，做一家大公司，还是做一个游历天下的产品人，或者穷困潦倒，都有可能。但我能看见眼前这道绿光，向着它走就行了。很多人觉得我在乱跑，但我知道 Yoda、Lovecode、写书 Skill、创造营这些东西之间有一根线：碰到问题，解决问题，把解决方案做成产品，卖出去。</p>
+<h4>硅基流动：最后会落到哪儿？</h4>
+<p>南川：几年前我骑川藏线，最危险的一段在卡子拉山，深夜 12 点，暴雨，悬崖边上。手电筒快没电了，只能照到马路上的那条白线，右边一米就是悬崖。特别累、特别饿、特别困。你就发现，那一刻你“唯一”能做的事情——only one——就是沿着那条白线走。</p>
+<p>经历过这样的生死考量之后，真心会觉得，很多东西是能够容纳得下的。我觉得人生最后会落到的一件事就是：修平常心，做本分事，然后成就一些东西。很简单。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>OpenCode 速通：19 万星，自主操控浏览器干活</title>
+      <link>https://www.siliconflow.cn/developer-talk/qc68kpityh6nwvth6yv1zaei</link>
+      <guid isPermaLink="true">https://www.siliconflow.cn/developer-talk/qc68kpityh6nwvth6yv1zaei</guid>
+      <pubDate>Thu, 30 Jul 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/5491abd0ab03&amp;lang=zh">中文</a></p>
+<h1>OpenCode 速通：19 万星，自主操控浏览器干活</h1>
+<p>技术实践</p>
+<p>2026-07-30</p>
+<p>作者：硅基流动</p>
+<p>用过 Claude Code 和 Codex 的朋友大概知道，接第三方模型是件比较折腾的事，需要装 Router、配环境变量、调参数。</p>
+<p>OpenCode 把这些做成了开箱即用。打开界面，可以选填包括硅基流动（SiliconFlow）在内的任意第三方供应商，填 Key，完事。</p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/853-original-1280_X1280_3dc4dc9765.PNG" alt="1280X1280.PNG"></p>
+<p>换句话说，你可以把 OpenCode 理解为一个开源的 Claude Code：OpenCode = Claude Code + CC Switch。你既得到了 Claude Code 的 Agent 编码体验，又拥有了随时切换模型的自由度。</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/849-original-1280_X1280_1_5e17b8e6c8.PNG" alt="1280X1280 (1).PNG"></p>
+<p>更让人惊喜的是，它会带来的几个“原来还能这样”的瞬间。</p>
+<p>它还能快速进行操控浏览器，不需要额外折腾代理工具和适配层。生态里的 Oh My OpenAgent 插件让人眼前一亮：把一个 AI 拆成一支多角色协作的团队，主编排、架构师、执行者各司其职，你只跟“主编排器”说话，任务自动拆解分发。</p>
+<p>让它真正好用的还有下面两个功能：</p>
+<p>LSP 自动加载，不用你操心语言服务协议，OpenCode 自己会为 LLM 加载合适的 LSP，上下文理解准得惊人。</p>
+<p>多会话并行能力，让你在同一个项目里，可以同时跑多个代理，互不干扰。一个帮你重构，一个帮你写测试，一个帮你查文档，三个“码工”并行推进，而你只需要等着结果。</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/850-original-1280_X1280_3_591318c196.PNG" alt="1280X1280 (3).PNG"></p>
+<p>你可以通过终端界面、桌面应用、IDE 扩展，全覆盖版本支持，包括各个系统版本的桌面版本。下载后开箱即用。</p>
+<p>目前，这个好用的开源智能体已在 GitHub 上获得 19 万 Star。官网直通：<a href="https://opencode.ai/zh">https://opencode.ai/zh</a></p>
+<p><strong>超级模式“Oh My OpenAgent”</strong></p>
+<p>OpenCode 本身已经很好用了，但真正需要推荐的是它的一个插件——Oh My OpenAgent（以下简称 OMO，<a href="https://ohmyopenagent.com/zh%EF%BC%89%E3%80%82">https://ohmyopenagent.com/zh）。</a></p>
+<p>你可以把 OMO 理解为 OpenCode 的“超级模式”。OpenCode 默认只有两种 Agent 模式：Build 具备完整权限，适合开发工作，而 Plan 支持只读模式，适合代码分析与探索。而 OMO 把它升级成了一个多 Agent 协作的“梦之队”。</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/852-original-a0fd618b_8a54_44c6_a36c_211eafc7349d_d8605a557f.png" alt="a0fd618b-8a54-44c6-a36c-211eafc7349d.png"></p>
+<p>官方管它叫 “最强 Agent Harness”，它里面有几个核心角色：</p>
+<p>Sisyphus（西西弗斯）：主编排器 Agent。你可以把它想象成一个“永不眠的 CTO”，你只需要跟它一个人对话，它自动把任务拆解、分发、并行调度给其他子 Agent。</p>
+<p>Prometheus（普罗米修斯）：架构师 Agent，负责设计和规划。</p>
+<p>Atlas：构建者 Agent，负责执行和落地。</p>
+<p>还有好几个其他角色，各司其职。</p>
+<p>一个让人惊喜的 OpenAgent 小技巧叫 “ulw”（ultra work）。你只要在会话的第一个提示词前面加上 ulw 这三个字母，西西弗斯就会自动把你的提示词以“最大深度”进行理解。</p>
+<p>你甚至不需要把提示词写得多完美，它自己会帮你补全脑补的那部分。</p>
+<p><strong>安装体验：免费模型轻松搞定</strong></p>
+<p>OpenCode 桌面版接入 SiliconFlow</p>
+<p>安装过程非常友好。先装好 OpenCode，然后你可以直接在 OpenCode 自带的免费模型下，告诉它： “帮我配置一下供应商 SiliconFlow (China)，我的 key 是 sk-xxxxxxxx”</p>
+<p>当然，你也可以手动操作：进入 OpenCode，输入 /connect 命令，选择 Siliconflow（China）provider。</p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/842-original-92a9a395_954a_4f96_9cdd_20fc28565215_08dbb5b04e.png" alt="92a9a395-954a-4f96-9cdd-20fc28565215.png"></p>
+<p>点“管理模型”，再点“连接供应商”，选择“SiliconFlow（China）”后，填写硅基流动的 Key 即可。</p>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/841-original-1ec821e7_ffe1_4a81_9573_826f123a5d75_cc7cecbc34.png" alt="1ec821e7-ffe1-4a81-9573-826f123a5d75.png"></p>
+<p>OpenCode CLI 版使用 OMO + SiliconFlow</p>
+<p>这里有个小提示：如果要使用 OMO，推荐使用 OpenCode CLI，而不是桌面版。</p>
+<p>安装 OMO 的方式也很简单。在 OpenCode CLI 中直接告诉大模型以下指令，它就会自动执行安装： Install and configure oh-my-openagent by following the instructions here:<a href="https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/refs/heads/dev/docs/guide/installation.md">https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/refs/heads/dev/docs/guide/installation.md</a></p>
+<p>过程中会问你是否有 ChatGPT 订阅、Claude 订阅等，全部选“否/No”，后面我们会配置使用硅基流动的模型。</p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/838-original-7cc9c916_e5c5_4368_95c6_553232e123d3_0046dc3b73.png" alt="7cc9c916-e5c5-4368-95c6-553232e123d3.png"></p>
+<p>安装完成后，OMO 的每个 Agent 都需要对应一个具体的模型。比如你可以让 Sisyphus 使用 GLM-5.2，Explorer 使用 DeepSeek V4。这些配置你完全可以让 OpenCode 来帮忙完成：</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/843-original-9dc0dd11_373c_4cdb_a28f_739930cf42dd_b225b9230d.png" alt="9dc0dd11-373c-4cdb-a28f-739930cf42dd.png"></p>
+<p>OpenCode 处理这类配置任务非常得心应手：</p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/844-original-194dbf14_1cb2_4176_8516_93ac2d74ffa5_96b2565dea.png" alt="194dbf14-1cb2-4176-8516-93ac2d74ffa5.png"></p>
+<p>具体的模型参考，可以用下面的内容：</p>
+<p>{ &quot;$schema&quot;: &quot;<a href="https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/oh-my-opencode.schema.json">https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/oh-my-opencode.schema.json</a>&quot;, &quot;agents&quot;: { &quot;sisyphus&quot;: { &quot;model&quot;: &quot;siliconflow-cn/Pro/zai-org/GLM-5.2&quot; }, &quot;prometheus&quot;: { &quot;model&quot;: &quot;siliconflow-cn/Pro/zai-org/GLM-5.2&quot; }, &quot;metis&quot;: { &quot;model&quot;: &quot;siliconflow-cn/Pro/zai-org/GLM-5.2&quot; }, &quot;atlas&quot;: { &quot;model&quot;: &quot;siliconflow-cn/Pro/zai-org/GLM-5.2&quot; }, &quot;hephaestus&quot;: { &quot;model&quot;: &quot;siliconflow-cn/Pro/zai-org/GLM-5.2&quot; }, &quot;oracle&quot;: { &quot;model&quot;: &quot;siliconflow-cn/Pro/zai-org/GLM-5.2&quot; }, &quot;momus&quot;: { &quot;model&quot;: &quot;siliconflow-cn/Pro/zai-org/GLM-5.2&quot; }, &quot;explore&quot;: { &quot;model&quot;: &quot;siliconflow-cn/Qwen/Qwen3.6-35B-A3B&quot; }, &quot;librarian&quot;: { &quot;model&quot;: &quot;siliconflow-cn/Qwen/Qwen3.6-35B-A3B&quot; }, &quot;multimodal-looker&quot;: { &quot;model&quot;: &quot;siliconflow-cn/Qwen/Qwen3.6-35B-A3B&quot; } }, &quot;categories&quot;: { &quot;ultrabrain&quot;: { &quot;model&quot;: &quot;siliconflow-cn/Pro/zai-org/GLM-5.2&quot; }, &quot;deep&quot;: { &quot;model&quot;: &quot;siliconflow-cn/Pro/zai-org/GLM-5.2&quot; }, &quot;visual-engineering&quot;: { &quot;model&quot;: &quot;siliconflow-cn/Qwen/Qwen3.6-35B-A3B&quot; }, &quot;artistry&quot;: { &quot;model&quot;: &quot;siliconflow-cn/Qwen/Qwen3.6-35B-A3B&quot; }, &quot;writing&quot;: { &quot;model&quot;: &quot;siliconflow-cn/Qwen/Qwen3.6-35B-A3B&quot; }, &quot;quick&quot;: { &quot;model&quot;: &quot;siliconflow-cn/Qwen/Qwen3.6-35B-A3B&quot; }, &quot;unspecified-low&quot;: { &quot;model&quot;: &quot;siliconflow-cn/Qwen/Qwen3.6-35B-A3B&quot; }, &quot;unspecified-high&quot;: { &quot;model&quot;: &quot;siliconflow-cn/Pro/zai-org/GLM-5.2&quot; } } }</p>
+<p>如果想手工修改配置，文件路径在 ~/.config/opencode/oh-my-openagent.jsonc（推荐用 .jsonc 后缀，支持注释，对配置党非常友好）。</p>
+<p>效果如下所示：</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/840-original-8c249f3d_227c_4a67_9d4d_bf63a1883c58_d0c8345812.png" alt="8c249f3d-227c-4a67-9d4d-bf63a1883c58.png"></p>
+<p>至于每个 Agent 具体适合用什么模型，官方文档有详细说明。你可以按需更换硅基流动平台上的各类模型，配置很灵活：</p>
+<p>1.<a href="https://github.com/code-yeongyu/oh-my-openagent/blob/dev/docs/reference/configuration.md">https://github.com/code-yeongyu/oh-my-openagent/blob/dev/docs/reference/configuration.md</a></p>
+<p>2.<a href="https://github.com/code-yeongyu/oh-my-openagent/blob/dev/docs/guide/installation.md#step-5-understand-your-model-setup">https://github.com/code-yeongyu/oh-my-openagent/blob/dev/docs/guide/installation.md#step-5-understand-your-model-setup</a></p>
+<p><strong>实战 ①：让 OpenCode 操控你的浏览器干活</strong></p>
+<p>OMO 已经够酷了，但 OpenCode 还有一个功能基本上可以满足绝大部分日常任务的功能：通过 Chrome 的 CDP（开发者协议），让 OpenCode 直接启动一个调试模式的浏览器并接管它，从而实现各种自动化操作。</p>
+<p>你只需要直接对 OpenCode 说： “帮我启动一个调试模式的 Chrome，跳转到百度，搜索一下硅基流动的新闻。”</p>
+<p>它真的会照做。浏览器自己打开、自己输入、自己搜索，你只需要看着。</p>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/847-original-449eeced_4586_4313_bad9_6f361b7f3baf_665636263c.png" alt="449eeced-4586-4313-bad9-6f361b7f3baf.png"></p>
+<p><strong>实战 ②：使用 OpenCode + 浏览器配置开发 Discord Bot</strong></p>
+<p>Discord bot 的不少权限需要在网站上手动操作获取。Agent 的 webfetch 往往因为身份认证的原因而不顺利。</p>
+<p>但是和 OpenCode 配合，它可以打开开发者页面、自动登录、操作浏览器配置、保存，全流程智能完成，全程不需要你动手点一下鼠标。</p>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/854-original-e32c6276_5d38_4c06_bb6d_3e5da7fb8b39_425ba3fce2.png" alt="e32c6276-5d38-4c06-bb6d-3e5da7fb8b39.png"></p>
+<p>搞定配置之后，写 Discord Bot 代码本身对 OpenCode 来说就更不在话下了。</p>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/846-original-939ac184_563d_49e5_ae09_51dbf1effe7e_3084addd37.png" alt="939ac184-563d-49e5-ae09-51dbf1effe7e.png"></p>
+<p>编程 Agent 已经卷得不能再卷了，但 OpenCode 和 OMO 的组合，给人一种不一样的体验。</p>
+<p>除了 OMO，OpenCode 的插件生态正在快速生长，隔三差五就能看到新的社区贡献，还有 Superpowers、conductor、notifier 这些小而美的插件等都值得一试。</p>
+<p>这个生态有点像早年的 VS Code，接口开放、社区活跃。更重要的是，用 OpenCode 的感觉不是你在指挥工具，而是一支团队在和你并肩作战。</p>
+<p>更多硅基流动使用场景与应用案例：<a href="https://docs.siliconflow.cn/cn/usercases/awesome-user-cases%E3%80%82">https://docs.siliconflow.cn/cn/usercases/awesome-user-cases。</a></p>]]></content:encoded>
+    </item>
+    <item>
       <title>【模型价格调整】DeepSeek-V4-Pro 缓存命中输入 tokens 价格调整</title>
       <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E4%BB%B7%E6%A0%BC%E8%B0%83%E6%95%B4deepseek-v4-pro-%E7%BC%93%E5%AD%98%E5%91%BD%E4%B8%AD%E8%BE%93%E5%85%A5-tokens-%E4%BB%B7%E6%A0%BC%E8%B0%83%E6%95%B4</link>
       <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E4%BB%B7%E6%A0%BC%E8%B0%83%E6%95%B4deepseek-v4-pro-%E7%BC%93%E5%AD%98%E5%91%BD%E4%B8%AD%E8%BE%93%E5%85%A5-tokens-%E4%BB%B7%E6%A0%BC%E8%B0%83%E6%95%B4</guid>
@@ -287,6 +891,18 @@
 <ul><li><code>deepseek-ai/DeepSeek-V4-Pro</code> 模型将于 <strong>2026-08-03</strong> 起调整缓存命中输入 tokens 价格，调整后价格如下：</li><li>缓存命中：¥1 / M Tokens</li></ul>
 <p>若您正在使用上述模型，请关注费用账单。 注：价格可能发生调整，请以平台实时展示价格信息为准。</p>
 <p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#模型价格调整deepseek-v4-pro-缓存命中输入-tokens-价格调整">原始公告</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Codex 速通：周活逆袭超 500 万，随意跑百款模型</title>
+      <link>https://www.siliconflow.cn/developer-talk/e3okr78ulcbd36ggdxswgbpy</link>
+      <guid isPermaLink="true">https://www.siliconflow.cn/developer-talk/e3okr78ulcbd36ggdxswgbpy</guid>
+      <pubDate>Fri, 10 Jul 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/59ea7340fcfa&amp;lang=zh">中文</a></p>
+<h1>Codex 速通：周活逆袭超 500 万，随意跑百款模型</h1>
+<p>技术实践</p>
+<p>2026-07-10</p>
+<p>作者：硅基流动</p>
+<p>Codex 没有消失。 今天凌晨，OpenAI 在 GPT-5.6 发布会上宣布：Codex 桌面应用正式并入新版 ChatGPT 桌面端。但 Codex 的 Logo、名称、开发能力和专业入口都被完整保留，Codex CLI、IDE 扩展和云端服务仍独立存在，OpenAI 还在同一天更新了 Codex CLI 0.144.1 版本。 而 Codex 让开发者尤为兴奋的是，它自由接入第三方模型的能力并未因合并而改变。无论你是用桌面版、CLI 还是 IDE 插件，依然可以接入 DeepSeek、Qwen、GLM、Kimi 等高性价比的开源模型。 <img src="https://static03.siliconflow.cn/www_static/assets/content-studio/823-original-1_3ee410ab5d.png" alt="1.png"> 从 2025 年 4 月发布时被 Claude Code 碾压，到如今周活用户超 500 万完成逆袭，Codex 用一年时间证明了自己。 核心原因有两个：开放和产品力。今年 6 月，OpenAI 开放了 Codex 的自定义模型服务商配置能力，对于追求性价比与多模型体验的开发者来说，可以通过硅基流动这样的 Token 供应平台将各类模型轻松接入 Codex 使用。 与此同时，Codex 从一个纯 AI 编程工具进化成支持计算机操作、插件市场、内置浏览器的超级工具，而 Codex CLI 基于 Rust 构建，响应速度更快、Token 消耗更少。 功能更强、速度更快、成本更低，三者叠加，Codex 起势就不奇怪了。 <img src="https://static02.siliconflow.cn/www_static/assets/content-studio/815-original-2_a3da85a0dd.jpeg" alt="2.jpeg"> Codex 有三种使用方式：ChatGPT 桌面版、编辑器插件、CLI 终端运行。前两种方式接入硅基流动 API 较为简单（可参考官方配置文件：<a href="https://learn.chatgpt.com/docs/config-file/config-advanced%EF%BC%89%E3%80%82">https://learn.chatgpt.com/docs/config-file/config-advanced）。</a> 下面我们主要介绍 Codex CLI 这个终端编程 Agent 接入硅基流动平台各种模型 API 的使用方式。 第一步：获取硅基流动 API Key 注册/登录 SiliconFlow 平台（<a href="https://cloud.siliconflow.cn/models%EF%BC%89%EF%BC%8C%E5%AE%8C%E6%88%90%E5%AE%9E%E5%90%8D%E8%AE%A4%E8%AF%81%E3%80%82%E8%BF%9B%E5%85%A5">https://cloud.siliconflow.cn/models），完成实名认证。进入</a> API 密钥 管理页面，点击「新建 API 密钥」，复制并妥善保存。 <img src="https://static02.siliconflow.cn/www_static/assets/content-studio/814-original-3_14203cdfc0.jpeg" alt="3.jpeg"> 第二步：安装 Codex CLI 开始之前，你也可以打开官方文档以备查阅：<a href="https://developers.openai.com/codex/cli">https://developers.openai.com/codex/cli</a> 检查 Node.js 环境 Codex 通过 npm 安装，因此需要提前安装 Node.js。建议使用 Node.js 20 LTS 或更高版本。 在终端执行： node -vnpm -v 如果这两个命令能正常输出版本号，说明环境就绪。如果报错……先去 nodejs.org 下载安装。 安装 Codex CLI 打开终端，执行： npm install -g @openai/codex 安装完成后，可以通过以下命令验证是否成功： codex --version 如果能正常输出版本信息，则说明安装成功。 ⚠️ Windows 用户请注意：建议先安装 WSL2，然后在 Ubuntu 等 Linux 发行版中按照上述步骤安装。当然，Codex 也支持 Windows 原生运行，但 WSL2 的体验会更顺滑。 第三步：配置硅基流动 API 由于 Codex 从 v0.80.0 版本开始，Codex 采用 Responses API 协议，而硅基流动目前提供的是 Chat Completions API 接口，两者协议格式存在差异，硬连是连不上的，但我们可以绕个路。 解决方案：使用 CC Switch 作为本地路由层 CC Switch 的作用是在 Codex 和硅基流动 API 之间进行协议转换——将 Codex 的 Responses 请求转换为硅基流动可接收的 Chat Completions 格式，再将响应转换回来。 这一方案也便于后续灵活切换其他模型，无需反复修改 Codex 的配置文件。（CC Switch 安装教程请见：55K 星开源利器：Agent 秒切任意模型，不用改配置） CC Switch 配置步骤 安装并打开 CC Switch 后，点击左上角进入【设置】 <img src="https://static02.siliconflow.cn/www_static/assets/content-studio/816-original-4_9472052ce2.jpeg" alt="4.jpeg"> 在【路由】界面中，打开【路由总开关】，并在【路由启用】中打开【Codex】开关 <img src="https://static03.siliconflow.cn/www_static/assets/content-studio/820-original-6_ae9d6288ee.png" alt="6.png"> 打开路由后，在顶部应用切换器中选中【Codex】，并点击右上角加号，添加新供应商 <img src="https://static01.siliconflow.cn/www_static/assets/content-studio/817-original-7_19a87b07ca.jpg" alt="7.jpg"> 在【预设】下拉框中选择【SiliconFlow】（紫色图标），点击右下角【添加】 <img src="https://static03.siliconflow.cn/www_static/assets/content-studio/819-original-8_9ae7c9c1c9.png" alt="8.png"> 在 API Key 字段中粘贴第一步获取的密钥。 <img src="https://static03.siliconflow.cn/www_static/assets/content-studio/818-original-9_64a2c4860f.png" alt="9.png"> 下拉至【模型映射】板块，可按需修改模型和上下文窗口。模型名称可以参考硅基流动模型广场（<a href="https://cloud.siliconflow.cn/me/models%EF%BC%89%E3%80%82DeepSeek%E3%80%81Qwen%E3%80%81GLM%E3%80%81Kimi">https://cloud.siliconflow.cn/me/models）。DeepSeek、Qwen、GLM、Kimi</a> 等百款国产模型随便选。 <img src="https://static01.siliconflow.cn/www_static/assets/content-studio/822-original-10_51ccaa62b1.png" alt="10.png"> 完成后点击保存即可。 第四步：验证配置是否成功 完成上述操作后，在终端执行【codex】。如果一切顺利，【model】部分将会显示你所调用的模型名称。输入一个问题试试，如果能正常回复，说明配置成功了。 <img src="https://static02.siliconflow.cn/www_static/assets/content-studio/821-original-11_11a3110913.png" alt="11.png"> 从被开发者吐槽不完善到成为周活 500 万，Codex 用了一年时间完成了进化。现在，你可以尝试让它搞定那些复杂的编码任务了。 （更多硅基流动使用场景与应用案例：<a href="https://docs.siliconflow.cn/cn/usercases/awesome-user-cases%EF%BC%89">https://docs.siliconflow.cn/cn/usercases/awesome-user-cases）</a></p>]]></content:encoded>
     </item>
     <item>
       <title>【模型价格调整】Nex-N2-Pro、DeepSeek-V4-Pro、DeepSeek-V3.2、Qwen3.6 模型价…</title>
@@ -301,6 +917,57 @@
 <p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#模型价格调整nex-n2-prodeepseek-v4-prodeepseek-v32qwen36-模型价格调整">原始公告</a></p>]]></content:encoded>
     </item>
     <item>
+      <title>狂揽 31K 星：养虾不如雇“人”，OpenHuman 分分钟懂你</title>
+      <link>https://www.siliconflow.cn/developer-talk/crkywf0secr2axnazev9ay0f</link>
+      <guid isPermaLink="true">https://www.siliconflow.cn/developer-talk/crkywf0secr2axnazev9ay0f</guid>
+      <pubDate>Fri, 12 Jun 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/33269ea424c9&amp;lang=zh">中文</a></p>
+<h1>狂揽 31K 星：养虾不如雇“人”，OpenHuman 分分钟懂你</h1>
+<p>技术实践</p>
+<p>2026-06-12</p>
+<p>作者：硅基流动</p>
+<p>市面上大多数 AI Agent，和你聊完天就失忆了。如果要养虾（OpenClaw）、养马（Hermes Agent），一般需要花几周时间磨合，才能真正派上用场。</p>
+<p>一个真正好用的 Agent，其实本不需要花太长时间调教。龙虾热之后，更进阶的个性化助手“人类”登场了。</p>
+<p>这个叫 OpenHuman 的开源 Agent 给出的核心承诺很简单：一个 AI 只有真正拥有你的上下文，才能帮到你。而这件事，它几分钟就能做到，不用反复教导与长期供养。它来自 tinyhumansai 团队，一个月涨到 31.6k Star。</p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/737-original-1_2d425dfe73.PNG" alt="1.PNG"></p>
+<p>不少 Agent 工具大多是黑底白字的终端界面，OpenHuman 设计了一只可以语音对话的桌面吉祥，它能加入 Google Meet 帮你记会议内容，你停止操作后它仍在后台思考。它还内置网络搜索、网页抓取、编码工具集（文件系统、git、lint、test、grep）和原生语音，无需手动填一堆 API 密钥。一个账户一键登录，模型路由自动分配任务。</p>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/740-original-2_9931261648.PNG" alt="2.PNG"></p>
+<p>换句话说，OpenHuman 不做对话聊天框，它做的是桌面 AI 中枢。你只需一键 OAuth 授权 Gmail、Notion、GitHub、Slack 等 118 多个服务，它就会每 20 分钟自动拉取新数据，通过记忆树（Memory Tree）机制将内容压缩成不超过 3000 token 的 Markdown 片段，层层摘要后存在你本机的 SQLite 里，同时落到知识库 Obsidian 仓库中。</p>
+<p>首次同步完，AI 就已经拥有了你的收件箱、日历、代码仓库、文档的完整上下文。不用手把手教，不用提示词，不用轮询脚本。第二天早上你打开电脑，它已经把当天的相关事项准备好了。</p>
+<p>长期记忆型 AI 有个现实问题：上下文越丰富，token 烧得越快。OpenHuman 在数据进入 LLM 之前加了压缩层：HTML 转 Markdown，长 URL 缩短，冗长输出去重摘要，中文和 emoji 按字形完整保留。为了解决 token 消耗问题，OpenHuman 引入的 TokenJuice 智能压缩技术最多降低 80% 的 token 消耗，长期使用不至于过分心疼账单。</p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/741-original-3_5f3ae6f23d.png" alt="3.png"></p>
+<p>当然，OpenHuman 会让你所有工作流数据保留在本地设备，加密存储。如果你已经在用 Claude Code、Cursor 等编码 Agent 并自托管了 CodeGraph 的 agentmemory，只需在配置里改一行 memory.backend = &quot;agentmemory&quot;，就能让 OpenHuman 和那些工具共用同一个持久化记忆库，不用重复折腾。 说到底，我们更想要的 AI 不是每次都要重新认识的陌生人，也不是需要喂养几周才能勉强干活的新人。OpenHuman 也不完美，但它会去主动去了解你，而不是等着你长时间教它。</p>
+<h2>OpenHuman 安装教程</h2>
+<p>OpenHuman 清爽的桌面体验和简短的入门流程让你从安装到拥有一个可用的 Agent 仅需几次点击，无需先配置，无需终端。</p>
+<p>安装过程很简单，macOS 或 Linux 用户在终端执行：</p>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/tinyhumansai/openhuman/main/scripts/install.sh | bashripts/install.sh | bash</code></pre>
+<p>Windows 用户在 PowerShell 运行：</p>
+<p>也可以到官网（<a href="https://tinyhumans.ai/openhuman?utm_source=github&amp;utm_medium=readme%EF%BC%89%E4%B8%8B%E8%BD%BD%E5%AE%89%E8%A3%85%E5%8C%85%EF%BC%8C%E7%9B%B4%E6%8E%A5%E5%BC%80%E7%AE%B1%E5%8D%B3%E7%94%A8%E3%80%82">https://tinyhumans.ai/openhuman?utm_source=github&amp;utm_medium=readme）下载安装包，直接开箱即用。</a></p>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/738-original-4_cf2929a823.png" alt="4.png"></p>
+<h2>获取并配置硅基流动 API Key</h2>
+<p>注册/登录 SiliconFlow 平台（<a href="https://cloud.siliconflow.cn/models%EF%BC%89%EF%BC%8C%E5%AE%8C%E6%88%90%E5%AE%9E%E5%90%8D%E8%AE%A4%E8%AF%81%E3%80%82%E8%BF%9B%E5%85%A5">https://cloud.siliconflow.cn/models），完成实名认证。进入</a> API 密钥 管理页面，点击「新建 API 密钥」，复制并妥善保存。</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/739-original-5_eae5a3d8bd.jpeg" alt="5.jpeg"></p>
+<p>打开 OpenHuman 后，首先进入核心连接模式选择，提供本地与云端两种模式。这里选择「本地」模式，点击继续。</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/742-original-6_eb64befe04.png" alt="6.png"></p>
+<p>选择一种方式完成登录。</p>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/744-original-7_b0218f4c6c.png" alt="7.png"></p>
+<p>登陆成功后，选择 「Get started」。</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/746-original-8_ae84360d58.png" alt="8.png"></p>
+<p>运行模式选择 「Run Custom」。</p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/748-original-9_e37d79b929.png" alt="9.png"></p>
+<p>选择 「Configure」，并开启 「Custom」 按钮。</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/743-original-10_55e0141bb5.png" alt="10.png"></p>
+<p>在「 ENDPOINT」 处输入 <a href="https://api.siliconflow.cn/v1%EF%BC%8C%E5%9C%A8">https://api.siliconflow.cn/v1，在</a> 「API KEY」 处输入提前准备好的硅基流动 API。</p>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/745-original-11_f549e1fdb3.png" alt="11.png"></p>
+<p>在 Routing 区域，需要将任务使用的模型设置为硅基流动模型。OpenHuman 默认使用自带的模型处理各项任务，如需切换，请将「OpenHuman default」改为「Custom routing」，选择 Provider 为上一步创建的「SiliconFlow」，在 「Model」 处可自行选择模型。</p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/749-original-12_51dca14e4a.png" alt="12.png"></p>
+<p>在外部服务连接配置中，选择 「Default」。这个界面用于连接 Gmail、Slack、Notion 等需要 OAuth 授权的第三方服务。OpenHuman 底层使用 Composio 来统一管理。Composio 是数字人的&quot;万能连接器&quot;，让它能够读取邮件、管理日程、操作笔记等。Default 模式下，OpenHuman 能托管 Composio 工作区，后续可以在 OpenHuman 内部一键授权各个服务。Configure 模式则需要自行注册 Composio 账号并获取 API Key。</p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/747-original-13_de1b52a5ca.png" alt="13.png"></p>
+<p>完成以上所有配置后，点击 Finish Setup，基础配置就完成了。接下来就可以进入主界面，开始体验由硅基流动大模型驱动的 OpenHuman。</p>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/750-original-14_5690127911.png" alt="14.png"></p>
+<p>（更多硅基流动使用场景与应用案例：<a href="https://docs.siliconflow.cn/cn/usercases/awesome-user-cases%EF%BC%89">https://docs.siliconflow.cn/cn/usercases/awesome-user-cases）</a></p>]]></content:encoded>
+    </item>
+    <item>
       <title>【模型服务调整】GLM-4.7、Kimi-K2.5 等模型将下线</title>
       <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4glm-47kimi-k25-%E7%AD%89%E6%A8%A1%E5%9E%8B%E5%B0%86%E4%B8%8B%E7%BA%BF</link>
       <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4glm-47kimi-k25-%E7%AD%89%E6%A8%A1%E5%9E%8B%E5%B0%86%E4%B8%8B%E7%BA%BF</guid>
@@ -312,6 +979,126 @@
 <p>其中，<code>Pro/moonshotai/Kimi-K2.5</code> 和 <code>Pro/zai-org/GLM-5</code> 下线后，请求将分别被指向 <code>Pro/moonshotai/Kimi-K2.6</code> 和 <code>Pro/zai-org/GLM-5.1</code>，并按照相应的模型计量计费。</p>
 <p>若您正在使用上述任一模型，建议您尽快切换到其他模型，以免服务受到影响。</p>
 <p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#模型服务调整glm-47kimi-k25-等模型将下线">原始公告</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>硅基流动 MaaS 平台上线两周年回馈</title>
+      <link>https://www.siliconflow.cn/developer-talk/rtlosvhg5hy6p112rlrigoo7</link>
+      <guid isPermaLink="true">https://www.siliconflow.cn/developer-talk/rtlosvhg5hy6p112rlrigoo7</guid>
+      <pubDate>Fri, 29 May 2026 00:00:00 +0000</pubDate>
+      <category domain="news-kind">服务公告</category>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/8bbcf92d7e1f&amp;lang=zh">中文</a></p>
+<h1>硅基流动 MaaS 平台上线两周年回馈</h1>
+<p>平台活动</p>
+<p>2026-05-29</p>
+<p>作者：硅基流动</p>
+<h2>一、 活动时间</h2>
+<p>2026 年 5 月 30 日 00:00 至 2026 年 6 月 30 日 23:59</p>
+<h2>二、 活动内容</h2>
+<p>在硅基流动 MaaS 服务上线两周年之际，平台将针对符合条件的充值消费用户进行代金券返还：</p>
+<ol><li><strong>返还比例</strong>：按活动期间产生的“有效充值消费”总额的 10% 进行返还；</li><li><strong>返还上限</strong>：单个认证主体最高可获得累计总额为 ¥1,000 元的平台代金券；</li><li><strong>参与方式</strong>：本活动无需报名，凡符合条件用户在活动期间产生“有效充值消费”，即视为自动参与本次回馈活动；</li><li><strong>结算说明</strong>：活动结束后，系统将统计符合条件帐户，在活动周期内的累计“有效充值消费”额进行自动核算。</li></ol>
+<h3>🧮 计算示例：</h3>
+<ul><li><strong>示例 1</strong>：用户 A 在活动期间累计消费充值「余额」100 元，活动结束后将获得 10 元（100 * 10%）平台代金券；</li><li><strong>示例 2</strong>：用户 B 在活动期间累计消费充值「余额」20,000 元，因触发封顶机制，活动结束后将获得 1,000 元平台代金券。</li></ul>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/722-original-1_4e212e84cb.PNG" alt="1.PNG"></p>
+<p>如图所示</p>
+<h2>三、 适用对象与产品范围</h2>
+<ol><li><strong>适用对象</strong>：已在硅基流动中文站（<a href="https://cloud.siliconflow.cn/">https://cloud.siliconflow.cn/</a> ）完成实名认证的帐户。</li></ol>
+<p><em>注：采用信用额度结算方式的用户暂不享受此活动奖励。</em></p>
+<ol start="2"><li><strong>适用产品范围</strong>：仅限硅基流动大模型云服务（Serverless API）产生的消费。</li></ol>
+<p><em>注：专属/预留实例、批量推理、弹性 GPU 服务产生的消费不计入本次活动核算基数。</em></p>
+<h2>四、 代金券发放与使用规则</h2>
+<ol><li><strong>发放时间</strong>：系统将于活动结束后 5 个工作日内（即 2026 年 7 月 1 日至 7 月 7 日）完成核算并自动发放至用户账户；</li><li><strong>有效期</strong>：代金券自发放之日起 90 天内有效，逾期自动失效；</li><li><strong>适用范围</strong>：返还的代金券仅限用于 Serverless API 服务的消费抵扣，不可提现、转让或开具发票；</li><li><strong>查看路径</strong>：登录硅基流动中文站 → 【账户管理】 → 【余额充值】 → 【代金券】即可查看详情。</li></ol>
+<h2>五、 常见问题 FAQ</h2>
+<ol><li><strong>什么是“有效充值消费”</strong>？</li></ol>
+<p>“有效充值消费”指用户通过账户充值「余额」产生的实际扣费。使用平台赠送的代金券、测试金、赠送金额产生的消费不计入本次活动的返还基数。仅充值而未在活动期内消耗的部分，不参与返还。</p>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/722-original-1_4e212e84cb.PNG" alt="1.PNG"></p>
+<p>如图所示</p>
+<ol start="2"><li><strong>为什么我消费了 15,000 元只返还了 1,000 元？</strong></li></ol>
+<p>为确保活动普惠性，本次活动设有返还上限。单账户最高返还限额为 ¥1,000 元代金券。</p>
+<ol start="3"><li><strong>我使用的专属实例消费可以参与返还吗？</strong></li></ol>
+<p>不可以。本次活动仅针对 Serverless API 产品的消费。专属/预留实例、批量推理及弹性 GPU 服务属于独立计费体系，不参与本次周年庆返还活动。</p>
+<ol start="4"><li><strong>代金券与充值「余额」使用的优先顺序是什么？</strong></li></ol>
+<p>平台在结算时将优先消耗符合使用条件的代金券（按到期时间先到先用的原则）。当可用代金券余额不足或已用尽后，系统将自动使用账户中的充值「余额」进行支付。</p>
+<ol start="5"><li><strong>如果存在违规行为会如何处理？</strong></li></ol>
+<p>为维护公平环境，如发现用户存在恶意注册、虚假交易或其他违反平台服务协议的行为，硅基流动有权取消其参与资格、收回奖励，并保留追究法律责任的权利。</p>
+<p>在法律允许范围内，本次活动最终解释权归硅基流动（SiliconFlow）所有。</p>
+<p>感谢您与硅基流动共同成长。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Harness Engineering 实践与 Skills 打磨心得</title>
+      <link>https://www.siliconflow.cn/developer-talk/hiwf5yfr6b790jmog9a6xlsb</link>
+      <guid isPermaLink="true">https://www.siliconflow.cn/developer-talk/hiwf5yfr6b790jmog9a6xlsb</guid>
+      <pubDate>Fri, 22 May 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/03a5860e8745&amp;lang=zh">中文</a></p>
+<h1>Harness Engineering 实践与 Skills 打磨心得</h1>
+<p>用户故事</p>
+<p>2026-05-22</p>
+<p>作者：硅基流动</p>
+<blockquote>在 AI Agent 爆发的 2026 年，“Harness Engineering”（驾驭工程）成为开发者社区的热词。什么是 Harness Engineering？它如何在实际项目中运作？硅基流动「开发者说」访谈了前产品经理、现 AI 开发者姬阁阁（网名产品二姐），通过一个名为 Book2Skills 的实际项目，分享了她对 Harness Engineering 从模糊到清晰、从理念到实践的完整探索。<br>作为一位深耕 AI 领域的创业者与实践者，她不仅详细拆解了构建 Harness 的四个关键步骤，更坦诚地分享了打磨 Skill 过程中的试错与思考。这是一次接地气的经验复盘：关于如何让 AI 真正可靠地工作，关于技术如何服务于真实的商业场景。以下是她的讲述。</blockquote>
+<p>最近新模型纷纷发布，模型介绍里几乎都能看到 Agentic、Coding 这些关键词，以及对 OpenClaw、Hermes Agent 的支持。这些都在传递一个信号：AI Agent 已成为行业共识。这也解释了为什么 Harness Engineering 这个概念会在这个阶段引发共鸣：它体现了我们对 AI 能力的信任，AI Agent 正在真正走向生产环境，真的在落地了。</p>
+<p>前段时间大家都在聊 Harness Engineering，不过我有一个略显保守的判断：真正在项目里把这套理念和机制运作起来，至少需要一年。</p>
+<p>我第一次看到这个概念时，有一种“既模糊又精准”的矛盾感。模糊是因为这个词听起来挺抽象，精准感来自于它恰好描述了我一直在实践、一直在思考的内容，只是之前一直找不到一个合适的词来概括。</p>
+<p>这几年我一直在 Vibe Coding，随着模型迭代、工具框架进化，用 AI 写代码的体验也在不断改变。但这些探索的核心方向始终是：<strong>让 AI 能够持续、稳定、高质量地写好代码</strong>。比如同类问题需要反复修改，之前要在对话框里一次一次地聊，是不是有什么办法让 AI 一次就记住？再比如，AI 执行过程中遇到新问题不知道怎么解决，它就停摆了，怎么让它能自主应对？对于这些问题，在不同阶段探索过不同的解法，比如 Prompt + Workflow，上下文工程等。积累到现在我才理解，这一套方法其实就是 Harness Engineering。</p>
+<p><strong>Harness Engineering（驾驭工程），本质是在构建一个让 AI 能长时间且可靠执行的系统，目前主要应用在代码中，但实际上是可以应用在任何长任务的执行中</strong>。文档、标准、约束、反馈循环、自我迭代等等，这些都是 Harness 的组成部分。</p>
+<p>正好有个一直想做的事情，我决定结合自己对 Harness Engineering 的理解实践起来，于是就有了这个项目：Book2Skills。</p>
+<h2>Book2Skills：一次 Harness Engineering 实践</h2>
+<p>这个项目的目标很简单：给 AI 一本书，它就能自动提炼核心方法论，生成一个可执行的 Skill，并开源发布到 GitHub 上，用户可以看到一个网页。我希望这个项目可以 7×24 小时无人值守地运行，我只需要偶尔看看，整个网站的内容完全是 AI 自己来做。</p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/715-original-1_1c07bcf836.png" alt="1.png"></p>
+<p>目前这个项目的效果肯定没有 100% 达到我的期待，但也基本满意了。而拿到这个结果的过程，就是 Harness Engineering 最核心的地方。我用四个步骤构建了这个 Harness，花了差不多两天时间。</p>
+<ul><li><strong>Step1：写需求</strong>。 一开始我只有一个模糊的想法：最好的 Skill 隐藏在经典书籍中，很多时候与其读书不如直接用书。和 AI 一起探讨，最终形成 requirements.md。</li><li><strong>Step2：构建 Skill</strong>。 我的项目是把书转化成 Skill，但怎么才能做好这件事？最终设计出 6 个 Skill，包含一个总 Skill，以及读书、提炼、发布 GitHub、生成 Skill 效果示例、生成网站内容的几个子 Skill。这部分耗时最多，反复打磨，有时候拆分，有时候替换，一点点调整，直到结果让自己满意为止。</li><li><strong>Step3：写锚定文档</strong>。 写了一篇“What is book2skills”的文档，这不是对外介绍产品，而是给自己定边界，确保接下来的 Skills 不会过度设计，不会跑偏。</li><li><strong>Step4：赋予 Skill 迭代能力</strong>。 每个 Skill 内部都沉淀出 Markdown，有具体的 reference 和 spec，它会按需更新自己的文件，下次运行立即生效，并让这个迭代过程能够自动化地实现。</li></ul>
+<p>至此，Book2Skills 这个项目中生产 Skill 的过程就完成了初步的 Harness 化。项目虽然比较小，但已经可以看到做好 Harness 的性价比很高。比如我一次性选 10 本书，它自己还会启动并行处理，给了我一点小惊喜。</p>
+<p>经过这个小项目，我验证了启动 Harness Engineering 其实没那么难，但真正做好也并不容易，我觉得有以下三个关键点可以重点分享。</p>
+<p><strong>1. 文档很重要</strong></p>
+<p><strong>让 AI 能够自主干活，和 AI 对齐就是必选项，而文档是我实践下来性价比最高的对齐方式</strong>。一个好的 Harness 环境包含各种各样的文档：Architecture（项目结构是什么？提供项目地图）、Execution Plan（发现哪些问题需要做）、Technical Debt（技术债务清单）、Backlog（影响业务的功能哪些不完善）等。这些文档相当于给 AI 提供了一个项目地图，遇到什么问题，AI 就先来这里找，然后 route 到对应的文档里面去读。说得夸张一点，文档是后续一切的基础。</p>
+<p><strong>2. Session 管理</strong></p>
+<p>不知道你是不是也有过类似经历：项目刚开始，AI 执行得很好，但是时间一长，当项目变复杂，AI 能力有时候会变差。出现这种情况，大概率还是上下文记忆爆炸导致的。我现在的做法是，设计一个机制让 AI 自己来解决这个问题：当上下文快满时，就把这一次对话里生成的所有东西都写一个过渡性文档和摘要，交接出去。也就是<strong>让 AI 自主发起一个 Session 转换，写一个 progress.md，然后重新开始一个新的对话</strong>。</p>
+<p><strong>3. Generator + Evaluator，自我迭代是精髓</strong></p>
+<p><strong>这是 Harness Engineering 的核心，也是最难的部分</strong>。简单来说，流程是这样的：Generator 创建内容（比如生成一个网页）→ Evaluator 评估质量，对照设计标准提意见 → Re-generator 基于反馈改进。我们看 Anthropic 给的一个为博物馆做官网的案例里，最初版本和经过 10 次自我迭代后的版本完全不一样，没有迭代就没有最后的结果。</p>
+<p>谁能更好地实现这个自我迭代的机制，谁就能把 Harness Engineering 做得更好，谁的 Agent 就能更好地干活儿。一方面，让 AI 能无人值守地长期运行，从几小时到几天到更长时间；另一方面，让 AI 不仅能干活，还能自己学会干得更好。这才是 Harness Engineering 的魅力所在。这种活的、自我进化的 Harness Engineering 实现出来并不容易，这也是为什么我说真正落地至少要一年，还得是在有非常先进认知的人手里才能更快、更好地实现。</p>
+<h2>专注打磨 Skill，它不性感，但有用</h2>
+<p>Harness Engineering 是一套动作组合，但在我的实践中，我有一个直观感受：<strong>高质量且持续优化的 Skill 是保证 Harness 效果好的关键</strong>。把 Skill 做好，Harness 这件事就做好了大半。</p>
+<p>之前有段时间我觉得 Skill 就是一堆 Markdown 文件，结合 Harness 理念实践下来，我认为 <strong>Skill 的“自我进化”才是关键：可以极其方便地并行迁移、自我迭代</strong>。</p>
+<p>现在是 Skill 爆发的阶段，每天都有大量的 Skill 被创造出来，但对自己真正好用的 Skill 很多时候还是得亲自打磨，并不能拿来即用。Skill 的增长飞快，但打磨空间也无限大。</p>
+<p>还是结合 Book2Skills 这个项目里我打磨 Skill 的经历，分享几条关于 Skill 的思考。</p>
+<ol><li><strong>Skill 是支撑 Agent 有效干活的更底层的原子能力</strong>，是可以被组合、被复用、甚至被交易的基础单元。</li></ol>
+<ol start="2"><li>我在 Book2Skills 项目里最后设计出了一个<strong>主 Skill，采用“松散指令</strong>”而非“硬编排”，AI 可以根据实际情况灵活判断。松散指令给了 AI 更大的自主权，它可以根据实际情况调整顺序，可以跳过不必要的步骤，可以并行处理多个任务。</li></ol>
+<ol start="3"><li><strong>创建 Skill，不要一开始就想着做一个大而全的东西</strong>，能做所有的事。如果你的 Skill 效果不好，大概率能通过“拆”这个动作得出更好的 Skill。但具体怎么拆、拆多少、拆到什么程度，真的没有一个标准，得自己一遍一遍去试、去验证，<strong>不存在一次性完美的 Skill 版本</strong>。谁说有了AI，人就被释放出来呢？反正我是没这种感受，Skill 也好，Harness 也好，没有一劳永逸的事儿。</li></ol>
+<ol start="4"><li><strong>人的产品 Sense 依然重要</strong>。在 Book2Skills 项目里，有一个“生成示例”的 Skill，这不是我和 AI 讨论出来的，而是源于我自己的判断。我也在网上看过很多 Skill，很多时候看介绍还是不知道这个 Skill 到底能干什么、能实现什么效果，所以这是我自己的一个“痛点”，那就通过 Skill 来解决它。</li></ol>
+<ol start="5"><li><strong>Skill 可以在运行过程中被直接修改和持久化</strong>。它不是静态的配置文件，而是一个活的、会学习的系统。前两年我的很多项目都是用 Langchain 搭建工作流来实现的，如果用户发现问题，我要修改，这个流程至少也要一天。现在我基本都用 Skill 替换了 Langchain 工作流，修改 Skill 只需要一句话，下次运行立即生效。所以，你的 AI 产品用户越多，给的反馈越多，就会一直帮你优化 Skill，让它每时每刻都在进化。</li></ol>
+<ol start="6"><li><strong>“次抛 Skill” 能解决问题，但如果长期使用，还是要沉淀下来，不断打磨</strong>。有人说，AI 能力这么强，需要的时候自己现写一个 Skill 就行了，为什么还要花那么大精力来打磨呢？确实，如果只用一次，这个思路可行，不过我们的很多问题和场景是有共性的，每次都重复写，质量不够好，Token 消耗也不经济。如果使用场景洞察足够精准，应用高频且广泛，那么细致打磨出来的 Skill 价值就很大，甚至完全可能成为一门生意：有人专门造轮子，其他人拿来即用或者稍微改改就能用。现在还是 Skill 的早期阶段，服务不同人群、风格化的高品质 Skill 生态也还刚刚开始，我们可以预见一个极大丰富、即插即用的 Skill 未来。</li></ol>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/716-original-2_37cbbca9b4.png" alt="2.png"></p>
+<h2>写 Skill 不是目的，解决问题才是</h2>
+<p>说了这么怎么打磨 Skill，还有一个话题值得聊聊：写 Skill 不是目的，解决问题才是。这是最近几年我服务客户过程中经常思考的一个问题，可以稍微扩展一点：<strong>用 AI 不是目的，用 AI 解决问题才是</strong>。就像最近我也感受到 Token 消耗越来越多，Coding 套餐都不够用。作为开发者，Token 消耗数、Skill 创建数都让我兴奋，但我也会常常回归到产品经理的角色，提醒自己：技术含量、难度、复杂度、优雅度等等，这些都不等同于商业回报。</p>
+<p>很多从大厂出来的人，包括我自己，容易陷入宏大叙事，动不动就想做平台、做生态。写个 Skill 都想要解决宏大问题。其实，有些项目就是解决一个很小、很具体的需求，但它是刚需，而且能做得足够好。分享一个真实案例：我正在给一家线下眼镜店做一个项目，解决他们多个店铺手写单据的录入问题，并能实现镜片的自动下单。为实现项目目标，正在打磨多个 Skills。这个场景甚至有点“原始”，很多人不理解怎么现在还有手写单据，但现实世界远比我们理解的复杂，有太多折叠面。不眼高手低，真的投入进来做具体的事，我发现这件看似简单的事依然有很多问题和挑战，但解决了就能获得最直接的价值。</p>
+<p>不得不说，大模型时代，变化就是常态。经过这几年的“洗礼”，我也沉淀了一些“不追热点”的稳定心态，比如我到现在也没养虾，因为我知道自己在做什么，知道为什么这么做。我和客户离得越近，越能看见那些不一定宏大、但真实存在的挑战。这些需求会让我踏实下来，把注意力放到怎么用当下最好的工具和思路去解决问题。</p>
+<p>2026 年，模型能力还在进化，工程正在加速。打磨一个解决具体问题的 Skill，认真做 Harness Engineering，我们自己也在这个过程中持续进化着。这件事本身，自有价值。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>BYOK 指南：100+ AI 工具，直连 100+ 模型</title>
+      <link>https://www.siliconflow.cn/developer-talk/ecqutah37y0fsgn53j7gfus4</link>
+      <guid isPermaLink="true">https://www.siliconflow.cn/developer-talk/ecqutah37y0fsgn53j7gfus4</guid>
+      <pubDate>Tue, 19 May 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/ad9a202e12b4&amp;lang=zh">中文</a></p>
+<h1>BYOK 指南：100+ AI 工具，直连 100+ 模型</h1>
+<p>技术实践</p>
+<p>2026-05-19</p>
+<p>作者：硅基流动</p>
+<p>那些真正在意用户体验的优秀 AI 工具，都在心照不宣地选择 BYOK（Bring Your Own Key，自带密钥）模式。</p>
+<p>简单来说，就是把模型的选择权彻底还给用户。你最得心应手的工具与工作方式，通通不用变，只需要带上自己的“钥匙”——API Key，就能随时给你的工具切换最适合的大脑。</p>
+<p>BYOK 模式为用户带来了四个实在的价值：</p>
+<ul><li>工具自由：无需改变任何使用习惯，你熟悉的一切照旧。</li><li>模型自由：根据任务所需，随时在多家供应商与多款模型中灵活切换。</li><li>成本透明：费用直连模型提供商，用量清晰，可控可见。</li><li>数据自有：对话与文件不经过第三方服务器，为敏感信息提供安心保障。</li></ul>
+<p>作为中立的模型服务提供者，硅基流动不开发面向用户的 AI 应用，也坚决不留存、不使用用户的任何数据。 我们只专注于部署与托管业界前沿的开源模型，并进行推理加速。</p>
+<p>通过在硅基流动 AI 云生成的标准 API Key，你可在众多支持 BYOK 模式的工具中，直接调用平台上的 DeepSeek、Qwen、GLM、Kimi、MiniMax 等上百款模型。</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/695-original-6aac80797fe839fd7ec9b1082375d750_279f93980c.png" alt="6aac80797fe839fd7ec9b1082375d750.png"></p>
+<p>无论你是使用 Cherry Studio、ChatHub、沉浸式翻译等应用，还是用 Claude Code、OpenClaw、TRAE、Dify 等开发工具，你可以在任意支持自定义添加模型的工具及应用中，按需调用来自硅基流动平台的所有模型。</p>
+<p>部分工具 BYOK 接入教程：<a href="https://docs.siliconflow.cn/cn/usercases/">https://docs.siliconflow.cn/cn/usercases/</a></p>
+<p><strong>开始使用，只需三步：</strong></p>
+<ol><li><strong>获取密钥</strong>：登录硅基流动，在“API 密钥”页面新建并复制你的密钥。</li></ol>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/696-original-1929f6308c2ba8333325488d65012d10_aea76f3819.jpeg" alt="1929f6308c2ba8333325488d65012d10.jpeg"></p>
+<ol start="2"><li><strong>配置模型</strong>：部分 AI 工具已默认内置硅基流动作为首选模型服务提供商，并为你自动配置常用模型，只需填入 API Key 即可使用。</li></ol>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/697-original-b302d6626e9a19d58da27d13780c3c8c_a018e24d15.png" alt="b302d6626e9a19d58da27d13780c3c8c.png"></p>
+<p>你还可以在你喜欢的其他 AI 工具（如 Cline）设置中，找到自定义模型配置项，复制粘贴相应的模型ID、密钥及 API 地址进行调用。</p>
+<ol start="3"><li><strong>自由组合</strong>：你可随时从硅基流动平台的全量列表中，手动挑选、搭配任意模型，为不同的工作流调用不同的基座模型。</li></ol>
+<p>目前，已有近百款独立应用与开发工具通过 BYOK 模式深度接入了硅基流动。现在就可获取你的 API Key，把最适合的模型，装进你最得心应手的工具里。</p>]]></content:encoded>
     </item>
     <item>
       <title>【模型服务调整】Kimi-K2、GLM-4.6 等多款模型停止服务</title>
@@ -359,6 +1146,247 @@
 <p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#模型服务调整qwen3-coderernie-45-等多款模型停止服务">原始公告</a></p>]]></content:encoded>
     </item>
     <item>
+      <title>从美术生到养虾人，我的 25 年跨界进化笔记</title>
+      <link>https://www.siliconflow.cn/developer-talk/edmojkiwvenrby4mzq5kizl9</link>
+      <guid isPermaLink="true">https://www.siliconflow.cn/developer-talk/edmojkiwvenrby4mzq5kizl9</guid>
+      <pubDate>Thu, 02 Apr 2026 00:00:00 +0000</pubDate>
+      <category domain="news-kind">企业动态</category>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/abcd6aeb9479&amp;lang=zh">中文</a></p>
+<h1>从美术生到养虾人，我的 25 年跨界进化笔记</h1>
+<p>用户故事</p>
+<p>2026-04-02</p>
+<p>作者：硅基流动</p>
+<p>从美术生到 AI 实践者，严波用 25 年走出了一条独特的跨界之路。</p>
+<p>2001 年，他玩 Photoshop、用“网页三剑客”制作网站；2026 年，他“养虾”，写 Skill，做 AI 应用，还身兼企业数字化顾问、高校 AI 课程导师和人民陪审员等多重角色。美术背景让他对用户体验与视觉表达的敏锐，商业实践则让他始终关注真实场景与落地。</p>
+<p>在严波看来，AI 不是魔法，而是能力放大器，其价值取决于使用者。在这个快速变革的时代，他用持续学习与迭代意识，诠释着一位普通 AI 实践者的探索与坚守。以下是他的故事。</p>
+<h2>起点：一个美术生的互联网之路</h2>
+<p>我的故事要从 2001 年说起，那一年，我还是湖北荆州的一名高一学生，偶然接触到了 HTML 与 JavaScript。那是个人站长遍地开花的年代，我也成了千禧年后中国互联网最早的一批 “弄潮儿”。自学编程、做个人主页，是一个少年对网络世界强烈好奇的探索。</p>
+<p>后来便一发不可收拾，我开始帮学校和周边的中小学搭建网站，也帮荆州本地的一些企事业单位做官网。我的 QQ 号是 201782，这个在今天看来短得令人羡慕的数字，见证了我与中国互联网蛮荒时代的缘分。</p>
+<p>2004 年，我通过艺术类高考，考入绍兴文理学院（现绍兴大学）。在这里，我不仅学习平面设计等美术专业内容，还修了计算机专业。大学期间，我负责学校思政网站 “希望的田野” 的前端设计，把美术功底和网页交互理解融为一体，让这个网站在当时的国内高校中脱颖而出，也让我小有名气。 这些实践让我越来越相信：技术与艺术从来不是割裂的。好的产品，既要有强大的技术内核，也要有赏心悦目的视觉呈现。</p>
+<p>2008 年毕业后，我选择成为一名高中美术老师。站在讲台上，我也没有丢掉编程爱好。我尝试把计算机编程思维融入到美术教学，让学生不仅学会画画，也学会用数字化工具表达创意。这种教学风格在当时颇为独特，课堂上也因此充满活力。</p>
+<h2>创业：在传统产业中寻找数字化机会</h2>
+<p>2012年，随着移动互联网的兴起，我选择了创业。</p>
+<p>我所在的绍兴柯桥，号称“中国轻纺城”，以纺织面料闻名全国。2010 年左右，这里还是典型的劳动密集型产业聚集地，家家户户开小作坊，看到好看的花型就印到布料上，能卖就行。知识产权意识？几乎为零。</p>
+<p>我创业做的，就是帮这些传统企业做数字化转型：开网店、建网站、优化内容、运营媒体。慢慢地，我聚焦到电商网络运营和自媒体培训上。可以说，我见证了自媒体从图文到短视频的变迁，也帮助成千上万的小老板学会利用网络 IP 表达自己，实现商业闭环。</p>
+<p>最开始，核心业务是商业摄影和效果图制作。你能想象吗？那时给一个窗帘布的花型做一张室内效果图，能收几千块。纯人力完成，用 Photoshop 一点点抠图、调色、合成场景。现在回想起来，那个时代的“技术门槛”，其实就是熟练度和时间成本。</p>
+<p>对比当下的大模型时代，以前需要几个小时甚至几天完成的效果图，现在只需要几秒就能生成。真正的转折确实发生在最近几年，效率提升是革命性的。但新技术不是突然出现的，这些年一直有各种技术涌现。我的习惯是有什么学什么、用什么。我能快速掌握大模型带来的新 AI 工具，离不开这么多年一直泡在图像、视觉、设计这些事上。</p>
+<p>但不得不承认，AI 带来的范式转变还是特别惊人。不仅仅是出图提效，而是能做很多以前实现不了的事情。举个例子，企业做平面摄影、做产品手册，目的是让客户更好地了解自己的产品能力。但客户真正需要的是什么？是解决问题。我要做窗帘，那就直接给我看某个花色、某种布料做成窗帘后在不同风格下的效果，也就是直接展示终极价值。这件事，现在完全可以用 AI 实现。</p>
+<p>AI 能力发展到这种程度，让我极其兴奋。有一段时间，我做的事就是帮客户在本地部署 ComfyUI，下载模型、配置环境，虽然麻烦，但能解决企业的具体问题。因为很多纺织企业的花型都申请了专利，是核心资产，他们担心外泄。后来，我花了很大力气向他们解释云端部署的安全性，让客户理解数据只是交互，核心资产仍在自己手上。</p>
+<p>现在，我咨询服务的很多纺织企业已经有了完整的 AI 应用，直接服务他们的客户。这个过程让我意识到：AI 工具的落地，不仅仅是技术问题，更是信任问题、成本问题、易用性问题。</p>
+<h2>多元：从商业实践到社会参与</h2>
+<p>2020 年后，疫情改变了很多人的生活节奏，也加速了数字化进程。这期间，我的身份变得越来越多元，开始承担更多社会责任，解锁了两个重要角色。</p>
+<h3>人民陪审员</h3>
+<p>具体来说，是绍兴市中级人民法院的人民陪审员，主要参与知识产权案件的审理。柯桥最多的侵权案件就是花型侵权。有些“聪明”的老板直接把迪士尼的卡通形象印到窗帘布上就开卖了。</p>
+<p>在产能过剩的时代，大家都能造出产品，唯一的差异化就是花型设计。当地法院开发了一个花型比对应用，通过 AI 计算相似度，达到一定比例就算侵权，案件可以直接在云上法庭审结。这个项目立项时，我也参与了，也是自己 AI 实践经验的一次复用。</p>
+<h3>高校 AI 导师</h3>
+<p>从 2022 年开始，我在当地几所高校担任校外导师，教授 AIGC 相关选修课。一学期大概几十个课时，面对百来号学生的大课堂。</p>
+<p>在学校里，我最大的感受是：技术迭代太快了。刚写好的教案，一个新模型发布，好多章节都得重写。这也是这个时代的特征——工具在不断迭代，案例和产品只是某个时间阶段的产物。从长远来看，重要的是保持迭代意识。</p>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/604-original-1_e8f2cb50f6.png" alt="1.png"></p>
+<h2>相遇：BizyAir，打破算力枷锁</h2>
+<p>讲 AIGC 课程时，我遇到了一个普遍痛点：算力瓶颈。学校虽有算力支持，但多数用于科研，对于大部分普通学生帮助不大。</p>
+<p>AIGC 的教学离不开实战演练，特别是像 ComfyUI 这样的可视化工作流工具，对电脑显卡要求极高。很多学生的笔记本电脑配置普通，根本跑不动最新的 FLUX、Qwen 等大模型。这导致很多教学案例无法实操，只能看 PPT 讲解，效果大打折扣。</p>
+<p>就在这时，我遇到了硅基流动和 BizyAir，让我体验到 AI 工具应该有的样子——让技术门槛消失，让创意直接落地。</p>
+<p>硅基流动的 API 给了我很好的解决方案，而 BizyAir 平台更让我眼前一亮。BizyAir 打破了硬件的束缚，能把云端的 GPU 资源和本地的 ComfyUI 无缝连接。这意味着，哪怕是我那台用了五年的旧笔记本，也能流畅运行最顶级的 AI 绘画模型。</p>
+<p>BizyAir 还内置了很多精选模型与节点，开箱即用，无需复杂配置。这对教学场景简直是完美适配。学生不需要再花几小时去部署环境、下载模型，只需要安装一个插件，输入 API Key，就能立刻开始创作。同时，它还支持上传自定义的模型和节点，满足高阶开发者的多样化需求。</p>
+<p>有了这两大利器，我的课堂时间主要用来带学生实现创意。我还辅导了一些大学生创业项目，比如一个“宿舍床帘生成器”的创意，就真的落地了，最高的时候实现了一天下单十几万营收。这个小项目看起来不复杂，但对学生来说是非常有价值的实践。成熟的供应链是基础，免费低价的大模型 API 允许低成本试错，关键是能找到真实场景需求，能解决痛点问题。</p>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/605-original-2_6854408251.jpeg" alt="2.jpeg"> <img src="https://static03.siliconflow.cn/www_static/assets/content-studio/606-original-3_701ba641f2.jpeg" alt="3.jpeg"></p>
+<h2>创造：从浏览器插件到 AI 智能体技能</h2>
+<p>发现了 BizyAir 的强大之处后，我开始边用边改造，把这么多年的经验利用起来，让它变得更易用、更强大。</p>
+<h3>1. BizyAir Studio：浏览器里的 AI 侧边栏</h3>
+<p>观察学生的实际使用，我发现大家其实更喜欢在浏览器里操作，并不习惯单独打开 ComfyUI 客户端。这样在日常浏览网页时，就能随时调用 AI 能力。 于是，我开发了 BizyAir Studio—— 一个基于 BizyAir 社区 API 的 Chrome 浏览器扩展，让 AI 能力随时待命。</p>
+<p>有了这个插件，用户浏览任何网页时都可以随时呼出侧边栏。比如，看到一张好看的图片，右键点击，直接调用 BizyAir 的图生图能力修改。再比如，看到一段无聊的文字，直接让 AI 帮你润色、扩写。真正做到了 “浏览即创作”。</p>
+<h3>2. BOZO-MCN：现代化的多媒体编辑器</h3>
+<p>对于有更高开发需求的用户，我还基于 PyQt5，使用 Fluent Design 设计风格，开发了 BOZO-MCN 多媒体编辑器。</p>
+<p>这款工具拥有更现代化的界面、更好的用户体验和更强的性能。它把复杂的 AI 工作流封装成简单易用的客户端，让不懂代码的自媒体从业者也能轻松地完成视频剪辑、图片处理、文案生成等复杂的多媒体创作。</p>
+<h3>3. OpenClaw 时代：为 “龙虾” 装上翅膀</h3>
+<p>2026 年初，“龙虾” 火了，我也每天养虾，不亦乐乎。OpenClaw 把大模型从聊天工具变成了能操作电脑、执行任务的数字员工。这是一个能让 AI 真正 “动手干活” 的开源智能体框架。我理解，这是 AI 产品迭代后技术平民化的必然产物。</p>
+<p>养了几天后，我发现想让这个 “数字员工” 干活质量好，也需要给它 “工具” ， Skills（技能）就很有效。研究了几天，我发现自己之前积累的 BizyAir 使用能力，可以快速转化成 Skills 贡献给社区。于是，在 clawhub.ai 这个技能商店里，我一口气开源了十多款基于硅基流动 API 和 BizyAir 的技能。</p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/607-original-4_a2e6644814.png" alt="4.png"></p>
+<p>这一系列技能，就像给这只 “AI 龙虾” 装上翅膀。现在，你只需要对龙虾说一句：“帮我把这篇公众号文章做成短视频的分镜脚本，然后把每个分镜都画出来，最后生成宣传视频。”</p>
+<p>龙虾就会自动调用这些技能，一步步完成：提取文章、拆分章节、生成分镜提示词、调用 BizyAir 生成图片，最后合成视频。整个过程完全自动化，无需人工干预。</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/608-original-5_e45ea3ab7d.jpeg" alt="5.jpeg"></p>
+<p>很多人问我这些 Skill 是怎么开发出来的？我分享几点思路。</p>
+<ol><li>其实这些 Skill 大部分是我以前用 Python 做好的功能，只不过以前封装成本地软件包或插件，现在拆分成独立的 Skill。功不唐捐，你过往积累的能力在 AI 时代更容易被放大。</li></ol>
+<ol start="2"><li>为什么要拆分而不是整合？这体现了我的编程习惯——追求极简和模块化。我会把每个功能细化，用最简单的方式完成这件事，用最省 Token 的方式执行。当然也有开发者喜欢把所有技能整合在一个 Skill 里，这样用起来更方便。但我更喜欢灵活的排列组合：单独使用某个工具，或者把几个工具组装起来完成复杂任务。</li></ol>
+<ol start="3"><li>Skill 开发是一个不断迭代的过程，即便已经有了基础，也不是直接就能跑出最好的效果，还得在实际任务里慢慢优化。</li></ol>
+<ol start="4"><li>Skill 安装不是越多越好。如果从 ClawHub 上选 Skill，安装前一定要看开发文档，了解它的工作流程和边界，警惕安全风险。</li></ol>
+<h2>未来：“言出法随”的时代</h2>
+<p>如果让我总结这几年用 AI 的最大收获，我会说两点。</p>
+<p>第一，放大自己的能力。以前考虑不全面的地方，现在可以借助 AI 补齐。以前需要团队协作的项目，现在一个人就能完成。</p>
+<p>第二，重构知识结构。我不只看 AI 的结果，更关注它的思考过程，会钻进去研究它是怎么推理出来的。看懂这个过程后，再和它做二次交流，效果会好很多。我也一直在跨界，从未被“专业”限制过，需要的时候就去学习，知识结构的更新速度更重要。</p>
+<p>现在，我越来越相信，未来会是一个“言出法随”的世界——用自然语言表述需求，AI 负责生成结果，这一切都让人着迷。知道自己想要什么，并能清楚表达出来，将会变得越来越重要，我们的表达边界会成为 AI 的边界。</p>
+<p>而我会在跨界中继续进化，我也找到了当下最值得做的事情。就像很多年前，我教会了荆州老家的大叔们做企业营销网站一样，现在，我想帮助更多普通人用好 AI 这个新时代的工具，让每个普通人都能拥有 AI 的力量，享受到 AI 带来的红利。</p>
+<h3>【资源推荐】</h3>
+<ul><li>BizyAir，在线运行ComfyUI：<a href="https://bizyair.cn/">https://bizyair.cn/</a></li><li>BizyAir 浏览器插件：<a href="https://gitee.com/bozoyan/BizyAIR_ChromeBOZO-MCN">https://gitee.com/bozoyan/BizyAIR_ChromeBOZO-MCN</a></li><li>多媒体编辑器：<a href="https://github.com/bozoyan/MCN">https://github.com/bozoyan/MCN</a></li><li>BizyAir-Skills：<a href="https://clawhub.ai/u/bozoyan">https://clawhub.ai/u/bozoyan</a></li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>每天花 4 小时，我养了一支“龙虾”团队</title>
+      <link>https://www.siliconflow.cn/developer-talk/zc516s5lixvrjuvo6soc81mz</link>
+      <guid isPermaLink="true">https://www.siliconflow.cn/developer-talk/zc516s5lixvrjuvo6soc81mz</guid>
+      <pubDate>Thu, 26 Mar 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/0e4cdb23cc33&amp;lang=zh">中文</a></p>
+<h1>每天花 4 小时，我养了一支“龙虾”团队</h1>
+<p>用户故事</p>
+<p>2026-03-26</p>
+<p>作者：硅基流动</p>
+<p>彭超，OneOneTalk 联合创始人兼 CTO，之前一直在跨国企业与高科技公司工作，现专注于教育领域的 AI Agent 产品构建，近几年成为 Vibe Coding 深度实践者。如今，他每天花 4 小时来“养”一支“1+6 虾”的 AI 团队，帮助他处理写代码、抓资讯、写公众号等日常工作。以下是他的 AI 实践故事。</p>
+<h2>本地和云端我都要：“龙虾团队”养成记</h2>
+<p>故事要从我那台 128G 内存的华硕笔记本说起，AI Max+ 395。</p>
+<p>当时我在参加一场线下分享会，坐在台下，突然冒出一个想法：能不能在本地部署一个 AI Agent，让它帮我干活？想到就做，我立刻在 WSL 上部署了一个 DeepSeek 70B 模型。虽然下载花了不少时间，但终于跑起来了。</p>
+<p>最开始，我把它接入飞书，想做个群聊查询机器人。结果大家太兴奋了，疯狂@我的龙虾，飞书 API 额度很快就被用爆了，我被迫转战 Telegram。</p>
+<p>为什么选 Telegram？因为它有几个很实际的优势：支持丰富的指令体系，操作起来很方便；每次对话都是一个 New Thread，只携带当前这一句话的上下文，不会把之前所有内容都丢给 AI；还可以调整 Thinking Level。Telegram 的这些特性能够大幅降低 Token 消耗，这本身也是一个值得分享的省 Token 技巧。</p>
+<p>很多朋友问我龙虾部署在哪里好，本地和云端怎么选？说实话，我自己也犹豫了很久。本地部署的好处很明确——比如我的 128G 内存环境，响应极快，Token 无限，数据留在本地，隐私有保障。云端的吸引力则在于门槛低、成本不高，移动办公也更便捷。</p>
+<p>最终，我的选择是两边都配了，走一个“本地为主、云端兜底”的组合路线。对于刚入门的朋友，我建议先从云端开始，最小成本体验一下，本地部署还是有一定门槛的。</p>
+<p>龙虾在手，接下来的问题就是：用它做什么？</p>
+<p>群里的小伙伴先提了一个需求，每天早上 9 点投递一些投资研报。跑了几天后，又追加了新要求，在文字研报的基础上，增加一个语音播客版本，两人对话的形式。现在大家已经习惯了它每天准时投递内容。</p>
+<p>对我来说，主要工作是“打代码”——严格来说，是盯着 AI 写代码。但我的精力毕竟有限，就想着能不能有一个和我水平相当、或者至少中等水平的 Agent，让它去盯其他 Agent 写代码，这样我的效率就能大幅提升。</p>
+<p>就这样，想让龙虾干的事情越来越多，问题也随之暴露：所有任务都挤在一个 Agent 里，不同的信息互相串扰，龙虾开始“失忆”，上下文污染严重，使用体验很差。</p>
+<p>怎么办？这时候灵感来了——为什么不让龙虾拆分成一个团队？</p>
+<p>就这样，我拥有了一支龙虾团队，由一个主控 Agent 和六个专业 Agent 组成。</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/584-original-1_45eaa2d09e.jpeg" alt="1.jpeg"></p>
+<p>关于这个龙虾团队，有几点想补充。</p>
+<p>第一，给龙虾起名也是一种生产力。我的主 Agent 叫符爪术士（Clawmancer），名字有点中二，但我很喜欢，很有我自己的风格。虽然每个 Agent 都可以单独聊，但我每天和主 Agent “xiaoc”聊得最多，它就是一位非常给力的工作搭子。</p>
+<p>第二，龙虾各有特性，有不同的 Soul。每个 Agent 都有独立的 Memory 和 Workspace，同时也有共享 Memory，通过 ACP 协议进行协作。</p>
+<p>第三，龙虾用得好，高级模型少不了；Token 用得省，组合策略要取巧。主 Agent 我用的是 GPT 5.4，但如果全线都这么用，账单是扛不住的。怎么省 Token？我慢慢摸索了一套方案——先用 ZenMux Coding Plan，基本 100% 会打爆；这个 Coding Plan 用完，就会降级用 Kimi 的 Coding Plan，我非常喜欢 Kimi-K2.5 这个模型；在硅基流动的平台上，Kimi-K2.5 也是满血版的存在，我非常喜欢使用硅基流动。</p>
+<p>为了有效执行这套策略，我用 Skill 做了封装，也写了不少 Python 脚本。从目前的实践来看，基本能保证不错的 ROI——Token 够用，成本也控得住。这里面的核心思路有点“给火车头加满油”的意思：主控 Agent 留更多预算，用更好的模型；Sub-Agent 则根据任务类型灵活适配不同模型。</p>
+<h2>“龙虾团队”到底能干什么？</h2>
+<h3>案例 1：生成早报 + 播客</h3>
+<p>这件事主要由 Briefing Agent 负责。它能调用几个 Skill，包括 Agent Browser、Agent Reach，以及 Tavily 和 Exa 的 MCP/API 能力。这些技能组合在一起，可以对检索到的信息进行双重信源校验，确保信息真实可靠。抓完信息之后，再通过内部 Pipeline 筛选更有价值的内容，整理成一份可读的早报，最后进入播客生成环节。</p>
+<p>每天早上，Briefing Agent 会自动完成以下流程：</p>
+<ol><li>抓取 Hacker News、Reddit、GitHub Trends</li><li>进行双重信源校验</li><li>筛选高价值信息，整理成可读的早报</li><li>生成播客版本，一男一女对谈式讲解</li></ol>
+<p>我只需要早上打开 Telegram，就能看到龙虾发来的问候和当天的科技资讯播客。</p>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/585-original-2_00926a42b6.png" alt="2.png"></p>
+<h3>案例 2：搭建网站</h3>
+<p>有一次，我马上要开始直播了，突然想到可以让龙虾自己来做介绍。于是我对“xiaoc”说：“你能不能带着团队，做一个介绍你们自己的网站？”</p>
+<p>它说“没问题”，然后事情就这样展开了：xiaoc 列出 Plan；Coding Agent 讨论风格，决定做复古 CRT 荧光效果；写了一首 Sonnet（十四行诗）风格的押韵诗来介绍自己；开发了贪吃蛇、打砖块、乒乓球等 4 个小游戏；最后自动部署上线。</p>
+<p>整个过程，我只说了一句话，剩下的全是他们团队协作完成的。</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/586-original-3_c7f0f1944a.png" alt="3.png"></p>
+<p>那能不能做一些更有实用价值的事情？我就对“xiaoc”说：“你可不可以带领团队，做一些比较有用的工具？”</p>
+<p>龙虾团队的执行过程也相当有章法：主 Agent 负责列 Plan，Coding Agent 调用不同的 Tools——用 Gemini 生成前端界面，Codex 进行二次校验。整个流程是一条完整的 Pipeline，包括怎么分配任务、怎么通信、怎么校验、怎么汇报，都有比较清晰的过程。</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/587-original-4_c3df6b649a.png" alt="4.png"></p>
+<h3>案例 3：写公众号文章</h3>
+<p>有朋友来找我吐槽，觉得龙虾出活的质量不太好。这就要说到 Skill 了——龙虾对 Skill 的依赖是很强的。</p>
+<p>我有两个王牌 Skills，一个是微信公众号文章写作技能，一个是产品经理技能。这两个 Skill 是 Claude Code 刚推出的时候我就赶紧做了的，也发布了一个小的开源项目。虽然只有 220 个 Star，但这个写作 Skill 已经帮到了上百人，收获了不少好评。</p>
+<p>正因为先有了这些 Skill，让龙虾直接用起来，出活的质量就比较符合我的预期。其实我一直想做微信公众号，有了小龙虾之后，这件事才真正落地执行了。</p>
+<h2>怎么才能写出好用的 Skill？</h2>
+<p>Skill 对小龙虾非常重要。ClawHub 上的 Skill 质量参差不齐，真正好用的 Skill 往往需要自己来开发。就我目前的体验，有以下几点想分享。</p>
+<ol><li>明确需求。 先问自己，到底想把哪些事情交给 AI？跟风解决不了问题，得找到自己清晰的使用场景。需求先行，想清楚要解决什么问题。</li></ol>
+<ol start="2"><li>封装经验。 Skill 本质上是把做成一件事的经验和最佳实践梳理出来——有 SOP，有 Pipeline 设计，给足够的 Reference 和示例。但只有经验还不够，还需要有基于经验的洞察。积累越多、理解越深，越有可能灌注出好的 Skill。</li></ol>
+<ol start="3"><li>持续优化。 一个好的 Skill 不可能一步到位，它是边用、边改、边优化出来的。先有一个版本，用它做具体的事，评估哪里好哪里不好，再针对性改进，反复打磨。</li></ol>
+<ol start="4"><li>/insights。 如果你也在用 Claude Code，我特别推荐 /insights 这个功能。我定期使用，常常有启发，有一种挖掘彩蛋的快乐。值得封装成 Skill 的东西，一定是那些高频重复的事情，而 /insights 往往能帮我发现一些新的 Skill 点子，然后再去思考细化，慢慢打磨成型。</li></ol>
+<h2>踩过一些坑，几点“养虾”心得</h2>
+<p>第一，玩好 OpenClaw 并不容易，要合理预期，做好准备。</p>
+<ul><li>很多人并不清楚用它做什么，在 FOMO 情绪的驱动下跟风安装，结果无事可做，龙虾吃灰，紧接着就卸载了。这其实是最重要的前提——你需要有一个清醒的认知：我的需求到底在哪里？</li><li>养虾是要“虾粮”的，包括足够的 Token 费用、已经沉淀的个人知识、还要有足够的时间投入。比如我每天在龙虾上花 4 个小时，写代码、调试、优化。投给龙虾的“人财物”，你准备了多少？</li><li>管理预期同样关键。AI 不是神，“一劳永逸”还只是美好愿望，对它的预期得符合 AI 当前的能力边界。不要追求 100% 的完美主义，80% 的自动化就是胜利。降低一些期待，和它一起做事，AI 往往能回馈我们惊喜。</li></ul>
+<p>第二，玩龙虾，安全是基本功。 服务器要加固，安全日志要常看，得把安全的钥匙握在自己手上。</p>
+<p>第三，升级自己的认知，依然是当下很重要的一项能力。 不管是龙虾还是其他工具，很多事情都是自己去做了，才能理解，才有体会。</p>
+<p>第四，不要只把 Agent 当工具。 在我看来，Agent 就是 LLM 加上工具。但我的观点和立场是，不把 Agent 只当作接受命令就干活的工具，而是人机协作的得力搭子，和它一起去探讨并实现更好的可能。</p>
+<p>养虾不易，常常踩坑。但每天都在 AI 的大海中打捞金子的感觉，让人越来越上瘾。我想我已经离不开 Agent 了。</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/588-original-5_661627254f.jpeg" alt="5.jpeg"></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>别光养“龙虾”，微信已玩上 Claude Code</title>
+      <link>https://www.siliconflow.cn/developer-talk/jt2by9g3v7aa6dgjotmrcfoh</link>
+      <guid isPermaLink="true">https://www.siliconflow.cn/developer-talk/jt2by9g3v7aa6dgjotmrcfoh</guid>
+      <pubDate>Tue, 24 Mar 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/441e10093006&amp;lang=zh">中文</a></p>
+<h1>别光养“龙虾”，微信已玩上 Claude Code</h1>
+<p>技术实践</p>
+<p>2026-03-24</p>
+<p>作者：硅基流动</p>
+<p>微信 ClawBot 插件刚刚发布，AI 圈又炸锅了，大家抢着与这只“虾王”交个朋友，毕竟它背后可是站着月活超 14 亿的潜在“养虾人”。</p>
+<p>OpenClaw 问世以来，各类衍生的”小龙虾”争奇斗艳，但微信 ClawBot 的妙处在于，它是一扇任意门的接口，不止让玩“龙虾”变得更简单，门后可以连接任何你想要把玩的 AI Agent。</p>
+<p>当大多数人兴奋讨论以后“微信养虾多么方便时，开发者群体可能想到了另一个老朋友：Claude Code。</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/580-original-1_d10209e2ee.png" alt="1.png"></p>
+<p>特别对于担心权限失控或数据外传等原因，而不敢在工作电脑安装小龙虾的用户而言，它因成熟可靠以及更安全成了许多开发者和用户的安心之选，而且还不需要你从头调教或长期供养才能变得有用。</p>
+<p>那么，怎么让 Claude Code 装进你的微信 ClawBot？过程简单得几乎像让“龙虾”间互相勾搭一样简单。</p>
+<h2>如果你已安装 Claude Code...</h2>
+<p>你先要更新 iOS 微信最新版 8.0.70，然后进入设置获取微信 ClawBot 插件。此时它还是一只“哑巴虾”，等待被唤醒。</p>
+<p>显然，你需要一个开源的微信 AI Agent 桥接框架，才能让它与微信 ClawBot 握手。永远要相信社区开发者的速度，可能在你思考需求时，有人就已经把工具做出来了。</p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/577-original-2_4c6d5edfc7.png" alt="2.png"></p>
+<p>只需在 Claude Code 里输入一句简单提示词，你就能快速部署好这个 weixin-agent-sdk：</p>
+<p>根据这个文档安装项目：<a href="https://github.com/wong2/weixin-agent-sdk">https://github.com/wong2/weixin-agent-sdk</a></p>
+<p>你完全不需要在终端粘贴任何命令行，而是像监工一样根据提示点击“Yes”，然后用微信扫码。偶尔遇到小问题时，抛给 Claude Code 自行搞定。通过这个 Agent 接口，你可以将包括 Claude Code 在内的任意 AI 后端接入微信。</p>
+<p>当然，Claude Code 依然会贴心地显示安装这个 SDK 需要的步骤：</p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/578-original-3_11d7978ec3.png" alt="3.png"></p>
+<p>最终，直到它略带谦卑地提示你在微信 ClawBot 里“请发送一条消息测试！”一切顺利的话，它会给予你热情回应，由此你的微信与 Claude Code 牵手成功。</p>
+<p>万一不幸，有报错也别慌，把报错信息继续扔给 Claude Code，然后继续一路绿灯点“Yes”，你终将得到一只听话能干的好龙虾。</p>
+<h2>如果你没安装过 Claude Code...</h2>
+<p>那就在终端先安装 Claude Code。仅需几步，就能在本地部署好。见硅基流动配置文档：<a href="https://docs.siliconflow.cn/cn/usercases/use-siliconcloud-in-ClaudeCode">https://docs.siliconflow.cn/cn/usercases/use-siliconcloud-in-ClaudeCode</a></p>
+<p>Claude Code 安装完成后，再重复上一节步骤连接微信 ClawBot，如此大功可成，就能愉快地玩它了，还可以让它学习各种你希望它拥有的 Skills。</p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/579-original-4_587021173f.png" alt="4.png"></p>
+<p>感受下这个场景：通勤路上，你用微信 ClawBot 发个指令派个活，等你晃到公司，发现代码已经写好躺在本地环境里，只等你验收。</p>
+<p>当然，无论你让“龙虾”还是 Claude Code 或是其他 AI Agent 住进微信，背后都需要一个靠谱的大脑。硅基流动 AI 云上的 GLM5、Kimi K2.5、Qwen3.5、DeepSeek V3.2、MiniMax 2.5 等高性价比模型，都能为这些 Agent 提供稳定服务。</p>
+<p>这种从容不迫的愉悦感，从安装那一刻就开始了。而你只不过是像往常那样，在地铁上随手发了条微信。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>“龙虾”聚会，我们要办的首场 Meetup</title>
+      <link>https://www.siliconflow.cn/developer-talk/pkivkufhheggmeskcfhh8kh9</link>
+      <guid isPermaLink="true">https://www.siliconflow.cn/developer-talk/pkivkufhheggmeskcfhh8kh9</guid>
+      <pubDate>Wed, 18 Mar 2026 00:00:00 +0000</pubDate>
+      <category domain="news-kind">企业动态</category>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/b3aee599fbd6&amp;lang=zh">中文</a></p>
+<h1>“龙虾”聚会，我们要办的首场 Meetup</h1>
+<p>平台活动</p>
+<p>2026-03-18</p>
+<p>作者：硅基流动</p>
+<p>小龙虾 OpenClaw 装上了，到底怎么养以及用它到底能做些什么？如果你也好奇 OpenClaw 的应用实践，那么，是时候见面聊一聊了。</p>
+<p><strong>3 月 21 日（本周六）14:00 - 16:30，北京清华科技园</strong>，我们将办一场关于 OpenClaw 的“养虾人”聚会。这是硅基流动成立以来举办的首场 Meetup，我们不想做单向的宣讲，只有一群相信技术、热爱折腾的人，一起聊聊如何让&quot;龙虾&quot;发挥真正的生产力。</p>
+<p>为此，我们请来了三位“养虾老手”：<strong>硅基流动联合创始人杨攀、VibeFriends 社区联合发起人江昪、独立开发者王润林（Leo）</strong>。他们将带来 OpenClaw 的核心逻辑及实战心得，以及探讨我们如何一起构建更友好的开发者生态。</p>
+<p>你可以带着自己那只不太听话的“龙虾”现场问诊，也可以纯粹来听听别人怎么用 OpenClaw 做出好玩、实用的应用。<strong>如果你已经是位“养虾达人”，有实践案例愿意分享，也欢迎在报名表里告诉我们，或许你也会成为分享嘉宾。</strong></p>
+<p>“龙虾”代表着智能体领域最鲜活的可能性，而硅基流动想做的，就是为这样的创新提供高性价比的 Token 支持。通过我们平台的 Qwen3.5、GLM-5、Kimi K2.5、MiniMax M2.5、DeepSeek V3.2 等大模型 API，配合上下文命中缓存等功能，实实在在地降低 OpenClaw 的推理成本，让想法跑得更快，而不再被 Token 开销绊住手脚。</p>
+<p>本次线下 Meetup，你可以期待：</p>
+<ul><li>深入了解 OpenClaw 实战技巧及 Agent 应用前景</li><li>与一线开发者、技术负责人面对面交流困惑与灵感</li><li>轻松、真诚的交流氛围，以及免费 Token 等伴手礼</li></ul>
+<p>为保证交流深度，<strong>本次活动采用报名审核制。通过审核的朋友，我们会在 3 月 20 日晚前通过短信通知，并发送电子签到凭证与活动详情。</strong></p>
+<p>期待你的参与和交流。报名表单：<em><a href="https://siliconflow.feishu.cn/share/base/form/shrcnbcjXghrseDdAWW0TeLDRZe?from=navigation">https://siliconflow.feishu.cn/share/base/form/shrcnbcjXghrseDdAWW0TeLDRZe?from=navigation</a></em></p>
+<p><img src="https://static02.siliconflow.cn/www_static/assets/content-studio/554-original-96ca231029eb46bd673f49b52635425b_9d42cc41c9.jpeg" alt="96ca231029eb46bd673f49b52635425b.jpeg"></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>玩“虾”笔记：我把软件升级为 OpenClaw Add-on</title>
+      <link>https://www.siliconflow.cn/developer-talk/wd6etweavt2nfbydjsx1a6z8</link>
+      <guid isPermaLink="true">https://www.siliconflow.cn/developer-talk/wd6etweavt2nfbydjsx1a6z8</guid>
+      <pubDate>Wed, 11 Mar 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/0d3cb1f91b52&amp;lang=zh">中文</a></p>
+<h1>玩“虾”笔记：我把软件升级为 OpenClaw Add-on</h1>
+<p>用户故事</p>
+<p>2026-03-11</p>
+<p>作者：硅基流动</p>
+<p>硅基流动生态合作伙伴 WiseFlow（首席情报官）于 2024 年发布，成为一个受欢迎的 AI 开源项目。两年来，这个项目持续进化，最近因为 OpenClaw 能力，产品架构做了大幅调整，这中间经历了哪些思考与取舍，以下是 WiseFlow 作者赵泽明的讲述。</p>
+<p>我是做 AI 开源项目的独立开发者。过去两年，我经历了从“大厂打工人”到“一人公司”的转变，期间花了 11 个月打磨产品。这个产品离不开模型能力的进化，我也拥有了一段过山车般的经历。</p>
+<h1>1. 从微信机器人到 WiseFlow</h1>
+<p>我的 AI 之路始于 2021 年。当时还在大厂，工作没那么忙，业余时间就开始折腾大模型，完全是因为自己感兴趣。2022 年初，我做了一个现在看来挺“原始”的项目：把大模型接入微信，让机器人在群里陪用户玩剧本杀，用的是浪潮“源1.0” 的 API。浪潮觉得挺有新意，帮做了不少宣传。虽然项目没有商业化，但让我第一次感受到开源与社区的魅力，也认识了不少志同道合的人。</p>
+<p>从那以后，各种需求找上门来。印象最深的是 2022 年疫情期间，我们和上海的某个社区街道合作一个 AI 应用项目，帮助基层社区工作者用 AI 处理居民咨询、物资调配这些事，这些项目到现在还在合作。用 AI 真真切切地解决现实问题，更加激发了我的热情。</p>
+<p>2023 年底，我收到一个需求：用 AI 监控网站。探索了几个月后，到 2024 年 5 月，我把成果开源在 GitHub 上，取名 WiseFlow（AI 首席情报官）。发布后最初的一段时间风平浪静，我一个人兼职维护，也没怎么推广。到了 2024 年 7、8 月份，国内一些自媒体注意到了它，做了不少自发宣传。</p>
+<p>从这时候开始，每天都有很多人找到我。让我惊讶的是，来找我的人，大部分都没有技术背景，有做外贸的、有公司白领、有个体老板，但他们的工作场景里都有“信源监控”这个需求。接下来的 3 个多月，都在和这些有需求的用户进行深度沟通，<strong>我意识到：可自定义的信息获取、信息过滤、信源监控，这是一个比我想象中更强烈的需求。</strong></p>
+<p>很多人好奇，信息爬虫、信息收集这事儿也不难啊？很多工具可以做到啊？确实如此，但针对特定人群的特定需求，还有很多用户愿意为之付费的“能力和服务”待打造。WiseFlow 的用户场景主要有两类：一是行业信息监控，一次性批量获取信息不是目的，而是持续监控，出现波动的时候能第一时间知道，基于此做业务决策；二是在自媒体平台寻找潜在客户，达成业务目标。这些需求并不是一个大规模爬虫工具可以解决的。</p>
+<h1>2. 全职创业：11 个月的“工程师思维”教训</h1>
+<p>有了更多对“信源监控”需求的深度理解，到 2024 年年底，我觉得时机成熟了，决定全职做 WiseFlow，推出商业化版本。想要完整走走开源项目商业化的路径，我做好了踩坑的心理准备，不过很多事情还是始料未及。</p>
+<p>彼时 Cursor 这类工具已经比较成熟，原本预估我一个人加上 AI，5 个月应该能把商业化版本做出来。<strong>结果，我花了整整 11 个月，还是在一位伙伴的协同下，才把产品打磨好。</strong></p>
+<p>2025 年 11 月，WiseFlow Pro 正式上线，底层模型接入的是硅基流动 API。产品发布后，开始面向之前积累的老客户做转化，一开始还不错，七八成的老客户都付费了。但老客户毕竟有限，不能只等 GitHub 的自然流量，得考虑市场宣传，才能吸引更多人了解，这时候我才感受到新客户拓展的不容易。</p>
+<p>这里我就犯了一个典型的“工程师思维”错误：<strong>等产品全做好了才去做市场推广</strong>。结果发现市场推广是个慢热的过程，对我来说也是一个全新的领域，没那么快见效。</p>
+<h1>3. “小龙虾”给我的震撼</h1>
+<p>意识到市场推广做晚了，就赶紧补课。2026 年 1 月，我们发现了 OpenClaw（当时还叫 Clawdbot，后来又改名叫 Moltbot，最后定名为 OpenClaw）。一开始只是好奇，正好也有做自媒体的需求，就想着：这东西也许能帮我做自媒体推广？毕竟自己不擅长，看看能不能用它来赋能。</p>
+<p>部署下来玩了一段时间后，我整个人都懵了。<strong>我尝试把 WiseFlow 控制浏览器的功能移植到 OpenClaw 上，发现它的信息获取能力非常强。</strong></p>
+<p>举个例子：有些网站需要交互才能获取信息，尤其是动态加载的情况，比如先选个日期，或者点一下下拉框，内容才会显示。WiseFlow Pro 目前版本还做不到，是我“规划中”的功能。但 OpenClaw + “WiseFlow扩展” 就可以，而且做得相当漂亮。</p>
+<p>更震撼的是，你不需要告诉它具体怎么操作，只需要说清楚要做的事，比如“我要 2026 年 2 月份的数据”，它会自主规划、自己分析页面结构、自己决定点哪里。另外，我用的是 Kimi-K2 模型，还不是最新版本，效果就已经非常惊艳了。</p>
+<h1>4. 产品被颠覆，但我选择拥抱</h1>
+<p>坦率说，折腾到这里，看到这样的效果，我沮丧了好几天。之前看过很多“模型一更新，产品就白做”的感慨，其实都不太有感觉，但这次自己切实感受到了。</p>
+<p><img src="https://static01.siliconflow.cn/www_static/assets/content-studio/538-original-06c4fc37a34d92d772928102b7d65508_8e8f794080.png" alt="06c4fc37a34d92d772928102b7d65508.png"></p>
+<p>心态有点崩溃，感受相当糟糕，脑子不停思考，得出一个对我来说有点“残酷”的结论：<strong>WiseFlow 这个产品似乎没有必要再以独立软件的形式存在了，很多东西要推倒重来了。</strong></p>
+<p>我在规划中的产品功能，比如刚刚提到的交互式内容获取，以及提取信息后的下游任务能力（如生成报告、自动发通知等），移植到 OpenClaw 上就能完成，而且实现方式也更优雅了。</p>
+<p>纠结了几天，我就想通了，打不过就加入，我选择拥抱。所以，我在 GitHub 上更新了公告，WiseFlow 5.0 将以 OpenClaw Add-on 的形式存在。这里说明一下，OpenClaw 的 Plugin 系统与传统上我们理解的“插件”并不相同，所以我用了 Add-on 这个概念。实际上，只需要几条简单的 shell 命令即可完成，我们会准备开箱即用的版本。</p>
+<p>选了路径，收拾好心情，日子还得继续过，接下来还是做更多实验探索，做真实 Demo，开源发布这些 Add-on “插件”。</p>
+<h1>5. 站在下一个“涌现”时刻的前夜</h1>
+<p>最近一直在玩 OpenClaw，也反复在想这两件事。</p>
+<h2>1. 独立软件将让位于 Agent 生态</h2>
+<p>如果通用 Agent 在办公能力上越来越强，未来企业很可能大量部署 Agent 处理日常事务，比如报税、申请基金、著作权登记、发布视频、实时盯盘……<strong>这些 Agent 不需要以独立软件形式存在，而是以 Skill（轻量）或 Add-on（重量）的形式，运行在 Agent 平台之上。</strong></p>
+<h2>2. Result as a Service 的时代来了</h2>
+<p>之前行业提到 SaaS、MaaS，现在又有人在提 RaaS（Result as a Service），直接交付结果。说实话，去年有人跟我讲这个，我是不信的。我自己就是做 SaaS 的，不信这套，但现在我有点信了。</p>
+<p>AGI 也好，Agent-to-Agent 也好， 我是相信这个画面的，但一直觉得可能没那么快，现在想想或许也没那么慢。</p>
+<p>现在的 AI 能力属于“用过就回不去了”，主动也好，被裹挟也好，我们已经加入到新模式的演化之中了。一个吊诡的地方是，以前老说 AI 会释放人，当 Agent 在干活，人真的会闲下来吗？</p>
+<p>貌似不会，就我自己来说，同时启动好几个 AI 同步做不同的事情是常态，他们做事情的速度极快，我也需要不停地在飞书上回复消息，授权批准、路线选择以及布置下一个任务……<strong>能力扩张，欲望同步。</strong></p>
+<p><img src="https://static03.siliconflow.cn/www_static/assets/content-studio/539-original-5ca1c2296defe6eb661cb2713ab0a8a7_e97a9ded7e.png" alt="5ca1c2296defe6eb661cb2713ab0a8a7.png"></p>]]></content:encoded>
+    </item>
+    <item>
       <title>【模型服务调整】MiniMax-M2.1、Qwen2 等多款模型停止服务</title>
       <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4minimax-m21qwen2-%E7%AD%89%E5%A4%9A%E6%AC%BE%E6%A8%A1%E5%9E%8B%E5%81%9C%E6%AD%A2%E6%9C%8D%E5%8A%A1</link>
       <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4minimax-m21qwen2-%E7%AD%89%E5%A4%9A%E6%AC%BE%E6%A8%A1%E5%9E%8B%E5%81%9C%E6%AD%A2%E6%9C%8D%E5%8A%A1</guid>
@@ -380,225 +1408,6 @@
 <p>为了确保平台模型定价体系的合理性与一致性，平台对 Qwen/Qwen3.5-397B-A17B 模型的价格进行了调整。详情请前往<a href="https://cloud.siliconflow.cn/me/models">「模型广场」</a>查看详情。</p>
 <p>感谢您的支持与理解！</p>
 <p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#价格调整qwen35-397b-a17b-模型定价调整">原始公告</a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>【模型服务调整】MiniMax-M2、Kimi-Dev-72B 等多款模型停止服务</title>
-      <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4minimax-m2kimi-dev-72b-%E7%AD%89%E5%A4%9A%E6%AC%BE%E6%A8%A1%E5%9E%8B%E5%81%9C%E6%AD%A2%E6%9C%8D%E5%8A%A1</link>
-      <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4minimax-m2kimi-dev-72b-%E7%AD%89%E5%A4%9A%E6%AC%BE%E6%A8%A1%E5%9E%8B%E5%81%9C%E6%AD%A2%E6%9C%8D%E5%8A%A1</guid>
-      <pubDate>Mon, 02 Feb 2026 00:00:00 +0000</pubDate>
-      <category domain="news-kind">服务公告</category>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/c458dfca6380&amp;lang=zh">中文</a></p>
-<p>为了进一步优化资源配置，提供更先进和优质的技术服务，平台将于 2026-02-09 对下列模型进行下线处理：</p>
-<ul><li>MiniMaxAI/MiniMax-M2</li><li>MiniMaxAI/MiniMax-M1-80k</li><li>moonshotai/Kimi-Dev-72B</li><li>Pro/THUDM/GLM-4.1V-9B-Thinking</li><li>Tongyi-Zhiwen/QwenLong-L1-32B</li><li>Qwen/QVQ-72B-Preview</li><li>THUDM/GLM-Z1-Rumination-32B-0414</li><li>Pro/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B</li><li>Qwen/Qwen3-30B-A3B</li><li>stepfun-ai/step3</li></ul>
-<p>若您正在使用上述任一模型，建议您尽快切换到其他模型，以免服务受到影响。</p>
-<p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#模型服务调整minimax-m2kimi-dev-72b-等多款模型停止服务">原始公告</a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>【模型服务调整】GLM-4.5、Qwen3-235B 等模型停止服务</title>
-      <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4glm-45qwen3-235b-%E7%AD%89%E6%A8%A1%E5%9E%8B%E5%81%9C%E6%AD%A2%E6%9C%8D%E5%8A%A1</link>
-      <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4glm-45qwen3-235b-%E7%AD%89%E6%A8%A1%E5%9E%8B%E5%81%9C%E6%AD%A2%E6%9C%8D%E5%8A%A1</guid>
-      <pubDate>Wed, 24 Dec 2025 00:00:00 +0000</pubDate>
-      <category domain="news-kind">服务公告</category>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/1ff24139999d&amp;lang=zh">中文</a></p>
-<p>为了进一步优化资源配置，提供更先进和优质的技术服务，平台将于 2025-12-31 对下列模型进行下线处理：</p>
-<ul><li>zai-org/GLM-4.5</li><li>Qwen/Qwen3-235B-A22B</li></ul>
-<p>若您正在使用上述任一模型，建议您尽快切换到其他模型，以免服务受到影响。</p>
-<p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#模型服务调整glm-45qwen3-235b-等模型停止服务">原始公告</a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>【服务调整】平台赠送余额展示形式调整</title>
-      <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4%E5%B9%B3%E5%8F%B0%E8%B5%A0%E9%80%81%E4%BD%99%E9%A2%9D%E5%B1%95%E7%A4%BA%E5%BD%A2%E5%BC%8F%E8%B0%83%E6%95%B4</link>
-      <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4%E5%B9%B3%E5%8F%B0%E8%B5%A0%E9%80%81%E4%BD%99%E9%A2%9D%E5%B1%95%E7%A4%BA%E5%BD%A2%E5%BC%8F%E8%B0%83%E6%95%B4</guid>
-      <pubDate>Wed, 17 Dec 2025 00:00:00 +0000</pubDate>
-      <category domain="news-kind">服务公告</category>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/5693e69a78fd&amp;lang=zh">中文</a></p>
-<p>为更好地保障您的平台权益、提升资源使用效率，平台对<strong>赠送余额</strong>服务展示形式进行如下调整：</p>
-<ul><li><strong>2025 年 11 月 30 日前已使用的赠送余额</strong>，统一转化为一张已用尽代金券：</li><li>该代金券<strong>总金额、已使用金额</strong>均为您历史累计已消耗的赠送余额；</li><li>该代金券当前<strong>剩余可用金额为 0</strong>，仅用于记录历史权益，对后续业务不产生影响。</li><li><strong>2025 年 11 月 30 日前已获得，但尚未使用的赠送余额</strong>，转化为一张可用代金券：</li><li>该代金券总额与 11 月 30 日剩余赠送余额一致；</li><li>目前，该代金券可用范围与此前的赠送余额可用范围保持一致，可正常抵扣使用，如后续可用范围调整以代金券描述范围为准；</li><li>该代金券有效期至 2099-12-31 23:59:59</li><li><strong>2025 年 11 月 30 日后，平台激励以代金券形式发放。</strong>。</li></ul>
-<p>您可前往 <strong>【余额充值 &gt; 代金券】</strong> 点击代金券数量，查看代金券列表及代金券详情。</p>
-<p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#服务调整平台赠送余额展示形式调整">原始公告</a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>【模型升级】DeepSeek-V3.2-Exp 升级至 V3.2</title>
-      <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E5%8D%87%E7%BA%A7deepseek-v32-exp-%E5%8D%87%E7%BA%A7%E8%87%B3-v32</link>
-      <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E5%8D%87%E7%BA%A7deepseek-v32-exp-%E5%8D%87%E7%BA%A7%E8%87%B3-v32</guid>
-      <pubDate>Thu, 04 Dec 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/a419ecb20cda&amp;lang=zh">中文</a></p>
-<p>为进一步优化模型服务质量，平台将于今明两日逐步更新<code>Deepseek-V3.2-Exp</code>模型为<code>Deepseek-V3.2</code>版本。您对<code>Pro/deepseek-ai/DeepSeek-V3.2-Exp</code>、<code>deepseek-ai/DeepSeek-V3.2-Exp</code>的请求将分别指向<code>Pro/deepseek-ai/DeepSeek-V3.2</code>、<code>deepseek-ai/DeepSeek-V3.2</code>。</p>
-<p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#模型升级deepseek-v32-exp-升级至-v32">原始公告</a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>【模型服务调整】Ling-1T、Ring-1T 等模型停止服务</title>
-      <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4ling-1tring-1t-%E7%AD%89%E6%A8%A1%E5%9E%8B%E5%81%9C%E6%AD%A2%E6%9C%8D%E5%8A%A1</link>
-      <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4ling-1tring-1t-%E7%AD%89%E6%A8%A1%E5%9E%8B%E5%81%9C%E6%AD%A2%E6%9C%8D%E5%8A%A1</guid>
-      <pubDate>Mon, 17 Nov 2025 00:00:00 +0000</pubDate>
-      <category domain="news-kind">服务公告</category>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/612e3d76dcbe&amp;lang=zh">中文</a></p>
-<p>为了进一步优化资源配置，提供更先进和优质的技术服务，平台将于 <code>2025-11-20</code> 对下列模型进行下线处理：</p>
-<ul><li>inclusionAI/Ling-1T</li><li>inclusionAI/Ring-1T</li></ul>
-<p>若您正在使用上述任一模型，建议您尽快切换到其他模型，以免服务受到影响。</p>
-<p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#模型服务调整ling-1tring-1t-等模型停止服务">原始公告</a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>【服务调整】DeepSeek-R1/V3 等模型速率限制调整</title>
-      <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4deepseek-r1v3-%E7%AD%89%E6%A8%A1%E5%9E%8B%E9%80%9F%E7%8E%87%E9%99%90%E5%88%B6%E8%B0%83%E6%95%B4</link>
-      <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4deepseek-r1v3-%E7%AD%89%E6%A8%A1%E5%9E%8B%E9%80%9F%E7%8E%87%E9%99%90%E5%88%B6%E8%B0%83%E6%95%B4</guid>
-      <pubDate>Tue, 11 Nov 2025 00:00:00 +0000</pubDate>
-      <category domain="news-kind">服务公告</category>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/7ff60f7794f0&amp;lang=zh">中文</a></p>
-<p>为进一步优化资源配置，提供更高效、稳定的算力服务，平台将于<code>2025 年 11 月 11 日</code>起对部分模型 Rate Limits 进行调整。</p>
-<p>此次调整的模型是：<code>Pro/deepseek-ai/DeepSeek-R1</code>，<code>Pro/deepseek-ai/DeepSeek-V3</code>，<code>Pro/deepseek-ai/DeepSeek-V3.1-Terminus</code>，<code>zai-org/GLM-4.6</code>，<code>inclusionAI/Ling-1T</code>，<code>inclusionAI/Ring-1T</code>，<code>MiniMaxAI/MiniMax-M2</code>；</p>
-<p>如您业务对高并发或大规模吞吐有特殊需求，可联系我们申请更高额度。</p>
-<p>感谢您的理解与支持。</p>
-<p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#服务调整deepseek-r1v3-等模型速率限制调整">原始公告</a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>【服务调整】关闭使用等级购买入口</title>
-      <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4%E5%85%B3%E9%97%AD%E4%BD%BF%E7%94%A8%E7%AD%89%E7%BA%A7%E8%B4%AD%E4%B9%B0%E5%85%A5%E5%8F%A3</link>
-      <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4%E5%85%B3%E9%97%AD%E4%BD%BF%E7%94%A8%E7%AD%89%E7%BA%A7%E8%B4%AD%E4%B9%B0%E5%85%A5%E5%8F%A3</guid>
-      <pubDate>Thu, 06 Nov 2025 00:00:00 +0000</pubDate>
-      <category domain="news-kind">服务公告</category>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/c36367860ef4&amp;lang=zh">中文</a></p>
-<p>为进一步优化资源配置，提供更高效、稳定的算力服务，平台将于 <code>2025 年 11 月 7 日</code> 起关闭<code>等级包</code>的售卖入口。</p>
-<p>此次调整仅影响新购入口的开放，您已购的等级包、当前的用量等级及平台根据消费金额自动升降的机制不受影响。</p>
-<p>如您有快速提升用量等级、提高 Rate Limits 的需求，请联系我们。</p>
-<p>感谢您的理解与支持。</p>
-<p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#服务调整关闭使用等级购买入口">原始公告</a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>【模型服务调整】DeepSeek-V3.1 模型停止服务</title>
-      <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4deepseek-v31-%E6%A8%A1%E5%9E%8B%E5%81%9C%E6%AD%A2%E6%9C%8D%E5%8A%A1</link>
-      <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4deepseek-v31-%E6%A8%A1%E5%9E%8B%E5%81%9C%E6%AD%A2%E6%9C%8D%E5%8A%A1</guid>
-      <pubDate>Mon, 29 Sep 2025 00:00:00 +0000</pubDate>
-      <category domain="news-kind">服务公告</category>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/7efdf4121cac&amp;lang=zh">中文</a></p>
-<p>为了进一步优化资源配置，提供更先进和优质的技术服务，平台将于 2025-10-09 对下列模型进行下线处理：</p>
-<ul><li>deepseek-ai/DeepSeek-V3.1</li><li>Pro/deepseek-ai/DeepSeek-V3.1 若您正在使用上述任一模型，建议您尽快切换到 V3.1 Terminus，以免服务受到影响。</li></ul>
-<p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#模型服务调整deepseek-v31-模型停止服务">原始公告</a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>【模型更新】Kimi-K2-Instruct 升级至 0905 版本</title>
-      <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9B%B4%E6%96%B0kimi-k2-instruct-%E5%8D%87%E7%BA%A7%E8%87%B3-0905-%E7%89%88%E6%9C%AC</link>
-      <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9B%B4%E6%96%B0kimi-k2-instruct-%E5%8D%87%E7%BA%A7%E8%87%B3-0905-%E7%89%88%E6%9C%AC</guid>
-      <pubDate>Tue, 16 Sep 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/871a4859b11e&amp;lang=zh">中文</a></p>
-<p>为进一步优化模型服务质量，平台已于 09 月 15 更新 moonshotai/Kimi-K2-Instruct 和 Pro/moonshotai/Kimi-K2-Instruct 模型至最新的 0905 版本，此前的 0711 版本不再继续提供。 模型广场中moonshotai/Kimi-K2-Instruct 和 Pro/moonshotai/Kimi-K2-Instruct 已经下线，所有对应模型请求将被分别指向 moonshotai/Kimi-K2-Instruct-0905 和 Pro/moonshotai/Kimi-K2-Instruct-0905。</p>
-<p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#模型更新kimi-k2-instruct-升级至-0905-版本">原始公告</a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>【模型服务调整】HunyuanVideo-HD 等视频模型停止服务</title>
-      <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4hunyuanvideo-hd-%E7%AD%89%E8%A7%86%E9%A2%91%E6%A8%A1%E5%9E%8B%E5%81%9C%E6%AD%A2%E6%9C%8D%E5%8A%A1</link>
-      <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4hunyuanvideo-hd-%E7%AD%89%E8%A7%86%E9%A2%91%E6%A8%A1%E5%9E%8B%E5%81%9C%E6%AD%A2%E6%9C%8D%E5%8A%A1</guid>
-      <pubDate>Fri, 22 Aug 2025 00:00:00 +0000</pubDate>
-      <category domain="news-kind">服务公告</category>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/e0bac26348f2&amp;lang=zh">中文</a></p>
-<p>为了进一步优化资源配置，提供更先进和优质的技术服务，平台将于 2025 年 9 月 4 日 对下列模型进行下线处理：</p>
-<ul><li>tencent/HunyuanVideo-HD</li><li>Wan-AI/Wan2.1-I2V-14B-720P-Turbo</li><li>Wan-AI/Wan2.1-I2V-14B-720P</li><li>Wan-AI/Wan2.1-T2V-14B-Turbo</li><li>Wan-AI/Wan2.1-T2V-14B</li></ul>
-<p>若您正在使用上述任一模型，建议您尽快切换到其他模型，以免服务受到影响。</p>
-<p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#模型服务调整hunyuanvideo-hd-等视频模型停止服务">原始公告</a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>【模型服务调整】DeepSeek-R1-0120 等模型停止服务</title>
-      <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4deepseek-r1-0120-%E7%AD%89%E6%A8%A1%E5%9E%8B%E5%81%9C%E6%AD%A2%E6%9C%8D%E5%8A%A1</link>
-      <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4deepseek-r1-0120-%E7%AD%89%E6%A8%A1%E5%9E%8B%E5%81%9C%E6%AD%A2%E6%9C%8D%E5%8A%A1</guid>
-      <pubDate>Mon, 23 Jun 2025 00:00:00 +0000</pubDate>
-      <category domain="news-kind">服务公告</category>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/c28d1b18b02f&amp;lang=zh">中文</a></p>
-<p>为了进一步优化资源配置，提供更先进和优质的技术服务，平台将于 2025 年 7 月 3 日 对下列模型进行下线处理：</p>
-<ul><li>Pro/deepseek-ai/DeepSeek-R1-0120</li><li>Pro/deepseek-ai/DeepSeek-V3-1226</li><li>Qwen/QwQ-32B-Preview</li></ul>
-<p>若您正在使用上述任一模型，建议您尽快切换到其他模型，以免服务受到影响。</p>
-<p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#模型服务调整deepseek-r1-0120-等模型停止服务">原始公告</a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>【平台维护】6 月 10 日平台维护通知</title>
-      <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E5%B9%B3%E5%8F%B0%E7%BB%B4%E6%8A%A46-%E6%9C%88-10-%E6%97%A5%E5%B9%B3%E5%8F%B0%E7%BB%B4%E6%8A%A4%E9%80%9A%E7%9F%A5</link>
-      <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E5%B9%B3%E5%8F%B0%E7%BB%B4%E6%8A%A46-%E6%9C%88-10-%E6%97%A5%E5%B9%B3%E5%8F%B0%E7%BB%B4%E6%8A%A4%E9%80%9A%E7%9F%A5</guid>
-      <pubDate>Fri, 06 Jun 2025 00:00:00 +0000</pubDate>
-      <category domain="news-kind">服务公告</category>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/041d34a4c737&amp;lang=zh">中文</a></p>
-<p>为提供更加丰富、先进、优质的服务，平台将于 2025 年 6 月 10 日 23 时至 11 日 8 时进行维护。</p>
-<p>受系统维护影响：</p>
-<ol><li>cloud.siliconflow.cn 将<strong>暂停</strong>注册、登录以及包括不限于下列功能的界面操作：</li></ol>
-<ul><li>模型在线体验/微调/批量推理；</li><li>官网模型广场查看模型列表及详细信息；</li><li>在线充值、购买等级包、查询账单、开具发票等；</li></ul>
-<ol start="2"><li><code>/user/info</code> API 调整，<code>name</code> / <code>image</code> / <code>email</code> 字段将不再返回，固定输出空字符串；</li></ol>
-<p>平台 API 服务不受维护影响，可以持续调用，建议您提前关注账户余额，以免因为余额不足导致服务受限。</p>
-<p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#平台维护6-月-10-日平台维护通知">原始公告</a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>【模型更新】DeepSeek-R1 升级至 0528 版本</title>
-      <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9B%B4%E6%96%B0deepseek-r1-%E5%8D%87%E7%BA%A7%E8%87%B3-0528-%E7%89%88%E6%9C%AC</link>
-      <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9B%B4%E6%96%B0deepseek-r1-%E5%8D%87%E7%BA%A7%E8%87%B3-0528-%E7%89%88%E6%9C%AC</guid>
-      <pubDate>Thu, 29 May 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/dfa0b8367f2e&amp;lang=zh">中文</a></p>
-<p>SiliconFlow 将启动 <code>DeepSeek R1</code> 模型更新。</p>
-<p>对于 <code>deepseek-ai/DeepSeek-R1</code> 和 <code>Pro/deepseek-ai/DeepSeek-R1</code> 模型，将“逐步“更新到最新 <code>0528</code> 版本。 更新完成后，上述两个款模型均为 <code>0528</code> 版本。如有需求，在 <code>2025 年 06 月 28</code> 日前，您仍可以通过 <code>Pro/deepseek-ai/DeepSeek-R1-0120</code> 使用旧版模型，以更平滑地完成业务切换。</p>
-<p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#模型更新deepseek-r1-升级至-0528-版本">原始公告</a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>【模型服务调整】Qwen2-1.5B 等多款模型停止服务</title>
-      <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4qwen2-15b-%E7%AD%89%E5%A4%9A%E6%AC%BE%E6%A8%A1%E5%9E%8B%E5%81%9C%E6%AD%A2%E6%9C%8D%E5%8A%A1</link>
-      <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4qwen2-15b-%E7%AD%89%E5%A4%9A%E6%AC%BE%E6%A8%A1%E5%9E%8B%E5%81%9C%E6%AD%A2%E6%9C%8D%E5%8A%A1</guid>
-      <pubDate>Fri, 23 May 2025 00:00:00 +0000</pubDate>
-      <category domain="news-kind">服务公告</category>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/53d412fc8525&amp;lang=zh">中文</a></p>
-<p>为了进一步优化资源配置，提供更先进和优质的技术服务，平台将于 2025 年 6 月 5 日 对下列模型进行下线处理：</p>
-<ul><li>Qwen/Qwen2-1.5B-Instruct</li><li>Pro/Qwen/Qwen2-1.5B-Instruct</li><li>Pro/Qwen/Qwen2-VL-7B-Instruct</li><li>THUDM/chatglm3-6b</li><li>internlm/internlm2_5-20b-chat</li><li>deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B</li><li>Pro/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B</li></ul>
-<p>若您正在使用上述任一模型，建议您尽快切换到其他模型，以免服务受到影响。</p>
-<p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#模型服务调整qwen2-15b-等多款模型停止服务">原始公告</a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>【模型服务调整】HunyuanVideo（非 HD）模型停止服务</title>
-      <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4hunyuanvideo%E9%9D%9E-hd%E6%A8%A1%E5%9E%8B%E5%81%9C%E6%AD%A2%E6%9C%8D%E5%8A%A1</link>
-      <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4hunyuanvideo%E9%9D%9E-hd%E6%A8%A1%E5%9E%8B%E5%81%9C%E6%AD%A2%E6%9C%8D%E5%8A%A1</guid>
-      <pubDate>Thu, 17 Apr 2025 00:00:00 +0000</pubDate>
-      <category domain="news-kind">服务公告</category>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/be36f3035ea1&amp;lang=zh">中文</a></p>
-<p>为了进一步优化资源配置，提供更先进和优质的技术服务，平台将于 2025 年 4 月 29 日 对 <code>HunyuanVideo</code> 模型（<code>非 HunyuanVideo-HD</code>）模型进行下线处理。 若您正在使用该模型，建议您尽快切换其他模型，以免服务受到影响。</p>
-<p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#模型服务调整hunyuanvideo非-hd模型停止服务">原始公告</a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>【模型更新】DeepSeek-V3 已升级至 0324 版本</title>
-      <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9B%B4%E6%96%B0deepseek-v3-%E5%B7%B2%E5%8D%87%E7%BA%A7%E8%87%B3-0324-%E7%89%88%E6%9C%AC</link>
-      <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9B%B4%E6%96%B0deepseek-v3-%E5%B7%B2%E5%8D%87%E7%BA%A7%E8%87%B3-0324-%E7%89%88%E6%9C%AC</guid>
-      <pubDate>Wed, 26 Mar 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/feff437b3d71&amp;lang=zh">中文</a></p>
-<p>截止目前，<code>Pro/deepseek-ai/DeepSeek-V3</code> 和 <code>deepseek-ai/DeepSeek-V3</code> 模型已经更新至最新的 0324 版本。您仍可以通过 <code>Pro/deepseek-ai/DeepSeek-V3-1226</code> 使用旧版模型，以更平滑地完成业务切换。</p>
-<p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#模型更新deepseek-v3-已升级至-0324-版本">原始公告</a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>【模型更新】DeepSeek-V3 将升级至 0324 版本</title>
-      <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9B%B4%E6%96%B0deepseek-v3-%E5%B0%86%E5%8D%87%E7%BA%A7%E8%87%B3-0324-%E7%89%88%E6%9C%AC</link>
-      <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9B%B4%E6%96%B0deepseek-v3-%E5%B0%86%E5%8D%87%E7%BA%A7%E8%87%B3-0324-%E7%89%88%E6%9C%AC</guid>
-      <pubDate>Tue, 25 Mar 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/4d406de96c79&amp;lang=zh">中文</a></p>
-<p>SiliconFlow 将启动 DeepSeek V3 模型更新。</p>
-<p>对于 <code>deepseek-ai/DeepSeek-V3</code> 和 <code>Pro/deepseek-ai/DeepSeek-V3</code> 模型，将“逐步“更新到最新 <code>0324</code> 版本。</p>
-<p>更新完成后，上述两个款模型均为 0324 版本。如有需求，在 2025 年 4 月 30 日前，您仍可以通过 <code>deepseek-ai/DeepSeek-V3-1226</code> 使用旧版模型，以更平滑地完成业务切换。</p>
-<p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#模型更新deepseek-v3-将升级至-0324-版本">原始公告</a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>【服务调整】api.siliconflow.com 端点将停用</title>
-      <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4apisiliconflowcom-%E7%AB%AF%E7%82%B9%E5%B0%86%E5%81%9C%E7%94%A8</link>
-      <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4apisiliconflowcom-%E7%AB%AF%E7%82%B9%E5%B0%86%E5%81%9C%E7%94%A8</guid>
-      <pubDate>Tue, 11 Mar 2025 00:00:00 +0000</pubDate>
-      <category domain="news-kind">服务公告</category>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/6173c9ca802f&amp;lang=zh">中文</a></p>
-<p>为了更好的服务全球开发者用户，SiliconFlow 即将上线国际站，并逐步开设多个服务区域。</p>
-<p>受此调整影响，现有<code>api.siliconflow.com API</code>端点将适时回收，请您尽快切换为<code>api.siliconflow.cn</code>继续使用。</p>
-<p>我们已经为<code>.cn</code>端点配置了全球访问加速（GTM），使其与当前的<code>.com</code>端点具有相同的全球接入体验，您只需要将 API 请求的<code>base URL</code>修改为<code>api.siliconflow.cn</code>即可。</p>
-<p>我们建议您在<code>本月底（3 月 31 日）</code>前完成迁移，如有任何疑问，请随时联系我们。</p>
-<p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#服务调整apisiliconflowcom-端点将停用">原始公告</a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>【服务调整】DeepSeek-R1/V3 取消 RPH 和 RPD 限制</title>
-      <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4deepseek-r1v3-%E5%8F%96%E6%B6%88-rph-%E5%92%8C-rpd-%E9%99%90%E5%88%B6</link>
-      <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4deepseek-r1v3-%E5%8F%96%E6%B6%88-rph-%E5%92%8C-rpd-%E9%99%90%E5%88%B6</guid>
-      <pubDate>Fri, 07 Mar 2025 00:00:00 +0000</pubDate>
-      <category domain="news-kind">服务公告</category>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/1d83cadd3366&amp;lang=zh">中文</a></p>
-<p>为持续提升用户体验，现调整 Rate Limits 策略如下：</p>
-<p>去掉 deepseek-ai/DeepSeek-R1、deepseek-ai/DeepSeek-V3 的 RPH 和 RPD 限流</p>
-<p>随着流量和负载变化，策略可能会不定时调整，硅基流动保留解释权。</p>
-<p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#服务调整deepseek-r1v3-取消-rph-和-rpd-限制">原始公告</a></p>]]></content:encoded>
     </item>
   </channel>
 </rss>

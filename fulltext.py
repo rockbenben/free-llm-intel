@@ -4397,6 +4397,7 @@ def _publication_evidence(values: set[str], base_url: str) -> tuple[str, tuple[s
                 china_publication = (
                     page.hostname in {"sensetime.com", "www.sensetime.com"} and page.path.startswith("/cn/news/")
                     or page.hostname in {"minimax.cn", "www.minimax.cn"} and page.path.startswith("/blog/")
+                    or page.hostname in {"siliconflow.cn", "www.siliconflow.cn"} and page.path.startswith(("/developer-talk/", "/news/"))
                 )
                 if china_publication:
                     day = dt.astimezone(timezone(timedelta(hours=8))).date().isoformat()
@@ -7720,6 +7721,15 @@ def extract_article_markdown(html: str, base_url: str) -> dict:
             if (node.tag=="section" and node.attrs.get("aria-labelledby")=="article-more-title"
                     and "print:hidden" in (node.attrs.get("class") or "").split()):
                 node.skip=True
+    if page.hostname in {"www.siliconflow.cn", "siliconflow.cn"} and page.path.startswith(("/developer-talk/", "/news/")):
+        # Explicit publisher UI containers, not authored paragraphs containing these words.
+        for node in _iter_nodes(root):
+            classes = node.attrs.get("class", "").split()
+            if any(cls.startswith(("ArticlePage_backRow__", "ArticlePage_related__", "markdown_codeHeader__"))
+                   for cls in classes) or (
+                    node.attrs.get("aria-hidden") == "true"
+                    and any(cls.startswith("markdown_codeGutter__") for cls in classes)):
+                node.skip = True
     if page.hostname == "deepinfra.com" and page.path.startswith("/blog/"):
         # This MUI container is the rotating recommendation widget, not
         # an authored Related articles paragraph or section.

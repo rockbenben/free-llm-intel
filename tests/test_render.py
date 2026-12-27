@@ -1534,6 +1534,37 @@ class TestGuideRendering(unittest.TestCase):
         # 非字符串（列表列）原样返回
         self.assertEqual(s(["a", "b"], today), ["a", "b"])
 
+    def test_dated_new_user_tiers_expire_but_standing_access_remains(self):
+        vid = "demo_timed_grant"
+        meta = {"tiers": ["permanent", "onetime"], "tier_deadlines": {"onetime": "2026-12-31"},
+                "short": "指定模型免费"}
+        with mock.patch.dict(provider_profiles.GUIDE_META, {vid: meta}):
+            before = provider_profiles.get_guide_meta(vid, date(2026, 12, 31))
+            after = provider_profiles.get_guide_meta(vid, date(2027, 1, 1))
+            self.assertEqual(before["tiers"], ["permanent", "onetime"])
+            self.assertEqual(after["tiers"], ["permanent"])
+            self.assertEqual(before["short"], after["short"])
+            with mock.patch.dict(provider_profiles._PROFILE_OVERRIDES, {vid: {"guide_meta": {
+                    "tier_deadlines": {"onetime": "2027-01-31"}}}}):
+                self.assertEqual(provider_profiles.get_guide_meta(vid, date(2027, 1, 1))["tiers"],
+                                 before["tiers"])
+
+    def test_referral_expiration_preserves_earned_coupon_and_source(self):
+        profile = {
+            "free_quota": "首次实名可领 16 元券（截止 2026-12-31）",
+            "invite_reward": "符合邀请资格，双方各获 16 元券（截止 2026-12-31）",
+            "validity": "已获得的邀请券自到账起 180 天有效。",
+            "promotions": "推荐官活动（截止 2026-12-31）",
+        }
+        before = crawler_llm_intel.sanitize_profile_view(profile, date(2026, 12, 31))
+        after = crawler_llm_intel.sanitize_profile_view(profile, date(2027, 1, 1))
+        self.assertEqual(before, profile)
+        self.assertEqual(after["free_quota"], "")
+        self.assertEqual(after["invite_reward"], "")
+        self.assertEqual(after["promotions"], "")
+        self.assertEqual(after["validity"], profile["validity"])
+        self.assertIn("16 元券", profile["invite_reward"])
+
     def test_dead_promo_leaves_both_render_views(self):
         """活动列（README 表）与机读镜像（quotas.json）都不许登已过期的时效承诺。"""
         vid = "deepseek_test_deadpromo"

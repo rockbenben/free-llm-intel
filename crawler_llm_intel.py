@@ -3373,6 +3373,13 @@ def articles_from_sitemap(page: PageResult, session: requests.Session,
             html = resp.text
             day = resolve_article_date(html, url)
             title = resolve_article_original(html, url)
+            if day and not title:
+                # The original-title resolver deliberately rejects native Chinese.
+                # Sitemap discovery instead needs the article's own visible title.
+                import fulltext
+                article = fulltext.extract_article_markdown(html, url)
+                if not article.get("reason") and _CJK_CHAR_RE.search(article.get("title", "")):
+                    title = article["title"]
             # An undated sitemap entry must not fabricate a publication day.
             if day and title:
                 articles.append(Article(title, url, day, page.url, stype="article_sitemap"))
@@ -4026,7 +4033,7 @@ _PROMO_ONSET_PAT = re.compile(
     r"将[^。；]{0,40}?(?:起|开始|后)[^。；]{0,24}?(?:收费|计费|扣费|收取|生效)", re.I)
 _PROMO_DATE_PAT = re.compile(r"(20\d{2})" + _DATE_SEP_YM + r"(\d{1,2})" + _DATE_SEP_MD + r"(\d{1,2})")
 #: 展示层摘时效片段的三列（与攻略「限时 / 易变信息」扫的是同一批字段）
-_PROMO_TEXT_FIELDS = ("promotions", "free_quota", "validity")
+_PROMO_TEXT_FIELDS = ("promotions", "free_quota", "validity", "invite_reward", "student_benefit")
 
 
 def _promo_dates(frag: str) -> list[date]:
@@ -4255,7 +4262,7 @@ def render_guide_section(records: list[tuple[int, VendorIntel, dict]]) -> list[s
     today = date.today()
     for idx, intel, prof in records:
         candidates: list[str] = []
-        for key in ("promotions", "free_quota", "validity"):
+        for key in _PROMO_TEXT_FIELDS:
             if isinstance(prof.get(key), str):
                 candidates.append(prof[key])
         fm = prof.get("free_models")

@@ -689,7 +689,8 @@ GUIDE_META: dict[str, dict] = {
              "short": "moss-vl-1.0 图片／视频理解与 moss-vl-realtime-1.0 实时视频理解限时 0 积分",
              "tip": "**Nex-N2.6 API 自 2026-11-25 21:00（北京时间）起计费，限时六折**。两款 MOSS-VL 视觉模型的限免尚无公开截止日。实时音视频对话 MOSS-Live-1.0 按 ¥0.15/分钟计费。"},
     "siliconflow": {"model_api": True, "no_card": True, "tiers": ["permanent", "onetime"], "scenarios": ["embed"],
-                    "short": "bge/OCR/画图等 0 元模型 + 注册送 14 元券",
+                    "tier_deadlines": {"onetime": "2026-12-31"},
+                    "short": "bge/OCR/画图等指定模型 0 元调用",
                     "pick": "**国内向量检索与重排**。官方定价表将 `BAAI/bge-m3` 和 `BAAI/bge-reranker-v2-m3` 列为免费模型，可直接用 API 接入。"},
     "moonshot_kimi": {"tiers": ["onetime"], "scenarios": ["longctx"],
                       "short": "实名送 15 元代金券（可抵 kimi-k3，上下文 1,048,576）"},
@@ -1061,33 +1062,35 @@ PROVIDER_PROFILES: dict[str, dict] = {
         "category": "domestic",
         "display_name": "硅基流动 (SiliconFlow)",
         "openai_compat": {
-            "summary": "众多 0 元模型 + 注册送 14 元券",
+            "summary": "指定免费模型可直接调用",
             "api_key_label": "控制台申请",
             "api_key_url": "https://cloud.siliconflow.cn/account/ak",
             "base_url": "https://api.siliconflow.cn/v1",
             "models": "`PaddleOCR-VL-1.5`, `bge-m3`, `Kolors`",
         },
-        "free_quota": "注册即送 **14 元** 通用代金券（官方计费 FAQ 原文：“注册即送 14 元额度”），可抵扣付费模型 token 费用；有效期以账户内券面标注为准",
-        "validity": "0 元模型长期免费；代金券有效期以账户标注为准",
+        "free_quota": "国内站活动期内首次有效实名认证后，可在活动中心手动领取 16 元通用代金券（截止 2026-12-31）。",
+        "validity": "指定免费模型以价目表为准；已获得的推荐官活动代金券自获得日起 180 天有效，领取截止日不等于券失效日。",
         "free_models": [
             "文本 `PaddleOCR-VL-1.5`、`Hunyuan-MT-7B` —— 定价页标注「免费」，**0 元调用**（限速以官方文档为准）",
             "向量 `bge-m3`、重排 `bge-reranker-v2-m3` —— **0 元免费**",
             "图像 `Kolors`、语音 ASR/TTS 系列 —— **0 元免费**",
-            "付费旗舰（可用 14 元代金券抵扣）：DeepSeek-V4-Pro/Flash、GLM-5.3/5.2、MiniMax-M2.5、Kimi-K2.7-Code、LongCat-2.0、Qwen3.6-35B 等",
+            "付费旗舰（符合条件的代金券可抵扣）：DeepSeek-V4-Pro/Flash、GLM-5.3/5.2、MiniMax-M2.5、Kimi-K2.7-Code、LongCat-2.0、Qwen3.6-35B 等",
         ],
         "tier_caveats": [
-            "**0 元只覆盖小模型 / 向量 / 重排 / 画图 / 语音**（PaddleOCR-VL、Hunyuan-MT、bge、Kolors 等）；DeepSeek-V4、GLM-5.x、Kimi-K2.7 等旗舰全部按量计费，只能用 14 元代金券抵扣",
+            "**0 元只覆盖小模型 / 向量 / 重排 / 画图 / 语音**（PaddleOCR-VL、Hunyuan-MT、bge、Kolors 等）；DeepSeek-V4、GLM-5.x、Kimi-K2.7 等旗舰全部按量计费，可用符合条件的代金券抵扣",
             "免费模型清单随定价页「免费」标签调整，接入前以 pricing 页实时标注为准；免费模型有平台统一限速",
         ],
-        "preconditions": "手机号注册（免费模型无需付费即可调用）",
-        "promotions": "官方有邀请返利活动，但具体奖励金额以控制台活动页公示为准（历史页面金额无法在当前官方页复核，不予采信）。",
-        "invite_reward": "**未找到官方邀请活动页**：第三方情报库指向的 `siliconflow.cn/about/reward` 已 307 跳转回官网首页（该路径不存在）；所称「注册 + 推荐各得 16 元、可无限叠加」无法复核，**不予采信**。实际奖励以控制台活动页公示为准。",
+        "preconditions": "国内站注册并完成实名认证；指定免费模型不收取调用费用。",
+        "promotions": "推荐官计划截止 2026-12-31，符合邀请条件的双方各获 16 元通用券，可用于 API、批量推理、微调及 Pro 模型。",
+        "invite_reward": "邀请人先取得推荐官资格，新用户通过邀请注册并实名后双方各获 16 元券、邀请人数不限（截止 2026-12-31），重复认证不重复发券。",
         "notes": "免费模型清单随平台调整，以定价页「免费」标签为准；旗舰模型按 token 计费，可用代金券抵扣。",
         "links": [
             ("官方主页", "https://www.siliconflow.cn/"),
             ("定价 / 免费模型清单", "https://www.siliconflow.cn/pricing"),
             ("API Key 申请直达", "https://cloud.siliconflow.cn/account/ak"),
-            ("计费 FAQ（额度说明）", "https://docs.siliconflow.com/cn/faqs/billing-rules"),
+            ("国内站财务说明", "https://docs.siliconflow.cn/docs/userguide/faqs/misc_finance"),
+            ("国内站限流规则", "https://docs.siliconflow.cn/docs/userguide/faqs/rate-limit-and-upgradation"),
+            ("推荐官活动官方公告", "https://www.siliconflow.cn/developer-talk/od7wj9rr23p95uhihmhrombp"),
         ],
     },
     "volcengine_doubao": {
@@ -2922,12 +2925,22 @@ def _apply_overlay(profile: dict, vendor_id: str) -> dict:
     return merged
 
 
-def get_guide_meta(vendor_id: str) -> dict:
+def get_guide_meta(vendor_id: str, today=None) -> dict:
     """攻略元数据：GUIDE_META 为基线，AI 补丁中的 guide_meta 整体覆盖。"""
     meta = dict(GUIDE_META.get(vendor_id, {}))
     patch = _PROFILE_OVERRIDES.get(vendor_id)
     if isinstance(patch, dict) and isinstance(patch.get("guide_meta"), dict):
         meta.update(patch["guide_meta"])
+    # For explicitly dated grants, stop advertising the expired tier even
+    # when the official announcement and historical evidence remain online.
+    from datetime import date
+    today = today or date.today()
+    deadlines = meta.get("tier_deadlines") or {}
+    if deadlines:
+        meta["tiers"] = [
+            tier for tier in meta.get("tiers", [])
+            if not deadlines.get(tier) or deadlines[tier] >= today.isoformat()
+        ]
     return meta
 
 
