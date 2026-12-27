@@ -3,6 +3,12 @@
 > **产物**（逐日追加）：AI 核查每日采纳的免费额度事实变化，带前值 → 后值，最新在前。
 > 保留完整事实历史，周报和月报引用不随 RSS 展示上限裁剪；人工修订请直接改本文件（格式合法的改动会随重写保留）。
 
+## 2026-12-28
+### Jina AI（`jina_ai`）
+- 摘要：1000万免费 Token 限官网人工创建 Key，机器人、脚本、AI Agent、控制台创建及达到每日免费 Key 上限均不发放
+- `free_quota`：新用户 API Key 含一次性 **10M tokens 免费额度**（官方定价页），免费赠额限非商用；额度用尽后可购买 token 包 → 新用户在 jina.ai/api-key 官网亲自创建 API Key，符合条件含一次性 **10M tokens 免费额度**，限非商用；机器人、脚本、AI Agent 或控制台创建的 Key 不赠额，达到当日免费 Key 上限时新 Key 也无额度；用尽后可购买 token 包。
+- `preconditions`：GitHub 账号登录获取 API Key，免绑定信用卡 → 通过 jina.ai/api-key 亲自创建 Key；仅人工创建且当日免费 Key 名额未用尽时含赠额，dashboard、机器人和脚本/AI agent 创建的 Key 不赠额；Reader 的免 Key 入口独立。
+
 ## 2026-12-27
 ### Cloudflare Workers AI（`cloudflare_workers_ai`）
 - 摘要：明确 Workers AI 需要付费计费方式的前沿模型范围，免费共享额度不变。

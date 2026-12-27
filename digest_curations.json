@@ -879,6 +879,42 @@
         }
       ],
       "summary": "优先核对通义仅华北 2 可用的新户免费额度、Kimi 首充赠券和 Modal 模型 API 从首个请求计费的规则。MOSS-VL 限免于 12 月 21 日结束；使用硅基流动旧生图参数的项目应按接口通知验证兼容性。"
+    },
+    "weekly:2026-W52": {
+      "curated_at": "2026-12-28",
+      "curator": "agent",
+      "kind": "weekly",
+      "model": "agent",
+      "period": "2026-W52",
+      "schema_version": 2,
+      "selected": [
+        {
+          "reason": "不要求即时返回的任务可改用 Batch API；核对 24 小时完成窗口、标准价五折和可叠加的缓存优惠，再计算节省额。",
+          "tag": "省钱",
+          "url": "https://openrouter.ai/blog/announcements/batch-api-update/"
+        },
+        {
+          "reason": "提供 SQL 校验、失败反馈重试和语义缓存命中直返的端到端参考实现；按实际查询量权衡缓存固定成本。",
+          "tag": "工程",
+          "url": "https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/"
+        },
+        {
+          "reason": "162 次测试显示沙箱占账单 74%～88%；按实际任务时长测量隔离和启动成本，避免只比较 token 单价。",
+          "tag": "实测",
+          "url": "https://deepinfra.com/blog/build-ai-agent-sandbox-per-customer"
+        },
+        {
+          "reason": "将多代理协作拆成模块边界、构建规则和可执行校验，从具体工程实践借鉴如何约束高频代码改动。",
+          "tag": "工程",
+          "url": "https://grok.com/news/how-we-built-grok-android"
+        },
+        {
+          "reason": "同一组采样条件下比较 4 位 LFM3 与 DFlash2，S26 Ultra 上文本解码从 40 到 178 tokens/s；可据设备和任务评估本地加速。",
+          "tag": "实测",
+          "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
+        }
+      ],
+      "summary": "年末先处理接入期限：MOSS-MOVA-1.1 公告 12 月 28 日 15:00 开始计费，StepAudio 3 部分 preview ID 12 月 31 日失效，硅基流动国内旧 Key 须在 1 月 1 日前轮转。腾讯 TokenHub 新人礼包领取截至 12 月 31 日，已领额度有效期不随领取截止自动结束。做批量任务可评估半价推理与缓存，避免把订阅折扣当免费 API。"
     }
   },
   "version": 1

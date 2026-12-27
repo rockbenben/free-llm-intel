@@ -4,7 +4,7 @@
 
 ## 厂商博客 / 更新动态订阅源
 
-> 由 `crawler_llm_intel.py` 自动整理，最近整理：**2026-12-27 06:33:37**。
+> 由 `crawler_llm_intel.py` 自动整理，最近整理：**2026-12-28 06:49:30**。
 >
 > 各厂商的官方博客、工程文章、更新日志**单独维护在此**，不混入 README 的免费额度情报；
 > 每个厂商下方列出从官方 RSS / 博客页**实际抓取的最新文章**（标题自动汉化、附发布日期与原文链接）。
@@ -199,7 +199,7 @@
   - 📡 RSS/Atom：https://huggingface.co/blog/feed.xml
 - 📡 [官方 RSS](https://huggingface.co/blog/feed.xml)：`https://huggingface.co/blog/feed.xml`
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters](https://huggingface.co/blog/LiquidAI/lfm3-dflash2)（2026-12-21）
+  1. [DFlash2 草稿模型将笔记本电脑和手机上的 LFM3 推理最多加速 4.5 倍](https://huggingface.co/blog/LiquidAI/lfm3-dflash2)（2026-12-21）
   2. [从提示到行动：Isaac Sim 和 Jetson Orin Nano 中 Microduck 的代理控制](https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck)（2026-12-21）
   3. [最优秀的 Qwen4 harness 适配器：一个 LoRA 适配器，高效支持各个推理级别的智能体编程](https://huggingface.co/blog/qwen4-harness-adapters)（2026-12-18）
   4. [使用 NVIDIA Nemotron 3.5 Transcribe 进行阿拉伯语 ASR：提示词语言为何重要](https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts)（2026-12-18）

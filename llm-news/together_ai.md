@@ -20,8 +20,8 @@
 9. [推出可抢占计算：同样的算力，一半的价格](https://www.together.ai/blog/introducing-preemptible-compute-the-same-compute-half-the-price)（2026-11-24） <!--orig:Introducing preemptible compute: the same compute, half the price-->
 10. [安全事件：2026 年 6 月和 7 月请求的 Prompt 泄露](https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026)（2026-11-21） <!--orig:Security event: Prompt leakage for requests in June and July of 2026-->
 11. [Qwen4 Max 已上线 Together AI](https://www.together.ai/blog/qwen4-max)（2026-11-21） <!--orig:Qwen4 Max is live on Together AI-->
-12. [Qwen3 TTS is now available on Together AI](https://www.together.ai/blog/qwen3-tts)（2026-11-20） <!--orig:Qwen3 TTS is now available on Together AI-->
-13. [Tencent Hy4 is live on Together AI](https://www.together.ai/blog/tencent-hy4)（2026-11-19） <!--orig:Tencent Hy4 is live on Together AI-->
+12. [Qwen3 TTS 现已在 Together AI 上线](https://www.together.ai/blog/qwen3-tts)（2026-11-20） <!--orig:Qwen3 TTS is now available on Together AI-->
+13. [腾讯 Hy4 上线 Together AI](https://www.together.ai/blog/tencent-hy4)（2026-11-19） <!--orig:Tencent Hy4 is live on Together AI-->
 14. [推出 Together Storage Accelerator：为您的 GPU 集群提供快速、免费的数据缓存](https://www.together.ai/blog/introducing-together-storage-accelerator)（2026-11-19） <!--orig:Introducing Together Storage Accelerator: fast, free data caching for your GPU cluster-->
 15. [去年我们构建了 megakernels，今年我们删除了它们：通往 Together Compiler 之路](https://www.together.ai/blog/road-to-together-compiler)（2026-11-16） <!--orig:Last year we built megakernels. This year we deleted them: The road to Together Compiler-->
 16. [让开放模型适用于长时程 agentic 工作负载](https://www.together.ai/blog/making-open-models-work-for-long-horizon-agentic-workloads)（2026-11-16） <!--orig:Making open models work for long-horizon agentic workloads-->

@@ -1252,15 +1252,45 @@
       {
         "quote": "jina-embeddings-v4 is built on the Qwen2.5-VL base model, released under the Qwen Research License, which permits research and non-commercial use only. We therefore cannot license it commercially and provide it free of charge via the API instead. It is also a 3.8B parameter model, so it is inherently slower per request, and we throttle its throughput to manage infrastructure costs. It is not suitable for production workloads, and for the same reason it is not offered through the Elastic Inference Service or as part of Jina On-Prem. For production use, take the jina-embeddings-v5 family: it is faster, stronger on retrieval benchmarks, and can be licensed for commercial use through Elastic Sales.",
         "url": "https://jina.ai/embeddings/"
+      },
+      {
+        "quote": "Yes. Create a key at jina.ai/api-key: it comes with 10M free tokens for all our models.",
+        "url": "https://jina.ai/reader/"
+      },
+      {
+        "quote": "The 10M free tokens are for people who visit this site and create a key themselves. A system recognizes keys created by bots, scripts and AI agents, and those keys do not get the tokens.",
+        "url": "https://jina.ai/reader/"
+      },
+      {
+        "quote": "Keys created in the dashboard start without tokens. And there is a daily limit on free keys: once it is reached, a new key comes without tokens.",
+        "url": "https://jina.ai/reader/"
+      },
+      {
+        "quote": "Toy experiment 10 million tokensFreeNon-commercial use only (CC-BY-NC).",
+        "url": "https://jina.ai/reader/"
       }
     ],
-    "_summary": "官方明确 embeddings-v4 因研究许可证免费提供 API，仅限研究及非商用，吞吐受限，不适合生产。",
-    "_updated": "2026-12-27 06:26:16",
+    "_summary": "1000万免费 Token 限官网人工创建 Key，机器人、脚本、AI Agent、控制台创建及达到每日免费 Key 上限均不发放",
+    "_updated": "2026-12-28 06:44:44",
     "free_models": [
       "**Reader API**（r.jina.ai 网页转 Markdown）—— 免 key **20 RPM**、免费 key **500 RPM**",
       "`jina-embeddings-v5`、`jina-reranker-v3.5` —— 共享新用户 Key 的一次性 **10M tokens** 免费额度，限非商用",
       "jina-embeddings-v4 —— 官方说明基于 Qwen2.5-VL 的研究许可，通过 API 免费提供，仅限研究和非商用，吞吐受限，不适合生产；未承诺无限量或永久。"
-    ]
+    ],
+    "free_quota": "新用户在 jina.ai/api-key 官网亲自创建 API Key，符合条件含一次性 **10M tokens 免费额度**，限非商用；机器人、脚本、AI Agent 或控制台创建的 Key 不赠额，达到当日免费 Key 上限时新 Key 也无额度；用尽后可购买 token 包。",
+    "guide_meta": {
+      "scenarios": [
+        "embed"
+      ],
+      "short": "Reader 网页转 Markdown 免 Key 限速可用；人工官网创建 Key 符合条件另赠一次性 1,000 万 tokens",
+      "signup": "email",
+      "tiers": [
+        "permanent",
+        "onetime"
+      ],
+      "tip": "赠额限非商用；dashboard、机器人、脚本、AI Agent 创建或超过当日免费 Key 名额均无赠额。"
+    },
+    "preconditions": "通过 jina.ai/api-key 亲自创建 Key；仅人工创建且当日免费 Key 名额未用尽时含赠额，dashboard、机器人和脚本/AI agent 创建的 Key 不赠额；Reader 的免 Key 入口独立。"
   },
   "kiro": {
     "_evidence": [
