@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="text-scale" content="scale">
+<meta id="theme-color-override" name="theme-color" content="#f6f7f9" media="not all">
+<script>function applyTheme(theme){var o=theme==='light'||theme==='dark';var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=o?theme:'light dark';var tc=document.getElementById('theme-color-override');if(tc){tc.content=theme==='dark'?'#0e1319':'#f6f7f9';tc.media=o?'all':'not all';}if(o)document.documentElement.setAttribute('data-theme',theme);else document.documentElement.removeAttribute('data-theme');}try{applyTheme(localStorage.getItem('fli-theme'));}catch(e){}</script>
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1319" media="(prefers-color-scheme: dark)">
+<title>2026 年第 52 周 LLM 情报周报 · free-llm-intel</title>
+<meta name="description" content="28 条额度/政策变化；2 个原厂模型发布；5 篇速览">
+<link rel="canonical" href="https://free-llm-intel.aishort.top/digests/weekly/2026-W52/">
+
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LLM 情报聚合台 · free-llm-intel">
+<meta property="og:title" content="2026 年第 52 周 LLM 情报周报 · free-llm-intel">
+<meta property="og:description" content="28 条额度/政策变化；2 个原厂模型发布；5 篇速览">
+<meta property="og:url" content="https://free-llm-intel.aishort.top/digests/weekly/2026-W52/">
+<meta property="og:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 年第 52 周 LLM 情报周报 · free-llm-intel">
+<meta name="twitter:description" content="28 条额度/政策变化；2 个原厂模型发布；5 篇速览">
+<meta name="twitter:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<link rel="alternate" type="application/rss+xml" title="LLM 厂商精选资讯（合并流）" href="../../../feeds/llm-news-all.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 情报周报" href="../../../feeds/llm-weekly.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 免费额度 · 政策变化" href="../../../feeds/llm-intel-changes.xml">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"2026 年第 52 周 LLM 情报周报","description":"28 条额度/政策变化；2 个原厂模型发布；5 篇速览","url":"https://free-llm-intel.aishort.top/digests/weekly/2026-W52/","inLanguage":"zh-CN","datePublished":"2026-12-27","dateModified":"2026-12-27","author":{"@type":"Organization","name":"free-llm-intel"},"publisher":{"@type":"Organization","name":"LLM 情报聚合台 · free-llm-intel","url":"https://free-llm-intel.aishort.top/"},"mainEntityOfPage":"https://free-llm-intel.aishort.top/digests/weekly/2026-W52/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://free-llm-intel.aishort.top/"},{"@type":"ListItem","position":2,"name":"周报与月报","item":"https://free-llm-intel.aishort.top/digests/"},{"@type":"ListItem","position":3,"name":"2026 年第 52 周 LLM 情报周报","item":"https://free-llm-intel.aishort.top/digests/weekly/2026-W52/"}]}]</script>
+<style>
+:root {
+  color-scheme: light dark;
+  accent-color: var(--accent);
+  interpolate-size: allow-keywords;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-subtle: #f1f4f7;
+  --fg: #18212b;
+  --muted: #556270;
+  --line: #e2e7ee;
+  --line-strong: #cdd5df;
+  --card: #ffffff;
+  --card-hover: #f3f6f9;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-soft: #ecfdf5;
+  --accent-line: #99d5cc;
+  --chip-bg: #eef2f6;
+  --chip-fg: #364152;
+  --chip-active-bg: #0f766e;
+  --chip-active-hover-bg: #115e59;
+  --chip-active-fg: #ffffff;
+  --ok-bg: #ecfdf5;
+  --ok-fg: #065f46;
+  --ok-line: #a7f3d0;
+  --warn-bg: #fffbeb;
+  --warn-fg: #92400e;
+  --warn-line: #f59e0b;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-md: 0.875rem;
+  --fs-base: 0.9375rem;
+  --fs-lg: 1.0625rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.625rem;
+  --sp-2: 2px;
+  --sp-4: 4px;
+  --sp-6: 6px;
+  --sp-8: 8px;
+  --sp-10: 10px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-20: 20px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --rd-control: 8px;
+  --rd-surface: 12px;
+  --rd-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.04);
+  --shadow-popover: 0 10px 28px rgba(15, 23, 42, 0.14);
+}
+:root[data-theme="light"] { color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1319;
+    --surface: #151c24;
+    --surface-subtle: #1b242f;
+    --fg: #e7edf4;
+    --muted: #93a1b2;
+    --line: #25303e;
+    --line-strong: #334154;
+    --card: #151c24;
+    --card-hover: #1d2733;
+    --accent: #2dd4bf;
+    --accent-hover: #5eead4;
+    --accent-soft: #122b2b;
+    --accent-line: #1f5c58;
+    --chip-bg: #1c2530;
+    --chip-fg: #cbd5e1;
+    --chip-active-bg: #0f766e;
+    --chip-active-hover-bg: #137f76;
+    --chip-active-fg: #ffffff;
+    --ok-bg: #102a25;
+    --ok-fg: #6ee7b7;
+    --ok-line: #1f5c4d;
+    --warn-bg: #2b2110;
+    --warn-fg: #fcd34d;
+    --warn-line: #a16207;
+    --shadow-card: none;
+    --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.56);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1319;
+  --surface: #151c24;
+  --surface-subtle: #1b242f;
+  --fg: #e7edf4;
+  --muted: #93a1b2;
+  --line: #25303e;
+  --line-strong: #334154;
+  --card: #151c24;
+  --card-hover: #1d2733;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-soft: #122b2b;
+  --accent-line: #1f5c58;
+  --chip-bg: #1c2530;
+  --chip-fg: #cbd5e1;
+  --chip-active-bg: #0f766e;
+  --chip-active-hover-bg: #137f76;
+  --chip-active-fg: #ffffff;
+  --ok-bg: #102a25;
+  --ok-fg: #6ee7b7;
+  --ok-line: #1f5c4d;
+  --warn-bg: #2b2110;
+  --warn-fg: #fcd34d;
+  --warn-line: #a16207;
+  --shadow-card: none;
+  --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.56);
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: var(--fs-base)/1.68 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); text-decoration: underline; }
+::selection { background: var(--accent-soft); color: var(--fg); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--sp-20); }
+.icon { width: 15px; height: 15px; flex: 0 0 auto; }
+.rss-address-mobile { display: none; }
+.breadcrumb {
+  margin: var(--sp-16) 0 var(--sp-8);
+  font-size: var(--fs-xs); color: var(--muted);
+  display: flex; flex-wrap: wrap; gap: var(--sp-6); align-items: center;
+}
+.hero {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); box-shadow: var(--shadow-card);
+  padding: var(--sp-24) var(--sp-32); margin: var(--sp-16) 0;
+}
+.hero h1 { margin: 0 0 var(--sp-8); font-size: var(--fs-2xl); line-height: 1.28; letter-spacing: -0.2px; text-wrap: balance; }
+.hero .lede { margin: 0; color: var(--muted); font-size: var(--fs-md); text-wrap: pretty; }
+.meta-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap;
+  gap: var(--sp-8); align-items: center; font-size: var(--fs-xs); color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.actions-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center;
+}
+.btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--sp-6); padding: var(--sp-6) var(--sp-12);
+  border: 1px solid var(--line-strong); border-radius: var(--rd-control);
+  background: var(--card); color: var(--fg); font: inherit; font-size: var(--fs-sm);
+  font-weight: 500; cursor: pointer; text-decoration: none; white-space: nowrap;
+  touch-action: manipulation;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.btn:hover { background: var(--card-hover); border-color: var(--accent); text-decoration: none; color: var(--fg); }
+.btn.primary { background: var(--chip-active-bg); border-color: transparent; color: var(--chip-active-fg); }
+.btn.primary:hover { background: var(--chip-active-hover-bg); border-color: transparent; color: var(--chip-active-fg); }
+.pill {
+  display: inline-flex; align-items: center; gap: var(--sp-4);
+  padding: 1px var(--sp-8); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--chip-bg); color: var(--chip-fg);
+  font-size: var(--fs-xs);
+}
+.pill.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-fg); }
+.pill.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-fg); }
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); box-shadow: var(--shadow-card);
+  padding: var(--sp-24) var(--sp-32); margin: var(--sp-16) 0;
+}
+main > section.card:nth-of-type(n + 4) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 20rem;
+}
+.card h2 { margin: 0 0 var(--sp-12); font-size: var(--fs-lg); line-height: 1.35; text-wrap: balance; }
+.card h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--sp-16); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--sp-16); }
+.item-list { list-style: none; margin: 0; padding: 0; }
+.item-list li {
+  padding: var(--sp-10) 0;
+}
+.item-list li:not(:last-child) { border-bottom: 1px solid var(--line); }
+.item-list li:last-child { padding-bottom: 0; }
+.item-title { font-weight: 600; font-size: var(--fs-base); overflow-wrap: anywhere; }
+.item-sub { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.prose { font-size: 1rem; line-height: 1.85; }
+.prose, .card p, .card li { overflow-wrap: anywhere; }
+.prose h2 { margin: var(--sp-24) 0 var(--sp-12); padding-bottom: var(--sp-8); border-bottom: 1px solid var(--line); font-size: var(--fs-lg); text-wrap: balance; }
+.prose h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.prose p { margin: 0 0 var(--sp-16); text-wrap: pretty; }
+.prose ul, .prose ol { margin: 0 0 var(--sp-16); padding-left: var(--sp-20); }
+.prose li { margin: var(--sp-6) 0; text-wrap: pretty; }
+.prose blockquote {
+  margin: 0 0 var(--sp-16); padding: var(--sp-12) var(--sp-20);
+  border-left: 3px solid var(--accent); background: var(--surface-subtle);
+  color: var(--fg); border-radius: 0 var(--rd-control) var(--rd-control) 0;
+}
+.prose a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.prose blockquote p { margin: 0; }
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); background: var(--surface-subtle);
+  border: 1px solid var(--line); border-radius: 4px; padding: 1px var(--sp-6);
+}
+.prose li > code:first-child {
+  background: var(--accent-soft); border-color: var(--accent-line);
+  color: var(--accent); font-weight: 600;
+}
+.code-box {
+  display: flex; align-items: center; gap: var(--sp-8); flex-wrap: wrap;
+  background: var(--surface-subtle); border: 1px solid var(--line);
+  border-radius: var(--rd-control); padding: var(--sp-8) var(--sp-12);
+  margin: var(--sp-8) 0;
+}
+.code-box code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); word-break: break-all; flex: 1 1 220px;
+}
+.table-wrap { overflow-x: auto; }
+.rss-filters:not([hidden]) { display: flex; flex-wrap: wrap; gap: var(--sp-12); align-items: end; margin-bottom: var(--sp-12); }
+.rss-filters label { display: grid; gap: var(--sp-4); min-width: 0; flex: 1 1 12rem; font-size: var(--fs-sm); color: var(--muted); }
+.rss-filters label:first-child { flex: 1.4 1 14rem; }
+.rss-filters input, .rss-filters select {
+  width: 100%; max-width: 100%; min-width: 0; min-height: 38px; padding: var(--sp-6) var(--sp-10);
+  color: var(--fg); background: var(--surface); border: 1px solid var(--line-strong);
+  border-radius: var(--rd-control); font: inherit; font-size: var(--fs-md);
+}
+.rss-filters option { background: var(--surface); color: var(--fg); }
+.rss-results { color: var(--muted); font-size: var(--fs-sm); margin: 0 0 var(--sp-8); }
+#rss-vendor-rows tr[hidden] { display: none; }
+.cell-actions { display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; }
+.actions-row .btn { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.btn.compact { padding: var(--sp-4) var(--sp-8); font-size: var(--fs-xs); }
+table.data { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+table.data th, table.data td {
+  border-bottom: 1px solid var(--line); padding: var(--sp-12);
+  text-align: left; vertical-align: top;
+}
+table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); text-wrap: balance; }
+table.data td p { margin: 0 0 var(--sp-6); line-height: 1.6; }
+table.data td p:last-child { margin-bottom: 0; }
+table.data td .meta-row { margin-top: var(--sp-6); }
+table.data td details { margin-top: var(--sp-8); }
+table.data td details > summary {
+  cursor: pointer; color: var(--accent); font-weight: 500; padding: var(--sp-4) 0;
+  touch-action: manipulation;
+}
+table.data td details > summary:hover { color: var(--accent-hover); }
+table.data td ul { margin: var(--sp-4) 0 var(--sp-8); padding-left: var(--sp-20); }
+table.data td li { margin: var(--sp-4) 0; }
+table.data td code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); background: var(--surface-subtle);
+  border: 1px solid var(--line); border-radius: 4px; padding: 1px var(--sp-6);
+  word-break: break-all;
+}
+.cta-strip {
+  background: var(--accent-soft); border: 1px solid var(--accent-line);
+  border-radius: var(--rd-surface); padding: var(--sp-16) var(--sp-20);
+  margin: var(--sp-24) 0; display: flex; align-items: center;
+  justify-content: space-between; gap: var(--sp-12); flex-wrap: wrap;
+}
+.cta-strip strong { display: block; font-size: var(--fs-base); }
+.cta-strip span { font-size: var(--fs-sm); color: var(--muted); }
+.jump-pills { display: flex; flex-wrap: wrap; gap: var(--sp-6); margin-top: var(--sp-12); }
+.jump-pills a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--surface-subtle);
+  color: var(--fg); font-size: var(--fs-xs);
+}
+.jump-pills a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.diff-list { margin: var(--sp-6) 0 0; padding-left: var(--sp-16); font-size: var(--fs-sm); color: var(--muted); overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .wrap { padding: 0 var(--sp-12); }
+  table.data .rss-address-wide { display: none; }
+  .rss-address-mobile { display: block; color: var(--muted); margin-top: var(--sp-4); }
+  .rss-address-mobile summary {
+    cursor: pointer; padding: var(--sp-6) 0; line-height: 1.5;
+    color: var(--accent); font-weight: 500; touch-action: manipulation;
+  }
+  .hero, .card { padding: var(--sp-16); box-shadow: none; }
+  .hero h1 { font-size: var(--fs-xl); }
+  .cta-strip { padding: var(--sp-16); }
+  .code-box code { flex: 1 0 100%; }
+  .jump-pills {
+    flex-wrap: nowrap; overflow-x: auto;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px;
+  }
+  .jump-pills::-webkit-scrollbar { display: none; }
+  .jump-pills a { white-space: nowrap; flex: 0 0 auto; padding: var(--sp-6) var(--sp-10); }
+  table.data thead { display: none; }
+  table.data, table.data tbody, table.data tr, table.data td { display: block; width: 100%; }
+  table.data tr {
+    border: 1px solid var(--line); border-radius: var(--rd-control);
+    padding: var(--sp-12); margin-bottom: var(--sp-10); background: var(--surface-subtle);
+  }
+  table.data td { border: 0; padding: var(--sp-4) 0; }
+  table.data td code { display: block; word-break: break-all; font-size: var(--fs-xs); }
+}
+@media (pointer: coarse) {
+  .btn { padding: var(--sp-8) var(--sp-12); min-height: 38px; }
+  .jump-pills a { padding: var(--sp-6) var(--sp-10); min-height: 34px; display: inline-flex; align-items: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  table.data td details::details-content, .rss-address-mobile::details-content {
+    block-size: 0; overflow: clip;
+    transition-property: block-size, content-visibility;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  table.data td details[open]::details-content, .rss-address-mobile[open]::details-content {
+    block-size: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}
+@media (forced-colors: active) {
+  .btn, .card, .hero { border-color: CanvasText; }
+}
+.site-width {
+  max-width: 1120px; margin-inline: auto;
+  padding-inline: max(var(--sp-20), env(safe-area-inset-left)) max(var(--sp-20), env(safe-area-inset-right));
+}
+.skip-link {
+  position: fixed; inset-block-start: var(--sp-8); inset-inline-start: var(--sp-8); z-index: 100;
+  padding: var(--sp-8) var(--sp-12); border-radius: var(--rd-control);
+  background: var(--chip-active-bg); color: var(--chip-active-fg);
+  font-size: var(--fs-sm); font-weight: 600; text-decoration: none;
+  box-shadow: var(--shadow-popover, 0 10px 28px rgba(15, 23, 42, 0.14));
+}
+.skip-link:not(:focus):not(:focus-visible) {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; box-shadow: none;
+}
+.skip-link:hover { color: var(--chip-active-fg); text-decoration: none; }
+#main-content:focus:not(:focus-visible) { outline: none; }
+.topbar, .site-footer { line-height: 1.5; }
+.topbar a, .footer-links a { text-decoration: none; }
+.footer-links a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.topbar-inner {
+  position: relative;
+  display: flex; align-items: center; gap: var(--sp-12);
+  min-height: 52px; padding-block: var(--sp-6);
+}
+.brand-link {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8);
+  min-width: 34px; min-height: 34px;
+  color: var(--fg); font-weight: 700; font-size: var(--fs-base);
+  letter-spacing: -0.015em; white-space: nowrap; flex: 0 0 auto;
+  touch-action: manipulation; transition: color 140ms ease;
+}
+.brand-link:hover { text-decoration: none; color: var(--accent); }
+.nav-links {
+  display: flex; align-items: center; gap: var(--sp-4);
+  min-width: 0; flex: 1 1 auto;
+}
+.nav-links a {
+  display: inline-flex; align-items: center; min-height: 34px;
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-control);
+  font-size: var(--fs-md); color: var(--muted); font-weight: 500;
+  white-space: nowrap; touch-action: manipulation;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.nav-links a:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.nav-links a[aria-current="page"] {
+  background: var(--accent-soft); color: var(--accent); font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+}
+.topbar-tools {
+  display: flex; align-items: center; gap: var(--sp-4);
+  margin-left: auto; flex: 0 0 auto;
+}
+.icon-btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  min-width: 34px; min-height: 34px; padding: var(--sp-6);
+  border: 1px solid transparent; border-radius: var(--rd-control);
+  background: transparent; color: var(--muted); font: inherit; font-size: var(--fs-xs);
+  font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap;
+  touch-action: manipulation;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+.icon-btn:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.theme-icon-sun { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-icon-moon { display: none; }
+  :root:not([data-theme="light"]) .theme-icon-sun { display: inline; }
+}
+:root[data-theme="dark"] .theme-icon-moon { display: none; }
+:root[data-theme="dark"] .theme-icon-sun { display: inline; }
+.nav-rss { position: relative; }
+.nav-rss > summary { list-style: none; }
+.nav-rss > summary::-webkit-details-marker { display: none; }
+.nav-rss[open] > summary { background: var(--accent-soft); color: var(--accent); }
+.nav-rss-panel {
+  position: absolute; inset-inline-end: 0; top: calc(100% + var(--sp-6)); z-index: 30;
+  width: min(21rem, calc(100vw - 24px));
+  display: grid; gap: var(--sp-8);
+  background: var(--surface); border: 1px solid var(--line-strong);
+  border-radius: var(--rd-surface); padding: var(--sp-12);
+  box-shadow: var(--shadow-popover, 0 10px 28px rgba(15, 23, 42, 0.14));
+  overscroll-behavior: contain;
+}
+.nav-rss:not([open]) .nav-rss-panel { display: none; }
+.nav-rss-title { font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
+.nav-rss-url {
+  display: block; font: var(--fs-xs)/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--surface-subtle); color: var(--fg);
+  border: 1px solid var(--line); border-radius: var(--rd-control);
+  padding: var(--sp-6) var(--sp-8); word-break: break-all;
+}
+.nav-rss-actions { display: flex; flex-wrap: wrap; gap: var(--sp-6); }
+.nav-rss-links {
+  display: flex; flex-wrap: wrap; gap: var(--sp-6) var(--sp-12);
+  padding-top: var(--sp-8); border-top: 1px solid var(--line);
+  font-size: var(--fs-xs);
+}
+.nav-rss-links a { color: var(--muted); }
+.nav-rss-links a:hover { color: var(--accent); text-decoration: underline; }
+footer.site-footer {
+  margin-top: var(--sp-32); border-top: 1px solid var(--line);
+  padding: var(--sp-20) 0 var(--sp-32); font-size: var(--fs-xs); color: var(--muted);
+}
+footer.site-footer .footer-links {
+  display: flex; flex-wrap: wrap; gap: var(--sp-6) var(--sp-16); margin-top: var(--sp-8);
+}
+footer.site-footer .footer-links a { color: var(--muted); }
+footer.site-footer .footer-links a:hover { color: var(--accent); }
+@media (max-width: 640px) {
+  .site-width {
+    padding-inline: max(var(--sp-12), env(safe-area-inset-left)) max(var(--sp-12), env(safe-area-inset-right));
+  }
+  .topbar-inner { gap: var(--sp-6); min-height: 48px; padding-block: var(--sp-4); }
+  .brand-name { display: none; }
+  .nav-links { gap: var(--sp-2); }
+  .nav-links a { padding: var(--sp-4) var(--sp-6); font-size: var(--fs-sm); min-height: 36px; }
+  .topbar-tools { gap: var(--sp-2); }
+  .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
+  .nav-rss { position: static; }
+  .nav-rss-panel {
+    inset-inline: max(var(--sp-12), env(safe-area-inset-left)) max(var(--sp-12), env(safe-area-inset-right));
+    top: calc(100% + var(--sp-4));
+    width: auto;
+  }
+  .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  table.data td details::details-content, .rss-address-mobile::details-content {
+    block-size: 0; overflow: clip;
+    transition-property: block-size, content-visibility;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  table.data td details[open]::details-content, .rss-address-mobile[open]::details-content {
+    block-size: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-link, .nav-links a, .icon-btn { transition: none; }
+}
+@media (forced-colors: active) {
+  .nav-links a[aria-current="page"] { outline: 2px solid Highlight; outline-offset: -2px; }
+  .nav-rss-panel { border: 2px solid CanvasText; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳到正文</a>
+<header class="topbar">
+  <div class="site-width topbar-inner">
+    <a class="brand-link" href="../../../" aria-label="LLM 情报聚合台首页">
+      <img src="../../../favicon.svg" width="22" height="22" alt="" aria-hidden="true">
+      <span class="brand-name">LLM 情报</span>
+    </a>
+    <nav class="nav-links" aria-label="主导航"><a href="../../../" data-nav-view="news">动态</a><a href="../../../free-api/" data-nav-view="quotas">免费额度</a><a href="../../../digest.html" aria-current="page">周报</a></nav>
+    <div class="topbar-tools">
+      <details class="nav-rss" id="rss-menu">
+        <summary class="icon-btn" id="rss-toggle" aria-label="RSS 订阅" title="RSS 订阅">
+          <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M3 11a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z" fill="currentColor" stroke="none"/>
+            <path d="M2 7a7 7 0 0 1 7 7" stroke-linecap="round"/>
+            <path d="M2 3a11 11 0 0 1 11 11" stroke-linecap="round"/>
+          </svg>
+        </summary>
+        <div class="nav-rss-panel" id="subscribe-panel">
+          <div class="nav-rss-title" id="sub-label">全厂商精选资讯</div>
+          <code class="nav-rss-url" id="feed-url">../../../feeds/llm-news-all.xml</code>
+          <div class="nav-rss-actions">
+            <button type="button" class="btn primary" id="copy-btn" data-copy-target="feed-url">复制地址</button>
+            <a class="btn" id="subscribe-link" href="../../../feeds/llm-news-all.xml">打开 RSS</a>
+          </div>
+          <div class="nav-rss-links">
+            <a href="../../../rss/">所有 RSS</a>
+            <a href="https://github.com/rockbenben/free-llm-intel/blob/main/llm-news-feeds.opml" target="_blank" rel="noopener noreferrer">OPML</a>
+            <a href="../../../feeds/llm-weekly.xml">周报 RSS</a>
+          </div>
+        </div>
+      </details>
+      <a class="icon-btn" href="../../../en/" lang="en" aria-label="Switch to English" title="Switch to English">EN</a>
+      <a class="icon-btn" href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+        <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+        </svg>
+      </a>
+      <button type="button" class="icon-btn theme-btn" id="theme-btn" aria-label="切换浅色或深色主题" title="切换浅色或深色主题">
+        <svg class="icon" id="theme-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <g class="theme-icon-moon"><path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/></g>
+          <g class="theme-icon-sun"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke-linecap="round"/></g>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+<script>
+(function () {
+  var menu = document.getElementById('rss-menu');
+  if (!menu) return;
+  var fu = document.getElementById('feed-url');
+  if (fu && !/^https?:\/\//i.test(fu.textContent)) {
+    try { fu.textContent = new URL(fu.textContent, location.href).href; } catch (e) {}
+  }
+  document.addEventListener('click', function (event) {
+    if (!menu.contains(event.target)) menu.open = false;
+  });
+  menu.addEventListener('focusout', function (event) {
+    if (menu.open && event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+  });
+  document.addEventListener('keydown', function (event) {
+    if (menu.open && event.key === 'Escape') {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+      event.stopImmediatePropagation();
+    }
+  });
+})();
+</script>
+<main class="wrap" id="main-content" tabindex="-1">
+  <nav class="breadcrumb" aria-label="面包屑"><a href="../../../">首页</a><span aria-hidden="true">/</span><a href="../../">周报与月报</a><span aria-hidden="true">/</span><span>2026 年第 52 周 LLM 情报周报</span></nav>
+
+<article class="card">
+  <header>
+    <h1 style="margin:0 0 var(--sp-8);font-size:var(--fs-2xl);line-height:1.28">2026 年第 52 周 LLM 情报周报</h1>
+    <div class="actions-row">
+      <button type="button" class="btn primary" data-copy-md="../2026-W52.md">复制 Markdown</button>
+      <a class="btn" href="../2026-W52.md" target="_blank" rel="noopener noreferrer">打开 Markdown</a>
+      <a class="btn" href="../../../digest.html?kind=weekly&amp;period=2026-W52">浏览各期</a>
+      <a class="btn" href="../../../feeds/llm-weekly.xml">周报 RSS</a>
+    </div>
+  </header>
+  <hr style="border:0;border-top:1px solid var(--line);margin:var(--sp-16) 0">
+  <div class="prose">
+    <blockquote><p>2026-12-21 至 2026-12-27：60 篇厂商动态、28 条额度与政策变化、2 条模型发布公告。</p></blockquote>
+<h2>额度与政策变化（12 / 28 条）</h2>
+<ul><li><strong>2026-12-23 · 腾讯混元</strong>：本次核查：TokenHub 官方新人体验包迁移，语言与多模态理解主账号共享 100 万 Tokens，领取活动截止 2026-12-31。 <a href="https://free-llm-intel.aishort.top/vendors/tencent_hunyuan/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-12-23 · AI21 Labs</strong>：本次核查：旧 Jamba API 已于 2026-08-09 下线；旧定价页试用宣传不能证明新平台可调用免费 API。 <a href="https://free-llm-intel.aishort.top/vendors/ai21_labs/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-12-26 · 复旦 MOSS</strong>：MOSS-MOVA-1.1 官方公告 12 月 28 日 15:00 开始计费；API 主地址已更换为 api.moss.cn，旧地址仅兼容期保留。 <a href="https://free-llm-intel.aishort.top/vendors/moss/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-12-27 · 阶跃星辰 StepFun</strong>：StepAudio 3 四个 preview ID 公告 12 月 31 日失效；Step Plan 的 step-router-v1 已于 12 月 22 日下线。 <a href="https://free-llm-intel.aishort.top/vendors/stepfun/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-12-27 · 硅基流动</strong>：硅基流动国内站旧 Key 轮转截止 2027-01-01；DeepSeek-R1/V3/V3.1-Terminus 系列公告 2027-01-08 下线；动态限流按模型分批。 <a href="https://free-llm-intel.aishort.top/vendors/siliconflow/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-12-27 · 无问芯穹 Infini AI</strong>：GenStudio 基础服务已下线；现有免费网页体验、嵌入/重排与付费推理的区分不变。 <a href="https://free-llm-intel.aishort.top/vendors/infini_ai/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-12-25 · Parallel Web API</strong>：明确 Launch 免费 MCP 无需账号与 Build 绑卡赠额为不同服务入口，维持 API 月赠 $5 条款。 <a href="https://free-llm-intel.aishort.top/vendors/parallel_ai/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-12-23 · Anthropic Claude</strong>：本次核查：现行 Claude API 定价 FAQ 明确无免费档、自助试用或新用户免费 credits。 <a href="https://free-llm-intel.aishort.top/vendors/anthropic/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-12-25 · Morph Labs</strong>：公开目录更新为 GLM-5.4、DeepSeek V4.1 Flash 1214、Qwen4 及现行需审批变体，新增 Prism 检测；Ultra $200/月不限量范围仅 Kimi K3.1 和 DeepSeek V4.1 Flash。每月 200 次免费请求及 $10 起充、首充赠 $5 保持不变。 <a href="https://free-llm-intel.aishort.top/vendors/morph_labs/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-12-25 · Novita AI</strong>：现行价表不再列出 Ling 3.0 Flash Fin 旧价格，公开 FAQ 明确 LLM 按使用量收费，试用额度取决于账户资格。 <a href="https://free-llm-intel.aishort.top/vendors/novita_ai/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-12-27 · Kiro</strong>：Free 模型表补全 Auto、Claude Sonnet 4.0；新旗舰企业审批模型及 Kiro Web 不属于 Free。 <a href="https://free-llm-intel.aishort.top/vendors/kiro/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-12-27 · Jina AI</strong>：官方明确 embeddings-v4 因研究许可证免费提供 API，仅限研究及非商用，吞吐受限，不适合生产。 <a href="https://free-llm-intel.aishort.top/vendors/jina_ai/" target="_blank" rel="noopener noreferrer">厂商档案</a></li></ul>
+<h2>原厂新模型发布</h2>
+<ul><li><strong>2026-12-22 · Kimi</strong>：<a href="https://www.kimi.com/blog/kimi-k3-2-flash" target="_blank" rel="noopener noreferrer">Kimi K3.2 Flash</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=moonshot_kimi/22e7a25faa10&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=moonshot_kimi/22e7a25faa10&amp;lang=en" target="_blank" rel="noopener noreferrer">English</a></li><li><strong>2026-12-21 · Anthropic Claude</strong>：<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer">Claude Opus 5.6 和 Claude Sonnet 5.6 简介</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/5685e97eef09&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/5685e97eef09&amp;lang=en" target="_blank" rel="noopener noreferrer">English</a></li></ul>
+<h2>官方动态速览</h2>
+<ul><li><strong>2026-12-21 · OpenAI</strong>：<a href="https://openai.com/index/introducing-gpt-6-2-cyber" target="_blank" rel="noopener noreferrer">Daybreak 推出 GPT‑6.2 Cyber 与网络安全关键模型</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openai/7bcfd617ed67&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openai/7bcfd617ed67&amp;lang=en" target="_blank" rel="noopener noreferrer">English</a>。自主网络安全研究实现重大飞跃：即便没有源代码，也可以从开发有效的漏洞利用方案一路推进到验证修复结果。</li><li><strong>2026-12-21 · OpenRouter</strong>：<a href="https://openrouter.ai/blog/announcements/batch-api-update/" target="_blank" rel="noopener noreferrer">Scaling Batch API：可靠且半价的大规模推理</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/69ce5a199179&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/69ce5a199179&amp;lang=en" target="_blank" rel="noopener noreferrer">English</a>。我们在九月推出 beta 版 Batch API时，主张很简单：将不需要立即获得答案的请求打包，接受 24 小时的完成窗口，以标准 token 定价的 50% 支付费用，若叠加提示词缓存则费用更低。</li><li><strong>2026-12-22 · Amazon Bedrock</strong>：<a href="https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/" target="_blank" rel="noopener noreferrer">在 Amazon Bedrock 上构建具有语义缓存的自我纠正文本到 SQL 代理</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/f104d5e32f26&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/f104d5e32f26&amp;lang=en" target="_blank" rel="noopener noreferrer">English</a>。Text-to-SQL 在实际生产应用中仍有缺口。解释一个优秀的自然语言转 SQL 系统应当具备哪些能力的博客文章并不少，包括在执行前验证查询、从错误中恢复、缓存重复的问题。但如果试图寻找真正做到所有这些、具备基础设施即代码和可运行代码仓库、可端到端部署的参考实现，就会发现很难找到。</li><li><strong>2026-12-21 · OpenRouter</strong>：<a href="https://openrouter.ai/blog/announcements/securing-the-inference-supply-chain/" target="_blank" rel="noopener noreferrer">确保推理供应链的安全：OpenRouter 如何测试和审核提供商</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/ef4c981d3337&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/ef4c981d3337&amp;lang=en" target="_blank" rel="noopener noreferrer">English</a>。零数据保留（ZDR）意味着服务商在请求处理完毕后，不保留你的提示词或模型回复。我们希望，无论你选用哪家服务商，这项承诺对每位客户都意味着同样严格的标准，也希望整个生态持续提高标准。</li><li><strong>2026-12-22 · Amazon Bedrock</strong>：<a href="https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/" target="_blank" rel="noopener noreferrer">介绍将评估器迁移到 AgentCore 技能：将自定义评估器自动迁移到 Amazon Bedrock AgentCore</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/05d43112a359&amp;lang=zh" target="_blank" rel="noopener noreferrer">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/05d43112a359&amp;lang=en" target="_blank" rel="noopener noreferrer">English</a>。Amazon Bedrock AgentCore Evaluations 是 Amazon Bedrock AgentCore 的一项功能，支持四类评估器：内置评估器、来自 DeepEval 等开源库的托管第三方评估器、自定义 LLM-as-a-Judge（以大语言模型作为裁判）评估器，以及自定义代码型评估器。当内置或托管第三方评估器能够覆盖你所关注的 a…</li></ul>
+<h2>其他额度与政策记录</h2>
+<p>部分方案后来已有调整。</p>
+<ul><li><strong>2026-12-27 · Cloudflare Workers AI</strong>：明确 Workers AI 需要付费计费方式的前沿模型范围，免费共享额度不变。 <a href="https://free-llm-intel.aishort.top/vendors/cloudflare_workers_ai/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-12-27 · Cohere</strong>：Trial Key 的 Audio Transcriptions 官方限速为 20 req/min、每月 1,000 次，不再为 5 req/min。 <a href="https://free-llm-intel.aishort.top/vendors/cohere/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-12-27 · Google Gemini</strong>：新增 Contributor Tier 邀请制标准推理折扣，并非免费额度。 <a href="https://free-llm-intel.aishort.top/vendors/google_gemini/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-12-27 · GitHub Copilot Free</strong>：已验证学生专属 Copilot Student；教师和热门开源维护者仍可能免费获得 Copilot Pro。 <a href="https://free-llm-intel.aishort.top/vendors/github_copilot/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-12-27 · 小米 MiMo</strong>：邀请活动 ¥10 绑定赠金仅限中国大陆注册账号，前 30 次绑定；付费首单返利按 30 日窗口及不同订阅档位，纠正旧海外 $2 和额度上限说法。 <a href="https://free-llm-intel.aishort.top/vendors/xiaomi_mimo/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-12-26 · Together AI</strong>：当前公开价表未能复核原列两款模型的零价权益；官方充值文档仍要求首次至少 15 美元，免费赠额不解除 Limited 档。 <a href="https://free-llm-intel.aishort.top/vendors/together_ai/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-12-26 · Together AI</strong>：官方模型目录确认 Ternary Bonsai 27B 输入和输出价格为 0，但首充 $15 门槛仍在；Tev1-4B-experimental 自 12 月 9 日下线。 <a href="https://free-llm-intel.aishort.top/vendors/together_ai/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-12-26 · 硅基流动</strong>：Xing4.1-Preview 已列付费价格，XingChenGSR V1.0 本次未复核到免费标价；保留有官方证据的免费模型和 14 元赠券。 <a href="https://free-llm-intel.aishort.top/vendors/siliconflow/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-12-26 · 硅基流动</strong>：官方生命周期公告确认 Xing4.0-29B（12 月 4 日）和 XingChenGSR-V1.0（12 月 25 日）已下线，撤销旧 FAQ 免费示例，保留现行定价为零的模型。 <a href="https://free-llm-intel.aishort.top/vendors/siliconflow/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-12-26 · Inference.net</strong>：Inference Pass 高速额度用完后托管模型仍可走标准队列；另可选按量超额，仍属付费订阅而非免费权益。 <a href="https://free-llm-intel.aishort.top/vendors/inference_net/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-12-26 · 讯飞星辰</strong>：星辰活动页新增 2.9 元购买 1 亿 Tokens 入口，另仍明确新用户注册领 10 亿 Spark-X2.6 Tokens；两类权益分列。 <a href="https://free-llm-intel.aishort.top/vendors/iflytek_maas/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-12-25 · DeepInfra</strong>：修正 DeepSeek-V4-Flash 普通版输入价为 $0.09/百万 tokens（输出 $0.18）；0731 版本仍为 $0.06/$0.18，当前 V4.1 Flash 也按量计费。无免费模型层。 <a href="https://free-llm-intel.aishort.top/vendors/deepinfra/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-12-25 · 阶跃星辰 StepFun</strong>：个人 V0 按量 API 的 TPM 上调到 200 万；公开价表新增 DeepSeek V4.1 Flash 峰谷计价，均非免费权益。 <a href="https://free-llm-intel.aishort.top/vendors/stepfun/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-12-25 · OpenRouter</strong>：明确免费模型请求如使用付费插件（如网页搜索）仍受预算限制，辅助服务可能计费；免费模型限额维持不变。 <a href="https://free-llm-intel.aishort.top/vendors/openrouter/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-12-23 · Inference.net</strong>：本次核查：Inference Pass 属付费订阅，当前官方 DeepSeek V4.1 Flash 1214 使用量预估下调，未核实无需付款的免费权益。 <a href="https://free-llm-intel.aishort.top/vendors/inference_net/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-12-23 · Groq Cloud</strong>：本次核查：Groq 官方免费速率表已调整，GPT-OSS/Qwen 主力模型降至 10 RPM / 100 RPD（实际组织限额以控制台为准）。 <a href="https://free-llm-intel.aishort.top/vendors/groq/" target="_blank" rel="noopener noreferrer">厂商档案</a></li></ul>
+<p>订阅：<a href="https://free-llm-intel.aishort.top/feeds/llm-weekly.xml" target="_blank" rel="noopener noreferrer">周报 RSS</a> · <a href="https://free-llm-intel.aishort.top/feeds/llm-monthly.xml" target="_blank" rel="noopener noreferrer">月报 RSS</a> · <a href="https://free-llm-intel.aishort.top/" target="_blank" rel="noopener noreferrer">全部动态</a></p>
+  </div>
+  <div class="actions-row" style="margin-top:var(--sp-24);padding-top:var(--sp-16);border-top:1px solid var(--line)">
+    <a class="btn" href="../2026-W51/">← 上一期：2026-W51</a><a class="btn" href="../../">全部期数</a>
+  </div>
+</article>
+
+  <section class="cta-strip" aria-label="订阅与支持">
+    <div>
+      <strong>持续追踪大模型官方一手情报</strong>
+      <span>支持自建单厂商 RSS / OPML 订阅、周报外发与 AI 检索直读。</span>
+    </div>
+    <div class="actions-row" style="margin-top:0">
+      <a class="btn primary" href="../../../rss/">📡 订阅 RSS / OPML</a>
+      <a class="btn" href="../../../digests/">🗓 周报 · 月报</a>
+      <a class="btn" href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">⭐ Star GitHub</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="site-width">
+    <div>free-llm-intel · 每日自动巡检官方页的中文 LLM 情报站（官方来源可复核，不提供或分发 API Key）</div>
+    <div class="footer-links">
+      <a href="../../../">动态</a>
+      <a href="../../../free-api/">免费 API 对比</a>
+      <a href="../../../releases/">模型发布雷达</a>
+      <a href="../../../digests/">周报与月报</a>
+      <a href="../../../changes/">政策与额度异动</a>
+      <a href="../../../vendors/">厂商情报档案</a>
+      <a href="../../../rss/">RSS 订阅中心</a>
+      <a href="../../../methodology/">数据与核查方法</a>
+      <a href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="../../../llms.txt">llms.txt</a>
+      <a href="../../../llms-full.txt">llms-full.txt</a>
+      <a href="../../../sitemap.xml">sitemap.xml</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var btn=document.getElementById('theme-btn');
+  var media=window.matchMedia('(prefers-color-scheme: dark)');
+  function sys(){return media.matches?'dark':'light';}
+  function eff(){return document.documentElement.getAttribute('data-theme')||sys();}
+  function paint(){
+    if(!btn)return;
+    var toDark=eff()==='light';
+    btn.setAttribute('aria-label',toDark?'当前浅色主题，点击切换深色':'当前深色主题，点击切换浅色');
+    btn.title=toDark?'切换深色主题':'切换浅色主题';
+  }
+  paint();
+  if(btn){
+    btn.addEventListener('click',function(){
+      var next=eff()==='light'?'dark':'light';
+      var ov=next===sys()?null:next;
+      applyTheme(ov);
+      try{if(ov)localStorage.setItem('fli-theme',ov);else localStorage.removeItem('fli-theme');}catch(e){}
+      paint();
+    });
+  }
+  media.addEventListener('change',paint);
+  window.addEventListener('storage',function(e){
+    if(e.storageArea!==localStorage||(e.key!=='fli-theme'&&e.key!==null))return;
+    applyTheme(e.newValue);paint();
+  });
+})();
+(function(){
+  var copyTimers=new WeakMap();
+  function flashCopied(btn,origLabel){
+    clearTimeout(copyTimers.get(btn));
+    btn.textContent='已复制';
+    copyTimers.set(btn,setTimeout(function(){btn.textContent=origLabel;},1500));
+  }
+  function copyText(value,done){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(value).then(done,function(){fallback(value,done);});
+    }else{
+      fallback(value,done);
+    }
+  }
+  function fallback(value,done){
+    var prev=document.activeElement;
+    var a=document.createElement('textarea');
+    a.value=value;a.setAttribute('readonly','');
+    a.style.cssText='position:fixed;inset-block-start:0;opacity:0';
+    document.body.append(a);a.select();
+    try{if(document.execCommand('copy'))done();}catch(err){}
+    a.remove();
+    if(prev&&typeof prev.focus==='function')prev.focus({preventScroll:true});
+  }
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
+    if(!btn)return;
+    if(!btn.dataset.copyDefault)btn.dataset.copyDefault=btn.textContent;
+    var origLabel=btn.dataset.copyDefault;
+    var mdUrl=btn.getAttribute('data-copy-md');
+    if(mdUrl){
+      fetch(mdUrl,{cache:'no-cache'}).then(function(r){
+        if(!r.ok)throw new Error('HTTP '+r.status);
+        return r.text();
+      }).then(function(raw){
+        var body=raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/,'');
+        copyText(body,function(){flashCopied(btn,origLabel);});
+      }).catch(function(){});
+      return;
+    }
+    var text=btn.getAttribute('data-copy-text')||'';
+    if(!text){
+      var id=btn.getAttribute('data-copy-target');
+      var el=id&&document.getElementById(id);
+      if(el)text=('value' in el?el.value:el.textContent)||'';
+    }
+    if(!text)return;
+    copyText(text,function(){flashCopied(btn,origLabel);});
+  });
+})();
+</script>
+
+</body>
+</html>

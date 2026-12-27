@@ -1,6 +1,6 @@
 # OpenAI 文章归档
 
-> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-27**（标题自动汉化、附发布日期与原文链接）。
+> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-28**（标题自动汉化、附发布日期与原文链接）。
 > 厂商：OpenAI（`openai`） ｜ [返回订阅源总览](../llm-news-feeds.md)
 
 ## 订阅入口
@@ -37,7 +37,7 @@
 24. [人工智能的使用正在加速。公司之间的差距也是如此。](https://openai.com/index/enterprise-ai-in-2027)（2026-12-15） <!--orig:AI use is accelerating. So is the gap between companies.-->
 25. [Meesho 如何让 AI 清除低风险的拉取请求](https://openai.com/business/customer-stories/meesho-code-review-codex)（2026-12-15） <!--orig:How Meesho lets AI clear low-risk pull requests-->
 26. [OpenAI 携手 NORAD 为“NORAD Tracks Santa”带来更多节日魔力](https://openai.com/index/norad-tracks-santa-2026)（2026-12-14） <!--orig:OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”-->
-27. [Meet Skydive](https://openai.com/index/meet-skydive)（2026-12-14）
+27. [Meet Skydive](https://openai.com/index/meet-skydive)（2026-12-14） <!--orig:Meet Skydive-->
 28. [在超级智能时代保持人类的理解](https://openai.com/index/preserving-human-understanding)（2026-12-14） <!--orig:Preserving human understanding in the age of superintelligence-->
 29. [保险是答案吗？](https://openai.com/index/is-insurance-the-answer)（2026-12-14） <!--orig:Is insurance the answer?-->
 30. [在 CodeRabbit，设计师利用 Codex 将想法转化为软件](https://openai.com/business/customer-stories/coderabbit-design-production-codex)（2026-12-14） <!--orig:At CodeRabbit, a designer turns ideas into software with Codex-->
@@ -157,7 +157,7 @@
 144. [推出 Grid Protectors Program](https://openai.com/index/grid-protectors-program)（2026-11-02） <!--orig:Introducing the Grid Protectors Program-->
 145. [筹备我们的下一次安全冲刺，加固 OpenAI](https://openai.com/index/preparing-our-next-security-sprint-to-harden-openai)（2026-11-02） <!--orig:Preparing our next security sprint to harden OpenAI-->
 146. [用更高的 bug bounty 奖励防御者](https://openai.com/index/rewarding-defenders-with-bigger-bug-bounties)（2026-11-02） <!--orig:Rewarding defenders with bigger bug bounties-->
-147. [LifeVal](https://openai.com/index/lifeval)（2026-11-02）
+147. [LifeVal](https://openai.com/index/lifeval)（2026-11-02） <!--orig:LifeVal-->
 148. [Qodo 借助 Codex 把上下文带进 AI 代码评审](https://openai.com/index/qodo-codex-plugin)（2026-11-02） <!--orig:Qodo builds context into AI code review with Codex-->
 149. [OpenAI 任命 Dan Driscoll 为国家安全现代化高级顾问](https://openai.com/index/dan-driscoll-joins-openai)（2026-11-02） <!--orig:OpenAI appoints Dan Driscoll as Senior Counselor for National Security Modernization-->
 150. [让网站更容易表达人工智能训练偏好](https://openai.com/index/helping-websites-express-ai-training-preferences)（2026-10-30） <!--orig:Making it easier for websites to express AI training preferences-->
@@ -393,8 +393,8 @@
 380. [美国正通过州和联邦行动推进 AI 安全](https://openai.com/index/advancing-ai-safety-through-state-and-federal-action)（2026-07-15） <!--orig:The US is advancing AI safety through state and federal action-->
 381. [GPT‑Red：解锁稳健性自我优化能力](https://openai.com/index/unlocking-self-improvement-gpt-red)（2026-07-15） <!--orig:GPT-Red: Unlocking Self-Improvement for Robustness-->
 382. [如何在智能体时代管理 AI 投资](https://openai.com/index/managing-ai-investments-in-agentic-era)（2026-07-14） <!--orig:How to manage AI investments in the agentic era-->
-383. [用 ChatGPT Work 处理销售工作流](https://openai.com/academy/chatgpt-work/how-sales-teams-use-codex)（2026-07-14） <!--orig:Sales workflows with ChatGPT-->
-384. [用 ChatGPT Work 处理数据科学工作流](https://openai.com/academy/chatgpt-work/how-data-science-teams-use-codex)（2026-07-14） <!--orig:Data science workflows with ChatGPT-->
+383. [使用 ChatGPT 处理销售工作流](https://openai.com/academy/chatgpt-work/how-sales-teams-use-codex)（2026-07-14） <!--orig:Sales workflows with ChatGPT-->
+384. [使用 ChatGPT 处理数据科学工作流](https://openai.com/academy/chatgpt-work/how-data-science-teams-use-codex)（2026-07-14） <!--orig:Data science workflows with ChatGPT-->
 385. [德国电信如何利用 AI 重塑电信业](https://openai.com/index/deutsche-telekom)（2026-07-10） <!--orig:How Deutsche Telekom is rewiring telecommunications with AI-->
 386. [ChatGPT 入门](https://openai.com/academy/getting-started)（2026-07-10） <!--orig:Getting started with ChatGPT-->
 387. [GPT‑5.6 现已成为 Microsoft 365 Copilot 的首选模型](https://openai.com/index/gpt-5-6-preferred-model-microsoft-365-copilot)（2026-07-09） <!--orig:GPT-5.6 is now the preferred model in Microsoft 365 Copilot-->
@@ -486,7 +486,7 @@
 473. [OpenAI 与马耳他合作，向全体公民提供 ChatGPT Plus](https://openai.com/index/malta-chatgpt-plus-partnership)（2026-05-16） <!--orig:OpenAI and Malta partner to bring ChatGPT Plus to all citizens-->
 474. [ChatGPT 全新个人理财体验](https://openai.com/index/personal-finance-chatgpt)（2026-05-15） <!--orig:A new personal finance experience in ChatGPT-->
 475. [Databricks 将 GPT‑5.5 引入企业智能体工作流](https://openai.com/index/databricks)（2026-05-15） <!--orig:Databricks brings GPT-5.5 to enterprise agent workflows-->
-476. [用 ChatGPT Work 处理运营工作流](https://openai.com/academy/chatgpt-work/how-business-operations-teams-use-codex)（2026-05-15） <!--orig:Operations workflows with ChatGPT-->
+476. [使用 ChatGPT 处理运营工作流](https://openai.com/academy/chatgpt-work/how-business-operations-teams-use-codex)（2026-05-15） <!--orig:Operations workflows with ChatGPT-->
 477. [Sea 谈 Codex 与 agentic 软件开发未来](https://openai.com/index/sea-david-chen)（2026-05-14） <!--orig:Sea's View on the Future of Agentic Software Development with Codex-->
 478. [随时随地使用 Codex](https://openai.com/index/work-with-codex-from-anywhere)（2026-05-14） <!--orig:Work with Codex from anywhere-->
 479. [帮助 ChatGPT 在敏感对话中更好地识别上下文](https://openai.com/index/chatgpt-recognize-context-in-sensitive-conversations)（2026-05-14） <!--orig:Helping ChatGPT better recognize context in sensitive conversations-->
@@ -532,7 +532,7 @@
 519. [为 AI 就业转型建模](https://openai.com/index/modeling-ai-jobs-transition)（2026-04-25） <!--orig:Modeling an AI jobs transition-->
 520. [重磅发布 GPT‑5.5](https://openai.com/index/introducing-gpt-5-5)（2026-04-23） <!--orig:Introducing GPT-5.5-->
 521. [GPT-5.5 系统卡](https://openai.com/index/gpt-5-5-system-card)（2026-04-23） <!--orig:GPT-5.5 System Card-->
-522. [用 ChatGPT Work 处理日常工作](https://openai.com/academy/how-to-use-chatgpt-work-for-everyday-tasks)（2026-04-23） <!--orig:Everyday work with ChatGPT-->
+522. [使用 ChatGPT 处理日常工作](https://openai.com/academy/how-to-use-chatgpt-work-for-everyday-tasks)（2026-04-23） <!--orig:Everyday work with ChatGPT-->
 523. [让 ChatGPT 更好地服务临床专业人士](https://openai.com/index/making-chatgpt-better-for-clinicians)（2026-04-22） <!--orig:Making ChatGPT better for clinicians-->
 524. [使用 WebSocket 加速 Responses API 的智能体工作流](https://openai.com/index/speeding-up-agentic-workflows-with-websockets)（2026-04-22） <!--orig:Speeding up agentic workflows with WebSockets in the Responses API-->
 525. [工作区 agent](https://openai.com/academy/workspace-agents)（2026-04-22） <!--orig:Workspace agents-->
@@ -1263,11 +1263,11 @@
 1250. [GPT 就是 GPT：大型语言模型对劳动力市场影响潜力的初探](https://openai.com/index/gpts-are-gpts)（2023-03-17） <!--orig:GPTs are GPTs: An early look at the labor market impact potential of large language models-->
 1251. [变革视觉无障碍](https://openai.com/index/be-my-eyes)（2023-03-14） <!--orig:Transforming visual accessibility-->
 1252. [Stripe](https://openai.com/index/stripe)（2023-03-14）
-1253. [冰岛政府：为未来守护冰岛语](https://openai.com/index/government-of-iceland)（2023-03-14） <!--orig:Government of Iceland-->
+1253. [冰岛政府：为未来守护冰岛语](https://openai.com/index/government-of-iceland)（2023-03-14） <!--orig:Preserving languages for the future-->
 1254. [填补关键的语言学习空白](https://openai.com/index/duolingo)（2023-03-14） <!--orig:Filling crucial language learning gaps-->
 1255. [GPT-4](https://openai.com/index/gpt-4)（2023-03-14）
 1256. [为课堂虚拟教育赋能](https://openai.com/index/khan-academy)（2023-03-14） <!--orig:Powering virtual education for the classroom-->
-1257. [推出 GPT‑3.5 Turbo 与 Whisper API](https://openai.com/index/introducing-chatgpt-and-whisper-apis)（2023-03-01） <!--orig:Introducing APIs for GPT‑3.5 Turbo and Whisper-->
+1257. [推出 GPT‑3.5 Turbo 与 Whisper API](https://openai.com/index/introducing-chatgpt-and-whisper-apis)（2023-03-01） <!--orig:Introducing ChatGPT and Whisper APIs-->
 1258. [为 AGI 及更远的未来做规划](https://openai.com/index/planning-for-agi-and-beyond)（2023-02-24） <!--orig:Planning for AGI and beyond-->
 1259. [人工智能系统应该如何表现，由谁来决定？](https://openai.com/index/how-should-ai-systems-behave)（2023-02-16） <!--orig:How should AI systems behave, and who should decide?-->
 1260. [隆重推出 ChatGPT Plus](https://openai.com/index/chatgpt-plus)（2023-02-01） <!--orig:Introducing ChatGPT Plus-->
@@ -1322,7 +1322,7 @@
 1309. [用人类反馈摘要整本书](https://openai.com/index/summarizing-books)（2021-09-23） <!--orig:Summarizing books with human feedback-->
 1310. [TruthfulQA：衡量模型如何模仿人类的虚假说法](https://openai.com/index/truthfulqa)（2021-09-08） <!--orig:TruthfulQA: Measuring how models mimic human falsehoods-->
 1311. [Helen Toner 加入 OpenAI 董事会](https://openai.com/index/helen-toner-joins)（2021-09-08） <!--orig:Helen Toner joins OpenAI’s board of directors-->
-1312. [OpenAI Codex](https://openai.com/index/openai-codex)（2021-08-10）
+1312. [OpenAI Codex](https://openai.com/index/openai-codex)（2021-08-10） <!--orig:OpenAI Codex-->
 1313. [推出 Triton：面向神经网络的开源 GPU 编程](https://openai.com/index/triton)（2021-07-28） <!--orig:Introducing Triton: Open-source GPU programming for neural networks-->
 1314. [评估在代码上训练的大语言模型](https://openai.com/index/evaluating-large-language-models-trained-on-code)（2021-07-07） <!--orig:Evaluating large language models trained on code-->
 1315. [通过在精选数据集上训练改善语言模型行为](https://openai.com/index/improving-language-model-behavior)（2021-06-10） <!--orig:Improving language model behavior by training on a curated dataset-->
@@ -1445,7 +1445,7 @@
 1432. [具备对手学习意识的学习](https://openai.com/index/learning-with-opponent-learning-awareness)（2017-09-13） <!--orig:Learning with opponent-learning awareness-->
 1433. [OpenAI Baselines：ACKTR 与 A2C](https://openai.com/index/openai-baselines-acktr-a2c)（2017-08-18） <!--orig:OpenAI Baselines: ACKTR & A2C-->
 1434. [Dota 2 更多详情](https://openai.com/index/more-on-dota-2)（2017-08-16） <!--orig:More on Dota 2-->
-1435. [Dota 2](https://openai.com/index/dota-2)（2017-08-11）
+1435. [Dota 2](https://openai.com/index/dota-2)（2017-08-11） <!--orig:Dota 2-->
 1436. [收集人类反馈](https://openai.com/index/gathering-human-feedback)（2017-08-03） <!--orig:Gathering human feedback-->
 1437. [用参数噪声实现更好的探索](https://openai.com/index/better-exploration-with-parameter-noise)（2017-07-27） <!--orig:Better exploration with parameter noise-->
 1438. [近端策略优化（PPO）](https://openai.com/index/openai-baselines-ppo)（2017-07-20） <!--orig:Proximal Policy Optimization-->
