@@ -6734,8 +6734,8 @@ def _restore_framer_video_links(content):
         node.children.insert(node.children.index(thumbs[0]) + 1, para)
 
 
-def _restore_article_media_links(content, base_url: str, allowed_hosts, *, source_labels=False):
-    """Convert first-party native media into non-autoplay, direct source links."""
+def _restore_article_media_links(content, base_url: str, allowed_hosts, *, source_labels=False, source_page_only=False):
+    """Preserve first-party media as inert links. Some sources require visiting the article."""
     numbers = Counter()
     extensions = {"video": r"\.(?:mp4|mov|webm|quicktime)$",
                   "audio": r"\.(?:mp3|wav|m4a|ogg|flac)$"}
@@ -6766,9 +6766,13 @@ def _restore_article_media_links(content, base_url: str, allowed_hosts, *, sourc
                 children.append(node)
                 continue
             numbers[node.tag] += 1
-            link = _Node("a", {"href": source})
+            link = _Node("a", {"href": base_url if source_page_only else source})
             label = "观看原文视频" if node.tag == "video" else "试听原文音频"
-            if source_labels:
+            if source_page_only:
+                # The article is the official player and context; never embed
+                # or fetch the underlying demo file, including music examples.
+                link.children = [f"{label} {numbers[node.tag]}（在官方页面查看）"]
+            elif source_labels:
                 label = (node.attrs.get("aria-label") or "").strip()
                 if not label or label.lower() == node.tag:
                     label = "Watch the original video" if node.tag == "video" else "Listen to the original audio"
@@ -8312,6 +8316,22 @@ def extract_article_markdown(html: str, base_url: str) -> dict:
         main = inference_content
     if (sensetime_content := _sensetime_article_content(root, base_url)) is not None:
         main = sensetime_content
+    if page.hostname == "www.stepfun.com" and re.fullmatch(r"/news/[A-Za-z0-9_-]+/?", page.path):
+        # The official news detail publishes a standalone dateline immediately
+        # before its only article headline. Do not use dates from later prose.
+        articles = [n for n in _iter_nodes(root) if n.tag == "article" and not n.skip]
+        if len(articles) == 1:
+            article = articles[0]
+            lead = [n for n in article.children if isinstance(n, _Node) and not n.skip]
+            if (len(lead) >= 3 and lead[0].tag == "p" and lead[1].tag == "h1"
+                    and re.fullmatch(r"20\d{2}年\d{1,2}月\d{1,2}日", _text_of(lead[0]).strip())):
+                if not date and (day := _publication_day(_text_of(lead[0]).strip(), display=True)):
+                    date, date_aliases = day, (day,)
+                # Preserve only first-party authored native media in the
+                # verified article, with links to the article rather than
+                # embedding media or downloading audio/video.
+                main = article
+                _restore_article_media_links(main, base_url, {"static.stepfun.com"}, source_page_only=True)
     mimo_content = _mimo_news_content(root, base_url)
     if mimo_content is not None:
         main = mimo_content

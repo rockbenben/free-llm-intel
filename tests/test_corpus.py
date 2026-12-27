@@ -10372,6 +10372,33 @@ class TestExactCaptionGalleries(unittest.TestCase):
             self.assertNotIn("R25", furniture_drops(unchanged, url).values())
         self.assertNotIn("R25", furniture_drops(combined, "https://example.test/blog/post").values())
 
+    def test_stepfun_native_media_and_publication_evidence(self):
+        import fulltext as ft
+        url = "https://www.stepfun.com/news/article-test"
+        prose = "这是官方发布的真实研发介绍和技术正文。" * 30
+        html = f"""<html><head><title>标题</title></head><body>
+        <article><p>2026年12月1日</p><h1>标题</h1><div><p>{prose}</p>
+        <video controls src="https://static.stepfun.com/static/step-website/assets/demo.mp4"></video>
+        <p>真实图注</p><audio controls src="https://static.stepfun.com/static/step-website/assets/sample.wav"></audio>
+        <audio src="https://outside.test/sample.mp3"></audio>
+        <p>作者在正文中提及2026年12月15日安排。</p></div></article>
+        <footer><video src="https://static.stepfun.com/footer.mp4"></video></footer></body></html>"""
+        result = ft.extract_article_markdown(html, url)
+        self.assertEqual(result["date"], "2026-12-01")
+        md = result["markdown"]
+        self.assertIn(f"[观看原文视频 1（在官方页面查看）]({url})", md)
+        self.assertIn(f"[试听原文音频 1（在官方页面查看）]({url})", md)
+        self.assertIn("真实图注", md)
+        self.assertNotIn("demo.mp4", md)
+        self.assertNotIn("sample.wav", md)
+        self.assertNotIn("outside.test", md)
+        self.assertNotIn("footer.mp4", md)
+        self.assertNotIn("原文视频 2", md)
+        # A date inside the authored prose isn't a publication dateline.
+        bad = html.replace("<p>2026年12月1日</p>", "")
+        self.assertNotEqual(ft.extract_article_markdown(bad, url)["date"], "2026-12-15")
+        self.assertNotIn("观看原文视频", ft.extract_article_markdown(html, "https://elsewhere.test/news/article-test")["markdown"])
+
     def test_stepfun_news_back_link_is_only_removed_at_article_boundary(self):
         import fulltext as ft
         url = "https://www.stepfun.com/news/step-5"
