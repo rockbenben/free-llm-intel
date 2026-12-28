@@ -1,6 +1,6 @@
 # Hugging Face (Inference Providers) 文章归档
 
-> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-28**（标题自动汉化、附发布日期与原文链接）。
+> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-29**（标题自动汉化、附发布日期与原文链接）。
 > 厂商：Hugging Face (Inference Providers)（`huggingface`） ｜ [返回订阅源总览](../llm-news-feeds.md)
 
 ## 订阅入口
@@ -10,7 +10,7 @@
 
 ## 全部文章（共 994 篇，按日期倒序；无日期条目列于最后）
 
-1. [DFlash2 草稿模型将笔记本电脑和手机上的 LFM3 推理最多加速 4.5 倍](https://huggingface.co/blog/LiquidAI/lfm3-dflash2)（2026-12-21） <!--orig:Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters-->
+1. [Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters](https://huggingface.co/blog/LiquidAI/lfm3-dflash2)（2026-12-21） <!--orig:Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters-->
 2. [从提示到行动：Isaac Sim 和 Jetson Orin Nano 中 Microduck 的代理控制](https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck)（2026-12-21） <!--orig:From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano-->
 3. [最优秀的 Qwen4 harness 适配器：一个 LoRA 适配器，高效支持各个推理级别的智能体编程](https://huggingface.co/blog/qwen4-harness-adapters)（2026-12-18） <!--orig:The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level-->
 4. [使用 NVIDIA Nemotron 3.5 Transcribe 进行阿拉伯语 ASR：提示词语言为何重要](https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts)（2026-12-18） <!--orig:Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters-->
@@ -66,10 +66,10 @@
 54. [RoboTrack：面向真实环境中机器人操作的点跟踪](https://huggingface.co/blog/allenai/robotrack)（2026-11-23） <!--orig:RoboTrack: Point tracking for real-world robotic manipulation-->
 55. [欢迎 Inkling 2 Mini：为本地部署带来前沿性能](https://huggingface.co/blog/inkling2mini)（2026-11-20） <!--orig:Welcome Inkling 2 Mini, Cutting-edge Performance for your Local Setup-->
 56. [推出 harness adapters：把常用模型适配到你的 harness，提升性能并优化成本](https://huggingface.co/blog/harness-adapters-at-scale)（2026-11-20） <!--orig:Introducing harness adapters: adapt your favorite model to your harness to improve performance and cost-->
-57. [DaisyRose-27B：把后训练效率推向新前沿](https://huggingface.co/blog/RadixArk/daisyrose-27b-pushing-the-frontier-of-post-trainin)（2026-11-18） <!--orig:DaisyRose-27B: Pushing the Frontier of Post-Training Efficiency-->
+57. [DaisyRose-27B: Pushing the Frontier of Post-Training Efficiency](https://huggingface.co/blog/RadixArk/daisyrose-27b-pushing-the-frontier-of-post-trainin)（2026-11-18） <!--orig:DaisyRose-27B: Pushing the Frontier of Post-Training Efficiency-->
 58. [为什么你的微调工作花费的时间比 FLOP 所说的要长](https://huggingface.co/blog/Dharma-AI/predicting-fine-tuning-time)（2026-11-18） <!--orig:Why your fine-tuning job takes longer than the FLOPs say-->
-59. [180B 参数、32GB 内存：用 Transformers 把 MoE 推理推到极限](https://huggingface.co/blog/moe-expert-streaming)（2026-11-18） <!--orig:180B Parameters, 32GB of RAM: Pushing MoE Inference to the Limit with Transformers-->
-60. [Rumble-2-Flash：面向 40 多种语言的开放 0.5B 语音模型](https://huggingface.co/blog/rumble-2-flash)（2026-11-18） <!--orig:Rumble-2-Flash: an open 0.5B speech model for 40+ languages-->
+59. [180B Parameters, 32GB of RAM: Pushing MoE Inference to the Limit with Transformers](https://huggingface.co/blog/moe-expert-streaming)（2026-11-18） <!--orig:180B Parameters, 32GB of RAM: Pushing MoE Inference to the Limit with Transformers-->
+60. [Rumble-2-Flash: an open 0.5B speech model for 40+ languages](https://huggingface.co/blog/rumble-2-flash)（2026-11-18） <!--orig:Rumble-2-Flash: an open 0.5B speech model for 40+ languages-->
 61. [Streamhouse 中的时间序列模型：新领域和用例](https://huggingface.co/blog/ibm-research/time-series-powered-streamhouse)（2026-11-18） <!--orig:Time-Series Models in the Streamhouse: A New Frontier and Use Cases-->
 62. [Hugging Face 与 OpenRouter 联手，让开放权重模型更易运行](https://huggingface.co/blog/openrouter)（2026-11-16） <!--orig:Hugging Face and OpenRouter join forces to make open-weight models easy to run-->
 63. [llama.cpp v1.0.0：为本地 AI 生态奠定更坚实的基础](https://huggingface.co/blog/ggml-org/llama-cpp-v1)（2026-11-13） <!--orig:llama.cpp v1.0.0 : A stronger foundation for the local AI ecosystem-->

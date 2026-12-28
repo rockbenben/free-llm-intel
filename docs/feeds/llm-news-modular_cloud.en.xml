@@ -7,7 +7,177 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-modular_cloud.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Modular: Mojo Language Design: The Case for enum and union</title>
+      <link>https://www.modular.com/blog/mojo-language-design-the-case-for-enum-and-union</link>
+      <guid isPermaLink="false">https://www.modular.com/blog/mojo-language-design-the-case-for-enum-and-union?li=1</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/ce6fd51f9d16&amp;lang=en">English</a></p>
+<p>Rolf Morel</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6b32a2b66d5aa9e7ac76c6e4_Blog-Image-EnumUnion-2.3.jpeg" alt=""></p>
+<p>Some types represent a choice: a value is one of a fixed set of cases, and the compiler checks that you handled each. When the cases are only names, that is an enumeration: hearts, diamonds, clubs or spades. When each case carries data of its own type, it is a sum type: a value or nothing, a result or an error, a number or a span or the end of the input.</p>
+<p>Here is one of each, in Rust and in Mojo. Rust declares both with <code>enum</code>. Mojo uses <code>enum</code> for the names and <code>union</code> for the sum type, and writes <code>eof()</code> where Rust writes <code>Eof</code>. Why?</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/6b32a90e00f5162805fb7ca6_Rust_enum_column_snippet_%25281%2529.png" alt=""></p>
+<pre><code class="language-mojo"># Mojo 1.3
+enum Suit:
+    case hearts
+    case diamonds
+    case clubs
+    case spades
+
+union Token:
+    case number(Int)
+    case span(Int, Int)
+    case eof()</code></pre>
+<p>📝</p>
+<p>Rust is taken as representative for the usual sum type design: Swift's <code>enum</code>, Haskell's <code>data</code> and OCaml's variants also use one construct for both kinds of type.</p>
+<p>Mojo borrows freely from earlier languages, but a design is hard to change once it is locked in. So we try things in the open, live with them, and listen before we commit. One release ago, in 1.2, both types were an <code>__enum</code>, a single construct. Living with it left us discontented in five ways. Each is a contention below: a claim that is false under one keyword and true under two. Together they are our case for the design we shipped in <a href="https://mojolang.org/releases/v1.3.0/">Mojo 1.3</a>.</p>
+<h2>Contention 1: Enumerating names is not unioning over types</h2>
+<p>An <code>enum</code> is a fixed set of named values, and nothing more. An integer is <em>the</em> efficient way to encode that, so an <code>enum</code> copies, compares and hashes as cheaply as an integer.</p>
+<p>A <code>union</code> declares constructors: each case builds a value from a payload. Its cases have names too, and enumerating them gives an <code>enum</code>:</p>
+<pre><code class="language-mojo">union Token:
+    case number(Int)
+    case span(Int, Int)
+    case eof()</code></pre>
+<pre><code class="language-mojo">enum TokenCaseNames:
+    case number
+    case span
+    case eof</code></pre>
+<p>So every <code>union</code> has a corresponding <code>enum</code>. <em>That</em> <code>enum</code> is an integer: there is one numeric value per case, and it is the <code>enum</code>'s to control. For a <code>union</code> the ability to map to such a per-case integer is incidental, and the value of significance is rather the payload.</p>
+<p>📝</p>
+<p>How a <code>union</code> encodes which case a value is representing is up to the implementation: a tag field, spare bits in a payload, or bit patterns that never overlap.</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/6b32a22900f5162805f9b867_enum-union-axes.svg" alt="The language features of enumerating names (vertical) and unioning over storage (horizontal) are different things. Mojo's union lies on neither axis: it does both."></p>
+<p>The language features of enumerating names (vertical) and unioning over storage (horizontal) <em>are</em> different things. Mojo's <code>union</code> lies on neither axis: it does both.</p>
+<p>Hence an <code>enum</code> only encodes the answer to &quot;which case?&quot; And C's <code>union</code> only controls the storage without saying which payload is there. Mojo's <code>union</code> does both. Which raises a question:</p>
+<p><strong>Is an</strong> <code>enum</code> <strong>just a</strong> <code>union</code> <strong>whose payloads are empty?</strong></p>
+<p>In memory they sometimes are: a <code>union</code> whose payloads are all empty needs to store only which case it is. But the two usually differ. The values of an <code>enum</code> are integers, and one may want to choose which integers while a <code>union</code> never pretends that its cases correspond to chosen numbers. And a <code>union</code> usually carries data besides knowing which case; an <code>enum</code> never does.</p>
+<h2>Contention 2: What parentheses mean is not decided case by case</h2>
+<p>In Rust, what a bare case name is depends on the case:</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/6b32a90fead6a7149fec9a81_Rust_syntax_highlighted_snippet_%25281%2529.png" alt=""></p>
+<p><code>eof</code> is a plain value and <code>num</code> is a constructor. So parentheses mean &quot;construct&quot; for some cases and are not allowed for others. Mojo 1.2's <code>__enum</code> did the same.</p>
+<p>One cost is that two lines that read alike can do very different amounts of work:</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/6b32a90f7f197b88698e3658_Rust_push_snippet_%25281%2529.png" alt=""></p>
+<p>The first appends one byte. The second builds a whole <code>Token</code>, with room for its largest case, and appends that. Nothing on the line says which — a declaration, potentially in another file, decides.</p>
+<p>The other cost shows once values of the type can themselves be called, as in this 1.2 code:</p>
+<pre><code class="language-mojo"># Mojo 1.2
+__enum __Activation(ImplicitlyCopyable):
+    case relu
+    case tanh
+    case leaky_relu(Float64)    # the slope for negative inputs
+
+    def __call__(self, x: Float64) -&gt; Float64:
+        ...                     # apply the activation to x
+
+var out: Float64 = __Activation.relu(x)
+var act: __Activation = __Activation.leaky_relu(x)</code></pre>
+<p>Leave off the type annotations, as in <code>var y = __Activation.leaky_relu(x)</code>, and the line reads as &quot;apply leaky ReLU to <code>x</code>&quot; … until we attempt to use <code>y</code> like we would <code>out</code>, i.e. as a number.</p>
+<p>In 1.3 the keyword determines the syntax for every case of the type. An <code>enum</code> case is a value and takes no parentheses. A <code>union</code> case is a constructor and always takes them:</p>
+<pre><code class="language-mojo">var eof = Token.eof         # a function: takes nothing, returns a Token
+var num = Token.number      # a function: takes an Int, returns a Token</code></pre>
+<p>For a systems programming language, where each byte matters, we believe the use site should show the work. Now it does:</p>
+<pre><code class="language-mojo">suits.append(.hearts)     # appends a Suit
+tokens.append(.eof())     # builds a Token, and then appends it</code></pre>
+<p>📝</p>
+<p>The leading dot is Mojo syntax: <code>.hearts</code> is short for <code>Suit.hearts</code> wherever the context already supplies the type. See <a href="https://mojolang.org/docs/reference/expressions/#implicit-member-references">Implicit member references</a>.</p>
+<p>And that parentheses on a callable type read one way only:</p>
+<pre><code class="language-mojo">union Activation:
+    case relu()
+    case tanh()
+    case leaky_relu(Float64)
+
+    def __call__(self, x: Float64) -&gt; Float64:
+        ...
+
+var act = Activation.leaky_relu(0.01)   # builds one
+act(x)                                  # applies it
+Activation.relu()(x)                    # builds one, then applies it</code></pre>
+<p>Hence, a bare <code>union</code> case is its constructor, so a value has to be built by calling it, and the call shows on the line. This is a general design principle for Mojo: if something can be expensive, make it explicit. Copies are handled this way, and <code>union</code> construction now follows suit.</p>
+<h2>Contention 3: Adding a payload is not adding a case</h2>
+<p>Take a type that is only names. In Mojo 1.2:</p>
+<pre><code class="language-mojo"># Mojo 1.2
+__enum __Activation(ImplicitlyCopyable):
+    case relu
+    case tanh
+
+var a: __Activation = .relu     # one byte</code></pre>
+<p>Add a further 254 bare names to <code>__Activation</code> as <code>case</code>s and the above <code>var</code> declaration continues to mean the same thing. Now, instead, add its first <code>case</code> with a payload. One of two things happens, depending on the payload.</p>
+<p><strong>It grows.</strong> With a payload that can be copied implicitly, every use site keeps compiling, and nothing says that the type has changed:</p>
+<pre><code class="language-mojo"># Mojo 1.2
+__enum __Activation(ImplicitlyCopyable):
+    case relu
+    case tanh
+    case leaky_relu(Float64)    # new
+
+var a: __Activation = .relu     # unchanged, and now sixteen bytes</code></pre>
+<p><strong>Or it breaks.</strong> With a payload that cannot be copied implicitly, such as a <code>List</code>, the compiler can no longer generate the implicit copy that <code>ImplicitlyCopyable</code> needs, and deleting the conformance to fix that breaks every bare name:</p>
+<pre><code class="language-mojo"># Mojo 1.2
+__enum __Activation:            # ImplicitlyCopyable deleted, because of the List
+    case relu
+    case tanh
+    case piecewise(List[Float64])
+
+var a: __Activation = .relu     # error: cannot materialize comptime value of type '__Activation'
+                                #        to runtime because it is not 'ImplicitlyCopyable'</code></pre>
+<p>For 1.2’s <code>__enum</code>, it does not even take a new case: change a <code>case leaky_relu(Float64)</code> to <code>case leaky_relu(Float64, List[Float64])</code> and it breaks in the same way. The same happens in Rust: the type grows without a word, and with a <code>Vec</code> in one case it can no longer be <code>Copy</code>.</p>
+<p>In Mojo 1.3 an <code>enum</code> is not allowed to contain a payload at all. The error names the fix, and applying it means every <code>.relu</code> has to become <code>.relu()</code>:</p>
+<pre><code class="language-mojo">enum Activation:
+    case relu
+    case tanh
+    case leaky_relu(Float64)
+# error: enum case 'leaky_relu' must
+#        not have a payload; declare
+#        'Activation' with 'union'</code></pre>
+<pre><code class="language-mojo">union Activation:
+    case relu()
+    case tanh()
+    case leaky_relu(Float64)
+
+var a: Activation = .relu
+# error: cannot implicitly convert
+#        'def relu() thin -&gt; Activation'
+#        value to 'Activation'</code></pre>
+<p>That break happens once, and at the lines that have to change. From then on payloads can change without touching the other cases: give <code>leaky_relu</code> a <code>List</code> as well, and every <code>.relu()</code> compiles as before.</p>
+<h2>Contention 4: Holding nothing is not holding no thing</h2>
+<p>This is from the Rust Reference, with our comments:</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/6b32a910a6c54d52171e1e8d_Rust_fieldless_enum_snippet.png" alt=""></p>
+<p>That’s three ways to hold nothing, in one type. <code>Unit</code> is a value. <code>Tuple()</code> and <code>Struct{}</code> are constructed (with <code>Tuple</code>, without parentheses, a function). Rust lets you mix the forms freely, so to write a case you have to know which form it was declared as.</p>
+<p>In Rust, whether a value like <code>Unit</code> can be copied is decided by the type, and so by the payloads of the other cases. <code>Copy</code> can be derived for a <code>Token</code>, until one of its cases owns memory:</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/6b32a910136609b5bb6647c0_Rust_derive_Copy_snippet.png" alt=""></p>
+<p><code>Copy</code> has to go, and then code that never mentions <code>Path</code> stops compiling:</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/6b32a910a6c54d52171e1edd_Rust_moved_value_snippet.png" alt=""></p>
+<p>So, through evolving other cases, an <code>Eof</code> can no longer be copied, though it holds nothing.</p>
+<p>Mojo 1.2's <code>__enum</code> was in the same position. Its <code>ImplicitlyCopyable</code> is a property of the whole type too, so a <code>List</code> in one case meant the compiler no longer generated the copy constructor, and every case lost the cheap copy, <code>eof</code> included.</p>
+<p>In contrast, Mojo 1.3 makes you decide the kind of cases your type has:</p>
+<pre><code class="language-mojo">enum Suit:         # every 1.3 `enum` is ImplicitlyCopyable by default
+    case hearts    # there is no payload, and nowhere to put one
+
+union Token:       # every 1.3 `union` needs to opt-in to ImplicitlyCopyable explicitly
+    case eof()     # there is a payload, and it is the empty tuple</code></pre>
+<p>Now the question has an answer you can read off the keyword. A case of an <code>enum</code> can always be copied cheaply, because nothing in that type can carry a payload. A <code>union</code> is copied implicitly only if you say so, by declaring <code>ImplicitlyCopyable</code>, Mojo's counterpart of Rust's <code>Copy</code>. Its case that holds nothing is still a value of the whole type, and its <code>()</code> says so.</p>
+<h2>Contention 5: The future of <code>enum</code> is not the future of <code>union</code></h2>
+<p>We could have stayed with one keyword. The first four contentions are what that would cost today. This one is about tomorrow: the two need to evolve independently.</p>
+<p><strong>For</strong> <code>enum</code><strong>: numbers.</strong> As is usual, we want you to be able to choose the value of each case, and the integer type that stores it. For a <code>union</code> such a number is not the value but, at most, one way to encode which case is stored; a layout built on bit patterns does not store such a number at all.</p>
+<p><strong>For</strong> <code>union</code><strong>: storage.</strong> Underneath every <code>union</code> lies plain tagless storage: space shared by the payloads, which does not itself record which one is in use. We want that available in its own right, unchecked and unsafe, as talking to C requires, and we want abstractions for using it safely. A <code>union</code> is the most pre-specified of those abstractions: the compiler picks the layout and keeps track of the case for you. None of this means anything for a set of names.</p>
+<p><strong>Beyond the keywords: traits.</strong> We intend to allow more control than the two keywords give, through traits that let a type you write take on those decisions itself. Their design is still in flux. What is already clear is that they are separate designs: what a type must provide to act as a set of names is not what it must provide to act as a choice between payloads.</p>
+<p>Under one keyword, every one of these would have to be designed for both kinds of type at once, or come with a rule for which cases it applies to, which is deciding case by case all over again. Under two, neither has to wait for the other, or to make sense for the other.</p>
+<h2>We rest our <code>case</code> — in either <code>enum</code> <em>or</em> <code>union</code></h2>
+<p>Having worked through our discontents with <code>__enum</code>, we settled on the design for Mojo 1.3:</p>
+<pre><code class="language-mojo">enum Suit:                   # named cases only, represented by an integer
+    case hearts
+    case diamonds
+    case clubs
+    case spades
+
+union Token:                 # cases that can carry data
+    case number(Int)
+    case span(Int, Int)
+    case path(List[String])
+    case eof()</code></pre>
+<p>Each of our discontents came from one construct trying to be both a cheap set of names and a container for data. An <code>enum</code> enumerates names, and each name is a value, encoded as an integer. A <code>union</code> declares constructors, and each one builds a value from its content, the payload. Rust decides which of the two a case is one case at a time. Mojo decides once for the entire type, with the keyword.</p>
+<p>This post left out methods, traits, generics and the full pattern syntax. The language reference covers them: <a href="https://mojolang.org/docs/reference/enum-union-declarations/">Enum and union declarations</a> for the two keywords, and <a href="https://mojolang.org/docs/manual/control-flow/#the-match-statement">the </a><a href="https://mojolang.org/docs/manual/control-flow/#the-match-statement"><code>match</code></a><a href="https://mojolang.org/docs/manual/control-flow/#the-match-statement"> statement</a> in the manual and <a href="https://mojolang.org/docs/reference/compound-statements/#match-statements">Match statements</a> in the reference for taking their values apart.</p>
+<p>The <a href="https://mojolang.org/releases/v1.3.0/">1.3 release notes</a> have the rest of what changed. If you have opinions on where <code>enum</code> and <code>union</code> should go next, come and tell us in the <a href="https://forum.modular.com/">forum</a> or on <a href="https://discord.com/invite/modular">Discord</a>.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Modular: One prompt, four open-weight models on Modular Clou…</title>
       <link>https://www.modular.com/blog/one-prompt-four-open-weight-models-on-modular-cloud</link>
@@ -3724,56 +3894,6 @@ if WarpRole.is_mma():
 <p>What began as a simple optimization—caching attention states to avoid recomputation—has evolved into one of the most complex subsystems in modern AI infrastructure. Each era has brought new challenges: memory fragmentation, heterogeneous model architectures, distributed coordination, and now the need for unified systems that compose cleanly across all these dimensions. As new models, optimizations, and hardware emerge, KV cache management will require innovation across all layers of the LLM inference stack from GPU kernels to cluster-scheduling.</p>
 <p>This complexity is precisely why we built <a href="https://www.modular.com/max">MAX</a> with a ground-up approach to KV cache management. Combined with <a href="https://www.modular.com/mojo">Mojo's</a> performance and flexibility, we're building infrastructure that handles today's models while adapting to tomorrow's innovations.</p>
 <p>Interested in how MAX handles KV cache for your workloads? <a href="https://docs.modular.com/max/get-started/">Get started here </a>or <a href="https://www.modular.com/community">join our community</a> to discuss with the team.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Modular: Modular 26.1: A Big Step Towards More Programmable…</title>
-      <link>https://www.modular.com/blog/modular-26-1-a-big-step-towards-more-programmable-and-portable-ai-infrastructure</link>
-      <guid isPermaLink="false">https://www.modular.com/blog/modular-26-1-a-big-step-towards-more-programmable-and-portable-ai-infrastructure?li=1</guid>
-      <pubDate>Thu, 29 Jan 2026 00:00:00 +0000</pubDate>
-      <description>Full title: Modular: Modular 26.1: A Big Step Towards More Programmable and Portable AI Infrastructure</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/4c7cedad98a8&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/4c7cedad98a8&amp;lang=en">English</a></p>
-<p>Modular Team</p>
-<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/697bf1591eb7200ce69a4807_MAXMojo261.jpeg" alt=""></p>
-<p>Today we’re releasing Modular 26.1, a major step toward making high-performance AI computing easier to build, debug, and deploy across heterogeneous hardware. This release is focused squarely on developer velocity and programmability—helping advanced AI teams reduce time to market for their most important innovations.</p>
-<p>Modular 26.1 centers on a new MAX Python API that simplifies building and deploying high-performance GenAI models across heterogeneous hardware. This release also improves the strength and ergonomics of our APIs within Mojo and includes new DevEx improvements to error reporting, language features to catch more bugs at compile time, and expanded Apple silicon GPU support.</p>
-<h3><strong>26.1 release highlights include:</strong></h3>
-<ul><li><strong>MAX Python API out of experimental</strong> – PyTorch-like modeling with eager mode for debugging, <code>model.compile()</code> for production</li><li><strong>MAX LLM Book now stable</strong> – build transformers from scratch at <a href="https://llm.modular.com/">llm.modular.com</a></li><li><strong>Growing community contributions</strong> – Qwen3 embeddings, BERT, Mamba, visual generation pipelines, and more from external contributors</li><li><strong>Mojo API and ergonomics improvements</strong> – including compile-time reflection, linear types, typed errors, better error messages</li></ul>
-<h1><strong>From Prototype to Production, Faster with MAX</strong></h1>
-<p>We generally describe MAX as an AI modeling and serving framework that delivers state-of-the-art performance and cost efficiency for production inference. But one of MAX’s most distinctive strengths is its programmability and extensibility, and Modular 26.1 brings that into sharper focus.</p>
-<p>The MAX Python API makes it easy to port custom GenAI models — often trained in PyTorch — into a high-performance format that runs across diverse hardware. With 26.1, the eager execution APIs graduate out of experimental, offering a PyTorch-like modeling interface backed by more robust documentation and a growing developer community.</p>
-<p>The result is that MAX is no longer just a faster way to serve models — it’s a platform for building and serving GenAI models end to end, without sacrificing performance, portability, or control.</p>
-<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/697bf157cdcb800531fa4d57_MAXDiagram.png" alt=""></p>
-<h2><strong>A More Natural Python Modeling Experience</strong></h2>
-<p>In 26.1, MAX takes a major step toward feeling intuitive to users coming from PyTorch:</p>
-<ul><li><strong>PyTorch-like modeling APIs</strong> <strong>are no longer experimental</strong> while retaining MAX’s portability and performance characteristics. See the <a href="https://docs.modular.com/max/develop/">model developer guide</a> for more details.</li><li><strong>Eager mode support</strong> reduces friction during experimentation and interactive development. This significantly improves the developer experience and makes MAX feel far more natural during debugging, experimentation, and model bring-up. Although we’re still improving compile time, his release meaningfully closes the gap between PyTorch’s eager UX and MAX’s performance-first execution model. Check out the <a href="https://docs.modular.com/max/develop/tensors">tensor fundamental guide</a> and get the latest performance improvements in <a href="https://docs.modular.com/max/packages#install">the nightly builds</a>.</li><li><strong>Compile your MAX model for production</strong> by simply calling <a href="https://docs.modular.com/max/api/python/nn/module#max.nn.module.Module.compile"><code>model.compile()</code></a>. You’ll get all the benefits of ahead-of-time graph compilation with the full speed and memory efficiency benefits you can expect from the MAX graph compiler and its high-performance GPU kernels.</li></ul>
-<p>Together, these improvements bring MAX much closer to the “just works” experience users expect, while preserving the ability to scale seamlessly into fully compiled, production-grade execution when performance and efficiency matter most.</p>
-<h2>A Hands-On Guide to Building an LLM with MAX</h2>
-<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/697bf158124b92f4cca0690e_MAX_%25281%2529.png" alt=""></p>
-<p>Our <a href="https://llm.modular.com/">comprehensive guide to building an LLM from scratch</a> (the MAX LLM book) is now stable and maintained alongside API changes in the nightly builds. If you saw the experimental version, take another look—we completely updated the sequence so the code you write in each step builds upon the last one, until you've built a fully executable OpenAI LLM in MAX.</p>
-<p>The MAX LLM Book walks through every component of a transformer—from tokenization and embeddings to attention and decoding—while teaching you how to express these ideas using the MAX Python APIs. It’s designed for two audiences:</p>
-<ol><li>Developers who want a deep, concrete understanding of how transformers actually work.</li><li>Practitioners who need to customize or extend models for real production use cases.</li></ol>
-<p>Each chapter includes executable code and detailed explanations, making it both a learning resource and a practical reference. <a href="https://llm.modular.com/">Start building now</a>.</p>
-<h2><strong>Expanded Apple Silicon GPU Support</strong></h2>
-<p>Building on our initial Apple silicon GPU support in 25.7, we've significantly expanded coverage in 26.1. Simple MAX graphs can compile and run on Apple silicon GPUs, and all the <a href="https://puzzles.modular.com/">Mojo GPU puzzles</a> now run on Apple GPUs (excluding NVIDIA-specific puzzles). Future updates will expand our support all the way to LLM inference on Apple Silicon GPUs. Please join our community if you'd like to help build into this support.</p>
-<p>The latest features are landing regularly in our nightly releases, so keep up with those to get the best support. You can also help by contributing new Apple silicon GPU support to many of our existing <a href="https://github.com/modular/modular/tree/main/max/kernels">open source Mojo kernels</a>.</p>
-<h2><strong>A Growing Community of MAX Models</strong></h2>
-<p>The past few months have marked a turning point in MAX’s evolution — from an internal framework to a <strong>community-grown modeling platform</strong>. Contributors from across the ecosystem are extending MAX with new model architectures, performance improvements, and infrastructure enhancements that benefit everyone. Here are a few highlights:</p>
-<ul><li>Community member Sören Brunk contributed <a href="https://github.com/modular/modular/pull/5782">production-ready Qwen3 embedding support</a>, including performance optimizations that match vLLM throughput, and infrastructure enhancements that improve MAX's architecture registry for all future multi-task models.</li><li>Ryan Wayne added <a href="https://github.com/modular/modular/pull/5752">BERT embedding model support</a> specifically to replace his CUDA-dependent text embeddings infrastructure, demonstrating MAX's appeal for simplifying production ML stacks.</li><li>Tolga Cangoz is developing an ambitious Z-Image visual generation pipeline that will bring state-of-the-art diffusion-based image generation to MAX</li></ul>
-<p>The <a href="https://www.qwerky.ai/">Qwerky AI </a>team is exploring state-space models in MAX through <a href="https://github.com/modular/modular/issues/5772">the Mamba architecture</a>. State-space models provide an intriguing alternative to traditional Transformer-based architectures, promising potentially faster inference and support for much longer context windows. Qwerky AI has been working on custom Mojo kernels, a new model architecture, and serving pipeline enhancements to support these novel models in MAX.</p>
-<p>We’ve already open-sourced the MAX Python API, our entire GPU kernel library (for NVIDIA, AMD, and Apple silicon), all our model architectures, serving pipelines, and more. If you're interested in contributing model architectures, performance optimizations, or expanding MAX's capabilities, check out our <a href="https://github.com/modular/modular/blob/main/max/CONTRIBUTING.md">contribution guidelines</a> and join the conversation in our <a href="https://forum.modular.com/c/max">MAX forum</a>.</p>
-<h1><strong>M</strong><strong>ojo: More powerful and more ergonomic APIs</strong></h1>
-<p>Mojo 26.1 delivers a set of foundational language features that move the language meaningfully <a href="https://www.modular.com/blog/the-path-to-mojo-1-0">closer to </a><a href="https://www.modular.com/blog/the-path-to-mojo-1-0"><strong>Mojo 1.0</strong></a>. Our objective with 1.0 is to provide a language that’s capable of high-performance computing for diverse hardware but is still a joy to use.</p>
-<p>This release drives us toward that by incorporating research directions in language design for compile-time safety, improving the experience when you encounter errors, and enhancing the overall ergonomics of Mojo code. Specifically, this release adds:</p>
-<ul><li><strong>Compile-time reflection:</strong> A new system for <a href="https://docs.modular.com/mojo/manual/reflection">compile-time reflection</a> on types further enhances Mojo’s already versatile metaprogramming system. This powerful new capability allows, among other things, automatic conformance to traits that are defined in libraries. For example: automatic equatability, JSON serialization, or CLI argument parsing. Members of the Mojo community are already doing exciting things with this using nightly builds.</li><li><strong>Explicitly destroyed</strong> <strong>types:</strong> Mojo now supports <a href="https://docs.modular.com/mojo/manual/lifecycle/death/#implicit-and-explicit-destruction">explicitly destroyed types</a> (aka &quot;Linear Types&quot; in programming language jargon), enabling compile-time guarantees that certain values cannot be forgotten. This is an example of Mojo drawing from leading research languages, exceeding the safety and power of most other widely used languages.</li><li><strong>Typed errors:</strong> Functions can now raise types other than Error, enabling error-handling on GPUs and embedded systems without overhead. Mojo also supports “parametric raise-ability”, enabling powerful and concise expression of generic algorithms.</li><li><strong>Improved error messages:</strong> We’ve fixed the biggest user-painpoint in Mojo error messages, where it would complain that it couldn’t infer a parameter instead of saying types don’t match. Mojo now also will diff two similar types and tell you which sub-parameter disagree when the types are almost the same!</li><li><strong>Mojo LSP server improvements</strong>: LSP users will see dramatically reduced CPU usage when typing, the compiler has experimental support for applying fix-it suggestions.</li></ul>
-<p>As always, there are far more interesting and useful additions to Mojo and its tooling than those listed above, so check out the full <a href="https://docs.modular.com/mojo/changelog">Mojo changelog</a>.</p>
-<h1><strong>Try 26.1 Today</strong></h1>
-<p>Get everything you need to build LLMs with MAX and write high-performance GPU kernels with Mojo by installing the <code>modular</code> package with pip, uv, pixi, or conda. For more details, see <a href="https://docs.modular.com/max/get-started">our quickstart guide</a>.</p>
-<pre><code class="language-shell">uv pip install modular</code></pre>
-<p>Once you’re set up, you can explore everything in <strong>Modular Platform 26.1</strong>:</p>
-<ul><li>Follow the <a href="https://llm.modular.com/">MAX LLM Book lessons</a> to build a transformer model from first principles</li><li>Run <a href="https://puzzles.modular.com/">GPU puzzles </a>and build <a href="https://docs.modular.com/max/develop/">MAX models</a> on your Mac with <strong>Apple silicon</strong></li><li>Explore <strong>linear types</strong> and <strong>compile-time reflection</strong> <a href="https://docs.modular.com/mojo/manual/quickstart">in Mojo</a></li></ul>
-<p>For a complete breakdown, see the <a href="https://docs.modular.com/max/changelog">MAX</a> and <a href="https://docs.modular.com/mojo/changelog/">Mojo</a> 26.1 changelogs.</p>
-<p>Modular 26.1 is another step toward making high-performance AI development accessible to everyone. Your questions, feedback, and contributions directly shape the platform — join the discussion on our <a href="https://forum.modular.com/">forum</a> and report <a href="https://github.com/modular/modular/issues">any issues or feature requests</a>.</p>
-<p>We can’t wait to see what you build!</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

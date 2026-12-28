@@ -7,7 +7,19 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-siliconflow.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 24 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>【模型服务调整】平台不再保留 Pro/ 版模型</title>
+      <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4%E5%B9%B3%E5%8F%B0%E4%B8%8D%E5%86%8D%E4%BF%9D%E7%95%99-pro-%E7%89%88%E6%A8%A1%E5%9E%8B</link>
+      <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4%E5%B9%B3%E5%8F%B0%E4%B8%8D%E5%86%8D%E4%BF%9D%E7%95%99-pro-%E7%89%88%E6%A8%A1%E5%9E%8B</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <category domain="news-kind">服务公告</category>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/592b8fd7f77f&amp;lang=zh">中文</a></p>
+<p>自 <strong>2027-01-08（周五）</strong> 起，平台模型不再保留 Pro/ 版，涉及模型的调整如下：</p>
+<ul><li>Pro/moonshotai/Kimi-K2.6：模型下线，同日新上线标准版 moonshotai/Kimi-K2.6，原 Pro 版请求将自动指向该模型</li><li>Pro/moonshotai/Kimi-K2.5：模型名称彻底失效（此前指向 Pro 版 Kimi-K2.6），对应请求将不再可用</li><li>Pro/deepseek-ai/DeepSeek-V3.2：模型下线，请求将自动指向 deepseek-ai/DeepSeek-V3.2</li><li>Pro/BAAI/bge-m3：模型下线，请求将自动指向 BAAI/bge-m3</li><li>Pro/BAAI/bge-reranker-v2-m3：模型下线，请求将自动指向 BAAI/bge-reranker-v2-m3</li><li>Pro/Qwen/Qwen2.5-7B-Instruct：模型下线，请求将自动指向 Qwen/Qwen2.5-7B-Instruct</li></ul>
+<p>自动指向非 Pro 版的请求，将按对应模型计量计费。</p>
+<p>若您正在使用上述任一模型，建议您尽快切换为非 Pro 版模型名称，以免服务受到影响。如需查看完整的可用模型列表，请访问<a href="https://cloud.siliconflow.cn/models">模型广场</a>。</p>]]></content:encoded>
+    </item>
     <item>
       <title>【模型服务调整】DeepSeek-R1、DeepSeek-V3、DeepSeek-V3.1-Terminus 系列模型将…</title>
       <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4deepseek-r1deepseek-v3deepseek-v31-terminus-%E7%B3%BB%E5%88%97%E6%A8%A1%E5%9E%8B%E5%B0%86%E4%B8%8B%E7%BA%BF</link>
@@ -422,16 +434,6 @@ openmausbot</code></pre>
 <p>对于想从一个 Agent 开始尝试的用户，先完成一次模型调用就足够了。等需要在更多工具之间切换模型时，再逐步探索 Magpie 的路由和用量功能。</p>]]></content:encoded>
     </item>
     <item>
-      <title>【模型升级】DeepSeek-V4.1-Flash 升级至 DeepSeek-V4.1-Flash-1017</title>
-      <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E5%8D%87%E7%BA%A7deepseek-v41-flash-%E5%8D%87%E7%BA%A7%E8%87%B3-deepseek-v41-flash-1017</link>
-      <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E5%8D%87%E7%BA%A7deepseek-v41-flash-%E5%8D%87%E7%BA%A7%E8%87%B3-deepseek-v41-flash-1017</guid>
-      <pubDate>Wed, 21 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/b0fdfba870c9&amp;lang=zh">中文</a></p>
-<p>为进一步优化模型服务质量，平台已于 <strong>2026-10-21</strong> 将 <code>deepseek-ai/DeepSeek-V4.1-Flash</code> 升级至 <code>DeepSeek-V4.1-Flash-1017</code> 版本。</p>
-<p>升级后模型 ID 保持不变，您对 <code>deepseek-ai/DeepSeek-V4.1-Flash</code> 的请求将直接由 <code>1017</code> 版本提供服务，无需修改模型名称或调用代码。</p>
-<p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#模型升级deepseek-v41-flash-升级至-deepseek-v41-flash-1017">原始公告</a></p>]]></content:encoded>
-    </item>
-    <item>
       <title>超级峰的 AI 开发实践：从做出功能到持续交付</title>
       <link>https://www.siliconflow.cn/developer-talk/zoibpl7umvy2tr5dhkyw86d8</link>
       <guid isPermaLink="true">https://www.siliconflow.cn/developer-talk/zoibpl7umvy2tr5dhkyw86d8</guid>
@@ -497,6 +499,16 @@ openmausbot</code></pre>
 <h2>结语</h2>
 <p>从“拿技术实现产品”，到“拿场景去换一个产品”，再到把验证过的能力沉淀成自动运行的飞轮，超级峰走的这条路径也是很多 AI 应用探索者正在走或将要走的路，是一条共同进化路线。</p>
 <p>硅基流动一直在做的是让这条路上比较“重”的几步变“轻”：模型不必自己部署，选型不必一次定终身，验证过的场景可以更快、更稳地跑起来。开发者可以把精力放在产品判断上，这个场景值不值得做、要解决什么问题。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>【模型升级】DeepSeek-V4.1-Flash 升级至 DeepSeek-V4.1-Flash-1017</title>
+      <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E5%8D%87%E7%BA%A7deepseek-v41-flash-%E5%8D%87%E7%BA%A7%E8%87%B3-deepseek-v41-flash-1017</link>
+      <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E5%8D%87%E7%BA%A7deepseek-v41-flash-%E5%8D%87%E7%BA%A7%E8%87%B3-deepseek-v41-flash-1017</guid>
+      <pubDate>Wed, 21 Oct 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/b0fdfba870c9&amp;lang=zh">中文</a></p>
+<p>为进一步优化模型服务质量，平台已于 <strong>2026-10-21</strong> 将 <code>deepseek-ai/DeepSeek-V4.1-Flash</code> 升级至 <code>DeepSeek-V4.1-Flash-1017</code> 版本。</p>
+<p>升级后模型 ID 保持不变，您对 <code>deepseek-ai/DeepSeek-V4.1-Flash</code> 的请求将直接由 <code>1017</code> 版本提供服务，无需修改模型名称或调用代码。</p>
+<p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#模型升级deepseek-v41-flash-升级至-deepseek-v41-flash-1017">原始公告</a></p>]]></content:encoded>
     </item>
     <item>
       <title>【模型服务调整】systemone 接口 diffusiongemma 模型将停止服务</title>
@@ -1397,17 +1409,6 @@ openmausbot</code></pre>
 <ul><li>Pro/MiniMaxAI/MiniMax-M2.1</li><li>Pro/Qwen/Qwen2-7B-Instruct</li><li>Qwen/Qwen2-7B-Instruct</li><li>Pro/THUDM/glm-4-9b-chat</li><li>THUDM/glm-4-9b-chat</li><li>deepseek-ai/deepseek-vl2</li><li>Pro/Qwen/Qwen2.5-VL-7B-Instruct</li><li>Qwen/Qwen3-Next-80B-A3B-Thinking</li><li>Qwen/Qwen3-Next-80B-A3B-Instruct</li><li>Qwen/Qwen2.5-Coder-7B-Instruct</li><li>Pro/Qwen/Qwen2.5-Coder-7B-Instruct</li></ul>
 <p>若您正在使用上述任一模型，建议您尽快切换到其他模型，以免服务受到影响。</p>
 <p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#模型服务调整minimax-m21qwen2-等多款模型停止服务">原始公告</a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>【价格调整】Qwen3.5-397B-A17B 模型定价调整</title>
-      <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E4%BB%B7%E6%A0%BC%E8%B0%83%E6%95%B4qwen35-397b-a17b-%E6%A8%A1%E5%9E%8B%E5%AE%9A%E4%BB%B7%E8%B0%83%E6%95%B4</link>
-      <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E4%BB%B7%E6%A0%BC%E8%B0%83%E6%95%B4qwen35-397b-a17b-%E6%A8%A1%E5%9E%8B%E5%AE%9A%E4%BB%B7%E8%B0%83%E6%95%B4</guid>
-      <pubDate>Mon, 09 Mar 2026 00:00:00 +0000</pubDate>
-      <category domain="news-kind">服务公告</category>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/7aac95239192&amp;lang=zh">中文</a></p>
-<p>为了确保平台模型定价体系的合理性与一致性，平台对 Qwen/Qwen3.5-397B-A17B 模型的价格进行了调整。详情请前往<a href="https://cloud.siliconflow.cn/me/models">「模型广场」</a>查看详情。</p>
-<p>感谢您的支持与理解！</p>
-<p><a href="https://docs.siliconflow.cn/docs/release-notes/overview#价格调整qwen35-397b-a17b-模型定价调整">原始公告</a></p>]]></content:encoded>
     </item>
   </channel>
 </rss>

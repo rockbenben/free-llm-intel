@@ -1,6 +1,6 @@
 # OpenAI 文章归档
 
-> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-28**（标题自动汉化、附发布日期与原文链接）。
+> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-29**（标题自动汉化、附发布日期与原文链接）。
 > 厂商：OpenAI（`openai`） ｜ [返回订阅源总览](../llm-news-feeds.md)
 
 ## 订阅入口
@@ -37,7 +37,7 @@
 24. [人工智能的使用正在加速。公司之间的差距也是如此。](https://openai.com/index/enterprise-ai-in-2027)（2026-12-15） <!--orig:AI use is accelerating. So is the gap between companies.-->
 25. [Meesho 如何让 AI 清除低风险的拉取请求](https://openai.com/business/customer-stories/meesho-code-review-codex)（2026-12-15） <!--orig:How Meesho lets AI clear low-risk pull requests-->
 26. [OpenAI 携手 NORAD 为“NORAD Tracks Santa”带来更多节日魔力](https://openai.com/index/norad-tracks-santa-2026)（2026-12-14） <!--orig:OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”-->
-27. [Meet Skydive](https://openai.com/index/meet-skydive)（2026-12-14） <!--orig:Meet Skydive-->
+27. [Meet Skydive](https://openai.com/index/meet-skydive)（2026-12-14）
 28. [在超级智能时代保持人类的理解](https://openai.com/index/preserving-human-understanding)（2026-12-14） <!--orig:Preserving human understanding in the age of superintelligence-->
 29. [保险是答案吗？](https://openai.com/index/is-insurance-the-answer)（2026-12-14） <!--orig:Is insurance the answer?-->
 30. [在 CodeRabbit，设计师利用 Codex 将想法转化为软件](https://openai.com/business/customer-stories/coderabbit-design-production-codex)（2026-12-14） <!--orig:At CodeRabbit, a designer turns ideas into software with Codex-->
@@ -157,7 +157,7 @@
 144. [推出 Grid Protectors Program](https://openai.com/index/grid-protectors-program)（2026-11-02） <!--orig:Introducing the Grid Protectors Program-->
 145. [筹备我们的下一次安全冲刺，加固 OpenAI](https://openai.com/index/preparing-our-next-security-sprint-to-harden-openai)（2026-11-02） <!--orig:Preparing our next security sprint to harden OpenAI-->
 146. [用更高的 bug bounty 奖励防御者](https://openai.com/index/rewarding-defenders-with-bigger-bug-bounties)（2026-11-02） <!--orig:Rewarding defenders with bigger bug bounties-->
-147. [LifeVal](https://openai.com/index/lifeval)（2026-11-02） <!--orig:LifeVal-->
+147. [LifeVal](https://openai.com/index/lifeval)（2026-11-02）
 148. [Qodo 借助 Codex 把上下文带进 AI 代码评审](https://openai.com/index/qodo-codex-plugin)（2026-11-02） <!--orig:Qodo builds context into AI code review with Codex-->
 149. [OpenAI 任命 Dan Driscoll 为国家安全现代化高级顾问](https://openai.com/index/dan-driscoll-joins-openai)（2026-11-02） <!--orig:OpenAI appoints Dan Driscoll as Senior Counselor for National Security Modernization-->
 150. [让网站更容易表达人工智能训练偏好](https://openai.com/index/helping-websites-express-ai-training-preferences)（2026-10-30） <!--orig:Making it easier for websites to express AI training preferences-->
@@ -1322,7 +1322,7 @@
 1309. [用人类反馈摘要整本书](https://openai.com/index/summarizing-books)（2021-09-23） <!--orig:Summarizing books with human feedback-->
 1310. [TruthfulQA：衡量模型如何模仿人类的虚假说法](https://openai.com/index/truthfulqa)（2021-09-08） <!--orig:TruthfulQA: Measuring how models mimic human falsehoods-->
 1311. [Helen Toner 加入 OpenAI 董事会](https://openai.com/index/helen-toner-joins)（2021-09-08） <!--orig:Helen Toner joins OpenAI’s board of directors-->
-1312. [OpenAI Codex](https://openai.com/index/openai-codex)（2021-08-10） <!--orig:OpenAI Codex-->
+1312. [OpenAI Codex](https://openai.com/index/openai-codex)（2021-08-10）
 1313. [推出 Triton：面向神经网络的开源 GPU 编程](https://openai.com/index/triton)（2021-07-28） <!--orig:Introducing Triton: Open-source GPU programming for neural networks-->
 1314. [评估在代码上训练的大语言模型](https://openai.com/index/evaluating-large-language-models-trained-on-code)（2021-07-07） <!--orig:Evaluating large language models trained on code-->
 1315. [通过在精选数据集上训练改善语言模型行为](https://openai.com/index/improving-language-model-behavior)（2021-06-10） <!--orig:Improving language model behavior by training on a curated dataset-->
@@ -1445,7 +1445,7 @@
 1432. [具备对手学习意识的学习](https://openai.com/index/learning-with-opponent-learning-awareness)（2017-09-13） <!--orig:Learning with opponent-learning awareness-->
 1433. [OpenAI Baselines：ACKTR 与 A2C](https://openai.com/index/openai-baselines-acktr-a2c)（2017-08-18） <!--orig:OpenAI Baselines: ACKTR & A2C-->
 1434. [Dota 2 更多详情](https://openai.com/index/more-on-dota-2)（2017-08-16） <!--orig:More on Dota 2-->
-1435. [Dota 2](https://openai.com/index/dota-2)（2017-08-11） <!--orig:Dota 2-->
+1435. [Dota 2](https://openai.com/index/dota-2)（2017-08-11）
 1436. [收集人类反馈](https://openai.com/index/gathering-human-feedback)（2017-08-03） <!--orig:Gathering human feedback-->
 1437. [用参数噪声实现更好的探索](https://openai.com/index/better-exploration-with-parameter-noise)（2017-07-27） <!--orig:Better exploration with parameter noise-->
 1438. [近端策略优化（PPO）](https://openai.com/index/openai-baselines-ppo)（2017-07-20） <!--orig:Proximal Policy Optimization-->

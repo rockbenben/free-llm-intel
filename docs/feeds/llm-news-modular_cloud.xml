@@ -7,7 +7,13 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-modular_cloud.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Modular: Mojo Language Design: The Case for enum and union</title>
+      <link>https://www.modular.com/blog/mojo-language-design-the-case-for-enum-and-union</link>
+      <guid isPermaLink="true">https://www.modular.com/blog/mojo-language-design-the-case-for-enum-and-union</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
     <item>
       <title>Modular：Modular 云上的一个提示、四个开放权重模型</title>
       <link>https://www.modular.com/blog/one-prompt-four-open-weight-models-on-modular-cloud</link>
@@ -3737,56 +3743,6 @@ if WarpRole.is_mma():
 <p>从一项简单优化——缓存注意力状态避免重复计算——起步，KV cache 已演化为现代 AI 基础设施中最复杂的子系统之一。每个时代都带来新挑战：内存碎片、异构模型架构、分布式协调，以及如今对跨所有维度干净组合的统一系统的需求。随着新模型、新优化与新硬件涌现，KV cache 管理需要在 LLM 推理栈的所有层——从 GPU kernels 到集群调度——持续创新。</p>
 <p>这种复杂性正是我们从底层入手构建 <a href="https://www.modular.com/max">MAX</a> 的 KV cache 管理方式的原因。结合 <a href="https://www.modular.com/mojo">Mojo</a> 的性能与灵活性，我们正在打造既能服务今天的模型、又能适应明天创新的基础设施。</p>
 <p>想了解 MAX 如何为你的负载处理 KV cache？<a href="https://docs.modular.com/max/get-started/">从这里开始</a>，或<a href="https://www.modular.com/community">加入我们的社区</a>与团队讨论。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Modular 26.1：迈向更可编程、更可移植 AI 基础设施的一大步</title>
-      <link>https://www.modular.com/blog/modular-26-1-a-big-step-towards-more-programmable-and-portable-ai-infrastructure</link>
-      <guid isPermaLink="true">https://www.modular.com/blog/modular-26-1-a-big-step-towards-more-programmable-and-portable-ai-infrastructure</guid>
-      <pubDate>Thu, 29 Jan 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Modular: Modular 26.1: A Big Step Towards More Programmable and Portable AI Infrastructure</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/4c7cedad98a8&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/4c7cedad98a8&amp;lang=en">English</a></p>
-<p>Modular 团队</p>
-<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/697bf1591eb7200ce69a4807_MAXMojo261.jpeg" alt=""></p>
-<p>今天我们发布 Modular 26.1——让高性能 AI 计算在异构硬件上更易构建、调试和部署的一大步。本次发布聚焦于开发速度和可编程性，帮助顶尖 AI 团队缩短其最重要创新面市的时间。</p>
-<p>Modular 26.1 的核心是全新的 MAX Python API，它简化了跨异构硬件构建和部署高性能 GenAI 模型的过程。本次发布还增强了 Mojo 内 API 的强度与易用性，包含错误报告的新开发者体验改进、能在编译期捕获更多 bug 的语言特性，以及扩展的 Apple 芯片 GPU 支持。</p>
-<h3><strong>26.1 发布亮点包括：</strong></h3>
-<ul><li><strong>MAX Python API 走出实验期</strong> – 类 PyTorch 建模，调试用 eager 模式，生产用 <code>model.compile()</code></li><li><strong>MAX LLM Book 现已稳定</strong> – 在 <a href="https://llm.modular.com/">llm.modular.com</a> 从零构建 transformer</li><li><strong>不断增长的社区贡献</strong> – 来自外部贡献者的 Qwen3 embeddings、BERT、Mamba、视觉生成流水线等</li><li><strong>Mojo API 与易用性改进</strong> – 包括编译期反射、线性类型、带类型的错误、更好的错误消息</li></ul>
-<h1><strong>用 MAX 更快地从原型到生产</strong></h1>
-<p>我们通常把 MAX 描述为一个 AI 建模与服务框架，为生产推理提供业界领先性能与成本效率。但 MAX 最有特色的优势之一是其可编程性与可扩展性，Modular 26.1 让这一点更加凸显。</p>
-<p>MAX Python API 让移植自定义 GenAI 模型——通常用 PyTorch 训练——到能在多样硬件上运行的、高性能格式变得简单。26.1 中，eager 执行 API 正式走出实验期，提供类 PyTorch 的建模接口，并有更坚实的文档和不断壮大的开发者社区支撑。</p>
-<p>结果是：MAX 不再只是更快地服务模型的方式——它是一个端到端构建和服务 GenAI 模型的平台，不牺牲性能、可移植性或控制权。</p>
-<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/697bf157cdcb800531fa4d57_MAXDiagram.png" alt=""></p>
-<h2><strong>更自然的 Python 建模体验</strong></h2>
-<p>在 26.1 中，MAX 向让来自 PyTorch 的用户感到直观迈出一大步：</p>
-<ul><li><strong>类 PyTorch 建模 API</strong>不再处于实验阶段，同时保留 MAX 的可移植性与性能特性。详见<a href="https://docs.modular.com/max/develop/">模型开发者指南</a>。</li><li><strong>Eager 模式支持</strong>降低了实验和交互式开发中的摩擦。这显著改善了开发者体验，让 MAX 在调试、实验和模型 bring-up 期间使用更自然。虽然我们仍在改进编译时间，本次发布切实缩小了 PyTorch 的 eager 体验与 MAX 性能优先执行模型之间的差距。查看<a href="https://docs.modular.com/max/develop/tensors">张量基础指南</a>，并在<a href="https://docs.modular.com/max/packages#install">nightly 构建</a>中获取最新性能改进。</li><li><strong>只需调用 <a href="https://docs.modular.com/max/api/python/nn/module#max.nn.module.Module.compile"><code>model.compile()</code></a></strong> 即可为你的 MAX 模型编译后用于生产环境。你会获得前置图编译的全部好处，带来你期待自 MAX 图编译器及其高性能 GPU kernel 的全部速度与内存效率。</li></ul>
-<p>这些改进一起把 MAX 拉近到用户期待的&quot;即插即用&quot;体验，同时保留了当性能与效率最关键时无缝扩展到完全编译、生产级执行的能力。</p>
-<h2>用 MAX 构建 LLM 的动手指南</h2>
-<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/697bf158124b92f4cca0690e_MAX_%25281%2529.png" alt=""></p>
-<p>我们<a href="https://llm.modular.com/">从零构建 LLM 的全面指南</a>（MAX LLM book）现已稳定，并与 nightly 构建中的 API 变更同步维护。如果你看过实验版，再看一眼——我们彻底更新了顺序，让每一步写的代码都建立在上一步之上，直到你用 MAX 构建出一个完全可运行的 OpenAI LLM。</p>
-<p>MAX LLM Book 走遍 transformer 的每个组件——从分词、embedding 到注意力与解码——同时教你如何用 MAX Python API 表达这些想法。它面向两类读者：</p>
-<ol><li>想深入、具体理解 transformer 究竟如何工作的开发者。</li><li>需要为真实生产用例定制或扩展模型的实践者。</li></ol>
-<p>每一章都包含可执行代码与详细解释，既是学习资源也是实用参考。<a href="https://llm.modular.com/">现在开始构建</a>。</p>
-<h2><strong>扩展的 Apple Silicon GPU 支持</strong></h2>
-<p>延续 25.7 中我们的 Apple 芯片 GPU 初步支持，26.1 大幅扩展了覆盖。简单 MAX 图可以在 Apple 芯片 GPU 上编译运行，所有 <a href="https://puzzles.modular.com/">Mojo GPU puzzles</a>现在都能运行在 Apple GPU 上（NVIDIA 专属谜题除外）。未来的更新会把支持一路扩展到 Apple Silicon GPU 上的 LLM 推理。如果你想参与构建这一支持，欢迎加入我们的社区。</p>
-<p>最新特性定期落地在我们的 nightly 发布中，所以请关注它们以获得最好的支持。你也可以通过为我们现有的许多<a href="https://github.com/modular/modular/tree/main/max/kernels">开源 Mojo kernels</a>贡献新的 Apple 芯片 GPU 支持来帮忙。</p>
-<h2><strong>不断壮大的 MAX 模型社区</strong></h2>
-<p>过去几个月标志着 MAX 演进的一个转折点——从一个内部框架变成一个<strong>社区成长的建模平台</strong>。来自整个生态的贡献者正用新模型架构、性能改进和惠及所有人的基础设施增强来扩展 MAX。以下是几处亮点：</p>
-<ul><li>社区成员 Sören Brunk 贡献了<a href="https://github.com/modular/modular/pull/5782">生产就绪的 Qwen3 embedding 支持</a>，包括追平 vLLM 吞吐的性能优化，以及改进 MAX 架构注册表、惠及未来所有多任务模型的基础设施增强。</li><li>Ryan Wayne 添加了 <a href="https://github.com/modular/modular/pull/5752">BERT embedding 模型支持</a>，专门为替换他依赖 CUDA 的文本 embeddings 基础设施，展示了 MAX 在简化生产 ML 栈上的吸引力。</li><li>Tolga Cangoz 正在开发一个雄心勃勃的 Z-Image 视觉生成流水线，将为 MAX 带来业界领先的、基于扩散的图像生成。</li></ul>
-<p><a href="https://www.qwerky.ai/">Qwerky AI</a> 团队正通过 <a href="https://github.com/modular/modular/issues/5772">Mamba 架构</a>在 MAX 中探索状态空间模型。状态空间模型为传统 Transformer 架构提供了一种诱人的替代，承诺可能更快的推理和对远更长上下文窗口的支持。Qwerky AI 一直在做自定义 Mojo kernel、新模型架构和服务流水线增强，以在 MAX 中支持这些新式模型。</p>
-<p>我们已经开源了 MAX Python API、整个 GPU kernel 库（面向 NVIDIA、AMD 和 Apple 芯片）、所有模型架构、服务流水线等等。如果你有兴趣贡献模型架构、性能优化或扩展 MAX 的能力，请查看我们的<a href="https://github.com/modular/modular/blob/main/max/CONTRIBUTING.md">贡献指南</a>，并加入我们在 <a href="https://forum.modular.com/c/max">MAX 论坛</a>上的讨论。</p>
-<h1><strong>Mojo：更强大、更顺手的 API</strong></h1>
-<p>Mojo 26.1 交付了一系列基础语言特性，让语言切实<a href="https://www.modular.com/blog/the-path-to-mojo-1-0">更接近</a><a href="https://www.modular.com/blog/the-path-to-mojo-1-0"><strong>Mojo 1.0</strong></a>。我们对 1.0 的目标是提供一门能为多样硬件做高性能计算、但用起来依然愉悦的语言。</p>
-<p>本次发布通过纳入编译期安全方向的语言设计研究成果、改善你遇到错误时的体验、增强 Mojo 代码的整体易用性，推动我们朝那个目标前进。具体来说，本次发布新增了：</p>
-<ul><li><strong>编译期反射：</strong>一个新的<a href="https://docs.modular.com/mojo/manual/reflection">编译期反射</a>系统，进一步强化 Mojo 已然多才多艺的元编程系统。这个强大新能力可实现（除其他外）自动遵循库中定义的 trait，例如：自动可比较性、JSON 序列化或命令行参数解析。Mojo 社区的成员已经用 nightly 构建以此做出令人兴奋的东西。</li><li><strong>显式析构类型：</strong>Mojo 现在支持<a href="https://docs.modular.com/mojo/manual/lifecycle/death/#implicit-and-explicit-destruction">显式析构类型</a>（即编程语言术语里的&quot;线性类型&quot;），在编译期保证某些值无法被遗忘。这是 Mojo 借鉴前沿研究语言的一个例子，其安全与能力超越了多数其他广泛使用的语言。</li><li><strong>带类型的错误：</strong>函数现在可以抛出 Error 以外的类型，使 GPU 和嵌入式系统上的错误处理零开销。Mojo 还支持&quot;参数化可抛出性&quot;，让通用算法得以强大而简洁地表达。</li><li><strong>改进的错误消息：</strong>我们修复了 Mojo 错误消息中最大的用户痛点——以前它会抱怨无法推断某个参数，而不是说类型不匹配。当两个类型几乎相同时，Mojo 现在还会对相似类型做 diff，告诉你是哪个子参数不一致！</li><li><strong>Mojo LSP 服务器改进：</strong>LSP 用户会看到打字时 CPU 占用大幅下降，编译器实验性地支持应用 fix-it 建议。</li></ul>
-<p>一如既往，Mojo 及其工具链中有趣且有用的新增远不止上面列的这些，所以请查看完整的 <a href="https://docs.modular.com/mojo/changelog">Mojo changelog</a>。</p>
-<h1><strong>今天就试试 26.1</strong></h1>
-<p>用 pip、uv、pixi 或 conda 安装 <code>modular</code> 包，获得用 MAX 构建 LLM、用 Mojo 编写高性能 GPU kernel 所需的一切。更多细节见<a href="https://docs.modular.com/max/get-started">我们的快速入门指南</a>。</p>
-<pre><code class="language-shell">uv pip install modular</code></pre>
-<p>配置好后，你可以探索 <strong>Modular Platform 26.1</strong> 的一切：</p>
-<ul><li>跟着 <a href="https://llm.modular.com/">MAX LLM Book 课程</a>从基础原理构建一个 transformer 模型</li><li>在你的 <strong>Apple 芯片</strong> Mac 上运行 <a href="https://puzzles.modular.com/">GPU puzzles</a>并构建 <a href="https://docs.modular.com/max/develop/">MAX 模型</a></li><li><a href="https://docs.modular.com/mojo/manual/quickstart">在 Mojo 中</a>探索<strong>线性类型</strong>与<strong>编译期反射</strong></li></ul>
-<p>完整拆解见 <a href="https://docs.modular.com/max/changelog">MAX</a> 和 <a href="https://docs.modular.com/mojo/changelog/">Mojo</a> 26.1 changelog。</p>
-<p>Modular 26.1 是让高性能 AI 开发人人可及的又一步。你的问题、反馈和贡献直接塑造这个平台——加入我们在<a href="https://forum.modular.com/">论坛</a>上的讨论，并<a href="https://github.com/modular/modular/issues">报告任何 issue 或功能请求</a>。</p>
-<p>我们迫不及待想看到你构建的东西！</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

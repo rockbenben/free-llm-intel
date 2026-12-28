@@ -4,7 +4,7 @@
 
 ## 厂商博客 / 更新动态订阅源
 
-> 由 `crawler_llm_intel.py` 自动整理，最近整理：**2026-12-28 07:18:47**。
+> 由 `crawler_llm_intel.py` 自动整理，最近整理：**2026-12-29 06:16:13**。
 >
 > 各厂商的官方博客、工程文章、更新日志**单独维护在此**，不混入 README 的免费额度情报；
 > 每个厂商下方列出从官方 RSS / 博客页**实际抓取的最新文章**（标题自动汉化、附发布日期与原文链接）。
@@ -53,12 +53,12 @@
   - 🔌 官方未提供 RSS/Atom 订阅源，条目取自官方数据接口
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-google_gemini.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-google_gemini.xml)
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [Gemini Helium（gemini-helium）正式开放使用（GA）：在 Google AI Studio 和 Gemini API（包括 Interactions API…）的免费和付费套餐中发布 Gemini Helium（gemini-helium）](https://aistudio.google.com/docs/changelog#12-18-2026)（2026-12-18）
-  2. [Gemini Live 1（gemini-live-1）正式开放使用（GA）：发布 Gemini Live 1，这是我们的生产级实时对话音频和视频模型，面向免费和付费用户提供。该模型在 Live… 上提供。](https://aistudio.google.com/docs/changelog#12-16-2026)（2026-12-16）
-  3. [Gemini 4 Argon deprecation: gemini-4-argon is deprecated and is no longer available to select in Google AI Studio. Effective December 15, 2026, API requests to gemini-4-argon from existing projects a…](https://aistudio.google.com/docs/changelog#12-15-2026)（2026-12-15）
-  4. [Gemini 4 prompt caching 与定价即将调整（2027 年 1 月 12 日生效）](https://aistudio.google.com/docs/changelog#12-11-2026)（2026-12-11）
-  5. [Gemini Transcribe 1 (gemini-transcribe-1)：在 Interactions API 和 generateContent API 上发布 Gemini Transcribe 1，作为 gemini-3.5-transcribe 的直接替代升级，支持长达 8 小时的音频……](https://aistudio.google.com/docs/changelog#12-10-2026)（2026-12-10）
-  - 📄 完整文章归档（共 215 篇）：[google_gemini.md](llm-news/google_gemini.md)
+  1. [Gemini API release notes — December 22, 2026](https://aistudio.google.com/docs/changelog#12-22-2026)（2026-12-22）
+  2. [Gemini Helium（gemini-helium）正式开放使用（GA）：在 Google AI Studio 和 Gemini API（包括 Interactions API…）的免费和付费套餐中发布 Gemini Helium（gemini-helium）](https://aistudio.google.com/docs/changelog#12-18-2026)（2026-12-18）
+  3. [Gemini Live 1（gemini-live-1）正式开放使用（GA）：发布 Gemini Live 1，这是我们的生产级实时对话音频和视频模型，面向免费和付费用户提供。该模型在 Live… 上提供。](https://aistudio.google.com/docs/changelog#12-16-2026)（2026-12-16）
+  4. [Gemini 4 Argon deprecation: gemini-4-argon is deprecated and is no longer available to select in Google AI Studio. Effective December 15, 2026, API requests to gemini-4-argon from existing projects a…](https://aistudio.google.com/docs/changelog#12-15-2026)（2026-12-15）
+  5. [Gemini 4 prompt caching 与定价即将调整（2027 年 1 月 12 日生效）](https://aistudio.google.com/docs/changelog#12-11-2026)（2026-12-11）
+  - 📄 完整文章归档（共 216 篇）：[google_gemini.md](llm-news/google_gemini.md)
 
 ### DeepSeek (deepseek)
 - 页面：[更新日志](https://api-docs.deepseek.com/zh-cn/updates/)
@@ -187,19 +187,19 @@
   - 🔌 官方未提供 RSS/Atom 订阅源，条目取自官方数据接口
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-tencent_hunyuan.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-tencent_hunyuan.xml)
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [Hy Image3.5 正式版发布](https://hunyuan.tencent.com/research/hy-image35)（2026-12-17）
-  2. [让开源模型成为数学家的好助手](https://hunyuan.tencent.com/research/hymath)（2026-12-03）
-  3. [HyBioBench：面向真实生命科学研究的智能体评测基准](https://hunyuan.tencent.com/research/hybiobench)（2026-12-01）
-  4. [Hy4 flash：日常工作的极致性价比模型](https://hunyuan.tencent.com/research/hy4-flash)（2026-11-16）
-  5. [Hy4 正式发布](https://hunyuan.tencent.com/research/hy4)（2026-11-04）
-  - 📄 完整文章归档（共 17 篇）：[tencent_hunyuan.md](llm-news/tencent_hunyuan.md)
+  1. [Hypa: 拓展物理世界智能体](https://hunyuan.tencent.com/research/hypa)（2026-12-28）
+  2. [Hy Image3.5 正式版发布](https://hunyuan.tencent.com/research/hy-image35)（2026-12-17）
+  3. [让开源模型成为数学家的好助手](https://hunyuan.tencent.com/research/hymath)（2026-12-03）
+  4. [HyBioBench：面向真实生命科学研究的智能体评测基准](https://hunyuan.tencent.com/research/hybiobench)（2026-12-01）
+  5. [Hy4 flash：日常工作的极致性价比模型](https://hunyuan.tencent.com/research/hy4-flash)（2026-11-16）
+  - 📄 完整文章归档（共 18 篇）：[tencent_hunyuan.md](llm-news/tencent_hunyuan.md)
 
 ### Hugging Face (huggingface)
 - 页面：[官方博客](https://huggingface.co/blog)
   - 📡 RSS/Atom：https://huggingface.co/blog/feed.xml
 - 📡 [官方 RSS](https://huggingface.co/blog/feed.xml)：`https://huggingface.co/blog/feed.xml`
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [DFlash2 草稿模型将笔记本电脑和手机上的 LFM3 推理最多加速 4.5 倍](https://huggingface.co/blog/LiquidAI/lfm3-dflash2)（2026-12-21）
+  1. [Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters](https://huggingface.co/blog/LiquidAI/lfm3-dflash2)（2026-12-21）
   2. [从提示到行动：Isaac Sim 和 Jetson Orin Nano 中 Microduck 的代理控制](https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck)（2026-12-21）
   3. [最优秀的 Qwen4 harness 适配器：一个 LoRA 适配器，高效支持各个推理级别的智能体编程](https://huggingface.co/blog/qwen4-harness-adapters)（2026-12-18）
   4. [使用 NVIDIA Nemotron 3.5 Transcribe 进行阿拉伯语 ASR：提示词语言为何重要](https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts)（2026-12-18）
@@ -278,12 +278,12 @@
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-siliconflow.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-siliconflow.xml)
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [【模型服务调整】DeepSeek-R1、DeepSeek-V3、DeepSeek-V3.1-Terminus 系列模型将下线](https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4deepseek-r1deepseek-v3deepseek-v31-terminus-%E7%B3%BB%E5%88%97%E6%A8%A1%E5%9E%8B%E5%B0%86%E4%B8%8B%E7%BA%BF)（2026-12-24）
-  2. [【接口服务调整】生图 API 下线 guidance_scale、cfg 与 image、image2、image3 参数](https://docs.siliconflow.cn/docs/release-notes/overview#%E6%8E%A5%E5%8F%A3%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4%E7%94%9F%E5%9B%BE-api-%E4%B8%8B%E7%BA%BF-guidance_scalecfg-%E4%B8%8E-imageimage2image3-%E5%8F%82%E6%95%B0)（2026-12-18）
-  3. [【模型服务调整】XingChenGSR-V1.0 模型将下线](https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4xingchengsr-v10-%E6%A8%A1%E5%9E%8B%E5%B0%86%E4%B8%8B%E7%BA%BF)（2026-12-11）
-  4. [【账户安全】关于 siliconflow.cn 平台 API Key 风险处置及密钥体系升级公告](https://docs.siliconflow.cn/docs/release-notes/overview#%E8%B4%A6%E6%88%B7%E5%AE%89%E5%85%A8%E5%85%B3%E4%BA%8E-siliconflowcn-%E5%B9%B3%E5%8F%B0-api-key-%E9%A3%8E%E9%99%A9%E5%A4%84%E7%BD%AE%E5%8F%8A%E5%AF%86%E9%92%A5%E4%BD%93%E7%B3%BB%E5%8D%87%E7%BA%A7%E5%85%AC%E5%91%8A)（2026-12-10）
-  5. [【模型价格调整】XingChenAGI 语音识别系列 3 款模型开始计费](https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E4%BB%B7%E6%A0%BC%E8%B0%83%E6%95%B4xingchenagi-%E8%AF%AD%E9%9F%B3%E8%AF%86%E5%88%AB%E7%B3%BB%E5%88%97-3-%E6%AC%BE%E6%A8%A1%E5%9E%8B%E5%BC%80%E5%A7%8B%E8%AE%A1%E8%B4%B9)（2026-12-07）
-  - 📄 完整文章归档（共 93 篇）：[siliconflow.md](llm-news/siliconflow.md)
+  1. [【模型服务调整】平台不再保留 Pro/ 版模型](https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4%E5%B9%B3%E5%8F%B0%E4%B8%8D%E5%86%8D%E4%BF%9D%E7%95%99-pro-%E7%89%88%E6%A8%A1%E5%9E%8B)（2026-12-28）
+  2. [【模型服务调整】DeepSeek-R1、DeepSeek-V3、DeepSeek-V3.1-Terminus 系列模型将下线](https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4deepseek-r1deepseek-v3deepseek-v31-terminus-%E7%B3%BB%E5%88%97%E6%A8%A1%E5%9E%8B%E5%B0%86%E4%B8%8B%E7%BA%BF)（2026-12-24）
+  3. [【接口服务调整】生图 API 下线 guidance_scale、cfg 与 image、image2、image3 参数](https://docs.siliconflow.cn/docs/release-notes/overview#%E6%8E%A5%E5%8F%A3%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4%E7%94%9F%E5%9B%BE-api-%E4%B8%8B%E7%BA%BF-guidance_scalecfg-%E4%B8%8E-imageimage2image3-%E5%8F%82%E6%95%B0)（2026-12-18）
+  4. [【模型服务调整】XingChenGSR-V1.0 模型将下线](https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4xingchengsr-v10-%E6%A8%A1%E5%9E%8B%E5%B0%86%E4%B8%8B%E7%BA%BF)（2026-12-11）
+  5. [【账户安全】关于 siliconflow.cn 平台 API Key 风险处置及密钥体系升级公告](https://docs.siliconflow.cn/docs/release-notes/overview#%E8%B4%A6%E6%88%B7%E5%AE%89%E5%85%A8%E5%85%B3%E4%BA%8E-siliconflowcn-%E5%B9%B3%E5%8F%B0-api-key-%E9%A3%8E%E9%99%A9%E5%A4%84%E7%BD%AE%E5%8F%8A%E5%AF%86%E9%92%A5%E4%BD%93%E7%B3%BB%E5%8D%87%E7%BA%A7%E5%85%AC%E5%91%8A)（2026-12-10）
+  - 📄 完整文章归档（共 94 篇）：[siliconflow.md](llm-news/siliconflow.md)
 
 ### 蚂蚁数科 Ling (ant_dtmaas)
 - 页面：[新闻 / 更新](https://maas.antdigital.com/dt-maas-docs/updates)
@@ -312,12 +312,12 @@
 ### Amazon Bedrock (aws_bedrock)
 - 📡 [官方 RSS](https://aws.amazon.com/blogs/machine-learning/category/artificial-intelligence/amazon-machine-learning/amazon-bedrock/feed/)：`https://aws.amazon.com/cn/blogs/machine-learning/category/artificial-intelligence/amazon-machine-learning/amazon-bedrock/feed/`
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [在 Amazon Bedrock AgentCore 中为您的 AI 代理引入第三方护栏](https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/)（2026-12-24）
-  2. [Zuora 关闭了代理优化循环：使用 Amazon Bedrock AgentCore 和 Amazon SageMaker AI 转变代理 RL 的生产跟踪](https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/)（2026-12-22）
-  3. [从关键词到意图：Nice One 如何在 Amazon Bedrock 上构建人工智能驱动的阿拉伯语产品搜索](https://aws.amazon.com/blogs/machine-learning/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search-on-amazon-bedrock/)（2026-12-22）
-  4. [在 Amazon Bedrock 上构建具有语义缓存的自我纠正文本到 SQL 代理](https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/)（2026-12-22）
-  5. [在 Amazon Bedrock AgentCore 的编码代理中编写 Dogwood 策略](https://aws.amazon.com/blogs/machine-learning/author-dogwood-policies-in-your-coding-agent-for-amazon-bedrock-agentcore/)（2026-12-22）
-  - 📄 完整文章归档（共 917 篇）：[aws_bedrock.md](llm-news/aws_bedrock.md)
+  1. [How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore](https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/)（2026-12-28）
+  2. [Introducing Amazon Bedrock Managed Agents for OpenAI (preview)](https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/)（2026-12-28）
+  3. [Design for fast-changing models: Managing foundation model end-of-life on Amazon Bedrock](https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/)（2026-12-28）
+  4. [在 Amazon Bedrock AgentCore 中为您的 AI 代理引入第三方护栏](https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/)（2026-12-24）
+  5. [Zuora 关闭了代理优化循环：使用 Amazon Bedrock AgentCore 和 Amazon SageMaker AI 转变代理 RL 的生产跟踪](https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/)（2026-12-22）
+  - 📄 完整文章归档（共 920 篇）：[aws_bedrock.md](llm-news/aws_bedrock.md)
 
 ### Cerebras Inference (cerebras)
 - 页面：[官方博客](https://www.cerebras.ai/blog)
@@ -358,22 +358,22 @@
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-deepinfra.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-deepinfra.xml)
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [开放权重模型 API 的零数据留存政策对比（2027）](https://deepinfra.com/blog/open-source-api-providers-zero-data-retention)（2026-12-22）
-  2. [为每位客户分配独立沙箱：在 DeepInfra 上构建 CRM 智能体](https://deepinfra.com/blog/build-ai-agent-sandbox-per-customer)（2026-12-22）
-  3. [DeepInfra API 上的后量子 TLS（X25519MLKEM768）](https://deepinfra.com/blog/post-quantum-tls-deepinfra-api)（2026-12-19）
-  4. [为金融科技选择 AI 推理方案：各团队应提出哪些要求](https://deepinfra.com/blog/choosing-ai-inference-fintech)（2026-12-17）
-  5. [什么样的 AI 基础设施才足以满足金融科技的安全要求？](https://deepinfra.com/blog/secure-ai-infrastructure-fintech)（2026-12-17）
-  - 📄 完整文章归档（共 81 篇）：[deepinfra.md](llm-news/deepinfra.md)
+  1. [US Data Residency for LLM Inference: Keeping Prompts on US Soil in 2026](https://deepinfra.com/blog/us-data-residency-llm-inference)（2026-12-29）
+  2. [Best Managed GPU Cluster Providers That Build and Run Clusters You Own (2026)](https://deepinfra.com/blog/managed-gpu-cluster-providers-you-own)（2026-12-29）
+  3. [Batch vs Flex vs Priority: Choosing an Inference Tier for Open-Source LLMs (2026)](https://deepinfra.com/blog/batch-flex-priority-inference-tiers)（2026-12-29）
+  4. [AWS Bedrock Alternatives for Enterprise Open-Weight LLM Inference in 2026](https://deepinfra.com/blog/aws-bedrock-alternatives-open-weight-llms)（2026-12-29）
+  5. [How to Serve an LLM for Spiky Consumer Traffic Without Paying for Idle GPUs (2026)](https://deepinfra.com/blog/serve-llm-spiky-traffic-cost)（2026-12-28）
+  - 📄 完整文章归档（共 88 篇）：[deepinfra.md](llm-news/deepinfra.md)
 
 ### Modular (modular_cloud)
 - 📡 [官方 RSS](https://www.modular.com/blog/rss.xml)：`https://www.modular.com/blog/rss.xml`
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [Modular：Modular 云上的一个提示、四个开放权重模型](https://www.modular.com/blog/one-prompt-four-open-weight-models-on-modular-cloud)（2026-12-21）
-  2. [Modular：ai&签署意向书，加入由 Modular 主导的联盟计划，以加速异构 AI 计算](https://www.modular.com/blog/ai-signs-letter-of-intent-to-join-alliance-program-led-by-modular-to-accelerate-heterogeneous-ai-compute)（2026-12-18）
-  3. [Modular：MAX 26.8：覆盖 13 种架构的 20 个新模型，以及 Mojo 1.3：求和类型](https://www.modular.com/blog/max-26-8-20-new-models-across-13-architectures-and-mojo-1-3-sum-types)（2026-12-17）
-  4. [Modular：通过插件加速 MAX 中的硬件启动](https://www.modular.com/blog/accelerating-hardware-bringup-in-max-with-plugins)（2026-12-15）
-  5. [Modular：Modular 社区资助计划：Mojo 中易用的数据序列化](https://www.modular.com/blog/modular-community-grant-program-ergonomic-data-serialization-in-mojo)（2026-12-14）
-  - 📄 完整文章归档（共 112 篇）：[modular_cloud.md](llm-news/modular_cloud.md)
+  1. [Modular: Mojo Language Design: The Case for enum and union](https://www.modular.com/blog/mojo-language-design-the-case-for-enum-and-union)（2026-12-28）
+  2. [Modular：Modular 云上的一个提示、四个开放权重模型](https://www.modular.com/blog/one-prompt-four-open-weight-models-on-modular-cloud)（2026-12-21）
+  3. [Modular：ai&签署意向书，加入由 Modular 主导的联盟计划，以加速异构 AI 计算](https://www.modular.com/blog/ai-signs-letter-of-intent-to-join-alliance-program-led-by-modular-to-accelerate-heterogeneous-ai-compute)（2026-12-18）
+  4. [Modular：MAX 26.8：覆盖 13 种架构的 20 个新模型，以及 Mojo 1.3：求和类型](https://www.modular.com/blog/max-26-8-20-new-models-across-13-architectures-and-mojo-1-3-sum-types)（2026-12-17）
+  5. [Modular：通过插件加速 MAX 中的硬件启动](https://www.modular.com/blog/accelerating-hardware-bringup-in-max-with-plugins)（2026-12-15）
+  - 📄 完整文章归档（共 113 篇）：[modular_cloud.md](llm-news/modular_cloud.md)
 
 ### AI21 Labs (ai21_labs)
 - 页面：[官方博客](https://www.ai21.com/blog)
@@ -418,7 +418,7 @@
   3. [我们保持独立，打造全栈 AI 云](https://anyscale.com/blog/building-a-multi-cloud-full-stack-ai-platform)（2026-12-09）
   4. [使用 Ray Train 在 epoch 中途恢复训练](https://anyscale.com/blog/mid-epoch-resumption-ray-train)（2026-11-24）
   5. [Ray Train：通过数据摄取可观测性诊断模型训练中的 GPU 饥饿](https://anyscale.com/blog/diagnosing-gpu-starvation-with-ray-train)（2026-11-17）
-  - 📄 完整文章归档（共 127 篇）：[anyscale.md](llm-news/anyscale.md)
+  - 📄 完整文章归档（共 128 篇）：[anyscale.md](llm-news/anyscale.md)
 
 ### InceptionLabs (inception_labs)
 - 页面：[官方文章索引](https://www.inceptionlabs.ai/sitemap.xml)

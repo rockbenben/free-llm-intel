@@ -1,6 +1,6 @@
 # Together AI 文章归档
 
-> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-28**（标题自动汉化、附发布日期与原文链接）。
+> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-29**（标题自动汉化、附发布日期与原文链接）。
 > 厂商：Together AI（`together_ai`） ｜ [返回订阅源总览](../llm-news-feeds.md)
 
 ## 订阅入口
@@ -20,8 +20,8 @@
 9. [推出可抢占计算：同样的算力，一半的价格](https://www.together.ai/blog/introducing-preemptible-compute-the-same-compute-half-the-price)（2026-11-24） <!--orig:Introducing preemptible compute: the same compute, half the price-->
 10. [安全事件：2026 年 6 月和 7 月请求的 Prompt 泄露](https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026)（2026-11-21） <!--orig:Security event: Prompt leakage for requests in June and July of 2026-->
 11. [Qwen4 Max 已上线 Together AI](https://www.together.ai/blog/qwen4-max)（2026-11-21） <!--orig:Qwen4 Max is live on Together AI-->
-12. [Qwen3 TTS 现已在 Together AI 上线](https://www.together.ai/blog/qwen3-tts)（2026-11-20） <!--orig:Qwen3 TTS is now available on Together AI-->
-13. [腾讯 Hy4 上线 Together AI](https://www.together.ai/blog/tencent-hy4)（2026-11-19） <!--orig:Tencent Hy4 is live on Together AI-->
+12. [Qwen3 TTS is now available on Together AI](https://www.together.ai/blog/qwen3-tts)（2026-11-20） <!--orig:Qwen3 TTS is now available on Together AI-->
+13. [Tencent Hy4 is live on Together AI](https://www.together.ai/blog/tencent-hy4)（2026-11-19） <!--orig:Tencent Hy4 is live on Together AI-->
 14. [推出 Together Storage Accelerator：为您的 GPU 集群提供快速、免费的数据缓存](https://www.together.ai/blog/introducing-together-storage-accelerator)（2026-11-19） <!--orig:Introducing Together Storage Accelerator: fast, free data caching for your GPU cluster-->
 15. [去年我们构建了 megakernels，今年我们删除了它们：通往 Together Compiler 之路](https://www.together.ai/blog/road-to-together-compiler)（2026-11-16） <!--orig:Last year we built megakernels. This year we deleted them: The road to Together Compiler-->
 16. [让开放模型适用于长时程 agentic 工作负载](https://www.together.ai/blog/making-open-models-work-for-long-horizon-agentic-workloads)（2026-11-16） <!--orig:Making open models work for long-horizon agentic workloads-->
@@ -79,10 +79,10 @@
 68. [什么是 AI Native Cloud？](https://www.together.ai/blog/what-is-an-ai-native-cloud)（2026-04-07） <!--orig:What is an AI Native Cloud?-->
 69. [AI for Systems：用 LLM 优化数据库查询执行](https://www.together.ai/blog/using-llms-to-optimize-database-query-execution)（2026-04-03） <!--orig:AI for Systems: Using LLMs to Optimize Database Query Execution-->
 70. [走进 Together AI kernels 团队](https://www.together.ai/blog/inside-the-together-ai-kernels-team)（2026-04-01） <!--orig:Inside the Together AI kernels team-->
-71. [Aurora](https://www.together.ai/blog/aurora)（2026-03-31） <!--orig:Aurora-->
+71. [Aurora](https://www.together.ai/blog/aurora)（2026-03-31）
 72. [规划、分而治之：弱模型如何在长上下文任务上表现出色](https://www.together.ai/blog/plan-divide-conquer)（2026-03-26） <!--orig:Plan, divide, and conquer: How weak models excel at long context tasks-->
 73. [Together AI 微调服务扩展：支持工具调用、推理与视觉](https://www.together.ai/blog/fine-tuning-update)（2026-03-18） <!--orig:Together AI expands fine-tuning service with tool calling, reasoning, and vision support-->
-74. [Mamba-3](https://www.together.ai/blog/mamba-3)（2026-03-17） <!--orig:Mamba-3-->
+74. [Mamba-3](https://www.together.ai/blog/mamba-3)（2026-03-17）
 75. [Together AI 在 NVIDIA GTC 2026：探索研究产品两端的最新创新](https://www.together.ai/blog/together-ai-at-nvidia-gtc-2026)（2026-03-16） <!--orig:Together AI at NVIDIA GTC 2026: Explore our latest innovations across research and products-->
 76. [在 Together AI 上构建实时语音 Agent](https://www.together.ai/blog/build-real-time-voice-agents-on-together-ai)（2026-03-12） <!--orig:Build real-time voice agents on Together AI-->
 77. [Together AI Day 0 为开发者带来 NVIDIA Nemotron 3](https://www.together.ai/blog/nvidia-nemotron-3-super)（2026-03-11） <!--orig:Together AI Brings NVIDIA Nemotron 3 to Developers on Day 0-->
