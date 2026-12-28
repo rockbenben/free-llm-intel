@@ -214,6 +214,8 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   /* 胶囊基元：全页唯一声明 var(--rd-pill) 的规则 */
   .pill {
     display: inline-flex; align-items: center; gap: var(--sp-4);
+    padding: 1px var(--sp-8); min-width: 0; max-width: 100%;
+    line-height: 1.45; overflow-wrap: anywhere;
     border-radius: var(--rd-pill);
     border: 1px solid var(--line); background: var(--chip-bg); color: var(--chip-fg);
   }
@@ -449,24 +451,29 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
 
   /* 新闻行：左厂商名 + 中标题（点击即读中文全文） + 右轻量动作 */
   .item {
-    display: grid; grid-template-columns: 128px minmax(0, 1fr) auto;
+    display: grid; grid-template-columns: clamp(144px, 14vw, 200px) minmax(0, 1fr) auto;
     align-items: baseline; gap: var(--sp-12);
     padding: var(--sp-12) var(--sp-16);
     transition: background-color 120ms ease;
   }
   .item:hover { background: var(--card-hover); }
   .item.is-change {
-    grid-template-columns: 128px minmax(0, 1fr);
-    align-items: start; padding: var(--sp-16);
+    grid-template-columns: clamp(144px, 14vw, 200px) minmax(0, 1fr);
+    align-items: start; padding: var(--sp-10) var(--sp-16);
   }
+  #pane-changes .is-change .row-vendor {
+    justify-self:start; white-space:normal; overflow-wrap:anywhere;
+    text-overflow:clip; line-height:1.4; min-height:26px; font-weight:500;
+  }
+  #pane-changes .is-change .row-main { gap:var(--sp-6); }
   .row-vendor {
     appearance: none; border: 0; background: transparent; padding: var(--sp-2) var(--sp-4);
     margin: 0; text-align: left; font-family: inherit;
     min-height: 26px; display: inline-flex; align-items: center;
     font-size: var(--fs-sm); font-weight: 500; color: var(--muted);
     cursor: pointer; border-radius: var(--rd-control);
-    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    max-width: 100%; touch-action: manipulation;
+    white-space: normal; overflow-wrap: anywhere; line-height: 1.4;
+    min-width: 0; max-width: 100%; justify-self: start; touch-action: manipulation;
     transition: color 120ms ease, background-color 120ms ease;
   }
   .row-vendor:hover { color: var(--accent); background: var(--surface-subtle); }
@@ -481,11 +488,11 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   }
   .row-title:hover { color: var(--accent); text-decoration: none; }
   .ext-mark { color: var(--muted); font-size: var(--fs-xs); margin-left: var(--sp-4); }
+  .release-models { display:flex; flex-wrap:wrap; gap:var(--sp-4); min-width:0; }
   .model-tag {
-    padding: 1px var(--sp-8); margin-inline-end: var(--sp-8); vertical-align: 1px;
-    font-size: var(--fs-xs); font-weight: 500;
+    padding: 1px var(--sp-8); font-size: var(--fs-xs); font-weight: 500;
     background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-fg);
-    white-space: nowrap;
+    white-space: normal; overflow-wrap: anywhere;
   }
 
   .row-actions {
@@ -510,17 +517,42 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   }
   .burst-btn:hover { background: var(--accent-soft); text-decoration: underline; }
 
-  /* 服务变化摘要与历史字段 */
-  .change-filters { display:flex; flex-wrap:wrap; gap:var(--sp-6); margin-bottom:var(--sp-8); }
+  /* Compact editorial timeline: facts lead, provenance and details follow. */
+  .change-filters { display:flex; flex-wrap:wrap; gap:var(--sp-4); margin-bottom:var(--sp-8); }
   .change-filters[hidden] { display:none; }
-  .change-event { display:flex; flex-direction:column; gap:var(--sp-4); overflow-wrap:anywhere; }
-  .change-events { display:flex; flex-direction:column; gap:var(--sp-10); }
-  .change-event + .change-event { border-top:1px solid var(--line); padding-top:var(--sp-8); }
-  .change-meta { display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-6); font-size:var(--fs-xs); color:var(--muted); }
-  .change-meta .pill { font-size:var(--fs-xs); white-space:nowrap; }
-  .change-source { color:var(--accent); text-decoration:none; }
-  .change-source:hover { text-decoration:underline; }
-  @media (pointer:coarse) { .change-filters .chip { min-height:44px; } }
+  .change-filters .chip {
+    min-height:32px; padding:var(--sp-4) var(--sp-10); border-radius:var(--rd-control);
+    font-size:var(--fs-sm); background:transparent; border-color:transparent;
+  }
+  .change-filters .chip:hover { background:var(--surface-subtle); color:var(--fg); }
+  .change-filters .chip[aria-pressed="true"] {
+    background:var(--accent-soft); color:var(--accent); border-color:var(--accent-line); font-weight:600;
+  }
+  .change-event { display:flex; flex-direction:column; gap:var(--sp-2); overflow-wrap:anywhere; }
+  .change-events { display:flex; flex-direction:column; gap:var(--sp-6); }
+  .change-event + .change-event { border-top:1px solid var(--line); padding-top:var(--sp-6); }
+  .change-summary { font-size:var(--fs-base); line-height:1.5; font-weight:500; color:var(--fg); overflow-wrap:anywhere; }
+  .change-meta { display:flex; flex-wrap:wrap; align-items:center; column-gap:var(--sp-8); row-gap:0; font-size:var(--fs-xs); color:var(--muted); }
+  .change-kind { font-size:var(--fs-xs); line-height:1.5; font-weight:500; color:var(--muted); white-space:nowrap; }
+  .change-kind[data-kind="service_access"] { color:var(--accent); }
+  .change-status[data-status="uncertain"] { color:var(--warn-fg); }
+  .change-source,.change-history-toggle,.quota-details-toggle {
+    display:inline-flex; align-items:center; min-height:26px; color:var(--accent);
+    text-decoration:none; border:0; background:transparent; font:inherit; padding:0;
+    border-radius:var(--rd-control); cursor:pointer; touch-action:manipulation;
+  }
+  .change-source:hover,.change-history-toggle:hover,.quota-details-toggle:hover { text-decoration:underline; }
+  .change-history-toggle::before,.quota-details-toggle::before { content:""; width:6px; height:6px; border-inline-end:1.5px solid currentColor;
+    border-block-end:1.5px solid currentColor; transform:rotate(-45deg); margin-inline:var(--sp-2) var(--sp-6); }
+  .change-history-toggle[aria-expanded="true"]::before,.quota-details-toggle[aria-expanded="true"]::before { transform:rotate(45deg); }
+  .change-history { margin-top:var(--sp-4); padding:var(--sp-8) var(--sp-10);
+    background:var(--surface-subtle); border:1px solid var(--line); border-radius:var(--rd-control); }
+  .change-history[hidden] { display:none; }
+  .change-history > .row-title { font-size:var(--fs-sm); }
+  @media (pointer:coarse) {
+    .change-filters .chip { min-height:44px; }
+    .change-source,.change-history-toggle,.quota-details-toggle { min-height:44px; }
+  }
   .note { color: var(--muted); font-size: var(--fs-sm); }
   .diff-list {
     margin-top: var(--sp-8); display: flex; flex-direction: column; gap: var(--sp-8);
@@ -567,7 +599,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     overflow: hidden;
   }
   .qlist:empty { display: none; }
-  .qrow { padding: var(--sp-16) var(--sp-20); }
+  .qrow { padding: var(--sp-12) var(--sp-20); }
   .qrow:not(:last-child) { border-bottom: 1px solid var(--line); }
   .qrow:nth-child(n + 10) {
     content-visibility: auto;
@@ -607,23 +639,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   .qcopy-btn, .qhome { padding: var(--sp-6) var(--sp-10); font-size: var(--fs-xs); min-height: 32px; }
 
   .qdetails { margin-top: var(--sp-8); }
-  .qdetails > summary {
-    list-style: none;
-    display: inline-flex; align-items: center; gap: var(--sp-6);
-    cursor: pointer; color: var(--accent); font-size: var(--fs-xs); font-weight: 500;
-    min-height: 28px; padding: var(--sp-2) var(--sp-8) var(--sp-2) var(--sp-4);
-    border-radius: var(--rd-control); touch-action: manipulation;
-    transition: background-color 120ms ease, color 120ms ease;
-  }
-  .qdetails > summary::-webkit-details-marker { display: none; }
-  .qdetails > summary::before {
-    content: ""; display: inline-block; width: 5px; height: 5px;
-    border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
-    transform: rotate(-45deg); transition: transform 160ms ease;
-    margin-inline: var(--sp-2);
-  }
-  .qdetails[open] > summary::before { transform: rotate(45deg) translateY(-1px); }
-  .qdetails > summary:hover { background: var(--accent-soft); color: var(--accent-hover); text-decoration: none; }
+  .qdetails[hidden] { display:none; }
   .qdetails-body {
     margin-top: var(--sp-10); padding-top: var(--sp-12);
     border-top: 1px solid var(--line);
@@ -698,14 +714,14 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .qdetails::details-content, .diff-more::details-content {
+    .diff-more::details-content {
       block-size: 0; overflow: clip;
       transition-property: block-size, content-visibility;
       transition-duration: 180ms;
       transition-timing-function: ease-out;
       transition-behavior: allow-discrete;
     }
-    .qdetails[open]::details-content, .diff-more[open]::details-content {
+    .diff-more[open]::details-content {
       block-size: auto;
     }
   }
@@ -993,7 +1009,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
       display:block; grid-area:1 / 1; line-height:1.5; text-wrap:balance;
     }
     #pane-news .row-vendor {
-      display:inline-block; max-width:60%; margin-inline-end:var(--sp-4);
+      display:inline-block; max-width:100%; margin-inline-end:var(--sp-4);
       padding-inline:var(--sp-4); vertical-align:baseline;
     }
     #pane-news .row-title-line { display:inline; }
@@ -1016,9 +1032,12 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     .item .row-vendor[aria-pressed="true"] { background:var(--accent-soft); }
     .item .row-actions { grid-column: 2; grid-row: 1; justify-content: flex-end; }
     .item.is-change {
-      grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); padding: var(--sp-12);
+      grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); padding: var(--sp-8) var(--sp-10);
     }
     .item.is-change .row-main { grid-column: 1; grid-row: auto; }
+    #pane-changes .is-change .row-vendor { max-width:100%; min-height:26px; padding:var(--sp-2) var(--sp-4); }
+    #pane-changes .change-summary { font-weight:500; }
+    #pane-changes .change-meta { column-gap:var(--sp-10); }
     .qrow { padding: var(--sp-12); }
     .quota-presets { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: 100%; }
     .quota-presets::-webkit-scrollbar { display: none; }
@@ -1055,8 +1074,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   }
   @media (prefers-reduced-motion: reduce) {
     .btn, .chip, .scope-tab, .row-vendor, .row-act, .item, .reader-step, .reader-close,
-    .reader-drawer, .reader-drawer::backdrop, .qdetails > summary,
-    .qdetails > summary::before { transition: none; }
+    .reader-drawer, .reader-drawer::backdrop { transition: none; }
   }
   @media (forced-colors: active) {
     .reader-drawer { border-left: 2px solid CanvasText; box-shadow: none; }
@@ -2917,16 +2935,20 @@ var FLI = (function () {
         main.className = 'row-main';
         var line = document.createElement('div');
         line.className = 'row-title-line';
-        r[3].forEach(function (model) {
+        var releaseTitle = r[4] || r[3].join('、');
+        var visibleModels = r[3].length === 1 && r[3][0].trim() === releaseTitle.trim() ? [] : r[3];
+        var modelLabels = document.createElement('div');
+        modelLabels.className = 'release-models';
+        visibleModels.forEach(function (model) {
           var tag = document.createElement('span');
           tag.className = 'pill model-tag';
           tag.textContent = model;
-          line.appendChild(tag);
+          modelLabels.appendChild(tag);
         });
         var local = findLocalArticle(r[1], r[5]);
         var a = document.createElement('a');
         a.className = 'row-title';
-        a.textContent = r[4] || r[3].join('、');
+        a.textContent = releaseTitle;
         if (local) {
           var lang = primaryReadLang(local);
           a.href = readerHref(local.vendorId, local.slug, lang);
@@ -2950,6 +2972,7 @@ var FLI = (function () {
         }
         line.appendChild(a);
         main.appendChild(line);
+        if (visibleModels.length) main.appendChild(modelLabels);
         box.appendChild(main);
 
         var acts = document.createElement('div');
@@ -3033,10 +3056,14 @@ var FLI = (function () {
     node.className = 'change-event';
     var meta = document.createElement('div');
     meta.className = 'change-meta';
-    var tag = document.createElement('span');
-    tag.className = 'pill';
-    tag.textContent = CHANGE_TYPES[e.type];
-    meta.appendChild(tag);
+    if (changesState.type === 'all') {
+      var tag = document.createElement('span');
+      tag.className = 'change-kind';
+      tag.dataset.kind = e.type;
+      tag.textContent = e.type === 'usage_terms' ? '费用规则' : '模型接口';
+      tag.title = CHANGE_TYPES[e.type];
+      meta.appendChild(tag);
+    }
     var effect = e.effective || {};
     var when = effect.text || [effect.date, effect.time, effect.timezone].filter(Boolean).join(' ');
     if (when) {
@@ -3046,6 +3073,8 @@ var FLI = (function () {
     }
     if (e.status === 'announced' || e.status === 'uncertain') {
       var status = document.createElement('span');
+      status.className = 'change-status';
+      status.dataset.status = e.status;
       status.textContent = e.status === 'announced' ? '当次已公告' : '待核实';
       meta.appendChild(status);
     }
@@ -3056,14 +3085,14 @@ var FLI = (function () {
       var src = document.createElement('a');
       src.className = 'change-source';
       src.href = proof.url; src.target = '_blank'; src.rel = 'noopener noreferrer';
-      src.textContent = '官方依据' + (sources.size > 1 ? ' ' + sources.size : '') + ' ↗';
+      src.textContent = '官方原文' + (sources.size > 1 ? ' ' + sources.size : '') + ' ↗';
       src.title = proof.quote || '';
       meta.appendChild(src);
     });
     var summary = document.createElement('div');
-    summary.className = 'row-title';
+    summary.className = 'change-summary';
     summary.textContent = e.summary;
-    node.append(meta, summary);
+    node.append(summary, meta);
     return node;
   }
   document.querySelectorAll('[data-change-type]').forEach(function (b) {
@@ -3183,6 +3212,7 @@ var FLI = (function () {
     });
     var list = document.getElementById('changes-list');
     var frag = document.createDocumentFragment();
+    var detailIndex = 0;
     groups.forEach(function (g) {
       var section = document.createElement('section');
       section.className = 'day-group';
@@ -3204,6 +3234,7 @@ var FLI = (function () {
         vBtn.type = 'button';
         vBtn.className = 'row-vendor';
         vBtn.textContent = r[3] || r[2];
+        vBtn.title = vBtn.textContent;
         vBtn.setAttribute('aria-pressed', state.vendor === r[2] ? 'true' : 'false');
         vBtn.onclick = function () { toggleRowVendor(r[2]); };
         box.appendChild(vBtn);
@@ -3227,11 +3258,23 @@ var FLI = (function () {
           events.className = 'change-events';
           entry.events.forEach(function (e) { events.appendChild(changeEventNode(e)); });
           main.appendChild(events);
-          detail = document.createElement('details');
-          detail.className = 'diff-more';
-          var heading = document.createElement('summary');
-          heading.textContent = '查看完整历史记录';
-          detail.appendChild(heading);
+          detail = document.createElement('div');
+          detail.className = 'change-history';
+          detail.id = 'change-history-' + (++detailIndex);
+          detail.hidden = true;
+          var toggle = document.createElement('button');
+          toggle.type = 'button';
+          toggle.className = 'change-history-toggle';
+          toggle.textContent = '历史对比';
+          toggle.title = '查看完整历史记录';
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.setAttribute('aria-controls', detail.id);
+          toggle.onclick = function () {
+            detail.hidden = !detail.hidden;
+            toggle.textContent = detail.hidden ? '历史对比' : '收起对比';
+            toggle.setAttribute('aria-expanded', String(!detail.hidden));
+          };
+          events.lastElementChild.querySelector('.change-meta').appendChild(toggle);
           main.appendChild(detail);
         }
         if (!entry.events.length && classified) {
@@ -3497,11 +3540,21 @@ var FLI = (function () {
       row.appendChild(grid);
 
       // 渐进式披露：完整模型限速、活动、避坑与官方证据
-      var det = document.createElement('details');
+      var det = document.createElement('div');
       det.className = 'qdetails';
-      var sum = document.createElement('summary');
-      sum.textContent = '展开详情与官方证据';
-      det.appendChild(sum);
+      det.id = 'quota-details-' + v.id;
+      det.hidden = true;
+      var detailToggle = document.createElement('button');
+      detailToggle.type = 'button';
+      detailToggle.className = 'quota-details-toggle';
+      detailToggle.textContent = '详情与证据';
+      detailToggle.setAttribute('aria-expanded', 'false');
+      detailToggle.setAttribute('aria-controls', det.id);
+      detailToggle.onclick = function () {
+        det.hidden = !det.hidden;
+        detailToggle.textContent = det.hidden ? '详情与证据' : '收起详情';
+        detailToggle.setAttribute('aria-expanded', String(!det.hidden));
+      };
       var dbody = document.createElement('div');
       dbody.className = 'qdetails-body';
 
@@ -3606,8 +3659,12 @@ var FLI = (function () {
         });
         dbody.appendChild(links);
       }
-      det.appendChild(dbody);
-      row.appendChild(det);
+      if (dbody.childNodes.length) {
+        if (!qsub.parentNode) briefCol.appendChild(qsub);
+        qsub.appendChild(detailToggle);
+        det.appendChild(dbody);
+        row.appendChild(det);
+      }
       frag.appendChild(row);
     });
     host.replaceChildren(frag);

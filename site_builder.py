@@ -1201,7 +1201,8 @@ def _render_releases_page(
                 f'<span>{_esc(r.get("date", ""))}</span>',
                 f'<a href="../vendors/{_esc(vid)}/">{_esc(brand)}</a>' if vid else f'<span>{_esc(brand)}</span>',
             ]
-            sub_parts.extend(f'<span class="pill ok">{_esc(model)}</span>' for model in models)
+            if len(models) != 1 or models[0].strip() != title.strip():
+                sub_parts.extend(f'<span class="pill ok">{_esc(model)}</span>' for model in models)
             if r_href:
                 sub_parts.append(f'<a href="{_esc(r_href)}">阅读全文</a>')
             rows_html.append(
@@ -1571,12 +1572,13 @@ def _render_changes_page(
                 for i, url in enumerate(sources)
             )
             event_items.append(
-                f'<li><div class="item-sub"><span class="pill">{_esc(label)}</span>{timing}{status} {links}</div>'
-                f'<div>{_esc(event["summary"])}</div></li>'
+                f'<div style="margin-block:var(--sp-6)">'
+                f'<div style="color:var(--fg);overflow-wrap:anywhere">{_esc(event["summary"])}</div>'
+                f'<div class="item-sub">{_esc(label)}{timing}{status} {links}</div></div>'
             )
         original = f'<div class="item-sub" style="color:var(--fg)">{_esc(summary)}</div>{diff_html}'
         content = (
-            '<ul class="diff-list">' + "".join(event_items) + '</ul>'
+            '<div>' + "".join(event_items) + '</div>'
             '<details><summary>查看完整历史记录</summary>' + original + '</details>'
             if event_items else original
         )
@@ -1918,7 +1920,8 @@ def _render_vendor_pages(
                 rel_items.append(
                     f'<li><div class="item-title">{t_html}</div>'
                     f'<div class="item-sub"><span>{_esc(r.get("date", ""))}</span>'
-                    + "".join(f'<span class="pill ok">{_esc(model)}</span>' for model in r["models"])
+                    + ("" if len(r["models"]) == 1 and r["models"][0].strip() == r_title.strip()
+                       else "".join(f'<span class="pill ok">{_esc(model)}</span>' for model in r["models"]))
                     + '</div></li>'
                 )
             rel_block = (

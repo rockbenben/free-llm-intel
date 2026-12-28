@@ -159,6 +159,20 @@ class TestSiteBuilderIsolated(unittest.TestCase):
         ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html).group(1))
         self.assertEqual(len(ld[0]["mainEntity"]["itemListElement"]), 4)
 
+    def test_single_model_title_has_no_redundant_badge(self):
+        base = {"date": "2026-12-21", "vendor_id": "alpha", "brand": "Alpha AI"}
+        releases = [
+            {**base, "title": "Solo 1", "model": "Solo 1", "url": "https://alpha.test/solo"},
+            {**base, "title": "Joint release", "model": "First", "url": "https://alpha.test/joint"},
+            {**base, "title": "Joint release", "model": "Second", "url": "https://alpha.test/joint"},
+        ]
+        site_builder._render_releases_page(self.docs, site_base="https://example.test/",
+            releases=releases, vendor_names={}, reader_map={}, site_updated="2026-12-21")
+        html = (self.docs / "releases/index.html").read_text(encoding="utf-8")
+        self.assertNotIn('<span class="pill ok">Solo 1</span>', html)
+        self.assertIn('>Solo 1</a>', html)
+        self.assertIn('<span class="pill ok">First</span> <span class="pill ok">Second</span>', html)
+
     def test_merged_vendor_legacy_page_is_canonical_and_history_keeps_original_brand(self):
         old = self.docs / "vendors" / "old_alpha"
         old.mkdir(parents=True)

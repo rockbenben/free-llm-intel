@@ -186,14 +186,20 @@ class TestBrowsePageRaces(unittest.TestCase):
         expect(rows.first.locator(".change-event")).to_have_count(2)
         expect(rows.first.locator(".change-source").first).to_have_attribute("href", ORIGIN + "/official")
         expect(rows.first.get_by_text("合并原记录", exact=False)).to_be_hidden()
-        rows.first.get_by_text("查看完整历史记录", exact=True).click()
+        history = rows.first.locator(".change-history-toggle")
+        expect(history).to_have_attribute("aria-expanded", "false")
+        history.click()
+        expect(history).to_have_attribute("aria-expanded", "true")
         expect(rows.first.get_by_text("合并原记录", exact=False)).to_be_visible()
+        rows.first.get_by_role("button", name="收起对比", exact=True).click()
+        expect(rows.first.get_by_text("合并原记录", exact=False)).to_be_hidden()
         expect(rows.last).to_contain_text("尚未分类")
         usage = self.page.get_by_role("button", name="费用与使用规则")
         access = self.page.get_by_role("button", name="模型与接口")
         usage.click()
         expect(rows).to_have_count(2)
         expect(rows.first.locator(".change-event")).to_have_count(1)
+        expect(rows.locator(".change-kind")).to_have_count(0)
         expect(rows.first.locator(".change-events")).not_to_contain_text("API 接口迁移")
         expect(usage).to_have_attribute("aria-pressed", "true")
         expect(self.page.locator("#count")).to_have_text("找到 2 条")
@@ -211,6 +217,39 @@ class TestBrowsePageRaces(unittest.TestCase):
         expect(self.page.get_by_role("button", name="全部", exact=True)).to_have_attribute("aria-pressed", "true")
         self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth"))
 
+    def test_change_timeline_compact_desktop_and_full_vendor_label(self):
+        self.page.set_viewport_size({"width": 1280, "height": 800})
+        self.respond(VENDORS_PATH, VENDORS)
+        self.respond(ARTICLES_PATH, self.article_index())
+        self.page.locator("#tab-changes").click()
+        brand = "火山引擎（火山方舟 / 豆包）完整厂商名称"
+        self.respond("/feeds/intel-changes.json", {
+            "items": [["2026-12-21", "quota", "demo", brand, "历史摘要",
+                       "free_quota：原值 → 新值", ORIGIN + "/profile"]],
+            "event_schema_version": 1,
+            "event_records": [{"item_index": 0, "record_id": "first", "status": "reviewed"}],
+            "events": [{"record_id": "first", "vendor": "demo", "observed_on": "2026-12-21",
+                        "type": "usage_terms", "summary": "免费额度调整", "status": "confirmed",
+                        "evidence": [{"url": ORIGIN + "/official", "quote": "official"}]}],
+        })
+        row = self.page.locator("#changes-list .item").first
+        expect(row.locator(".change-summary")).to_have_text("免费额度调整")
+        expect(row.locator(".change-kind")).to_have_text("费用规则")
+        expect(row.locator(".row-vendor")).to_have_text(brand)
+        self.assertTrue(row.locator(".row-vendor").evaluate(
+            "e => e.scrollWidth <= e.clientWidth+1 && e.scrollHeight <= e.clientHeight+1 && getComputedStyle(e).whiteSpace === 'normal'"))
+        # A single short fact should occupy two compact lines, not a three-line
+        # card with an entire extra disclosure row. Check the rendered box.
+        self.assertLessEqual(row.bounding_box()["height"], 90)
+        self.assertLess(row.locator(".change-summary").bounding_box()["y"],
+                        row.locator(".change-meta").bounding_box()["y"])
+        self.assertEqual(row.locator(".change-history-toggle").count(), 1)
+        expect(row.locator(".change-history")).to_be_hidden()
+        self.page.set_viewport_size({"width": 360, "height": 740})
+        self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth"))
+        self.assertTrue(row.locator(".row-vendor").evaluate(
+            "e => e.scrollWidth <= e.clientWidth+1 && e.scrollHeight <= e.clientHeight+1"))
+
     def test_legacy_changes_remain_visible_without_guessed_categories(self):
         self.respond(VENDORS_PATH, VENDORS)
         self.respond(ARTICLES_PATH, self.article_index())
@@ -221,6 +260,32 @@ class TestBrowsePageRaces(unittest.TestCase):
         expect(self.page.locator("#changes-list .item")).to_have_count(1)
         expect(self.page.locator("#changes-list .item")).to_contain_text("旧记录")
         expect(self.page.locator("#change-filters")).to_be_hidden()
+
+    def test_quota_details_share_summary_row_and_hide_empty_disclosures(self):
+        self.page.set_viewport_size({"width": 1280, "height": 800})
+        self.respond(VENDORS_PATH, VENDORS)
+        self.respond(ARTICLES_PATH, self.article_index())
+        self.page.locator('.nav-links a[data-nav-view="quotas"]').click()
+        self.respond("/feeds/quotas.json", {"vendors": [
+            {"id": "demo", "name": "Demo AI", "part": 1, "tiers": ["permanent"],
+             "summary": "免费额度摘要", "reviewed": "2026-12-21",
+             "free_models": ["Demo model"], "links": [["官方定价", ORIGIN + "/pricing"]]},
+            {"id": "other", "name": "Other AI", "part": 1, "tiers": ["permanent"],
+             "summary": "暂无额外信息"},
+        ]})
+        rows = self.page.locator("#quotas-list .qrow")
+        expect(rows).to_have_count(2)
+        row = rows.filter(has_text="Demo AI")
+        toggle = row.locator(".qsub .quota-details-toggle")
+        expect(toggle).to_have_attribute("aria-expanded", "false")
+        expect(row.locator(".qdetails")).to_be_hidden()
+        toggle.click()
+        expect(toggle).to_have_attribute("aria-expanded", "true")
+        expect(row.get_by_text("Demo model", exact=True)).to_be_visible()
+        expect(row.get_by_role("link", name="官方定价")).to_have_attribute("href", ORIGIN + "/pricing")
+        toggle.click()
+        expect(row.locator(".qdetails")).to_be_hidden()
+        expect(rows.filter(has_text="Other AI").locator(".quota-details-toggle")).to_have_count(0)
 
     def test_release_announcements_group_models_without_merging_distinct_links(self):
         self.page.set_viewport_size({"width": 360, "height": 740})
@@ -234,17 +299,26 @@ class TestBrowsePageRaces(unittest.TestCase):
             ["2026-12-21", "demo", "Demo AI", "Other 1", "Joint release", ORIGIN + "/a#other"],
             ["2026-12-20", "demo", "Demo AI", "Previous 1", "Joint release", ORIGIN + "/a"],
             ["2026-12-21", "other", "Other AI", "Another 1", "Joint release", ORIGIN + "/a"],
+            ["2026-12-21", "demo", "Demo AI", "Solo 1", "Solo 1", ORIGIN + "/solo"],
+            ["2026-12-21", "demo", "Demo AI", "VeryLongModelIdentifierWithoutSpaces" * 4, "Long model release", ORIGIN + "/long"],
         ]})
         rows = self.page.locator("#releases-list .item")
-        expect(rows).to_have_count(4)
+        expect(rows).to_have_count(6)
         expect(rows.first.locator(".model-tag")).to_have_text(["Opus 5.6", "Sonnet 5.6"])
         expect(rows.first.locator(".row-title")).to_have_count(1)
+        solo = rows.filter(has=self.page.get_by_role("link", name="Solo 1", exact=False))
+        expect(solo.locator(".model-tag")).to_have_count(0)
+        expect(solo.locator(".row-title")).to_have_count(1)
+        long_tag = rows.filter(has_text="Long model release").locator(".model-tag")
+        expect(long_tag).to_have_count(1)
+        self.assertTrue(long_tag.evaluate("e => e.scrollWidth <= e.clientWidth+1 && parseFloat(getComputedStyle(e).paddingLeft) >= 6"))
+        self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth"))
         self.page.locator("#q").fill("Sonnet 5.6")
         expect(rows).to_have_count(1)
         expect(rows.first.locator(".model-tag")).to_have_text(["Opus 5.6", "Sonnet 5.6"])
         expect(self.page.locator("#count")).to_have_text("找到 1 条")
         self.page.locator("#q").fill("")
-        expect(rows).to_have_count(4)
+        expect(rows).to_have_count(6)
 
     def test_search_guidance_matches_the_active_tab(self):
         self.respond(VENDORS_PATH, VENDORS)
