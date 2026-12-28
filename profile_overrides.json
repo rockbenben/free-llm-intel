@@ -15,7 +15,7 @@
     "free_models": [
       "**无可核实的 Studio 免费推理端点**；Jamba API 已下线。"
     ],
-    "free_quota": "旧定价页仍显示 $10/7 天试用，但对应 Jamba API 已下线；新平台免费额度未核实。",
+    "free_quota": "现行平台的公开免费额度尚未核实。",
     "guide_meta": {
       "model_api": false,
       "no_card": false,
@@ -23,7 +23,7 @@
       "tiers": []
     },
     "notes": "Jamba、Maestro API 和 File library 已下线。旧价格页仍显示旧模型与免卡试用，不能验证当前可调用性。",
-    "validity": "旧 Jamba API 2026-08-09 下线；新平台权益待核。"
+    "validity": "无已核实的免费推理权益。"
   },
   "akamai_cloud": {
     "_evidence": [
@@ -169,11 +169,17 @@
     "validity": "**90 天**（开通时已有模型自账号开通起算；新上线模型自发布起算）"
   },
   "ant_dtmaas": {
+    "free_models": [
+      "Agent 新客 Credits 可按套餐规则抵扣其支持的文本/代码等模型调用，具体可用模型及消耗以控制台为准；不等于模型永久免费。",
+      "lingsante-3.1-flash —— 限时免费（截至北京时间 2027-01-04 10:00，随后按量计费）。"
+    ],
     "guide_meta": {
+      "short": "Token Plan for Agent 新客 ¥0 领 1,000 Credits（一次性、跨模型共用）；LingSante-3.1-Flash 限免截至北京时间 2027-01-04 10:00",
       "tier_deadlines": {
         "limited": "2027-01-04T10:00:00+08:00"
       }
-    }
+    },
+    "validity": "新客赠额有效期以领取后控制台为准。LingSante-3.1-Flash 免费期截至北京时间 2027-01-04 10:00。"
   },
   "anthropic": {
     "_evidence": [
@@ -253,7 +259,7 @@
     "_summary": "官网首页注册赠额宣传调整为最高 $500 Credits（对应 KubeRay 专项额度），原 pricing 页的 KubeRay Connect 免费试用横幅已下线。",
     "_updated": "2026-12-10 15:06:13",
     "free_quota": "主页标示最高可获 **$500 Credits**（原文：\"Get started with up to $500 credit\"）；定价页注册即送 **$100 Anyscale Credits**（原文：\"Get started with $100 credit\"）；另有 **KubeRay 专项 $500 Credits**（原文：\"$500 in Credits for KubeRay\"）；项目模板一键启动额度分别为 **Multimodal AI 工作流 $3、LLM 训练与推理 $5、微调 PI0.5 VLA $5**（原文：\"Launch project with $3\"、\"Launch project with $5\"）",
-    "promotions": "提供 **KubeRay 专项 $500 Credits**（原文：\"$500 in Credits for KubeRay\"）；Committed contracts 批量折扣需商务接触；此前页面的 KubeRay Connect 试用横幅已撤下。"
+    "promotions": "提供 **KubeRay 专项 $500 Credits**（原文：\"$500 in Credits for KubeRay\"）；Committed contracts 批量折扣需商务接触。"
   },
   "aws_bedrock": {
     "_evidence": [
@@ -768,6 +774,7 @@
       "`Inkling 2 Small` —— 训练限时免费（截止 2027-01-07）",
       "`GLM-5.3-Flash` —— 训练限时免费（截止 2027-01-07）"
     ],
+    "free_quota": "无已核实的免费推理额度。",
     "guide_meta": {
       "scenarios": [
         "deploy"
@@ -780,7 +787,7 @@
       "tiers": [
         "limited"
       ],
-      "tip": "训练限时免费，推理调用按 Serverless 规则另行计费。"
+      "tip": "训练限时免费（截止 2027-01-07），推理调用另行计费。"
     },
     "preconditions": "常规服务采用预付费积分制，使用时扣减额度。官方定价页已移除免费训练「免信用卡」的说明。",
     "promotions": "Inkling 2 Small 与 GLM-5.3-Flash 免费训练活动截止 2027-01-07。Batch 批处理推理按 Serverless 定价的 5 折计费。",
@@ -1181,14 +1188,15 @@
     "_summary": "官方宣布 Mercury API 正在逐步关停，服务保持完全可用至 2026 年 12 月 28 日，此后将无法访问服务及平台数据。",
     "_updated": "2026-12-12 20:18:50",
     "free_models": [
-      "`mercury-3` —— 官方文档 Quick Start 具名调用的最新 diffusion LLM 模型，共享新用户 **1 亿 free tokens**",
-      "`Mercury Voice`、`Mercury Decide` —— 官方产品线模型（超出免费额度后适用 Launch 50% 优惠价：Mercury 3 输入 $0.10 / 输出 $0.35 每百万 tokens；Mercury Voice 输入 $0.20 / 输出 $0.75；Mercury Decide 输入 $0.02 / 输出 $0）"
+      "`mercury-3` —— 官方文档 Quick Start 具名调用的最新 diffusion LLM 模型，共享新用户 **1 亿 free tokens**（限时服务截止 2026-12-28）",
+      "`Mercury Voice`、`Mercury Decide` —— 官方产品线模型（超出免费额度后适用 Launch 50% 优惠价：Mercury 3 输入 $0.10 / 输出 $0.35 每百万 tokens；Mercury Voice 输入 $0.20 / 输出 $0.75；Mercury Decide 输入 $0.02 / 输出 $0）（限时服务截止 2026-12-28）"
     ],
+    "free_quota": "新账号送 **1 亿 free tokens**，无需付款方式（限时服务截止 2026-12-28），超出后再到 Billing 添加付款方式。",
     "guide_meta": {
       "scenarios": [
         "code"
       ],
-      "short": "新号 1 亿 free tokens，免信用卡（API 可用至 2026-12-28）",
+      "short": "Mercury API 新号 1 亿 free tokens，免信用卡（服务截止 2026-12-28）",
       "signup": "email",
       "tier_deadlines": {
         "onetime": "2026-12-28"
@@ -1196,7 +1204,7 @@
       "tiers": [
         "onetime"
       ],
-      "tip": "Mercury API 将于 2026 年 12 月 28 日彻底停运，注意提前规划和导出数据"
+      "tip": "Mercury API 服务截止 2026-12-28，注意提前导出数据。"
     },
     "openai_compat": {
       "api_key_label": "Dashboard 申请",
@@ -1205,13 +1213,13 @@
       "models": "`mercury-3`",
       "summary": "新号 1 亿 free tokens，免信用卡"
     },
-    "promotions": "Mercury 3 上线促销（50% off at launch），Mercury 3、Mercury Voice、Mercury Decide 提供半价定价优惠。",
+    "promotions": "Mercury 3 上线半价促销（服务截止 2026-12-28）。",
     "tier_caveats": [
       "Mercury API 正在逐步关停（wind-down），服务保持完全可用至 2026 年 12 月 28 日，之后将无法再访问服务或平台数据",
       "1 亿 tokens 未说明是否按月重置，按一次性到账规划用量",
       "免费额度对应 Mercury 系列模型；超出后需到 Billing 添加付款方式按量计费（Mercury 3 优惠价：输入 $0.10 / 输出 $0.35 每百万 tokens）"
     ],
-    "validity": "Mercury API 正在逐步关停下线，服务保持完全可用至 2026 年 12 月 28 日，该日期后将无法访问服务及数据"
+    "validity": "Mercury API 服务截止 2026-12-28，之后将无法访问平台数据和服务。"
   },
   "inference_net": {
     "_evidence": [
@@ -1756,14 +1764,15 @@
     "_summary": "MOSS-MOVA-1.1 官方公告 12 月 28 日 15:00 开始计费；API 主地址已更换为 api.moss.cn，旧地址仅兼容期保留。",
     "_updated": "2026-12-26 06:25:05",
     "free_models": [
-      "**限时免费（至 12 月 28 日 15:00 开始计费）**：MOSS-MOVA-1.1（音视频生成，POST /v1/videos/generations），当前列 0 积分。",
+      "MOSS-MOVA-1.1 —— 音视频生成，POST /v1/videos/generations，当前 0 积分限时免费（截至北京时间 2026-12-28 15:00，随后计费）。",
       "已付费：MOSS-VL-1.0（输入 ¥1、输出 ¥6/百万 tokens），MOSS-VL-Realtime-1.0（¥0.04/分钟）；MOSS-Live-1.1 语音/视听活跃 ¥0.25/¥0.40、待机 ¥0.05/¥0.08 每分钟；Nex-N2.6 输入 ¥0.80、缓存读 ¥0.23、输出 ¥2.80/百万 tokens。"
     ],
+    "free_quota": "未见账户级注册赠金。MOSS-MOVA-1.1 音视频生成限免截至北京时间 2026-12-28 15:00。",
     "guide_meta": {
       "scenarios": [
         "multimodal"
       ],
-      "short": "MOSS-MOVA-1.1 音视频生成限免至 12 月 28 日 15:00；非文本推理免费额度。",
+      "short": "MOSS-MOVA-1.1 音视频生成限免截至北京时间 2026-12-28 15:00（非文本推理免费额度）",
       "signup": "email",
       "tier_deadlines": {
         "limited": "2026-12-28T15:00:00+08:00"
@@ -1771,7 +1780,7 @@
       "tiers": [
         "limited"
       ],
-      "tip": "限免仅适用于指定音视频生成模型，不是 Chat Completions 文本免费额度。"
+      "tip": "仅音视频生成模型，不适用 Chat Completions 文本推理。"
     },
     "notes": "控制台为 platform.moss.cn；HTTP API origin 已迁移至 https://api.moss.cn，OpenAI 兼容 base_url 为 https://api.moss.cn/v1，旧地址在兼容期内仍可使用，建议尽早切换。",
     "openai_compat": {
@@ -1781,12 +1790,12 @@
       "models": "`nex-n2.6`, `nex-n2.6-2026-11-05`",
       "summary": "Nex-N2.6 为多模态语言模型，采用标准价格按 Token 计费"
     },
-    "promotions": "MOSS-MOVA-1.1 当前限时免费，2026-12-28 15:00 开始计费。",
+    "promotions": "MOSS-MOVA-1.1 音视频生成限时免费（截至北京时间 2026-12-28 15:00，随后计费）。",
     "tier_caveats": [
       "MOSS-MOVA-1.1 使用视频生成协议，不适用 Chat Completions；VL 与 Live 使用各自 Responses/实时协议。",
       "Nex-N2.6 是付费推理模型，需留足输出 token 预算。"
     ],
-    "validity": "MOSS-MOVA-1.1 自 12 月 22 日上线限时免费，官方公告将于 2026-12-28 15:00 开始计费。VL 和 Live 1.1 限免已结束。"
+    "validity": "MOSS-MOVA-1.1 免费期截至北京时间 2026-12-28 15:00。"
   },
   "nango": {
     "_evidence": [
@@ -2187,18 +2196,22 @@
     ],
     "_summary": "七牛首页另列新用户 300 万 Token、企业认证再领 1200 万；与 Conatus 活动分开，具体适用模型和期限待核。",
     "_updated": "2026-12-24 07:24:00",
+    "free_models": [
+      "**qiniu/conatus-free** —— 聚合多种顶级模型的统一入口（活动期对外只展示这一模型标识）；1M 上下文 / 128K 最大输出；支持工具调用、深度思考、图像理解、结构化输出（限时活动截至 2026-12-31）"
+    ],
+    "free_quota": "Conatus 活动截至 2026-12-31：已实名认证用户每日 1 亿 Token，任意一笔大于 100 元且已到账的充值（多笔不累计）后每日 10 亿 Token，每日 00:00 重置，当日未用不结转，按输入+输出 Token 计量（缓存命中输入也计入），不扣减账户余额/资源包/订阅额度/积分。",
     "guide_meta": {
       "scenarios": [
         "code"
       ],
-      "short": "Conatus 限免延长至 12 月 31 日；实名用户活动期每日 1 亿 Token",
+      "short": "Conatus 限免截至 2026-12-31，实名用户活动期每日 1 亿 Token",
       "tier_deadlines": {
         "limited": "2026-12-31"
       },
       "tiers": [
         "limited"
       ],
-      "tip": "单笔充值大于 100 元才可提升至每日 10 亿 Token；活动结束后停止调用。"
+      "tip": "Conatus 活动截至 2026-12-31，单笔充值大于 100 元才可提升至每日 10 亿 Token，活动结束后停止调用。"
     },
     "notes": "主页另列注册 300 万 Token 和企业认证再领 1200 万 Token，未公开具体适用模型、到账及有效期；与 Conatus 每日活动额度分开，不按已验证模型权益统计。",
     "openai_compat": {
@@ -2208,8 +2221,8 @@
       "models": "qiniu/conatus-free",
       "summary": "实名每日 1 亿 Token；单笔充值大于 100 元后每日 10 亿（活动至 12-31）"
     },
-    "promotions": "1024 程序员节限时活动（2026-10-24 00:00 起，至 2026-12-31 23:59）",
-    "validity": "2026-10-24 00:00 至 2026-12-31 23:59（北京时间）；结束后停止调用，不自动转付费、不自动切换其他模型"
+    "promotions": "Conatus 1024 程序员节限时活动截至 2026-12-31。",
+    "validity": "Conatus 活动截至 2026-12-31，结束后停止调用，不自动转付费。"
   },
   "qoder": {
     "_evidence": [
@@ -2554,13 +2567,13 @@
     "_summary": "旧混元赠额文档迁移到 TokenHub；新客免费体验包覆盖全部语言与多模态理解模型，主账号共享，领取活动截止 2026-12-31。",
     "_updated": "2026-12-23 07:52:52",
     "free_models": [
-      "全部语言模型 100 万 Tokens 免费体验额度，有效期 1 年；主账号共享，以控制台为准。",
-      "全部多模态理解模型 100 万 Tokens 免费体验额度，有效期 1 年；视觉生成另见分项额度。"
+      "已领取的语言模型体验包 100 万 Tokens，自领取起 1 年有效，主账号共享。",
+      "已领取的多模态理解模型体验包 100 万 Tokens，自领取起 1 年有效，主账号共享。"
     ],
-    "free_quota": "TokenHub 新人免费体验包活动截至 2026-12-31；每个主账号一次，语言模型与多模态理解模型均列有 100 万 Tokens 免费体验额度，主账号共享。",
+    "free_quota": "TokenHub 新人体验包领取活动截至 2026-12-31，每个主账号一次，语言模型与多模态理解模型均列有 100 万 Tokens，主账号共享。",
     "guide_meta": {
       "model_api": true,
-      "short": "TokenHub 新客语言和多模态理解 100 万 Tokens，主账号共享；活动至 12 月 31 日，额度有效 1 年",
+      "short": "TokenHub 新人体验包领取活动截至 2026-12-31，语言和多模态理解各 100 万 Tokens，主账号共享",
       "signup": "phone",
       "tier_deadlines": {
         "limited": "2026-12-31",
@@ -2574,12 +2587,12 @@
     },
     "notes": "兼容 OpenAI 格式 API；免费体验额度按官方最新文档和控制台为准。",
     "preconditions": "腾讯云注册、实名认证并开通 TokenHub；具体付款方式要求以账户为准。",
-    "promotions": "活动截至 2026-12-31，支持模型广场、开通管理领取或首次调用自动领取。",
+    "promotions": "新人体验包领取活动截至 2026-12-31，支持模型广场、开通管理领取或首次调用自动领取。",
     "tier_caveats": [
       "主账号共享额度，每个模型仅可领取一次。",
       "默认未开后付费时额度耗尽停止调用。"
     ],
-    "validity": "语言和多模态理解模型额度自领取起 1 年；领取活动截至 2026-12-31。"
+    "validity": "已领取的语言和多模态理解模型额度自领取起有效 1 年。新客领取活动截至 2026-12-31。"
   },
   "together_ai": {
     "_evidence": [
@@ -2716,7 +2729,7 @@
       ]
     },
     "notes": "国际版定价页公开索引确认 Free 为一次性用量、每月 5,000 次补全及 2 个云端并发；中国版定价独立，本次官方中文页确认每月 500 积分。",
-    "promotions": "国际版定价调整为 Pro $20/月、Pro+ $60/月、Ultra $200/月，年付省 17%；早先的 Lite $3 及首月 $0 促销已下线",
+    "promotions": "国际版定价调整为 Pro $20/月、Pro+ $60/月、Ultra $200/月，年付省 17%。",
     "tier_caveats": [
       "国际版 Free 档无法自由选择全部模型（Auto + all models 为 Pro 及以上专属），仅限 Auto mode",
       "Free 用户的 AI 用量额度是一次性的，不会按月刷新重置",
@@ -2836,10 +2849,22 @@
       {
         "quote": "首次订阅订单应付金额 9.5 折",
         "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-small-medium-invitation?lang=zh"
+      },
+      {
+        "quote": "最多可享首两个月 2.5 折优惠",
+        "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-universal-promotion?lang=zh"
+      },
+      {
+        "quote": "连续包季：享 9.7 折优惠",
+        "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-annual-quarterly?lang=zh"
+      },
+      {
+        "quote": "结束：2026年12月21日23:59:59",
+        "url": "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-discount.md"
       }
     ],
-    "_summary": "新 Agent Plan 邀请活动为付费套餐优惠，不增加免费 API 额度；旧 Coding Plan 活动已结束。",
-    "_updated": "2026-12-28 07:57:04",
+    "_summary": "核对官方活动目录七个现行公告入口；Small/Medium 前两个月 2.5 折、连续包季/年折扣及邀请活动均属付费权益。指定模型折扣按逐条起止日，MiniMax-M4 已过期，即使栏目仍标进行中。",
+    "_updated": "2026-12-28 08:08:46",
     "free_models": [
       "**豆包系列大语言模型（Doubao-Seed 等）** —— 分别提供 **50 万 tokens** 免费推理额度",
       "**Managed Agents（Agent 编排）** —— 赠送 **30 小时运行时长 + 500 次 web_search 工具调用，有效期 2 年**"

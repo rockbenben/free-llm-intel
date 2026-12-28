@@ -67,3 +67,79 @@ def claim_review_state(guide: str, landing: str) -> str:
     if not advertised or not displayed or advertised.isdisjoint(displayed):
         return "hold"
     return "review"
+
+def html_index_urls(raw: str, base: str, prefix: str, heading: str,
+                    exclude: list[str] | None = None) -> list[str]:
+    """Read only the list under a named official directory heading, not navigation."""
+    from html import escape
+    from html.parser import HTMLParser
+    from urllib.parse import urljoin
+    pattern = (r"<(?P<tag>div|h[1-6])(?:\s[^>]*)?>\s*" + re.escape(escape(heading))
+               + r"\s*</(?P=tag)>\s*<ul\b[^>]*>(.*?)</ul>")
+    matches = list(re.finditer(pattern, raw, re.I | re.S))
+    if len(matches) != 1:
+        return []
+    urls = set()
+    class Links(HTMLParser):
+        href = ""
+        label = ""
+        def handle_starttag(self, tag, attrs):
+            if tag == "a":
+                self.href = dict(attrs).get("href") or ""
+                self.label = ""
+        def handle_data(self, data):
+            if self.href:
+                self.label += data
+        def handle_endtag(self, tag):
+            if tag == "a" and self.href:
+                url = urljoin(base, self.href)
+                if self.label.strip() not in (exclude or []) and in_scope(url, prefix):
+                    urls.add(url)
+                self.href = ""
+    Links().feed(matches[0].group(2))
+    return sorted(urls)
+
+
+def dated_table_windows(text: str, today=None) -> list[tuple[str, str, str, str]]:
+    """Join explicit start/end cells even when Markdown uses a continuation row.
+
+    Only classify complete dated rows. A section heading is not a date.
+    Date-only comparison is conservative when the source does not specify timezone.
+    """
+    from datetime import date, datetime, timedelta, timezone
+    now = today or datetime.now(timezone(timedelta(hours=8))).date()
+    if isinstance(now, datetime):
+        now = now.date()
+    rx = re.compile(r"(20\d{2})[年-](\d{1,2})[月-](\d{1,2})日?")
+    def day(value):
+        m = rx.search(value)
+        if not m:
+            return None
+        try:
+            return date(*map(int, m.groups()))
+        except ValueError:
+            return None
+    rows = []
+    pending = None
+    for line in text.splitlines():
+        cells = [cell.strip() for cell in line.strip().rstrip("\\").strip().strip("|").split("|")]
+        if not line.lstrip().startswith("|") or len(cells) != 4:
+            pending = None
+            continue
+        if cells[2].startswith(("开始：", "开始:")) and cells[1] and cells[1] != "^^":
+            pending = (cells[1], day(cells[2]))
+            if "结束：" in cells[2]:
+                ending = day(cells[2].split("结束：", 1)[1])
+                if pending[1] and ending and pending[1] <= ending:
+                    state = "expired" if ending < now else "upcoming" if pending[1] > now else "active"
+                    rows.append((pending[0], state, pending[1].isoformat(), ending.isoformat()))
+                pending = None
+        elif pending and not cells[0] and not cells[1] and cells[2].startswith(("结束：", "结束:")):
+            ending = day(cells[2])
+            if pending[1] and ending and pending[1] <= ending:
+                state = "expired" if ending < now else "upcoming" if pending[1] > now else "active"
+                rows.append((pending[0], state, pending[1].isoformat(), ending.isoformat()))
+            pending = None
+        else:
+            pending = None
+    return rows

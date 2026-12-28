@@ -908,7 +908,6 @@ PROVIDER_PROFILES: dict[str, dict] = {
         "free_quota": "**国内站体验版限时免费（¥0/月）**：每月 **500 积分**、Auto 模型调度**限免覆盖全模型**、代码实时补全 5000 次**限免无限次**、自动任务 3 个**限免 99 个**；**国际版（codebuddy.ai）Free $0/月**：每月 **100 积分** + **每日活跃奖励 30 积分/天（限时免费）**、5,000 次补全（限免无限次）、3 个自动任务（限免 99 个），**新用户注册即领 250 欢迎积分**；WorkBuddy 国际版：**新用户免费赠送试用积分（两周有效）**，**免费用户每日有基础积分重置**（腾讯云官网说明）",
         "validity": "国内站体验版积分按月发放；国际版 Free 积分按月 + 每日活跃奖励按日领；WorkBuddy 新用户试用积分两周有效、每日基础积分按日重置",
         "free_models": [
-            "`Hy4 preview` —— 官方限免窗口 2026-08-28 至 09-10（**已过期**，2026-09-26 复核定价页横幅仍挂着，勿当作可用权益）",
             "Auto 模型调度 —— 体验版限免期间覆盖全部模型",
             "代码实时补全 —— 国内体验版 5000 次/月、国际版 Free 5,000 次，限免期间无限次",
             "国际版 Pro $10/月（页面挂 $20 原价，约半价促销）：1,000+1,000 积分、每日活跃奖励 50 积分/天、全部模型、无限补全；另 7 天免费试用含 500 基础积分",
@@ -961,7 +960,6 @@ PROVIDER_PROFILES: dict[str, dict] = {
         "tier_caveats": [
             "灵码已并入 Qoder CN 品牌（全家桶 credits 体系）：个人专业版 Pro ¥59/月 2,000 Credits",
             "VSC 插件停止演进；团队版 / Enterprise 覆盖端与个人版不同，以计费文档为准",
-            "旧「个人专业版限时免费」活动已于 2026-05-20 结束（存量转个人社区版）——第三方仍流传的「Pro 免费版」说法自该日起不予采信",
         ],
         "preconditions": "阿里云主账号登录",
         "promotions": "公告《Qoder CN（原灵码）计费模式和价格调整》见 developer.aliyun.com/article/1757168",
@@ -1103,12 +1101,16 @@ PROVIDER_PROFILES: dict[str, dict] = {
             "文本/多模态大模型**无统一免费 token 额度**：当前在线旗舰 `doubao-seed-evolving`（持续进化版）、Seed-2.1-Pro/Turbo、Seed-2.0 系列，以及托管 DeepSeek-V4-Pro/Flash 正式版、GLM-5.2/4.7 等，开通后按量付费",
         ],
         "preconditions": "注册火山引擎账号并完成实名认证",
-        "promotions": "Agent Plan Small/Medium 付费邀请活动（截止 2026-12-31）：实名邀请者获好友首单实付金额 5% 的套餐券，受邀新客首单 9.5 折，不计入免费推理额度。",
+        "promotions": "Agent Plan Small/Medium 付费邀请活动（截止 2026-12-31）：实名邀请者获好友首单实付金额 5% 的套餐券，受邀新客首单 9.5 折，不计入免费推理额度。Small/Medium 前两个月 2.5 折普惠活动（截止 2027-03-31）：Small ¥9.9/月、Medium ¥49.9/月，每账号最多两个月且名额有限。连续包季 9.7 折、包年 9.5 折自动续费首个订阅周期活动（截止 2028-05-19），续费按届时规则。Agent/Coding Plan 指定模型抵扣系数优惠为付费套餐内抵扣，逐模型期限见官方活动公告。",
         "student_benefit": "**高校师生扶持未找到官方活动页**：第三方情报库所指 `volcengine.com/docs/82379/1340426` 已 404；现行免费额度文档为 `docs/82379/1522733`（原 1263512 亦 301 重定向至此），其中未见师生专属额度。所称「最高 1 亿 tokens」不予采信。",
         "invite_reward": "Agent Plan Small/Medium：活动截止 2026-12-31，实名邀请者可在好友首次有效支付后获首单实付金额 5% 的套餐抵扣券，新客首单 9.5 折（仅抵扣这两个套餐，不是免费 API 额度）。",
         "notes": "方舟（Ark）为模型接入平台，豆包为自研模型系列；支持安心体验模式防止超额扣费。已发放的 Agent Plan Small/Medium 邀请券有效至 2027-03-31。",
         "links": [
+            ("Agent Plan 活动及公告", "https://docs.volcengine.com/docs/ark/agent-plan-personal-announcements?lang=zh"),
             ("Agent Plan Small/Medium 邀请规则", "https://docs.volcengine.com/docs/ark/agent-plan-personal-small-medium-invitation?lang=zh"),
+            ("Small/Medium 普惠活动", "https://docs.volcengine.com/docs/ark/agent-plan-personal-universal-promotion?lang=zh"),
+            ("指定模型抵扣系数折扣", "https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh"),
+            ("连续包季/包年活动", "https://docs.volcengine.com/docs/ark/agent-plan-personal-annual-quarterly?lang=zh"),
             ("火山方舟产品页", "https://www.volcengine.com/product/ark"),
             ("火山方舟控制台直达", "https://console.volcengine.com/ark/region:cn-beijing/overview"),
             ("新用户免费推理试用", "https://docs.volcengine.com/docs/ark/free-inference-quota?lang=zh"),
@@ -1357,7 +1359,7 @@ PROVIDER_PROFILES: dict[str, dict] = {
     "ppio": {
         "category": "domestic",
         "display_name": "PPIO 派欧云 (分布式大模型算力)",
-        "free_quota": "未核实普遍适用的注册赠额或免费模型；部分官方合作教程宣传渠道专属代金券，但公示的领取页与教程金额不同，暂不列为可领取额度。旧邀请活动已结束。",
+        "free_quota": "未核实普遍适用的注册赠额或免费模型；部分官方合作教程宣传渠道专属代金券，但公示的领取页与教程金额不同，暂不列为可领取额度。",
         "validity": "合作渠道活动的领取期限、券有效期及抵扣范围尚未核实。",
         "free_models": [
             "**无免费模型层**，全部按量付费：DeepSeek V4 Pro/Flash/Vision Exp、V3.2、DeepSeek OCR 2；Qwen3.8 Max/Flash、Qwen3.7 Max、Qwen3 Coder Next；GLM 5.3/5.2/5.1；Kimi K3/K2.7 Code/K2.6；MiniMax-M3/M2.7；小米 MiMo V2.5/Pro；Fusion 融合模型（Beta）。**清单中已无 Llama**",
@@ -2833,9 +2835,9 @@ PROVIDER_PROFILES: dict[str, dict] = {
         "category": "domestic",
         "display_name": "阶跃星辰 StepFun",
         "free_quota": "开放平台列明公开模型按实际用量计费。公开定价和账单说明未公示普遍新客赠额。Builder Program 需单独申请。",
-        "validity": "StepAudio 3 相关限免已于北京时间 2026-11-23 11:59:59 结束，12:00 起执行新价表。",
+        "validity": "无已确认的普遍适用免费额度。",
         "free_models": [
-            "StepAudio 3 原适用限免的模型已恢复计费。现行公开定价页未列新的通用免费模型档。",
+            "StepAudio 3 及公开模型按现行定价计费；未核实通用免费模型档。",
         ],
         "tier_caveats": [
             "原限免只覆盖指定模型，本次生效后的价格按 2026-11-23 中午起的官方价表。",
@@ -2939,13 +2941,18 @@ def get_guide_meta(vendor_id: str, today=None) -> dict:
         meta.update(patch["guide_meta"])
     # For explicitly dated grants, stop advertising the expired tier even
     # when the official announcement and historical evidence remain online.
-    from ops.offer_conditions import deadline_active
+    from ops.offer_conditions import deadline_active, strip_dead_promos
     deadlines = meta.get("tier_deadlines") or {}
     if deadlines:
+        previous = meta.get("tiers", [])
         meta["tiers"] = [
-            tier for tier in meta.get("tiers", [])
+            tier for tier in previous
             if not deadlines.get(tier) or deadline_active(deadlines[tier], today)
         ]
+        if meta["tiers"] != previous:
+            for field in ("short", "tip"):
+                if isinstance(meta.get(field), str):
+                    meta[field] = strip_dead_promos(meta[field], today)
     return meta
 
 

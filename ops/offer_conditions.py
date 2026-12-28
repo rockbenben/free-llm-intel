@@ -105,3 +105,44 @@ def deadline_active(value: str, today=None) -> bool:
         return now < deadline
     now = today or datetime.now(timezone(timedelta(hours=8))).date()
     return (now.date() if isinstance(now, datetime) else now) <= deadline
+
+# Shared display filter: preserve historical source evidence, withdraw expired claims.
+_PROMO_END = re.compile(r"截止|截至|到期|结束|止至|限免至|限时免费至|until|end(?:s|ed)?\b", re.I)
+_PROMO_ONSET = re.compile(r"将[^。；]{0,60}?(?:起|开始|后)[^。；]{0,24}?(?:收费|计费|扣费|收取|生效)|"
+                          r"(?:20\d{2}[^。；]{0,32})(?:开始计费|恢复计费)", re.I)
+_PROMO_DATE = re.compile(r"(20\d{2})\s*[-/.年]\s*(\d{1,2})\s*[-/.月]\s*(\d{1,2})(?:\s*日)?"
+                         r"(?:[ T]\s*(\d{1,2}):(\d{2})(?::(\d{2}))?)?")
+
+
+def promo_fragment_expired(fragment: str, today=None) -> bool:
+    from datetime import date
+    plain = re.sub(r"[*~]", "", fragment)
+    if re.search(r"已(?:经)?过期", plain) and not re.search(
+            r"(?:未确认|未核实|不确定|是否|可能|疑似)[^。；]*已(?:经)?过期", plain):
+        return True
+    if not (_PROMO_END.search(plain) or _PROMO_ONSET.search(plain)):
+        return False
+    deadlines = []
+    for m in _PROMO_DATE.finditer(plain):
+        try:
+            d = date(int(m[1]), int(m[2]), int(m[3])).isoformat()
+            if m[4] and re.search(r"北京时间|UTC\s*\+\s*8", plain, re.I):
+                d += f"T{int(m[4]):02d}:{int(m[5]):02d}:{int(m[6] or 0):02d}+08:00"
+                parse_deadline(d)
+            deadlines.append(d)
+        except ValueError:
+            continue
+    # Date ranges have both a start and end; separately describe earned coupon use.
+    return bool(deadlines) and not deadline_active(max(deadlines), today)
+
+
+def strip_dead_promos(text: str, today=None) -> str:
+    if not isinstance(text, str) or not text:
+        return text
+    parts = re.split(r"([。；;\n])", text)
+    out = []
+    for i in range(0, len(parts), 2):
+        seg = parts[i].strip()
+        if seg and not promo_fragment_expired(seg, today):
+            out.append(seg + (parts[i + 1] if i + 1 < len(parts) else ""))
+    return re.sub(r"[；;，,、\s]+$", "", "".join(out)).strip()

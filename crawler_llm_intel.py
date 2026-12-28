@@ -354,6 +354,7 @@ class PageResult:
     discovered: bool = False  # 是否为脚本从首页自动发现的链接
     offer_discovered: bool = False  # scoped official index evidence, tracked on first sight
     offer_hold: bool = False  # incomplete or conflicting claim terms
+    offer_windows: list = field(default_factory=list)  # explicit date-window states
     # 仅 requests 原文提取的文本，用于快照哈希：必须与 CI 的 --no-browser 运行
     # 结果一致，浏览器渲染出的额外内容（JS 页面/懒加载）不得进入快照，否则本地与
     # CI 哈希会来回打架、反复误触发 AI。为空表示该页在纯 requests 下不可快照。
@@ -3775,36 +3776,63 @@ def discover_index_offers(src: dict, session: requests.Session, *, timeout: tupl
     if not index.ok or not index.raw or not _same_site(index.final_url or index.url, src["url"]):
         print(f"    [offer-index] unavailable: {src['url']}")
         return [PageResult(src["url"], "activities", error="official offer index unavailable")]
-    urls = discovery.doc_urls(index.raw, prefix)
+    heading = src.get("offer_index_heading") or ""
+    urls = (discovery.html_index_urls(index.raw, index.final_url or index.url, prefix,
+                                      heading, src.get("offer_index_exclude"))
+            if heading else discovery.doc_urls(index.raw, prefix))
     # Bound explicitly configured discovery; never silently treat a partial index as exhaustive.
     if not urls or len(urls) > 200:
         print(f"    [offer-index] cannot scan {len(urls)} scoped entries: {src['url']}")
         return [PageResult(src["url"], "activities", error="missing or oversized offer index scope")]
     # Clear source failures on a successful index fetch without sending the index to AI.
     candidates = [PageResult(src["url"], "activities", ok=True)]
+    if heading:
+        # Only current direct entry URLs are fingerprinted, so moving an item to
+        # history triggers review without mistaking navigation edits for offers.
+        links = "\n".join(urls)
+        candidates.append(PageResult(src["url"], "lifecycle", ok=True,
+                                     title="Official directory links (membership only)",
+                                     text=links, snapshot_text=links, snapshot_ok=True,
+                                     offer_discovered=True, offer_hold=True))
     claims: dict[str, list[PageResult]] = {}
     known_urls = known_urls or set()
     for url in urls:
-        page = fetch_url(session, url, "offer_guide", browser=None,
+        # An explicitly configured official Markdown namespace may mirror the human-readable docs.
+        # If unavailable, use the exact link from the index instead of guessing other URLs.
+        doc_base = src.get("offer_doc_base") or ""
+        target = doc_base + urlparse(url).path.rsplit("/", 1)[-1] + ".md" if heading and doc_base else url
+        page = fetch_url(session, target, "offer_guide", browser=None,
                          timeout=timeout, retries=0, lang=lang,
-                         locale_cookie=cookie or declared_source_cookie(url),
+                         locale_cookie=cookie or declared_source_cookie(target),
                          accept_language=accept_language)
+        target_scope = doc_base if target != url else prefix
+        if target != url and (not page.ok or not discovery.in_scope(page.final_url or target, target_scope)):
+            page = fetch_url(session, url, "offer_guide", browser=None,
+                             timeout=timeout, retries=0, lang=lang,
+                             locale_cookie=cookie or declared_source_cookie(url),
+                             accept_language=accept_language)
+            target_scope = prefix
         final = page.final_url or page.url
-        if not page.ok or not discovery.in_scope(final, prefix) or page.is_login:
+        if not page.ok or not discovery.in_scope(final, target_scope) or page.is_login:
             print(f"    [offer-index] guide unavailable: {url}")
             if url in known_urls:
                 candidates.append(PageResult(url, "activities", error="official offer guide unavailable"))
             continue
         excerpt = discovery.offer_excerpt(page.text)
-        if not excerpt and final not in known_urls:
+        if not heading and not excerpt and final not in known_urls:
             continue
-        page.stype = "activities"
+        page.stype = "lifecycle" if heading else "activities"
         page.offer_discovered = True
+        page.display_url = url
+        page.offer_windows = discovery.dated_table_windows(page.text)
+        if page.offer_windows:
+            page.title += " [explicit dated windows: " + ", ".join(
+                f"{name} {state} through {end}" for name, state, _, end in page.offer_windows) + "]"
         # Keep original line coordinates; only the snapshot filter selects offer windows.
         candidates.append(page)
         claim_links = discovery.claim_urls(excerpt, claim_prefix)
         # No enrollment evidence is not proof of an expired or available offer.
-        page.offer_hold = not claim_links
+        page.offer_hold = bool(claim_prefix and not claim_links)
         for claim in claim_links:
             claims.setdefault(claim, []).append(page)
     for url, guides in claims.items():
@@ -3829,7 +3857,7 @@ def discover_index_offers(src: dict, session: requests.Session, *, timeout: tupl
             guide.offer_hold = guide.offer_hold or landing.offer_hold
         landing.title = f"{landing.title} [offer evidence: {state}]".strip()
         candidates.append(landing)
-    print(f"    [offer-index] {len(urls)} docs, {len(candidates) - 1} offer evidence pages")
+    print(f"    [offer-index] {len(urls)} docs, {len(candidates) - 1 - bool(heading)} offer evidence pages")
     return candidates
 
 
@@ -4117,58 +4145,9 @@ def _gh_slug(heading: str) -> str:
     return s.replace(" ", "-")
 
 
-_PROMO_END_PAT = re.compile(r"截止|到期|结束|止至|until|end(?:s|ed)?\b", re.I)
-#: 免费期的终点常被写成收费的起点（「将于 X 起按次收取调用费用」）。这类片段一个
-#: 截止/到期 字样都没有，只由 将 + 日期 + 计费动词 构成（DeepSeek Search/Fetch 实测）。
-_PROMO_ONSET_PAT = re.compile(
-    r"将[^。；]{0,40}?(?:起|开始|后)[^。；]{0,24}?(?:收费|计费|扣费|收取|生效)", re.I)
-_PROMO_DATE_PAT = re.compile(r"(20\d{2})" + _DATE_SEP_YM + r"(\d{1,2})" + _DATE_SEP_MD + r"(\d{1,2})")
-#: 展示层摘时效片段的三列（与攻略「限时 / 易变信息」扫的是同一批字段）
+from ops.offer_conditions import promo_fragment_expired as _promo_fragment_expired, strip_dead_promos
+
 _PROMO_TEXT_FIELDS = ("promotions", "free_quota", "validity", "invite_reward", "student_benefit")
-
-
-def _promo_dates(frag: str) -> list[date]:
-    out: list[date] = []
-    for m in _PROMO_DATE_PAT.finditer(frag):
-        try:
-            out.append(date(int(m.group(1)), int(m.group(2)), int(m.group(3))))
-        except ValueError:
-            continue
-    return out
-
-
-def _promo_fragment_expired(frag: str, today: date) -> bool:
-    """时效片段写明了截止/结束日期且最晚一个日期已过，则视为过期，不再收进攻略。
-
-    无明确日期的片段（如「每日限量 100 名」「未公布截止日」）一律保留，交由人工复核。
-    """
-    if not (_PROMO_END_PAT.search(frag) or _PROMO_ONSET_PAT.search(frag)):
-        return False
-    dates = _promo_dates(frag)
-    return bool(dates) and max(dates) < today
-
-
-def strip_dead_promos(text: str, today: date | None = None) -> str:
-    """摘掉档案字段里已经翻篇的时效承诺，供 README 活动列与 quotas.json 使用。
-
-    过期即摘，不复述：展示层不出现「曾限时免费 / 已于 X 结束」这类死活动。
-    """
-    if not isinstance(text, str) or not text:
-        return text
-    today = today or date.today()
-    out: list[str] = []
-    parts = re.split(r"([。；;\n])", text)
-    for i in range(0, len(parts), 2):
-        seg = parts[i].strip()
-        if not seg:
-            continue
-        sep = parts[i + 1] if i + 1 < len(parts) else ""
-        if _promo_fragment_expired(re.sub(r"[*`]", "", seg), today):
-            continue
-        out.append(seg + sep)
-    # 摘掉末句后，前一句留下的**连接**标点会悬在结尾（ppio 实测「…无法复核）；」）；
-    # 句号是句子自身的收尾，不动。
-    return re.sub(r"[；;，,、\s]+$", "", "".join(out)).strip()
 
 
 def sanitize_profile_view(prof: dict, today: date | None = None) -> dict:
@@ -4178,8 +4157,8 @@ def sanitize_profile_view(prof: dict, today: date | None = None) -> dict:
     if isinstance(prof.get("free_models"), list):
         cleaned["free_models"] = [row for row in prof["free_models"]
                                   if not isinstance(row, str) or not (
-                                      re.search(r"限时|限免|活动|赠额|\b(?:limited|promotion|trial)\b", row, re.I)
-                                      and _promo_fragment_expired(row, today or date.today()))]
+                                      re.search(r"限时|限免|活动|赠额|试用|\b(?:limited|promotion|trial)\b", row, re.I)
+                                      and _promo_fragment_expired(row, today))]
     if all(cleaned[key] == prof[key] for key in cleaned):
         return prof
     return {**prof, **cleaned}
@@ -10748,7 +10727,7 @@ def _snapshot_fact_text(text: str, lifecycle: bool = False, *, positions: list[i
     rate_rows = set()
     lines = review_material.stable_lines(text or "", rate_rows=rate_rows)
     offer_positions = None
-    if offer_discovered:
+    if offer_discovered and not lifecycle:
         from ops.offer_discovery import offer_line_positions
         offer_positions = offer_line_positions(lines)
     for i, line in enumerate(lines):
@@ -10854,6 +10833,8 @@ class SnapshotState:
             fingerprint = fact
             if page.offer_discovered:
                 fingerprint += "\n[offer-hold=" + str(page.offer_hold) + "]"
+                if page.offer_windows:
+                    fingerprint += json.dumps(page.offer_windows, ensure_ascii=False)
             entry = {"sha256": hashlib.sha256(fingerprint.encode("utf-8", "ignore")).hexdigest(), "fact": fact}
             staged[key] = entry
             old = self.entries.get(key)
@@ -10952,7 +10933,7 @@ class SnapshotState:
 
     def known_offer_urls(self, vendor_id: str) -> set[str]:
         return {k.split("|", 2)[-1] for k in self.entries
-                if k.startswith(f"{vendor_id}|activities|")}
+                if k.startswith((f"{vendor_id}|activities|", f"{vendor_id}|lifecycle|"))}
 
     def staged_snapshot(self, vendor_id: str) -> dict:
         """本轮实抓快照，供导包和重验时对照。"""

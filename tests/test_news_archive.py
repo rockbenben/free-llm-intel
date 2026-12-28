@@ -1846,8 +1846,12 @@ class TestChineseDateFormat(unittest.TestCase):
 
     def test_promo_date_pattern_accepts_spaced_chinese(self):
         """促销到期判定用的是同一套写法，不能只有它一个认。"""
+        from datetime import date
         for s in self.SAMPLES:
-            self.assertTrue(crawler_llm_intel._PROMO_DATE_PAT.search(s), f"未识别: {s}")
+            self.assertTrue(crawler_llm_intel._promo_fragment_expired(
+                f"活动截止 {s}", date(2026, 8, 1)), f"未识别: {s}")
+            self.assertFalse(crawler_llm_intel._promo_fragment_expired(
+                f"活动截止 {s}", date(2026, 7, 31)), f"提前移除: {s}")
 
     def _extract(self, anchors):
         rows = "".join(

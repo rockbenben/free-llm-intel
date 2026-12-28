@@ -9,7 +9,7 @@ from unittest import mock
 import crawler_llm_intel as c
 import provider_profiles as profiles
 from ops.offer_conditions import deadline_active, parse_deadline
-from ops.offer_discovery import doc_urls, claim_urls, offer_excerpt, claim_review_state
+from ops.offer_discovery import doc_urls, claim_urls, offer_excerpt, claim_review_state, html_index_urls, dated_table_windows
 
 
 class TestOfferDiscovery(unittest.TestCase):
@@ -96,6 +96,28 @@ class TestOfferDiscovery(unittest.TestCase):
         patch.pop("guide_meta")
         self.assertTrue(ai_review.validate_patch(patch, corpus)["changed"])
 
+    def test_html_directory_excludes_navigation_and_history(self):
+        raw = ('<nav><a href="/docs/ark/old">历史旧活动</a></nav>'
+               '<div class="title-abc">活动及公告</div><ul class="list-buildhash">'
+               '<li><a href="/docs/ark/model-discount"><span>模型折扣</span></a></li>'
+               '<li><a href="/docs/ark/history"><span>历史活动及公告</span></a></li>'
+               '<li><a href="https://evil.test/docs/ark/fake">活动</a></li></ul>')
+        self.assertEqual(html_index_urls(raw, "https://docs.volcengine.com/docs/ark/index",
+                         "https://docs.volcengine.com/docs/ark/", "活动及公告", ["历史活动及公告"]),
+                         ["https://docs.volcengine.com/docs/ark/model-discount"])
+
+    def test_explicit_table_dates_override_active_heading(self):
+        raw = """### 进行中的活动
+| Agent/Coding Plan | minimax-m4 | 开始：2026年12月8日00:00:00 | 8 折 |
+|  |  | 结束：2026年12月21日23:59:59 |  |
+| ^^ | glm-5.4 | 开始：2026年11月23日00:00:00 | 8 折 |
+|  |  | 结束：2027年1月31日23:59:59 |  |
+| ^^ | unknown | 开始：2026年11月23日00:00:00 | 8 折 |
+"""
+        self.assertEqual(dated_table_windows(raw, date(2026,12,28)),
+            [("minimax-m4","expired","2026-12-08","2026-12-21"),
+             ("glm-5.4","active","2026-11-23","2027-01-31")])
+
     def test_index_failure_does_not_report_expiry(self):
         src = {"type": "activities", "url": self.index, "offer_index_prefix": self.prefix}
         with mock.patch.object(c, "fetch_url", return_value=c.PageResult(self.index, "offer_index", error="403")):
@@ -137,6 +159,31 @@ class TestOfferExpiry(unittest.TestCase):
                                                 date(2027, 1, 8))["free_models"], [])
         self.assertEqual(profiles.get_guide_meta("ant_dtmaas", datetime(2027, 1, 4, 2, 0,
                          tzinfo=timezone.utc))["tiers"], ["onetime"])
+
+    def test_expiry_withdraws_all_current_views_and_keeps_earned_credits(self):
+        now = datetime(2026,12,28,7,0,tzinfo=timezone.utc)
+        moss = c.sanitize_profile_view(profiles.get_provider_profile("moss"), now)
+        self.assertNotIn("MOSS-MOVA-1.1", str(moss["free_models"]))
+        self.assertNotIn("限免", profiles.get_guide_meta("moss", now)["short"])
+        self.assertEqual(moss["promotions"], "")
+        ant_day = datetime(2027,1,4,2,0,tzinfo=timezone.utc)
+        ant = c.sanitize_profile_view(profiles.get_provider_profile("ant_dtmaas"), ant_day)
+        self.assertNotIn("lingsante-3.1-flash", str(ant["free_models"]).lower())
+        self.assertIn("1,000 Credits", profiles.get_guide_meta("ant_dtmaas", ant_day)["short"])
+        self.assertNotIn("LingSante", profiles.get_guide_meta("ant_dtmaas", ant_day)["short"])
+        day = date(2027,1,1)
+        qiniu = c.sanitize_profile_view(profiles.get_provider_profile("qiniu"), day)
+        self.assertEqual(qiniu["free_models"], [])
+        self.assertEqual(qiniu["free_quota"], "")
+        tencent = c.sanitize_profile_view(profiles.get_provider_profile("tencent_hunyuan"), day)
+        self.assertEqual(tencent["free_quota"], "")
+        self.assertIn("1 年", tencent["validity"])
+        self.assertTrue(tencent["free_models"])
+        inception = c.sanitize_profile_view(profiles.get_provider_profile("inception_labs"), date(2026,12,29))
+        self.assertEqual(inception["free_models"], [])
+        self.assertEqual(inception["free_quota"], "")
+        self.assertNotIn("Hy4 preview", str(c.sanitize_profile_view(
+            profiles.get_provider_profile("codebuddy_workbuddy"), date(2026,12,28))["free_models"]))
 
     def test_paid_and_unverified_entitlements_do_not_become_free_tiers(self):
         for vid in ("ppio", "moonshot_kimi", "morph_labs"):
