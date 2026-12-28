@@ -67,9 +67,16 @@ def _date_supported(value: str, quotes: str) -> bool:
     if d.isoformat() != value:
         return False
     # Full year required: an observation date is not an effective date.
-    forms = (d.isoformat(), f"{d.year}年{d.month}月{d.day}日", f"{d.year}年{d.month:02}月{d.day:02}日",
-             f"{d.year}.{d.month}.{d.day}", f"{d.year}/{d.month}/{d.day}")
-    return any(form in quotes for form in forms)
+    month = ("January", "February", "March", "April", "May", "June", "July", "August",
+             "September", "October", "November", "December")[d.month - 1]
+    forms = [d.isoformat(), f"{d.year}年{d.month}月{d.day}日", f"{d.year}年{d.month:02}月{d.day:02}日",
+             f"{d.year}.{d.month}.{d.day}", f"{d.year}.{d.month:02}.{d.day:02}",
+             f"{d.year}/{d.month}/{d.day}", f"{d.year}/{d.month:02}/{d.day:02}",
+             f"{month}{d.day},{d.year}", f"{d.day}{month}{d.year}"]
+    # A numeric month/day/year is only accepted if it is unambiguous.
+    if d.day > 12:
+        forms.append(f"{d.month}/{d.day}/{d.year}")
+    return any(form.casefold() in quotes.casefold() for form in forms)
 
 
 def _effective(raw, quotes: str) -> dict | None:

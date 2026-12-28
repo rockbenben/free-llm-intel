@@ -35,6 +35,29 @@ class TestIntelEvents(unittest.TestCase):
         self.assertEqual(ev.validate_events([{**EVENT, "scope": {"models": ["gpt-5"]}, "effective": {}}], different), [])
         self.assertEqual(ev.validate_events([{**EVENT, "scope": {}}], different), [])
 
+    def test_explicit_historical_date_formats_and_ambiguous_dates(self):
+        self.assertTrue(ev._date_supported("2026-11-19", "November19,2026at10:00"))
+        self.assertTrue(ev._date_supported("2026-10-18", "Promotionvaliduntil10/18/2026"))
+        self.assertTrue(ev._date_supported("2026-09-09", "2026.09.09"))
+        self.assertFalse(ev._date_supported("2026-09-10", "9/10/2026"))
+        self.assertFalse(ev._date_supported("2026-11-19", "November19at10:00"))
+
+    def test_historical_records_all_classified_with_specific_original_evidence(self):
+        ledger = (ROOT / crawler.CHANGELOG_MD).read_text(encoding="utf-8")
+        rows = [r for r in crawler.parse_intel_changelog(ledger) if r["date"] < "2026-12-28"]
+        self.assertGreaterEqual(len(rows), 157)
+        data = ev.event_index(rows)
+        self.assertTrue(all(r["status"] == "reviewed" for r in data["event_records"]))
+        self.assertEqual({e["type"] for e in data["events"]}, {"usage_terms", "service_access"})
+        self.assertTrue(all(e["evidence"] and all(q["url"].startswith("https://") and q["quote"] for q in e["evidence"]) for e in data["events"]))
+        restored = [e for e in data["events"] if e["vendor"] == "inference_net" and e["observed_on"] == "2026-12-17"]
+        self.assertEqual(len(restored), 1)
+        self.assertEqual(restored[0]["free_access"], "paid_only")
+        self.assertTrue(any("Starter resets automatically every month" in q["quote"] for q in restored[0]["evidence"]))
+        restored = [e for e in data["events"] if e["vendor"] == "deepseek" and e["observed_on"] == "2026-11-04"]
+        self.assertEqual(restored[0]["effective"]["date"], "2026-11-01")
+        self.assertTrue(any("Server 端工具调用" in q["quote"] for q in restored[0]["evidence"]))
+
     def test_same_day_distinct_record_ids_and_legacy_payload(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp); log = root / "log.md"
