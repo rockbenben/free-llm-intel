@@ -293,7 +293,7 @@ class TestResponsiveStyles(unittest.TestCase):
         }""")
         self.assertLessEqual(delta, 4, f"Table columns vertically misaligned by {delta}px")
 
-    def test_phone_news_toolbar_expands_on_demand(self):
+    def test_phone_news_toolbar_keeps_search_visible(self):
         from playwright.sync_api import expect
 
         page = self._new_page(viewport={"width": 360, "height": 740}, has_touch=True)
@@ -301,12 +301,13 @@ class TestResponsiveStyles(unittest.TestCase):
         self._goto(page, "/")
         first = page.locator("#items .item").first
         first.wait_for()
-        self.assertLess(first.bounding_box()["y"], 155)
+        self.assertLess(first.bounding_box()["y"], 190)
         search = page.locator("#q")
-        self.assertLessEqual(search.bounding_box()["width"], 48)
+        width = search.bounding_box()["width"]
+        self.assertGreater(width, 120)
         search.tap()
         expect(search).to_be_focused()
-        self.assertGreater(search.bounding_box()["width"], 150)
+        self.assertAlmostEqual(search.bounding_box()["width"], width, delta=1)
         search.fill("DeepSeek")
         page.locator("#feed-reset").tap()
         expect(search).to_have_value("")
@@ -338,21 +339,23 @@ class TestResponsiveStyles(unittest.TestCase):
         self.assertLessEqual(weekly["x"] + weekly["width"], rss["x"])
         name = vendor.inner_text()
         vendor.tap()
-        follow = page.locator("#active-follow")
-        expect(follow).to_be_in_viewport()
-        expect(follow).to_have_accessible_name("关注 " + name)
+        picker = page.locator("#vendor-picker summary")
+        expect(picker).to_contain_text(name)
+        picker.tap()
+        follow = page.get_by_role("button", name="关注 " + name, exact=True)
+        expect(follow).to_be_visible()
+        # The selected vendor is at the top: no extra action row or deep scrolling.
+        expect(page.locator(".vendor-entry").first).to_contain_text(name)
         follow.tap()
-        expect(follow).to_have_accessible_name("取消关注 " + name)
-        expect(page.locator("#vendor-picker-label")).to_contain_text(name)
-        expect(page.locator("#follow-quick")).to_be_visible()
-        page.locator("#vendor-picker summary").tap()
+        expect(page.get_by_role("button", name="取消关注 " + name, exact=True)).to_be_visible()
+        expect(page.locator("#followed-vendors")).to_be_visible()
         expect(page.locator("#vendor-list .vendor-follow[aria-pressed=true]")).to_have_count(1)
+        page.get_by_role("button", name="取消关注 " + name, exact=True).tap()
+        expect(page.locator("#followed-vendors")).to_be_hidden()
         page.locator("#vendor-done").tap()
-        follow.tap()
-        expect(page.locator("#follow-quick")).to_be_hidden()
-        expect(page.locator("#vendor-picker-label")).to_contain_text(name)
+        expect(picker).to_contain_text(name)
 
-    def test_mobile_vendor_picker_and_follow_shortcut(self):
+    def test_mobile_vendor_picker_follow_mode_and_reset(self):
         from playwright.sync_api import expect
 
         page = self._new_page(viewport={"width": 320, "height": 568}, has_touch=True)
@@ -369,19 +372,84 @@ class TestResponsiveStyles(unittest.TestCase):
         page.locator("#vendor-done").tap()
         expect(picker).to_be_focused()
         expect(page.locator(".vendor-panel")).to_be_hidden()
-        quick = page.locator("#follow-quick")
-        quick.tap()
-        expect(picker).to_contain_text("只看关注")
-        expect(page.locator("#feed-active-bar")).to_be_hidden()
-        quick.tap()
+        picker.tap()
+        page.locator("#followed-vendors").tap()
+        expect(picker).to_have_accessible_name(re.compile("只看关注"))
+        expect(page.locator("#feed-reset")).to_be_enabled()
+        picker.tap()
+        page.locator("#all-vendors").tap()
         expect(picker).to_contain_text("筛选")
+        expect(page.locator("#feed-reset")).to_be_disabled()
         picker.tap()
         page.locator(".vendor-entry .vendor-opt").evaluate_all(
             "buttons => buttons.sort((a,b) => b.innerText.length - a.innerText.length)[0].click()")
-        expect(page.locator("#feed-reset")).to_be_visible()
+        expect(page.locator("#feed-reset")).to_be_enabled()
         self.assertGreater(page.locator("#q").bounding_box()["width"], 120)
         page.locator("#feed-reset").tap()
         expect(page.locator("#q")).not_to_be_focused()
+
+    def test_feed_filter_toolbar_keeps_layout_stable(self):
+        from playwright.sync_api import expect
+
+        for width in (320, 360, 640, 768, 901, 1280, 1712):
+            page = self._new_page(viewport={"width": width, "height": 800}, has_touch=width <= 640)
+            page.set_default_timeout(8000)
+            try:
+                self._goto(page, "/")
+                for scope, stream in (("news", "#items"), ("releases", "#releases-list"), ("changes", "#changes-list")):
+                    with self.subTest(width=width, scope=scope):
+                        page.locator("#tab-" + scope).click()
+                        page.locator(stream + " .item").first.wait_for()
+                        reset = page.locator("#feed-reset")
+                        expect(reset).to_be_disabled()
+                        expect(reset).to_be_hidden()
+                        count = page.locator("#count")
+                        expect(count).to_have_text(re.compile(r"共 \d+ 条"))
+                        search = page.locator("#q")
+                        picker = page.locator("#vendor-picker summary")
+                        def measure():
+                            return page.evaluate("""sel => {
+                                const box = e => {const r=e.getBoundingClientRect(); return [r.top+scrollY,r.height,r.width]};
+                                return [box(document.querySelector('#view-feed .toolbar')),
+                                        box(document.querySelector(sel))[0],
+                                        box(document.querySelector('#q')), box(document.querySelector('#feed-reset')),
+                                        document.documentElement.scrollWidth <= document.documentElement.clientWidth];
+                            }""", stream)
+                        before=measure()
+                        self.assertTrue(before[-1], 'Horizontal overflow before filtering')
+                        picker.click()
+                        page.locator(".vendor-entry .vendor-follow[aria-pressed=false]").first.click()
+                        page.locator("#followed-vendors").click()
+                        expect(reset).to_be_enabled()
+                        expect(picker).to_have_accessible_name(re.compile("只看关注"))
+                        after=measure()
+                        self.assertEqual(before,after)
+                        self.assertTrue(page.locator("#vendor-current-label").evaluate(
+                            "e => e.scrollWidth <= e.clientWidth+1"))
+                        search.fill("nonexistent-search-12345")
+                        expect(count).to_have_text("共 0 条")
+                        # Empty result still retains the exact toolbar geometry.
+                        self.assertEqual(before[0],measure()[0])
+                        self.assertEqual(before[2:],measure()[2:])
+                        reset.click()
+                        expect(reset).to_be_disabled()
+                        page.locator(stream + " .item").first.wait_for()
+                        self.assertEqual(before,measure())
+                        picker.click()
+                        page.locator(".vendor-entry .vendor-opt").first.click()
+                        expect(reset).to_be_enabled()
+                        self.assertEqual(before,measure())
+                        reset.click()
+                        expect(reset).to_be_disabled()
+                        self.assertEqual(before,measure())
+                        if scope == "changes":
+                            page.locator('[data-change-type="usage_terms"]').click()
+                            expect(reset).to_be_enabled()
+                            self.assertEqual(before,measure())
+                            reset.click()
+                            self.assertEqual(before,measure())
+            finally:
+                page.close()
 
     def test_mobile_above_the_fold_reachability(self):
         page = self._new_page(viewport={"width": 360, "height": 740})
@@ -431,7 +499,7 @@ class TestResponsiveStyles(unittest.TestCase):
             const topbarControls = document.querySelectorAll('.topbar a, .topbar button, .topbar summary').length;
             const firstItemY = document.querySelector('#items .item').getBoundingClientRect().top;
             const visibleControlsAbove = Array.from(document.querySelectorAll('a, button, summary, input')).filter(el => {
-                if (!el.offsetParent) return false;
+                if (!el.offsetParent || getComputedStyle(el).visibility === 'hidden') return false;
                 if (el.closest('.nav-rss-panel, .vendor-panel, .skip-link')) return false;
                 return el.getBoundingClientRect().bottom <= firstItemY;
             }).length;
