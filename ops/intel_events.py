@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 VERSION = 1
 PREFIX = "<!-- intel-events:v1 "
 SUFFIX = " -->"
-TYPES = frozenset({"entitlement", "pricing", "rate_limit", "availability", "integration"})
+TYPES = frozenset({"usage_terms", "service_access"})
 CAPABILITIES = frozenset({"chat", "embeddings", "rerank", "audio_transcription", "audio_generation",
                           "video_generation", "image_generation", "reader", "training",
                           "coding_assistant", "model_api"})
@@ -23,7 +23,7 @@ STATUSES = frozenset({"confirmed", "announced", "uncertain"})
 SCOPE_STRINGS = frozenset({"product", "plan", "region", "endpoint"})
 
 
-REVIEW_RULES = """7. changed=true 时可同时输出 events：把本次已核实的独立事实拆开，不重复整段档案。   类型只分 5 类：entitlement（额度、资格、活动、套餐权益）、pricing（价格）、rate_limit（限速）、availability（模型/服务上线、下线、可用性）、integration（端点、Key 等接入变化）。不要为细节增加类别。   scope 仅填原文明确的 product、plan、region、endpoint、models（原样模型 ID）和 capabilities（chat/embeddings/rerank/audio_transcription/audio_generation/video_generation/image_generation/reader/training/coding_assistant/model_api）。不知范围就省略；不能因出现 Free、模型或 API 字样推断免费 Chat。   free_access=affected（涉及已证实免费权益）、unchanged（明确不变）、paid_only（付费条件）、unknown；status=confirmed/announced/uncertain。uncertain 只配 unknown，不填生效日期。   effective 仅填写证据明确的 date（YYYY-MM-DD，必须有年份）、time（HH:mm）、timezone（明确 UTC 或偏移）、text（逐字时间片段，如无年份）；没有就 {}。   evidence_refs 是本次 evidence 数组从 0 开始的索引，至少一条直接证实该项的来源原文。before/after 可选，只填确证的变化，不能把已存在的权益当新增或把未知当取消。   事件没有充分证据就不输出（原档案核查照常），不要添加未变化字段或调用其他模型补全。"""
+REVIEW_RULES = """7. changed=true 时可同时输出 events：把本次已核实的独立事实拆开，不重复整段档案。   类型只分 2 类：usage_terms（使用条件：免费/付费额度、价格、限速、资格、活动、套餐等），service_access（接入变化：模型或服务上线/下线、API 端点/协议、Key 轮转等技术接入）。同一事实只归一类；价格、额度和限速影响使用条件而不是技术接入，不增加细分类别。 原厂模型首发只归模型发布雷达，不以单纯发布作为 service_access；同一公告若另有独立证实的价格、额度、限速、服务下线或接入迁移等变化，才按对应类别记录该独立事实。第三方托管上新不属于原厂首发，可记录实际接入变化。   scope 仅填原文明确的 product、plan、region、endpoint、models（原样模型 ID）和 capabilities（chat/embeddings/rerank/audio_transcription/audio_generation/video_generation/image_generation/reader/training/coding_assistant/model_api）。不知范围就省略；不能因出现 Free、模型或 API 字样推断免费 Chat。   free_access=affected（涉及已证实免费权益）、unchanged（明确不变）、paid_only（付费条件）、unknown；status=confirmed/announced/uncertain。uncertain 只配 unknown，不填生效日期。   effective 仅填写证据明确的 date（YYYY-MM-DD，必须有年份）、time（HH:mm）、timezone（明确 UTC 或偏移）、text（逐字时间片段，如无年份）；没有就 {}。   evidence_refs 是本次 evidence 数组从 0 开始的索引，至少一条直接证实该项的来源原文。before/after 可选，只填确证的变化，不能把已存在的权益当新增或把未知当取消。   事件没有充分证据就不输出（原档案核查照常），不要添加未变化字段或调用其他模型补全。"""
 
 def _hash(value) -> str:
     return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True,
@@ -176,7 +176,7 @@ def exact_base_url_event(old: dict, new: dict, evidence: list[dict]) -> dict | N
     for i, item in enumerate(evidence):
         quote = item.get("quote", "")
         if (after in quote and before in quote and re.search(r"迁移至|更换为|更新为|migrat(?:e|ed|ion) (?:to|from)|replaced (?:by|with)", quote, re.I)):
-            return {"type": "integration", "scope": {"endpoint": after, "capabilities": ["model_api"]},
+            return {"type": "service_access", "scope": {"endpoint": after, "capabilities": ["model_api"]},
                     "free_access": "unknown", "status": "confirmed", "summary": "OpenAI-compatible API base URL migration",
                     "before": before, "after": after, "evidence_refs": [i]}
     return None

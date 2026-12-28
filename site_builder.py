@@ -1137,6 +1137,25 @@ def _render_shell(
 """
 
 
+def _release_articles(releases: list[dict]) -> list[dict]:
+    """Reader-facing announcement rows; the machine index still has one row per model.
+
+    Full URL (including fragment), vendor and date identify the same announcement.
+    Missing URLs are not enough evidence for merging unrelated records.
+    """
+    grouped = {}
+    for i, r in enumerate(releases):
+        url = r.get("url")
+        key = (r.get("date"), r.get("vendor_id"), url) if url else (i,)
+        article = grouped.setdefault(key, {**r, "models": []})
+        model = r.get("model")
+        if model and model not in article["models"]:
+            article["models"].append(model)
+        if not article.get("title") and r.get("title"):
+            article["title"] = r["title"]
+    return list(grouped.values())
+
+
 def _render_releases_page(
     docs_dir: Path,
     *,
@@ -1150,7 +1169,8 @@ def _render_releases_page(
     canonical = _abs_url(site_base, rel_path)
     by_month: dict[str, list[dict]] = {}
     vendor_counts: dict[str, int] = {}
-    for r in releases:
+    articles = _release_articles(releases)
+    for r in articles:
         month = (r.get("date") or "")[:7] or "未知日期"
         by_month.setdefault(month, []).append(r)
         vid = r.get("vendor_id", "")
@@ -1169,8 +1189,8 @@ def _render_releases_page(
         for r in by_month[m]:
             vid = r.get("vendor_id", "")
             brand = r.get("brand") or vendor_names.get(vid, vid)
-            model = r.get("model", "")
-            title = r.get("title", "") or model
+            models = r["models"]
+            title = r.get("title", "") or "、".join(models)
             url = _safe_href(r.get("url", ""))
             r_href, _langs = _reader_href("../", reader_map, vid, r.get("url", ""))
             title_link = (
@@ -1181,8 +1201,7 @@ def _render_releases_page(
                 f'<span>{_esc(r.get("date", ""))}</span>',
                 f'<a href="../vendors/{_esc(vid)}/">{_esc(brand)}</a>' if vid else f'<span>{_esc(brand)}</span>',
             ]
-            if model:
-                sub_parts.append(f'<span class="pill ok">{_esc(model)}</span>')
+            sub_parts.extend(f'<span class="pill ok">{_esc(model)}</span>' for model in models)
             if r_href:
                 sub_parts.append(f'<a href="{_esc(r_href)}">阅读全文</a>')
             rows_html.append(
@@ -1191,14 +1210,14 @@ def _render_releases_page(
             )
         sections_html.append(
             f'<section class="card" id="m-{_esc(m)}">'
-            f'<h2>{_esc(m)}（{len(by_month[m])} 个原厂发布）</h2>'
+            f'<h2>{_esc(m)}（{len(by_month[m])} 篇发布公告）</h2>'
             f'<ul class="item-list" role="list">{"".join(rows_html)}</ul>'
             f'</section>'
         )
 
     latest_date = releases[0]["date"] if releases else site_updated
     desc = (
-        f"持续追踪第一方原厂大模型发布时间线（共 {len(releases)} 条事件，覆盖 {len(vendor_counts)} 家原厂，"
+        f"持续追踪第一方原厂大模型发布时间线（共 {len(releases)} 个模型、{len(articles)} 篇发布公告，覆盖 {len(vendor_counts)} 家原厂，"
         "严格排除云/推理平台第三方托管上新与下线弃用公告），附官方原文直链与双语全文阅读。"
     )
     body = f"""
@@ -1206,7 +1225,7 @@ def _render_releases_page(
   <h1>第一方原厂大模型发布雷达</h1>
   <p class="lede">仅收录模型原厂官方首发公告，排除云平台/推理服务第三方上新、客座博客与竞品对比文章，并按时间正序去重保留首发日期。</p>
   <div class="meta-row">
-    <span class="pill ok">共 {len(releases)} 条原厂发布</span>
+    <span class="pill ok">共 {len(articles)} 篇发布公告 · {len(releases)} 个模型</span>
     <span class="pill">覆盖 {len(vendor_counts)} 家厂商</span>
     <span>最近发布：{ _esc(latest_date or '暂无') }</span>
   </div>
@@ -1218,10 +1237,10 @@ def _render_releases_page(
         {
             "@type": "ListItem",
             "position": idx,
-            "name": f"{r.get('brand', '')} {r.get('model', '')} - {r.get('title', '')}".strip(" -"),
+            "name": f"{r.get('brand', '')} {'、'.join(r['models'])} - {r.get('title', '')}".strip(" -"),
             "url": _safe_href(r.get("url", ""), canonical),
         }
-        for idx, r in enumerate(releases[:30], 1)
+        for idx, r in enumerate(articles[:30], 1)
     ]
     json_ld = [
         {
@@ -1863,17 +1882,19 @@ def _render_vendor_pages(
         rel_block = ""
         if v_releases:
             rel_items = []
-            for r in v_releases:
+            v_articles = _release_articles(v_releases)
+            for r in v_articles:
                 r_url = _safe_href(r.get("url", ""))
-                r_title = r.get("title") or r.get("model", "")
+                r_title = r.get("title") or "、".join(r["models"])
                 t_html = f'<a href="{_esc(r_url)}" target="_blank" rel="noopener noreferrer">{_esc(r_title)}</a>' if r_url else _esc(r_title)
                 rel_items.append(
                     f'<li><div class="item-title">{t_html}</div>'
                     f'<div class="item-sub"><span>{_esc(r.get("date", ""))}</span>'
-                    f'<span class="pill ok">{_esc(r.get("model", ""))}</span></div></li>'
+                    + "".join(f'<span class="pill ok">{_esc(model)}</span>' for model in r["models"])
+                    + '</div></li>'
                 )
             rel_block = (
-                f'<section class="card"><h2>第一方原厂模型发布记录（{len(v_releases)} 条）</h2>'
+                f'<section class="card"><h2>第一方原厂模型发布记录（{len(v_articles)} 篇公告 · {len(v_releases)} 个模型）</h2>'
                 f'<ul class="item-list" role="list">{"".join(rel_items)}</ul></section>'
             )
 
@@ -2501,11 +2522,11 @@ def _render_geo_files(
             full_lines.append(ln)
         full_lines.append("")
 
-    full_lines += ["## 二、近期第一方原厂模型发布（最新 40 条）", ""]
-    for r in releases[:40]:
+    full_lines += ["## 二、近期第一方原厂模型发布（最新 40 篇公告）", ""]
+    for r in _release_articles(releases)[:40]:
         vid = r.get("vendor_id", "")
         full_lines.append(
-            f"- {r.get('date', '')} | {r.get('brand', vid)} | {r.get('model', '')} | "
+            f"- {r.get('date', '')} | {r.get('brand', vid)} | {'、'.join(r['models'])} | "
             f"{r.get('title', '')} | 官方：{r.get('url', '')} | 厂商档案：{base}vendors/{vid}/"
         )
     full_lines.append("")

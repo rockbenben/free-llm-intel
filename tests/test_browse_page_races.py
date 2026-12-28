@@ -157,6 +157,30 @@ class TestBrowsePageRaces(unittest.TestCase):
         self.respond("/feeds/quotas.json", {"vendors": []})
         expect(self.page.locator("#quotas-msg")).to_have_text("暂无免费额度信息。")
 
+    def test_release_announcements_group_models_without_merging_distinct_links(self):
+        self.page.set_viewport_size({"width": 360, "height": 740})
+        self.respond(VENDORS_PATH, VENDORS)
+        self.respond(ARTICLES_PATH, self.article_index())
+        self.page.locator("#tab-releases").click()
+        self.respond("/feeds/model-releases.json", {"releases": [
+            ["2026-12-21", "demo", "Demo AI", "Opus 5.6", "Joint release", ORIGIN + "/a"],
+            ["2026-12-21", "demo", "Demo AI", "Sonnet 5.6", "Joint release", ORIGIN + "/a"],
+            ["2026-12-21", "demo", "Demo AI", "Opus 5.6", "Joint release", ORIGIN + "/a"],
+            ["2026-12-21", "demo", "Demo AI", "Other 1", "Joint release", ORIGIN + "/a#other"],
+            ["2026-12-20", "demo", "Demo AI", "Previous 1", "Joint release", ORIGIN + "/a"],
+            ["2026-12-21", "other", "Other AI", "Another 1", "Joint release", ORIGIN + "/a"],
+        ]})
+        rows = self.page.locator("#releases-list .item")
+        expect(rows).to_have_count(4)
+        expect(rows.first.locator(".model-tag")).to_have_text(["Opus 5.6", "Sonnet 5.6"])
+        expect(rows.first.locator(".row-title")).to_have_count(1)
+        self.page.locator("#q").fill("Sonnet 5.6")
+        expect(rows).to_have_count(1)
+        expect(rows.first.locator(".model-tag")).to_have_text(["Opus 5.6", "Sonnet 5.6"])
+        expect(self.page.locator("#count")).to_have_text("找到 1 条")
+        self.page.locator("#q").fill("")
+        expect(rows).to_have_count(4)
+
     def test_search_guidance_matches_the_active_tab(self):
         self.respond(VENDORS_PATH, VENDORS)
         self.respond(ARTICLES_PATH, self.article_index())

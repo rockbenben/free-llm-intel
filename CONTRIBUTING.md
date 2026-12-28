@@ -182,7 +182,8 @@ Hugging Face 博客正文中，已知作者的隐私增强 YouTube 播放器仅�
 
 `docs/feeds/intel-changes.json` 保留原 `count` / `fields` / `items`（7 列与顺序不变）；RSS、GUID、周月报和浏览页继续使用原记录。新增 `event_schema_version=1`、`event_records`（原记录索引、内容指纹 `record_id`、原 RSS `parent_guid`、核查状态）及扁平 `events`。同一天同厂商多次变化使用独立内容指纹，不能只用 GUID 关联；每个事件有稳定 `id`、`record_id`、`observed_on`、`vendor`、`type`、`scope`、`free_access`、`status`、`effective`、`summary`、逐字官方 `evidence`，可选 `before`/`after`。
 
-- `type` 仅 5 类：`entitlement` 权益（额度、资格、活动、套餐），`pricing` 价格，`rate_limit` 限速，`availability` 可用性（模型/服务上线或下线），`integration` 接入（端点、Key 等）。具体的产品、模型、接口与日期由范围和其他属性表达，不再细分类型。
+- `type` 仅 2 类：`usage_terms` **使用条件**（免费/付费额度、价格、限速、资格、活动与套餐）；`service_access` **接入变化**（模型或服务上线、下线，端点、协议、Key 等技术接入）。价格和限速影响使用条件，不等于技术接入变化；同一事实只归一类，具体差异用范围、前后值、摘要和生效信息表达。
+- 原厂模型首发只交给模型发布雷达，不能单凭发布公告重复写接入变化；同文另有独立确证的使用条件或技术接入事实才记录该事实。雷达机读索引保留每个模型的首发记录；网页、厂商页和供 AI 阅读的摘要按同日、同厂商、完整官方 URL 合并公告并保留全部模型标签，不合并不同锚点。
 - `free_access` 的 `affected` 仅表示涉及已核实免费权益，不代表新赠额；`unchanged` 是明确不变，`paid_only` 仅付费条件，`unknown` 不推断。`status` 表示当次核查观察（confirmed/announced/uncertain），不是今天仍然有效的承诺。只关心免费 Chat API 可筛选 `scope.capabilities` 含 `chat`、`free_access=affected`、`status` 非 uncertain。缺能力或范围不是全局匹配；未列范围不代表不适用。
 - `effective` 只存官方明确的时间，不以 `observed_on` 推生效日；无年份或时区的时间只能保留原文片段或日期精度，不生成绝对时间。付款折扣、音频、训练、IDE 与免费文本推理独立；一条旧记录可拆多个事件。
 - 语义分类随现有厂商核查一次完成：CI 与 Agent 使用同一 `events` 约定及 `evidence_refs` 零起始索引，引用当次已过逐字证据闸门的原文。明确的结构化新旧 API URL 且有官方迁移证据由脚本提取；其他不得用字段/关键词推断。无证据或无合法事件时保留 `unclassified` 原记录，`reviewed` 只表示已有合格注释，不保证覆盖其中每个事实。禁止生成假的补齐结果或额外推理请求。

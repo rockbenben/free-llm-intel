@@ -139,6 +139,26 @@ class TestSiteBuilderIsolated(unittest.TestCase):
             clean_removed=clean_removed,
         )
 
+    def test_release_article_grouping_preserves_model_rows_and_distinct_fragments(self):
+        release = {"date": "2026-12-21", "vendor_id": "alpha", "brand": "Alpha AI",
+                   "title": "Joint release", "url": "https://alpha.test/post-1", "model": "Opus 5.6"}
+        original = [release, {**release, "model": "Sonnet 5.6"}, release,
+                    {**release, "model": "Other 1", "url": "https://alpha.test/post-1#other"},
+                    {**release, "model": "Previous 1", "date": "2026-12-20"},
+                    {**release, "model": "Another 1", "vendor_id": "beta"}]
+        groups = site_builder._release_articles(original)
+        self.assertEqual(len(groups), 4)
+        self.assertEqual(groups[0]["models"], ["Opus 5.6", "Sonnet 5.6"])
+        self.assertNotIn("models", release)
+        site_builder._render_releases_page(self.docs, site_base="https://example.test/",
+            releases=original, vendor_names={}, reader_map={}, site_updated="2026-12-21")
+        html = (self.docs / "releases/index.html").read_text(encoding="utf-8")
+        self.assertEqual(html.count('class="item-title"'), 4)
+        self.assertIn('<span class="pill ok">Opus 5.6</span> <span class="pill ok">Sonnet 5.6</span>', html)
+        self.assertIn('4 篇发布公告 · 6 个模型', html)
+        ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html).group(1))
+        self.assertEqual(len(ld[0]["mainEntity"]["itemListElement"]), 4)
+
     def test_merged_vendor_legacy_page_is_canonical_and_history_keeps_original_brand(self):
         old = self.docs / "vendors" / "old_alpha"
         old.mkdir(parents=True)

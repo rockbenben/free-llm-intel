@@ -368,7 +368,7 @@ def build_user_prompt(
         "guide_meta": {"tiers": ["permanent"], "signup": "email",
                        "scenarios": ["code"], "short": "…", "tip": "…"},
         "evidence": [{"url": "https://…", "quote": "页面原文逐字片段"}],
-        "events": [{"type": "rate_limit", "scope": {"capabilities": ["audio_transcription"]},
+        "events": [{"type": "usage_terms", "scope": {"capabilities": ["audio_transcription"]},
                     "free_access": "affected", "status": "confirmed", "effective": {},
                     "summary": "本次独立变化", "evidence_refs": [0]}],
     }, ensure_ascii=False, indent=2))

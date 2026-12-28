@@ -10,7 +10,7 @@ from ops import intel_events as ev
 ROOT = Path(__file__).resolve().parents[1]
 DAY = "2026-12-27"
 EVIDENCE = [{"url": "https://official.test/limits", "quote": "Audio Transcriptions Trial 20 req/min, from 2026-12-30 12:00 UTC"}]
-EVENT = {"type": "rate_limit", "scope": {"capabilities": ["audio_transcription"], "plan": "Trial"},
+EVENT = {"type": "usage_terms", "scope": {"capabilities": ["audio_transcription"], "plan": "Trial"},
          "free_access": "affected", "status": "announced", "summary": "Voice only",
          "effective": {"date": "2026-12-30", "time": "12:00", "timezone": "UTC"}, "evidence_refs": [0]}
 
@@ -30,7 +30,7 @@ class TestIntelEvents(unittest.TestCase):
             self.assertEqual(ev.validate_events([{**EVENT, **invalid}], EVIDENCE), [], invalid)
         self.assertEqual(ev.validate_events([EVENT], [{**EVIDENCE[0], "url": "file:///test"}]), [])
         self.assertEqual(ev.validate_events([EVENT], [{**EVIDENCE[0], "quote": "December 30 12:00"}]), [])
-        self.assertEqual(ev.TYPES, {"entitlement", "pricing", "rate_limit", "availability", "integration"})
+        self.assertEqual(ev.TYPES, {"usage_terms", "service_access"})
         different = [{**EVIDENCE[0], "quote": "model gpt-5-mini; 2026-12-30 12:00 UTC+08:00"}]
         self.assertEqual(ev.validate_events([{**EVENT, "scope": {"models": ["gpt-5"]}, "effective": {}}], different), [])
         self.assertEqual(ev.validate_events([{**EVENT, "scope": {}}], different), [])
@@ -89,12 +89,13 @@ class TestIntelEvents(unittest.TestCase):
             intel = crawler.VendorIntel(vendor_id="demo", brand="Demo", homepage="https://official.test", products=[], intel_pages=[])
             crawler.adopt_patches(root, {"demo": valid}, {"demo": intel})
             parsed = crawler.parse_intel_changelog((root / crawler.CHANGELOG_MD).read_text(encoding="utf-8"))
-            self.assertEqual(ev.event_index(parsed)["events"][0]["type"], "rate_limit")
+            self.assertEqual(ev.event_index(parsed)["events"][0]["type"], "usage_terms")
 
     def test_local_packet_has_same_semantic_rules(self):
         prompt = ai_review.build_user_prompt("demo", "Demo", {}, {}, [], local_packet=True)
         self.assertIn(ev.REVIEW_RULES, ai_review.SYSTEM_PROMPT)
         self.assertIn(ev.REVIEW_RULES, prompt)
+        self.assertIn("原厂模型首发只归模型发布雷达", ev.REVIEW_RULES)
 
     def test_real_dec_27_records_and_current_feed(self):
         ledger = (ROOT / crawler.CHANGELOG_MD).read_text(encoding="utf-8")
@@ -107,8 +108,11 @@ class TestIntelEvents(unittest.TestCase):
         by = lambda vendor: [e for e in events if e["vendor"] == vendor]
         self.assertEqual(by("cohere")[0]["scope"]["capabilities"], ["audio_transcription"])
         self.assertEqual(by("google_gemini")[0]["free_access"], "paid_only")
-        self.assertEqual({e["type"] for e in by("siliconflow")}, {"integration", "availability", "rate_limit"})
+        self.assertEqual({e["type"] for e in by("siliconflow")}, {"service_access", "usage_terms"})
         self.assertEqual({e["effective"].get("date") for e in by("siliconflow")}, {"2027-01-01", "2027-01-08", None})
+        self.assertEqual([e["type"] for e in by("siliconflow")], ["service_access", "service_access", "usage_terms"])
+        self.assertEqual(by("cohere")[0]["type"], "usage_terms")
+        self.assertEqual(by("google_gemini")[0]["type"], "usage_terms")
         self.assertEqual(by("jina_ai")[0]["scope"]["capabilities"], ["embeddings"])
         self.assertFalse(any("chat" in e["scope"].get("capabilities", []) and e["free_access"] == "affected" for e in events))
         self.assertEqual(len({e["id"] for e in events}), len(events))

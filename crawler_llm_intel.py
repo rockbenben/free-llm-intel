@@ -11256,7 +11256,7 @@ def adopt_patches(root: Path, ai_patches: dict, intel_by_id: dict, *, batch=None
         evidence = p.get("evidence") or []
         events = list(p.get("events") or [])
         migration = intel_events.exact_base_url_event(base.get("openai_compat"), fields.get("openai_compat"), evidence)
-        if migration and not any(e.get("type") == "integration" and
+        if migration and not any(e.get("type") == "service_access" and
                                  e.get("scope", {}).get("endpoint") == migration["scope"]["endpoint"]
                                  for e in events):
             events.append(migration)
