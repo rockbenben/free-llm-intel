@@ -13,7 +13,7 @@
 | 找免绑卡与永久免费 API | [在线筛选免费额度](https://free-llm-intel.aishort.top/?tab=quotas) · [白嫖攻略](#白嫖攻略) | 支持按国内、国际、云平台、编程工具及免绑卡、长期免费、OpenAI 兼容筛选 |
 | 客户端一键接入 | [OpenAI 兼容端点速查](#一键接入) | 含 Base URL、推荐模型名与 Key 申请入口，在线页面支持一键复制 |
 | 追最新官方动态与双语全文 | [在线阅读动态与全文](https://free-llm-intel.aishort.top/) · [RSS / OPML 订阅](#订阅与在线浏览) | 汇总各厂商更新并收录官方无 RSS 的来源，支持中英全文在线阅读 |
-| 盯住谁改了免费政策 | [在线看额度变化](https://free-llm-intel.aishort.top/?tab=changes) · [变化流 RSS](https://free-llm-intel.aishort.top/feeds/llm-intel-changes.xml) | 展示改前 → 改后多字段对比，附原文逐字证据 |
+| 跟踪平台额度与接入 | [查看额度与接入](https://free-llm-intel.aishort.top/?tab=changes) · [变化流 RSS](https://free-llm-intel.aishort.top/feeds/llm-intel-changes.xml) | 筛选费用与使用规则、模型与接口，附官方依据及历史对比 |
 
 [数据来源与核查方法](https://free-llm-intel.aishort.top/methodology/) · [免绑卡 API](https://free-llm-intel.aishort.top/free-api/no-card/) · [常设免费 API](https://free-llm-intel.aishort.top/free-api/recurring/)
 
@@ -189,7 +189,7 @@
 | 筛选全部厂商免费额度并复制端点 | [免费额度与活动](https://free-llm-intel.aishort.top/?tab=quotas) | 支持按分区、有免费额度、免绑卡、长期或周期重置、OpenAI 兼容筛选，并可展开避坑提示 |
 | 读各厂商最新动态与双语全文 | [厂商动态](https://free-llm-intel.aishort.top/) | 手机点「筛选」，桌面点「厂商与关注」选择厂商。关注后可切换「只看关注」或导出 OPML。手机的「显示公告和案例」也在「筛选」里。点文章旁的 **中 / EN** 链接可打开或分享对应语言的全文 |
 | 按周 / 按月看重要内容 | [周报 / 月报](https://free-llm-intel.aishort.top/digest.html) ｜ [周报 RSS](https://free-llm-intel.aishort.top/feeds/llm-weekly.xml) ｜ [月报 RSS](https://free-llm-intel.aishort.top/feeds/llm-monthly.xml) | 周报每周一出上一周、月报次月 1 日出上个月，历史永久保留；收口额度变化、第一方原厂模型发布与 AI/Agent 策展精选，页面可直接复制 Markdown 对外发布 |
-| 跟踪额度与活动变动 | [额度变化](https://free-llm-intel.aishort.top/?tab=changes) ｜ [变化流 RSS](https://free-llm-intel.aishort.top/feeds/llm-intel-changes.xml) | 展示改前 → 改后字段对比，单独订阅不与新闻混流 |
+| 跟踪费用规则和模型接口 | [额度与接入](https://free-llm-intel.aishort.top/?tab=changes) ｜ [变化流 RSS](https://free-llm-intel.aishort.top/feeds/llm-intel-changes.xml) | 优先看事实摘要，展开完整历史记录；独立 RSS 不与新闻混流 |
 | RSS 阅读器订阅精选资讯 | [导入 OPML](llm-news-feeds.opml) ｜ [全厂商精选资讯（中文）](https://free-llm-intel.aishort.top/feeds/llm-news-all.xml) ｜ [英文镜像](https://free-llm-intel.aishort.top/feeds/llm-news-all.en.xml) | 关注多个厂商可按精选或完整动态导出个人 OPML；单厂商完整源地址：`https://free-llm-intel.aishort.top/feeds/llm-news-<厂商id>.xml`（英文加 `.en.xml`）；博文明细见 [`llm-news-feeds.md`](llm-news-feeds.md) |
 
 <!-- LLM-INTEL:BEGIN  本章节由 crawler_llm_intel.py 自动生成，请勿手工修改 -->

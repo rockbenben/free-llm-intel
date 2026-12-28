@@ -996,7 +996,7 @@ def _site_frame(
       <a href="{_esc(free_api)}">{tr("免费 API 对比", "Free API comparison")}</a>
       <a href="{_esc(root_rel)}releases/">{tr("模型发布雷达", "Model releases (中文)")}</a>
       <a href="{_esc(root_rel)}digests/">{tr("周报与月报", "Digests (中文)")}</a>
-      <a href="{_esc(root_rel)}changes/">{tr("政策与额度异动", "Policy changes (中文)")}</a>
+      <a href="{_esc(root_rel)}changes/">{tr("额度与接入变化", "Access and pricing changes (中文)")}</a>
       <a href="{_esc(root_rel)}vendors/">{tr("厂商情报档案", "Provider profiles (中文)")}</a>
       <a href="{_esc(root_rel)}rss/">{tr("RSS 订阅中心", "RSS feeds")}</a>
       <a href="{_esc(home)}methodology/">{tr("数据与核查方法", "Methodology")}</a>
@@ -1551,34 +1551,62 @@ def _render_changes_page(
                 for field, change in diffs
             )
             diff_html = f'<ul class="diff-list">{diff_items}</ul>'
+        meta = e.get("event_metadata") or {}
+        events = meta.get("events") or []
+        labels = {"usage_terms": "费用与使用规则", "service_access": "模型与接口"}
+        event_items = []
+        for event in events:
+            label = labels.get(event.get("type"))
+            if not label:
+                continue
+            effective = event.get("effective") or {}
+            when = effective.get("text") or " ".join(
+                effective.get(k, "") for k in ("date", "time", "timezone") if effective.get(k)
+            )
+            timing = f" · 时间：{_esc(when)}" if when else ""
+            status = {"announced": " · 当次已公告", "uncertain": " · 待核实"}.get(event.get("status"), "")
+            sources = list(dict.fromkeys(meta["evidence"][i]["url"] for i in event["evidence_refs"]))
+            links = " ".join(
+                f'<a href="{_esc(url)}" rel="noopener noreferrer">官方依据{(" " + str(i + 1)) if i else ""} ↗</a>'
+                for i, url in enumerate(sources)
+            )
+            event_items.append(
+                f'<li><div class="item-sub"><span class="pill">{_esc(label)}</span>{timing}{status} {links}</div>'
+                f'<div>{_esc(event["summary"])}</div></li>'
+            )
+        original = f'<div class="item-sub" style="color:var(--fg)">{_esc(summary)}</div>{diff_html}'
+        content = (
+            '<ul class="diff-list">' + "".join(event_items) + '</ul>'
+            '<details><summary>查看完整历史记录</summary>' + original + '</details>'
+            if event_items else original
+        )
         v_link = f'<a href="../vendors/{_esc(vid)}/">{_esc(brand)}</a>' if vid else _esc(brand)
         rows_html.append(
             f'<li>'
             f'<div class="item-title">{_esc(e.get("date", ""))} · {v_link}</div>'
-            f'<div class="item-sub" style="color:var(--fg)">{_esc(summary)}</div>'
-            f'{diff_html}'
+            f'{content}'
             f'</li>'
         )
     latest = sorted_changes[0]["date"] if sorted_changes else site_updated
     desc = (
         f"汇总每日自动巡检核实的大模型厂商政策、定价、限速与免费额度异动记录（共 {len(sorted_changes)} 条），"
-        "每条展示改前到改后多字段对比并附官方页面核实依据。"
+        "按费用与使用规则、模型与接口分类，展示核实结果和官方依据，保留原来的字段对比。"
     )
     body = f"""
 <section class="hero">
-  <h1>LLM 厂商政策与免费额度异动日志</h1>
-  <p class="lede">每日自动比对各厂商官方定价页、限速文档与活动页快照，经逐字证据核验后采纳的政策与额度变化记录。</p>
+  <h1>LLM 厂商额度与接入变化</h1>
+  <p class="lede">每日自动比对各厂商官方定价页、限速文档与活动页快照，经逐字证据核验的价格、额度、限速、模型及接口变化；历史观察不表示当前仍有效。</p>
   <div class="meta-row">
     <span class="pill warn">共 {len(sorted_changes)} 条核实异动</span>
     <span>最近变化：{_esc(latest or '暂无')}</span>
   </div>
   <div class="actions-row">
     <a class="btn primary" href="../feeds/llm-intel-changes.xml">订阅政策变化 RSS</a>
-    <a class="btn" href="../?tab=changes">在动态台搜索异动</a>
+    <a class="btn" href="../?tab=changes">筛选费用规则或模型接口</a>
   </div>
 </section>
 <section class="card">
-  <h2>完整异动时间线</h2>
+  <h2>完整变化时间线</h2>
   <ul class="item-list" role="list">{"".join(rows_html) or '<li>暂无记录。</li>'}</ul>
 </section>
 """
@@ -1586,7 +1614,7 @@ def _render_changes_page(
         {
             "@context": "https://schema.org",
             "@type": "CollectionPage",
-            "name": "LLM 厂商政策与免费额度异动日志",
+            "name": "LLM 厂商额度与接入变化",
             "description": desc,
             "url": canonical,
             "inLanguage": "zh-CN",
@@ -1597,7 +1625,7 @@ def _render_changes_page(
             "@type": "BreadcrumbList",
             "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "首页", "item": _abs_url(site_base, "")},
-                {"@type": "ListItem", "position": 2, "name": "政策异动", "item": canonical},
+                {"@type": "ListItem", "position": 2, "name": "额度与接入变化", "item": canonical},
             ],
         },
     ]
@@ -1607,7 +1635,7 @@ def _render_changes_page(
         canonical_url=canonical,
         root_rel="../",
         active_nav="changes",
-        breadcrumbs=[("首页", "../"), ("政策与额度异动", "")],
+        breadcrumbs=[("首页", "../"), ("额度与接入变化", "")],
         body_html=body,
         json_ld=json_ld,
         site_base=site_base,

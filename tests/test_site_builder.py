@@ -304,6 +304,34 @@ class TestSiteBuilderIsolated(unittest.TestCase):
             expect(fallback.locator('tr[data-provider="alpha"]')).to_be_visible()
             self.assertTrue(fallback.evaluate("document.documentElement.scrollWidth === innerWidth"))
 
+    def test_change_archive_prioritizes_reviewed_events_and_preserves_original(self):
+        common = {"date": "2026-12-21", "vendor_id": "alpha", "brand": "Alpha AI"}
+        changes = [
+            {**common, "summary": "原始档案差异", "diffs": [("free_quota", "旧值 → 新值")],
+             "event_metadata": {
+                 "evidence": [{"url": "https://alpha.test/official", "quote": "official"}],
+                 "events": [
+                     {"type": "usage_terms", "summary": "免费额度调整", "status": "confirmed",
+                      "effective": {"text": "through January 7"}, "evidence_refs": [0]},
+                     {"type": "service_access", "summary": "接口迁移", "status": "announced",
+                      "evidence_refs": [0]},
+                 ]}},
+            {**common, "summary": "未分类历史", "diffs": []},
+        ]
+        site_builder._render_changes_page(self.docs, site_base="https://example.test/",
+            changes=changes, vendor_names={"alpha": "Alpha AI"}, site_updated="2026-12-21")
+        html = (self.docs / "changes" / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(html.count("查看完整历史记录"), 1)
+        self.assertIn("费用与使用规则", html)
+        self.assertIn("模型与接口", html)
+        self.assertIn("时间：through January 7", html)
+        self.assertIn("免费额度调整", html)
+        self.assertIn("接口迁移", html)
+        self.assertIn("原始档案差异", html)
+        self.assertIn("旧值 → 新值", html)
+        self.assertIn("未分类历史", html)
+        self.assertEqual(html.count('href="https://alpha.test/official"'), 2)
+
     def test_generates_seo_and_geo_artifacts_cleanly(self):
         stats = self._run_build()
         self.assertGreater(stats["static_changed"], 0)

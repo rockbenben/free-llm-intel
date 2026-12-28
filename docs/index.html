@@ -510,7 +510,17 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   }
   .burst-btn:hover { background: var(--accent-soft); text-decoration: underline; }
 
-  /* 额度异动对比块 */
+  /* 服务变化摘要与历史字段 */
+  .change-filters { display:flex; flex-wrap:wrap; gap:var(--sp-6); margin-bottom:var(--sp-8); }
+  .change-filters[hidden] { display:none; }
+  .change-event { display:flex; flex-direction:column; gap:var(--sp-4); overflow-wrap:anywhere; }
+  .change-events { display:flex; flex-direction:column; gap:var(--sp-10); }
+  .change-event + .change-event { border-top:1px solid var(--line); padding-top:var(--sp-8); }
+  .change-meta { display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-6); font-size:var(--fs-xs); color:var(--muted); }
+  .change-meta .pill { font-size:var(--fs-xs); white-space:nowrap; }
+  .change-source { color:var(--accent); text-decoration:none; }
+  .change-source:hover { text-decoration:underline; }
+  @media (pointer:coarse) { .change-filters .chip { min-height:44px; } }
   .note { color: var(--muted); font-size: var(--fs-sm); }
   .diff-list {
     margin-top: var(--sp-8); display: flex; flex-direction: column; gap: var(--sp-8);
@@ -926,6 +936,9 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     .scope-tabs .scope-tab { flex:auto; padding:var(--sp-4); min-height:var(--sp-40); font-size:var(--fs-sm); }
     .toolbar-right { flex:none; gap:var(--sp-4); }
     .toolbar-right .search-wrap { flex:auto; min-width:var(--sp-40); width:var(--sp-40); }
+    /* Changes has its own category strip. Keep the search row stable so blur
+       cannot move a vendor/category target between pointerdown and click. */
+    .toolbar:has(#tab-changes[aria-selected="true"]) .toolbar-right,
     .toolbar-right:has(.vendor-picker[data-active="true"], #q:focus, #q:not(:placeholder-shown)) {
       flex:1 1 100%;
     }
@@ -933,6 +946,10 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
       padding:0; cursor:pointer;
     }
     .vendor-picker[data-active="false"] + .search-wrap #q:not(:focus)::placeholder { color:transparent; }
+    .toolbar:has(#tab-changes[aria-selected="true"]) .search-wrap #q:placeholder-shown:not(:focus) {
+      padding-inline: var(--sp-32) var(--sp-8); cursor:text;
+    }
+    .toolbar:has(#tab-changes[aria-selected="true"]) .search-wrap #q:not(:focus)::placeholder { color:var(--muted); }
     .toolbar-right .search-icon { width:18px; height:18px; }
     .toolbar-right .vendor-picker { position:static; max-width:46vw; }
     .toolbar-right .vendor-picker > summary {
@@ -1290,7 +1307,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
           <button type="button" class="scope-tab" id="tab-releases" role="tab" aria-selected="false"
                   aria-controls="pane-releases" tabindex="-1">模型发布</button>
           <button type="button" class="scope-tab" id="tab-changes" role="tab" aria-selected="false"
-                  aria-controls="pane-changes" tabindex="-1">额度异动</button>
+                  aria-controls="pane-changes" tabindex="-1">额度与接入</button>
         </div>
         <div class="toolbar-right">
           <details class="vendor-picker" id="vendor-picker">
@@ -1351,6 +1368,11 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     </div>
 
     <div class="pane" id="pane-changes" role="tabpanel" aria-labelledby="tab-changes" tabindex="0" hidden>
+      <div class="change-filters" id="change-filters" role="group" aria-label="额度与接入类型" hidden>
+        <button type="button" class="pill chip" data-change-type="all" aria-pressed="true">全部</button>
+        <button type="button" class="pill chip" data-change-type="usage_terms" aria-pressed="false" title="价格、免费额度、限速、资格、活动与套餐">费用与使用规则</button>
+        <button type="button" class="pill chip" data-change-type="service_access" aria-pressed="false" title="模型或服务上下线、API 地址、协议与 Key 变化">模型与接口</button>
+      </div>
       <div class="stream" id="changes-list"></div>
       <div class="msg" id="changes-msg" role="status" aria-live="polite" data-loading="加载中…">加载中…</div>
     </div>
@@ -1417,7 +1439,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
       <a href="./free-api/">免费 API 对比</a>
       <a href="./releases/">模型发布雷达</a>
       <a href="./digests/">周报与月报</a>
-      <a href="./changes/">政策与额度异动</a>
+      <a href="./changes/">额度与接入变化</a>
       <a href="./vendors/">厂商情报档案</a>
       <a href="./rss/">RSS 订阅中心</a>
       <a href="./methodology/">数据与核查方法</a>
@@ -2420,7 +2442,7 @@ var FLI = (function () {
       el.feedUrl.textContent = curl;
       el.sub.setAttribute('href', curl);
       el.sub.textContent = '打开变化流';
-      el.subLabel.textContent = '全部厂商政策与额度变化流';
+      el.subLabel.textContent = '全部厂商额度与接入变化流（不受筛选影响）';
       return;
     }
     var url = new URL(FEED, location.href).href;
@@ -2597,7 +2619,8 @@ var FLI = (function () {
 
   function syncFeedActiveBar(matchCount, cacheInfo) {
     var vendorFiltered = state.vendor !== null || state.followOnly;
-    var filtered = vendorFiltered || !!state.q;
+    var typeFiltered = state.currentScope === 'changes' && changesState.type !== 'all';
+    var filtered = vendorFiltered || typeFiltered || !!state.q;
     el.activeBar.classList.toggle('only-followed', state.currentScope === 'news' && state.followOnly && state.vendor === null && !state.q && !(cacheInfo && cacheInfo.age));
     el.activeBar.classList.toggle('vendor-only', vendorFiltered && !state.q);
     el.activeBar.hidden = !filtered && !(cacheInfo && cacheInfo.age);
@@ -2608,7 +2631,7 @@ var FLI = (function () {
       el.activeVendorTag.hidden = true;
     }
     el.feedReset.hidden = !filtered;
-    el.feedReset.textContent = state.q ? (vendorFiltered ? '清除搜索和筛选' : '清空搜索') : '清除筛选';
+    el.feedReset.textContent = state.q ? (vendorFiltered || typeFiltered ? '清除搜索和筛选' : '清空搜索') : '清除筛选';
     el.count.textContent = (filtered ? '找到 ' + matchCount + ' 条' : '') + cacheSuffix(cacheInfo);
   }
 
@@ -2619,6 +2642,7 @@ var FLI = (function () {
     saveFollowPreferences();
     state.q = '';
     el.q.value = '';
+    if (state.currentScope === 'changes') changesState.type = 'all';
     renderVendorPicker();
     updateSubscribe();
     renderFeedActiveScope();
@@ -2982,9 +3006,72 @@ var FLI = (function () {
     }).finally(function () { releasesState.loading = false; });
   }
 
-  // ---- 额度异动范围（feeds/intel-changes.json） ----
-  var changesState = { rows: null, cache: null, loading: false };
-  function onlyQuota(items) { return (items || []).filter(function (r) { return r[1] === 'quota'; }); }
+  // ---- 服务变化（feeds/intel-changes.json；旧 items 仍为兼容事实记录） ----
+  var CHANGE_TYPES = { usage_terms: '费用与使用规则', service_access: '模型与接口' };
+  var changesState = { rows: null, cache: null, loading: false, type: 'all' };
+  function changeRows(data) {
+    var byRecord = new Map(), byIndex = new Map();
+    if (data.event_schema_version === 1) {
+      (data.events || []).forEach(function (e) {
+        if (!Object.prototype.hasOwnProperty.call(CHANGE_TYPES, e.type) || !e.summary || !e.record_id) return;
+        if (!byRecord.has(e.record_id)) byRecord.set(e.record_id, []);
+        byRecord.get(e.record_id).push(e);
+      });
+      (data.event_records || []).forEach(function (r) {
+        if (r.status === 'reviewed') byIndex.set(r.item_index, r.record_id);
+      });
+    }
+    return (data.items || []).map(function (r, i) {
+      var events = (byRecord.get(byIndex.get(i)) || []).filter(function (e) {
+        return e.vendor === r[2] && e.observed_on === r[0];
+      });
+      return { row: r, events: events };
+    }).filter(function (entry) { return entry.row[1] === 'quota'; });
+  }
+  function changeEventNode(e) {
+    var node = document.createElement('div');
+    node.className = 'change-event';
+    var meta = document.createElement('div');
+    meta.className = 'change-meta';
+    var tag = document.createElement('span');
+    tag.className = 'pill';
+    tag.textContent = CHANGE_TYPES[e.type];
+    meta.appendChild(tag);
+    var effect = e.effective || {};
+    var when = effect.text || [effect.date, effect.time, effect.timezone].filter(Boolean).join(' ');
+    if (when) {
+      var date = document.createElement('span');
+      date.textContent = '时间：' + when;
+      meta.appendChild(date);
+    }
+    if (e.status === 'announced' || e.status === 'uncertain') {
+      var status = document.createElement('span');
+      status.textContent = e.status === 'announced' ? '当次已公告' : '待核实';
+      meta.appendChild(status);
+    }
+    var sources = new Set();
+    (e.evidence || []).forEach(function (proof) {
+      if (!/^https?:\/\//i.test(proof.url || '') || sources.has(proof.url)) return;
+      sources.add(proof.url);
+      var src = document.createElement('a');
+      src.className = 'change-source';
+      src.href = proof.url; src.target = '_blank'; src.rel = 'noopener noreferrer';
+      src.textContent = '官方依据' + (sources.size > 1 ? ' ' + sources.size : '') + ' ↗';
+      src.title = proof.quote || '';
+      meta.appendChild(src);
+    });
+    var summary = document.createElement('div');
+    summary.className = 'row-title';
+    summary.textContent = e.summary;
+    node.append(meta, summary);
+    return node;
+  }
+  document.querySelectorAll('[data-change-type]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      changesState.type = b.getAttribute('data-change-type');
+      if (changesState.rows) renderChanges();
+    });
+  });
   var CHANGE_FIELD_LABELS = {
     free_models: '免费模型', free_quota: '免费额度', promotions: '活动',
     validity: '有效期', tier_caveats: '限制', notes: '说明',
@@ -3065,18 +3152,34 @@ var FLI = (function () {
   function renderChanges() {
     var all = changesState.rows || [];
     var ql = state.q.toLowerCase();
-    var rows = all.filter(function (r) {
-      if (!inVendorScope(r[2])) return false;
-      if (!ql) return true;
-      var hay = plain(r[4] + ' ' + r[5] + ' ' + changeNoteText(r[5]) + ' ' + r[3]).toLowerCase();
-      return hay.indexOf(ql) >= 0;
+    var classified = all.some(function (entry) { return entry.events.length; });
+    if (!classified) changesState.type = 'all';
+    document.getElementById('change-filters').hidden = !classified;
+    document.querySelectorAll('[data-change-type]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-change-type') === changesState.type));
     });
+    var rows = all.map(function (entry) {
+      var r = entry.row;
+      if (!inVendorScope(r[2])) return null;
+      var events = entry.events.filter(function (e) {
+        return changesState.type === 'all' || e.type === changesState.type;
+      });
+      if (changesState.type !== 'all' && !events.length) return null;
+      if (ql) {
+        var eventHay = events.map(function (e) {
+          return [e.summary, CHANGE_TYPES[e.type], JSON.stringify(e.scope || {}), e.before, e.after].join(' ');
+        }).join(' ');
+        var legacyHay = changesState.type === 'all' ? r[4] + ' ' + r[5] + ' ' + changeNoteText(r[5]) : '';
+        if (plain(r[3] + ' ' + legacyHay + ' ' + eventHay).toLowerCase().indexOf(ql) < 0) return null;
+      }
+      return { row: r, events: events };
+    }).filter(Boolean);
     var groups = [];
     var byDate = Object.create(null);
-    rows.forEach(function (r) {
-      var day = r[0] || '';
+    rows.forEach(function (entry) {
+      var day = entry.row[0] || '';
       if (!byDate[day]) { byDate[day] = { date: day, rows: [] }; groups.push(byDate[day]); }
-      byDate[day].rows.push(r);
+      byDate[day].rows.push(entry);
     });
     var list = document.getElementById('changes-list');
     var frag = document.createDocumentFragment();
@@ -3092,7 +3195,8 @@ var FLI = (function () {
       var ul = document.createElement('ul');
       ul.className = 'items';
       ul.setAttribute('role', 'list');
-      g.rows.forEach(function (r) {
+      g.rows.forEach(function (entry) {
+        var r = entry.row;
         var li = document.createElement('li');
         var box = document.createElement('div');
         box.className = 'item is-change';
@@ -3117,7 +3221,26 @@ var FLI = (function () {
           ext.textContent = '↗';
           a.appendChild(ext);
         }
-        main.appendChild(a);
+        var detail = main;
+        if (entry.events.length) {
+          var events = document.createElement('div');
+          events.className = 'change-events';
+          entry.events.forEach(function (e) { events.appendChild(changeEventNode(e)); });
+          main.appendChild(events);
+          detail = document.createElement('details');
+          detail.className = 'diff-more';
+          var heading = document.createElement('summary');
+          heading.textContent = '查看完整历史记录';
+          detail.appendChild(heading);
+          main.appendChild(detail);
+        }
+        if (!entry.events.length && classified) {
+          var pending = document.createElement('span');
+          pending.className = 'note';
+          pending.textContent = '尚未分类';
+          main.appendChild(pending);
+        }
+        detail.appendChild(a);
 
         var parsed = FLI.parseChangeLines(r[5], CHANGE_FIELD_LABELS);
         if (parsed.length) {
@@ -3137,7 +3260,7 @@ var FLI = (function () {
             det.appendChild(moreBody);
             dl.appendChild(det);
           }
-          main.appendChild(dl);
+          detail.appendChild(dl);
         }
         box.appendChild(main);
         li.appendChild(box);
@@ -3150,7 +3273,8 @@ var FLI = (function () {
     list.replaceChildren(frag);
     if (state.currentScope === 'changes') syncFeedActiveBar(rows.length, changesState.cache);
     paintMsg(document.getElementById('changes-msg'), rows.length,
-      emptyFeedMessage('changes'));
+      changesState.type !== 'all' && !state.q && state.vendor === null && !state.followOnly
+        ? '暂无' + CHANGE_TYPES[changesState.type] + '记录。' : emptyFeedMessage('changes'));
   }
 
   function loadChanges() {
@@ -3159,7 +3283,7 @@ var FLI = (function () {
     changesState.loading = true;
     var hit = cacheRead('changes');
     if (hit) {
-      changesState.rows = onlyQuota(hit.data.items);
+      changesState.rows = changeRows(hit.data);
       changesState.cache = { age: cacheAgeLabel(hit), stale: false };
       renderChanges();
     }
@@ -3169,7 +3293,7 @@ var FLI = (function () {
     }).then(function (data) {
       cacheWrite('changes', data);
       changesState.cache = null;
-      changesState.rows = onlyQuota(data.items);
+      changesState.rows = changeRows(data);
       renderChanges();
     }).catch(function (e) {
       if (hit) {
@@ -3180,7 +3304,7 @@ var FLI = (function () {
       var msg = document.getElementById('changes-msg');
       msg.classList.add('warn');
       msg.style.display = 'block';
-      msg.textContent = '额度变化数据加载失败（' + CHANGES + '：' + e.message + '）。';
+      msg.textContent = '额度与接入数据加载失败（' + CHANGES + '：' + e.message + '）。';
     }).finally(function () { changesState.loading = false; });
   }
 

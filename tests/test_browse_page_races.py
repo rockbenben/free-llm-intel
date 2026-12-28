@@ -152,10 +152,75 @@ class TestBrowsePageRaces(unittest.TestCase):
         expect(self.page.locator("#releases-msg")).to_have_text("暂无模型发布。")
         self.page.locator("#tab-changes").click()
         self.respond("/feeds/intel-changes.json", {"items": []})
-        expect(self.page.locator("#changes-msg")).to_have_text("暂无额度异动。")
+        expect(self.page.locator("#changes-msg")).to_have_text("暂无额度与接入。")
         self.page.locator('.nav-links a[data-nav-view="quotas"]').click()
         self.respond("/feeds/quotas.json", {"vendors": []})
         expect(self.page.locator("#quotas-msg")).to_have_text("暂无免费额度信息。")
+
+    def test_change_categories_group_by_record_and_filter_actual_facts(self):
+        self.page.set_viewport_size({"width": 360, "height": 740})
+        self.respond(VENDORS_PATH, VENDORS)
+        self.respond(ARTICLES_PATH, self.article_index())
+        self.page.locator("#tab-changes").click()
+        def item(vendor, summary):
+            return ["2026-12-21", "quota", vendor, vendor.title(), summary,
+                    "free_quota：原值 → 新值", ORIGIN + "/profile"]
+        def event(record, vendor, kind, summary):
+            return {"record_id": record, "vendor": vendor, "observed_on": "2026-12-21",
+                    "type": kind, "summary": summary, "status": "confirmed",
+                    "evidence": [{"url": ORIGIN + "/official", "quote": "official evidence"}]}
+        self.respond("/feeds/intel-changes.json", {
+            "items": [item("demo", "合并原记录"), item("demo", "同日不同记录"),
+                      item("other", "另一厂商"), item("demo", "未分类旧记录")],
+            "event_schema_version": 1,
+            "event_records": [{"item_index": i, "record_id": rid,
+                               "parent_guid": "same-guid", "status": "reviewed"}
+                              for i, rid in enumerate(["first", "second", "third"])],
+            "events": [event("first", "demo", "usage_terms", "新免费额度"),
+                       event("first", "demo", "service_access", "API 接口迁移"),
+                       event("second", "demo", "usage_terms", "费率调整"),
+                       event("third", "other", "service_access", "第三方模型上线")],
+        })
+        rows = self.page.locator("#changes-list .item")
+        expect(rows).to_have_count(4)
+        expect(rows.first.locator(".change-event")).to_have_count(2)
+        expect(rows.first.locator(".change-source").first).to_have_attribute("href", ORIGIN + "/official")
+        expect(rows.first.get_by_text("合并原记录", exact=False)).to_be_hidden()
+        rows.first.get_by_text("查看完整历史记录", exact=True).click()
+        expect(rows.first.get_by_text("合并原记录", exact=False)).to_be_visible()
+        expect(rows.last).to_contain_text("尚未分类")
+        usage = self.page.get_by_role("button", name="费用与使用规则")
+        access = self.page.get_by_role("button", name="模型与接口")
+        usage.click()
+        expect(rows).to_have_count(2)
+        expect(rows.first.locator(".change-event")).to_have_count(1)
+        expect(rows.first.locator(".change-events")).not_to_contain_text("API 接口迁移")
+        expect(usage).to_have_attribute("aria-pressed", "true")
+        expect(self.page.locator("#count")).to_have_text("找到 2 条")
+        self.page.locator("#q").fill("API 接口迁移")
+        expect(rows).to_have_count(0)
+        access.click()
+        expect(rows).to_have_count(1)
+        expect(rows.first.locator(".change-events")).to_contain_text("API 接口迁移")
+        self.page.locator("#q").fill("")
+        expect(rows).to_have_count(2)
+        rows.first.locator(".row-vendor").click()
+        expect(rows).to_have_count(1)
+        self.page.locator("#feed-reset").click()
+        expect(rows).to_have_count(4)
+        expect(self.page.get_by_role("button", name="全部", exact=True)).to_have_attribute("aria-pressed", "true")
+        self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth"))
+
+    def test_legacy_changes_remain_visible_without_guessed_categories(self):
+        self.respond(VENDORS_PATH, VENDORS)
+        self.respond(ARTICLES_PATH, self.article_index())
+        self.page.locator("#tab-changes").click()
+        self.respond("/feeds/intel-changes.json", {"items": [
+            ["2026-12-21", "quota", "demo", "Demo AI", "旧记录", "notes：迁移", ORIGIN + "/profile"]
+        ]})
+        expect(self.page.locator("#changes-list .item")).to_have_count(1)
+        expect(self.page.locator("#changes-list .item")).to_contain_text("旧记录")
+        expect(self.page.locator("#change-filters")).to_be_hidden()
 
     def test_release_announcements_group_models_without_merging_distinct_links(self):
         self.page.set_viewport_size({"width": 360, "height": 740})
@@ -195,8 +260,8 @@ class TestBrowsePageRaces(unittest.TestCase):
         expect(self.page.locator("#items .item")).to_have_count(2)
         self.page.locator("#tab-changes").click()
         self.respond("/feeds/intel-changes.json", {"items": []})
-        expect(search).to_have_accessible_name("搜索额度异动")
-        expect(self.page.locator("#changes-msg")).to_have_text("暂无额度异动。")
+        expect(search).to_have_accessible_name("搜索额度与接入")
+        expect(self.page.locator("#changes-msg")).to_have_text("暂无额度与接入。")
         self.page.locator("#tab-releases").click()
         expect(search).to_have_accessible_name("搜索模型发布")
 
