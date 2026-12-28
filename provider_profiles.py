@@ -707,8 +707,8 @@ GUIDE_META: dict[str, dict] = {
                     "tip": "活动页未公布领取截止日或到账后有效期，账户资格与额度以控制台为准。"},
     "volcengine_doubao": {"model_api": True, "no_card": True, "tiers": ["onetime"], "short": "新用户可试用部分模型；具体额度以开通管理页为准",
                           "tip": "开启安心体验模式，避免试用用完后继续按量扣费。"},
-    "ppio": {"short": "无公开注册赠金，按量计费",
-             "tip": "未实名认证用户有请求频率限制；历史“注册送 5 元”说法官方页无据。"},
+    "ppio": {"short": "未核实普遍免费额度；渠道券待核，按量计费",
+             "tip": "未实名认证用户有请求频率限制；注册页通用金额不证明渠道券实际到账。"},
     "mthreads_coding": {"tiers": ["limited", "onetime"], "scenarios": ["code"], "short": "MUSA Coding Plan 限时开放一次 30 天试用，名额以官方页面为准"},
     "xiaomi_mimo": {"tiers": ["onetime", "limited", "selfhost"], "signup": "phone",
                     "scenarios": ["embed", "referral"],
@@ -1103,11 +1103,12 @@ PROVIDER_PROFILES: dict[str, dict] = {
             "文本/多模态大模型**无统一免费 token 额度**：当前在线旗舰 `doubao-seed-evolving`（持续进化版）、Seed-2.1-Pro/Turbo、Seed-2.0 系列，以及托管 DeepSeek-V4-Pro/Flash 正式版、GLM-5.2/4.7 等，开通后按量付费",
         ],
         "preconditions": "注册火山引擎账号并完成实名认证",
-        "promotions": "Coding Plan 邀请活动、高校师生扶持等传闻额度无法在当前官方页复核，不予采信，以控制台活动页为准。",
+        "promotions": "Agent Plan Small/Medium 付费邀请活动（截止 2026-12-31）：实名邀请者获好友首单实付金额 5% 的套餐券，受邀新客首单 9.5 折，不计入免费推理额度。",
         "student_benefit": "**高校师生扶持未找到官方活动页**：第三方情报库所指 `volcengine.com/docs/82379/1340426` 已 404；现行免费额度文档为 `docs/82379/1522733`（原 1263512 亦 301 重定向至此），其中未见师生专属额度。所称「最高 1 亿 tokens」不予采信。",
-        "invite_reward": "**Coding Plan 邀请有礼未找到官方活动页**：第三方情报库所指 `volcengine.com/docs/82379/1455310` 已 404；所称「邀请返 10% 代金券」不予采信。",
-        "notes": "方舟（Ark）为模型接入平台，豆包为自研模型系列；支持「安心体验模式」防止超额扣费。",
+        "invite_reward": "Agent Plan Small/Medium：活动截止 2026-12-31，实名邀请者可在好友首次有效支付后获首单实付金额 5% 的套餐抵扣券，新客首单 9.5 折（仅抵扣这两个套餐，不是免费 API 额度）。",
+        "notes": "方舟（Ark）为模型接入平台，豆包为自研模型系列；支持安心体验模式防止超额扣费。已发放的 Agent Plan Small/Medium 邀请券有效至 2027-03-31。",
         "links": [
+            ("Agent Plan Small/Medium 邀请规则", "https://docs.volcengine.com/docs/ark/agent-plan-personal-small-medium-invitation?lang=zh"),
             ("火山方舟产品页", "https://www.volcengine.com/product/ark"),
             ("火山方舟控制台直达", "https://console.volcengine.com/ark/region:cn-beijing/overview"),
             ("新用户免费推理试用", "https://docs.volcengine.com/docs/ark/free-inference-quota?lang=zh"),
@@ -1193,10 +1194,11 @@ PROVIDER_PROFILES: dict[str, dict] = {
             "开通模型时务必勾选「免费额度用完即停」，否则超额自动转付费；无独立注册代金券",
         ],
         "preconditions": "注册阿里云账号；免费额度按官方文档规则开通模型服务后即可使用",
-        "promotions": "“云大使”返利、知识库 720 小时试用等说法无法在当前官方免费额度页复核，不予采信。",
-        "invite_reward": "**阿里云“云大使”官方页不可达**：第三方情报库所指 `k.aliyun.com/smarter/ai-distributor` 复核时无法访问；所称「推广返利 30%–45%」不予采信。",
+        "promotions": "阿里云云大使是独立的付费推广计划，并非千问 AI 平台注册赠额；其他福利须有对应产品的官方条款。",
+        "invite_reward": "阿里云云大使按符合条件的付费产品返佣，2026 年 5 月起不再按等级确定返利；具体产品与比例见每月官方规则。不能将其认作千问 AI 平台免费额度。",
         "notes": "建议在控制台开启“免费额度用完即停”避免超额扣费；跨区域调用不扣免费额度。",
         "links": [
+            ("阿里云云大使返佣规则（非千问免费额度）", "https://help.aliyun.com/zh/document_detail/125318.html"),
             ("免费额度官方文档", "https://help.aliyun.com/zh/model-studio/new-free-quota"),
             ("API Key 申请直达", "https://bailian.console.aliyun.com/?apiKey=1"),
             ("模型服务控制台", "https://bailian.console.aliyun.com/"),
@@ -1344,6 +1346,7 @@ PROVIDER_PROFILES: dict[str, dict] = {
         "invite_reward": "**邀请活动官方页不存在**：第三方情报库所指 `platform.kimi.com/docs/guide/invite-rewards` 已 308 重定向到 `/docs/get-api-key`；所称「邀请双方各得 240 元」不予采信。",
         "notes": "开放平台已统一至新域名 platform.kimi.com（moonshot.cn 入口均跳转至此）。",
         "links": [
+            ("免费测试权益（首充券规则）", "https://www.kimi.com/help/kimi-api/api-free-trial"),
             ("API Key 管理直达", "https://platform.kimi.com/console/api-keys"),
             ("API Key 获取指南", "https://platform.kimi.com/docs/get-api-key"),
             ("账号与支付（15 元代金券说明）", "https://platform.kimi.com/docs/guide/account-and-payments"),
@@ -1354,17 +1357,20 @@ PROVIDER_PROFILES: dict[str, dict] = {
     "ppio": {
         "category": "domestic",
         "display_name": "PPIO 派欧云 (分布式大模型算力)",
-        "free_quota": "**无公开注册赠金**：现行官方产品页、快速开始、计费文档与公告索引均无新用户赠金记载（历史“注册送约 5 元/500 万 tokens”无法复核）；官方公告原文：“邀请奖励”活动已于 **2025-11-30 结束**",
-        "validity": "不适用（无公开赠送政策）",
+        "free_quota": "未核实普遍适用的注册赠额或免费模型；部分官方合作教程宣传渠道专属代金券，但公示的领取页与教程金额不同，暂不列为可领取额度。旧邀请活动已结束。",
+        "validity": "合作渠道活动的领取期限、券有效期及抵扣范围尚未核实。",
         "free_models": [
             "**无免费模型层**，全部按量付费：DeepSeek V4 Pro/Flash/Vision Exp、V3.2、DeepSeek OCR 2；Qwen3.8 Max/Flash、Qwen3.7 Max、Qwen3 Coder Next；GLM 5.3/5.2/5.1；Kimi K3/K2.7 Code/K2.6；MiniMax-M3/M2.7；小米 MiMo V2.5/Pro；Fusion 融合模型（Beta）。**清单中已无 Llama**",
         ],
         "preconditions": "注册账号并绑定手机号；按量付费",
-        "promotions": "提供 Token Plan 订阅套餐（ppio.com/token-plan）；“初创扶持最高 10 万元”在官方页面无记载，不予采信。",
+        "promotions": "提供付费 Token Plan。OpenDesign、Nod、Kilo Code、OMP、Strix、Zed 六份官方接入指南宣传渠道专属 50 元券，注册页仅展示通用受邀 5 元文案；实际到账、叠加、期限与范围待核。Trae 接入教程另称邀请码可领 15 元，现行资格待核。",
         "notes": "分布式 GPU 云，OpenAI 兼容接口，国内多节点加速。",
         "links": [
+            ("Kilo Code 官方接入指南（渠道券待核）", "https://ppio.com/docs/third-party/kilo-code.md"),
+            ("OpenDesign 官方接入指南（渠道券待核）", "https://ppio.com/docs/third-party/open-design.md"),
+            ("Nod 官方接入指南（渠道券待核）", "https://ppio.com/docs/third-party/nod-use.md"),
             ("大模型 API 定价与模型清单", "https://ppio.com/ai-computing/llm-api"),
-            ("官方公告（活动记录）", "https://ppio.com/docs/announcement/announcement"),
+            ("官方公告（活动记录）", "https://ppio.com/docs/announcement/announcement.md"),
             ("Token Plan", "https://ppio.com/token-plan"),
         ],
     },
@@ -1919,14 +1925,14 @@ PROVIDER_PROFILES: dict[str, dict] = {
             "活动覆盖 Muse Glimmer 30B 的训练。推理（含评测调用）另计费。",
         ],
         "preconditions": "参加免费训练无需绑定信用卡。常规 Serverless 推理需添加付款方式并预充值。",
-        "promotions": "Fireworks Free Weights Club 首期活动。Batch 批处理推理按 Serverless 定价的 5 折计费。",
+        "promotions": "Fireworks Free Weights Club 当期训练活动（截止 2027-01-07）。Batch 批处理推理按 Serverless 定价的 5 折计费。",
         "notes": "现行 serverless 价目表中已无 Llama 聊天模型单列（未列名模型按尺寸档位计费）。",
         "links": [
             ("API Key 控制台直达", "https://app.fireworks.ai/settings/users/api-keys"),
             ("官方主页", "https://fireworks.ai/"),
             ("定价说明", "https://fireworks.ai/pricing"),
             ("Serverless 计费文档", "https://docs.fireworks.ai/serverless/pricing"),
-            ("Muse Glimmer 30B 免费训练公告", "https://fireworks.ai/blog/train-muse-glimmer-for-free"),
+            ("Inkling 2 Small 与 GLM-5.3-Flash 免费训练公告", "https://fireworks.ai/blog/train-inkling-2-small-and-glm-5.3-flash-for-free"),
         ],
     },
     "deepinfra": {
@@ -2155,7 +2161,7 @@ PROVIDER_PROFILES: dict[str, dict] = {
         "promotions": "面向 AI 编程与智能体场景优化推理延迟；兼容 OpenAI SDK。",
         "notes": "免费额度适合个人开发与轻量调用。",
         "links": [
-            ("定价页（免费层说明）", "https://www.morphllm.com/pricing"),
+            ("官方定价页", "https://www.morphllm.com/pricing"),
             ("官方主页", "https://www.morphllm.com/"),
         ],
     },
@@ -2933,13 +2939,12 @@ def get_guide_meta(vendor_id: str, today=None) -> dict:
         meta.update(patch["guide_meta"])
     # For explicitly dated grants, stop advertising the expired tier even
     # when the official announcement and historical evidence remain online.
-    from datetime import date
-    today = today or date.today()
+    from ops.offer_conditions import deadline_active
     deadlines = meta.get("tier_deadlines") or {}
     if deadlines:
         meta["tiers"] = [
             tier for tier in meta.get("tiers", [])
-            if not deadlines.get(tier) or deadlines[tier] >= today.isoformat()
+            if not deadlines.get(tier) or deadline_active(deadlines[tier], today)
         ]
     return meta
 

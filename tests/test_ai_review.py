@@ -101,6 +101,9 @@ class TestAiReviewValidatePatch(unittest.TestCase):
                  "guide_meta": {"tiers": ["permanent", "limited"], "tier_deadlines": {"limited": "2026-12-31"}}}
         self.assertEqual(ai_review.validate_patch(patch, self.corpus)["guide_meta"]["tier_deadlines"],
                          {"limited": "2026-12-31"})
+        patch["guide_meta"]["tier_deadlines"] = {"limited": "2027-01-04T10:00:00+08:00"}
+        self.assertEqual(ai_review.validate_patch(patch, self.corpus)["guide_meta"]["tier_deadlines"],
+                         {"limited": "2027-01-04T10:00:00+08:00"})
         patch["guide_meta"]["tier_deadlines"] = {}
         self.assertEqual(ai_review.validate_patch(patch, self.corpus)["guide_meta"]["tier_deadlines"], {})
         for deadlines in ({"limited": "2026-02-30"}, {"permanent": "2026-12-31"}, {"limited": "年底"}, []):

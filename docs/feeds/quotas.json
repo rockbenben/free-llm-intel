@@ -81,7 +81,7 @@
         "千问 AI 平台与原阿里云百炼分别遵照各自地域、Key 与接口文档；不可把新平台免费权益直接套到旧端点。"
       ],
       "preconditions": "新用户需先完成实名认证才能开通千问AI平台并获得免费额度；此前已开通但未完成实名认证的用户可继续使用已有免费额度",
-      "promotions": "“云大使”返利、知识库 720 小时试用等说法无法在当前官方免费额度页复核，不予采信。",
+      "promotions": "阿里云云大使是独立的付费推广计划，并非千问 AI 平台注册赠额；其他福利须有对应产品的官方条款。",
       "openai_compat": {
         "api_key_label": "千问 AI 平台工作台",
         "api_key_url": "https://platform.qianwenai.com/home",
@@ -90,6 +90,10 @@
         "summary": "北京地区按量额度；千问 AI 平台与原百炼的 API Key 及地址不可假定互通"
       },
       "links": [
+        [
+          "阿里云云大使返佣规则（非千问免费额度）",
+          "https://help.aliyun.com/zh/document_detail/125318.html"
+        ],
         [
           "免费额度官方文档",
           "https://help.aliyun.com/zh/model-studio/new-free-quota"
@@ -120,11 +124,12 @@
         ]
       ],
       "reviewed": "2026-12-27",
-      "profile_updated": "2026-12-24",
+      "profile_updated": "2026-12-28",
       "evidence_urls": [
         "https://platform.qianwenai.com/docs/resources/free-quota",
         "https://platform.qianwenai.com/docs/developer-guides/getting-started/latest-model",
-        "https://platform.qianwenai.com/docs/developer-guides/getting-started/regions"
+        "https://platform.qianwenai.com/docs/developer-guides/getting-started/regions",
+        "https://help.aliyun.com/zh/document_detail/125318.html"
       ]
     },
     {
@@ -215,8 +220,8 @@
       "summary_en": "",
       "no_card": false,
       "in_guide": false,
-      "free_quota": "国内用户**完成首次充值后可领取 15 元代金券**（官方问答明确：“国内用户完成首次充值后领取的 15 元代金券可用于 Kimi K3.1 Pro 和 Kimi K3，不可用于高速版 Kimi K3.1 Pro Highspeed”）；有效期官方未载明，以券面标注为准。个人充值仍需先完成个人认证。",
-      "validity": "以券面标注为准（官方文档未载明有效期）",
+      "free_quota": "国内用户完成个人或企业实名认证，并在首次充值后领取 15 元代金券；注册或认证本身不送券。",
+      "validity": "自代金券发放日起 3 个月，到期失效。",
       "free_models": [
         "`kimi-k3.1-pro`、`kimi-k3`（1,048,576 tokens 上下文）—— 付费模型，**完成首次充值后领取的 15 元代金券可用其抵扣**；不可用于高速版 `Kimi K3.1 Pro Highspeed`",
         "Kimi K3.2 Flash 已发布，但官方明确尚未上线公开 API；不能把网页或第三方服务的可用性当作原生 API。",
@@ -227,7 +232,7 @@
         "送的是 **15 元代金券而非免费模型**，且需**完成首次充值后领取**（不再是完成实名认证即送）",
         "代金券可抵扣 `kimi-k3.1-pro` 与 `kimi-k3`，但**不可用于高速版 Kimi K3.1 Pro Highspeed**",
         "K2 系列模型将于 2026 年 10 月 31 日起停止向新注册用户开放，并计划于 12 月底下线",
-        "代金券有效期官方文档未载明，以券面标注为准"
+        "代金券自发放日起 3 个月有效，余额用完后从充值现金余额扣费"
       ],
       "preconditions": "国内用户，完成实名认证并完成首次充值后领取",
       "promotions": "首充福利：官方问答明确：**国内用户完成首次充值后领取的 15 元代金券可用于 Kimi K3.1 Pro 和 Kimi K3，不可用于高速版 Kimi K3.1 Pro Highspeed**。",
@@ -239,6 +244,10 @@
         "summary": "国内用户首次充值后领取 15 元券（可抵扣 K3/K3.1 Pro）"
       },
       "links": [
+        [
+          "免费测试权益（首充券规则）",
+          "https://www.kimi.com/help/kimi-api/api-free-trial"
+        ],
         [
           "API Key 管理直达",
           "https://platform.kimi.com/console/api-keys"
@@ -261,10 +270,11 @@
         ]
       ],
       "reviewed": "2026-12-27",
-      "profile_updated": "2026-12-24",
+      "profile_updated": "2026-12-28",
       "evidence_urls": [
         "https://platform.kimi.com/docs/guide/account-and-payments",
-        "https://platform.kimi.com/docs/pricing/chat"
+        "https://platform.kimi.com/docs/pricing/chat",
+        "https://www.kimi.com/help/kimi-api/api-free-trial"
       ]
     },
     {
@@ -349,9 +359,13 @@
         "免费推理试用按模型分开，仅抵扣符合条件的在线推理；批量推理、插件和缓存存储等费用另计。"
       ],
       "preconditions": "注册火山引擎账号并完成实名认证",
-      "promotions": "Coding Plan 邀请活动、高校师生扶持等传闻额度无法在当前官方页复核，不予采信，以控制台活动页为准。",
+      "promotions": "Agent Plan Small/Medium 付费邀请活动（截止 2026-12-31）：实名邀请者获好友首单实付金额 5% 的套餐券，受邀新客首单 9.5 折，不计入免费推理额度。",
       "openai_compat": null,
       "links": [
+        [
+          "Agent Plan Small/Medium 邀请规则",
+          "https://docs.volcengine.com/docs/ark/agent-plan-personal-small-medium-invitation?lang=zh"
+        ],
         [
           "火山方舟产品页",
           "https://www.volcengine.com/product/ark"
@@ -370,9 +384,10 @@
         ]
       ],
       "reviewed": "2026-12-27",
-      "profile_updated": "2026-09-27",
+      "profile_updated": "2026-12-28",
       "evidence_urls": [
-        "https://www.volcengine.com/pricing?product=ark&tab=2"
+        "https://www.volcengine.com/pricing?product=ark&tab=2",
+        "https://docs.volcengine.com/docs/ark/agent-plan-personal-small-medium-invitation?lang=zh"
       ]
     },
     {
@@ -1199,27 +1214,39 @@
       "signup": "",
       "tiers": [],
       "model_api": false,
-      "summary": "无公开注册赠金，按量计费",
+      "summary": "未核实普遍免费额度；渠道券待核，按量计费",
       "summary_en": "",
       "no_card": false,
       "in_guide": false,
-      "free_quota": "**无公开注册赠金**：现行官方产品页、快速开始、计费文档与公告索引均无新用户赠金记载（历史“注册送约 5 元/500 万 tokens”无法复核）",
-      "validity": "不适用（无公开赠送政策）",
+      "free_quota": "未核实普遍适用的注册赠额或免费模型；部分官方合作教程宣传渠道专属代金券，但公示的领取页与教程金额不同，暂不列为可领取额度。旧邀请活动已结束。",
+      "validity": "合作渠道活动的领取期限、券有效期及抵扣范围尚未核实。",
       "free_models": [
         "**无免费模型层**，全部按量付费：DeepSeek V4 Pro/Flash/Vision Exp、V3.2、DeepSeek OCR 2；Qwen3.8 Max/Flash、Qwen3.7 Max、Qwen3 Coder Next；GLM 5.3/5.2/5.1；Kimi K3/K2.7 Code/K2.6；MiniMax-M3/M2.7；小米 MiMo V2.5/Pro；Fusion 融合模型（Beta）。**清单中已无 Llama**"
       ],
       "tier_caveats": [],
       "preconditions": "注册账号并绑定手机号；按量付费",
-      "promotions": "提供 Token Plan 订阅套餐（ppio.com/token-plan）；“初创扶持最高 10 万元”在官方页面无记载，不予采信。",
+      "promotions": "提供付费 Token Plan。OpenDesign、Nod、Kilo Code、OMP、Strix、Zed 六份官方接入指南宣传渠道专属 50 元券，注册页仅展示通用受邀 5 元文案；实际到账、叠加、期限与范围待核。Trae 接入教程另称邀请码可领 15 元，现行资格待核。",
       "openai_compat": null,
       "links": [
+        [
+          "Kilo Code 官方接入指南（渠道券待核）",
+          "https://ppio.com/docs/third-party/kilo-code.md"
+        ],
+        [
+          "OpenDesign 官方接入指南（渠道券待核）",
+          "https://ppio.com/docs/third-party/open-design.md"
+        ],
+        [
+          "Nod 官方接入指南（渠道券待核）",
+          "https://ppio.com/docs/third-party/nod-use.md"
+        ],
         [
           "大模型 API 定价与模型清单",
           "https://ppio.com/ai-computing/llm-api"
         ],
         [
           "官方公告（活动记录）",
-          "https://ppio.com/docs/announcement/announcement"
+          "https://ppio.com/docs/announcement/announcement.md"
         ],
         [
           "Token Plan",
@@ -1227,8 +1254,16 @@
         ]
       ],
       "reviewed": "2026-12-17",
-      "profile_updated": "",
-      "evidence_urls": []
+      "profile_updated": "2026-12-28",
+      "evidence_urls": [
+        "https://ppio.com/docs/third-party/nod-use.md",
+        "https://ppio.com/user/register?utm_campaign=nod",
+        "https://ppio.com/user/register?utm_campaign=kilo_code",
+        "https://ppio.com/user/register?utm_campaign=open_design",
+        "https://ppio.com/user/register?utm_campaign=omp",
+        "https://ppio.com/user/register?utm_campaign=strix",
+        "https://ppio.com/user/register?utm_source=official_wechat&utm_campaign=zed"
+      ]
     },
     {
       "rank": 22,
@@ -2333,21 +2368,21 @@
         "limited"
       ],
       "model_api": false,
-      "summary": "Inkling 2 Small 与 GLM-5.3-Flash 训练限免至 1 月 7 日",
+      "summary": "Inkling 2 Small 与 GLM-5.3-Flash 训练限免至 2027-01-07",
       "summary_en": "",
       "no_card": false,
       "in_guide": true,
       "free_quota": "原新账号 $1 试用赠额已取消。",
-      "validity": "Inkling 2 Small 与 GLM-5.3-Flash 免费训练活动截至 1 月 7 日",
+      "validity": "免费训练活动截止 2027-01-07。",
       "free_models": [
-        "`Inkling 2 Small` —— 训练限时免费，支持通过 Coding Agent 或 Serverless Training API 训练",
-        "`GLM-5.3-Flash` —— 训练限时免费，支持通过 Coding Agent 或 Serverless Training API 训练"
+        "`Inkling 2 Small` —— 训练限时免费（截止 2027-01-07）",
+        "`GLM-5.3-Flash` —— 训练限时免费（截止 2027-01-07）"
       ],
       "tier_caveats": [
         "活动覆盖 Inkling 2 Small 与 GLM-5.3-Flash 的训练。推理调用按 Serverless 规则另计费。"
       ],
       "preconditions": "常规服务采用预付费积分制，使用时扣减额度。官方定价页已移除免费训练「免信用卡」的说明。",
-      "promotions": "Fireworks Free Weights Club 首期活动。Batch 批处理推理按 Serverless 定价的 5 折计费。",
+      "promotions": "Inkling 2 Small 与 GLM-5.3-Flash 免费训练活动截止 2027-01-07。Batch 批处理推理按 Serverless 定价的 5 折计费。",
       "openai_compat": null,
       "links": [
         [
@@ -2367,15 +2402,16 @@
           "https://docs.fireworks.ai/serverless/pricing"
         ],
         [
-          "Muse Glimmer 30B 免费训练公告",
-          "https://fireworks.ai/blog/train-muse-glimmer-for-free"
+          "Inkling 2 Small 与 GLM-5.3-Flash 免费训练公告",
+          "https://fireworks.ai/blog/train-inkling-2-small-and-glm-5.3-flash-for-free"
         ]
       ],
       "reviewed": "2026-12-27",
-      "profile_updated": "2026-12-10",
+      "profile_updated": "2026-12-28",
       "evidence_urls": [
         "https://fireworks.ai/pricing",
-        "https://docs.fireworks.ai/serverless/pricing"
+        "https://docs.fireworks.ai/serverless/pricing",
+        "https://fireworks.ai/blog/train-inkling-2-small-and-glm-5.3-flash-for-free"
       ]
     },
     {
@@ -2632,23 +2668,20 @@
       "homepage": "https://www.morphllm.com/",
       "anchor": "47-morph-labs",
       "signup": "email",
-      "tiers": [
-        "permanent",
-        "recurring"
-      ],
+      "tiers": [],
       "model_api": true,
-      "summary": "每月 200 次请求免费（按月重置），充值 $10 起、首充再送 $5",
-      "summary_en": "200 free requests per month, reset monthly; top-ups start at $10, with an extra $5 on the first top-up.",
+      "summary": "按量 $10 起充，首充赠 $5；旧每月 200 次权益待核",
+      "summary_en": "",
       "no_card": false,
-      "in_guide": true,
-      "free_quota": "免费层 **每月 200 次请求**，邮箱注册取 Key、按月重置；付费按量充值 **$10 起**，新用户首次充值额外送 **$5**。并无随工具附带的每月 $10 免费算力额度。",
-      "validity": "免费层**按月重置**",
+      "in_guide": false,
+      "free_quota": "现行公开定价按量充值 $10 起，首次充值赠 $5。旧每月 200 次免费请求的当前可用性与适用范围待核实。",
+      "validity": "首充赠额有效期以账号实际条款为准；旧免费层是否仍按月重置待核。",
       "free_models": [
-        "现行公开定价列出的托管开源模型（OpenAI 兼容，均为 1M 上下文）：`morph-kimik31`（Kimi K3.1 Pro）、`morph-glm54`（GLM-5.4）、`morph-glm53flash`（GLM-5.3-Flash）、`morph-dsv41flash-1214`（DeepSeek V4.1 Flash 1214）、`morph-ergo`（Amazon Ergo；$1.00 输入 / $0.03 缓存 / $3.00 输出每 1M）、`morph-qwen4-35b-a3b`（Qwen4 35B A3B）；标注 Gated 的变体须另行申请。定价页另标每月 200 次免费请求，具体适用模型及工具以账户条件为准。付费 Ultra **$200/月** 的不限量范围明确为 Kimi K3.1 和 DeepSeek V4.1 Flash，不代表全模型不限量。",
+        "现行公开定价列出的托管开源模型（OpenAI 兼容，均为 1M 上下文）：`morph-kimik31`（Kimi K3.1 Pro）、`morph-glm54`（GLM-5.4）、`morph-glm53flash`（GLM-5.3-Flash）、`morph-dsv41flash-1214`（DeepSeek V4.1 Flash 1214）、`morph-ergo`（Amazon Ergo；$1.00 输入 / $0.03 缓存 / $3.00 输出每 1M）、`morph-qwen4-35b-a3b`（Qwen4 35B A3B）；标注 Gated 的变体须另行申请。旧每月 200 次免费请求当前适用范围未核实。付费 Ultra **$200/月** 的不限量范围明确为 Kimi K3.1 和 DeepSeek V4.1 Flash，不代表全模型不限量。",
         "专用 API：Fast Apply `morph-v3-fast`（$0.80 输入 / $1.20 输出每 1M，262K）、`morph-v3-large`（$0.90 输入 / $1.90 输出每 1M，262K）、WarpGrep `morph-warp-grep-v2`（$0.80/100K，100K 上下文，Pro 为 1M）、Compact `morph-compact`（$0.20 输入 / $0.50 输出每 1M，1M）、System One `reflex`（$0.042 输入 / $0.002 cached 每 1M，64K）、Prism `prism-text`（AI 文本检测，$0.042 输入/1M，300 词窗口）、Router `morph-router`（$0.005/次）、语音转文字 `morph-transcribe`（$4.00 输入 / $0.00 输出每 1M，1 小时音频；按每音频小时 45,000 输入 token 计费）、实时流式 `morph-transcribe-live`（$4.40 输入 / $0.00 输出每 1M，实时；同一音频 token 计量规则） —— 均按价目表单独计价，无独立每月免费算力额度。"
       ],
       "tier_caveats": [
-        "免费层 **每月仅 200 次请求**（按月重置），批量 / 高频使用不够",
+        "旧每月 200 次免费请求的现行范围与资格尚未核实，暂不推荐为免费层",
         "$10 是付费充值起步价，新用户首次充值额外赠 $5；旧随 WarpGrep/Glance 工具附带每月 $10 免费算力额度的说法与官方定价页不符。",
         "Ultra $200/月不限量只适用于 Kimi K3.1 与 DeepSeek V4.1 Flash，不能视作全模型不限量；受审批限制的变体仍须审核。"
       ],
@@ -2657,7 +2690,7 @@
       "openai_compat": null,
       "links": [
         [
-          "定价页（免费层说明）",
+          "官方定价页",
           "https://www.morphllm.com/pricing"
         ],
         [
@@ -2666,15 +2699,11 @@
         ]
       ],
       "reviewed": "2026-12-25",
-      "profile_updated": "2026-12-25",
+      "profile_updated": "2026-12-28",
       "evidence_urls": [
         "https://www.morphllm.com/pricing",
         "https://www.morphllm.com/"
-      ],
-      "recurring_summary": {
-        "zh": "托管模型免费层每月 200 次请求，按月重置；邮箱注册取 Key。具体适用模型与工具以账户条件为准，专用 API 无独立月度免费额度。",
-        "en": "The hosted-model free tier includes 200 requests per month, resetting monthly. Register by email for a key. Model and tool eligibility depends on account terms; specialized APIs have no separate monthly free allowance."
-      }
+      ]
     },
     {
       "rank": 48,

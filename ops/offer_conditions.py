@@ -81,3 +81,27 @@ def offer_conditions(text: str) -> frozenset:
                 if re.search(pattern, clause, re.I):
                     conditions.add(("only", key))
     return frozenset(conditions)
+
+def parse_deadline(value: str):
+    """An inclusive calendar date, or an exact offset-aware end instant."""
+    from datetime import date, datetime
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        return date.fromisoformat(value)
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2})", value):
+        return datetime.fromisoformat(value.replace("Z", "+00:00"))
+    raise ValueError("deadline must be a date or an offset-aware timestamp")
+
+
+def deadline_active(value: str, today=None) -> bool:
+    from datetime import date, datetime, timezone, timedelta
+    deadline = parse_deadline(value)
+    if isinstance(deadline, datetime):
+        if isinstance(today, date) and not isinstance(today, datetime):
+            # A day-only caller cannot determine an intraday boundary.
+            return today <= deadline.date()
+        now = today or datetime.now(timezone.utc)
+        if now.tzinfo is None:
+            raise ValueError("deadline comparison requires an offset-aware timestamp")
+        return now < deadline
+    now = today or datetime.now(timezone(timedelta(hours=8))).date()
+    return (now.date() if isinstance(now, datetime) else now) <= deadline

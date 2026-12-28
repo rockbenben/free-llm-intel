@@ -352,6 +352,8 @@ class PageResult:
     is_login: bool = False  # 页面重定向至登录认证页
     rendered_by: str = "requests"  # requests | browser
     discovered: bool = False  # 是否为脚本从首页自动发现的链接
+    offer_discovered: bool = False  # scoped official index evidence, tracked on first sight
+    offer_hold: bool = False  # incomplete or conflicting claim terms
     # 仅 requests 原文提取的文本，用于快照哈希：必须与 CI 的 --no-browser 运行
     # 结果一致，浏览器渲染出的额外内容（JS 页面/懒加载）不得进入快照，否则本地与
     # CI 哈希会来回打架、反复误触发 AI。为空表示该页在纯 requests 下不可快照。
@@ -1241,6 +1243,16 @@ def _fetch_with_requests(session: requests.Session, url: str, stype: str,
                 result.raw = resp.text[:2_000_000]
                 result.ok = True
                 result.sparse = len(result.raw) < 200
+                return result
+            if stype in {"offer_index", "offer_guide"} and "html" not in ctype:
+                result.raw = resp.text[:raw_limit]
+                # Treat truncated/non-text responses as incomplete; no offer inference.
+                result.ok = bool(result.raw) and len(resp.text) <= raw_limit and (
+                    ctype.startswith("text/plain") or ctype.startswith("text/markdown"))
+                result.error = "" if result.ok else "incomplete official offer source"
+                result.text = result.snapshot_text = result.raw
+                result.snapshot_ok = result.ok
+                result.sparse = not result.ok
                 return result
             if "html" not in ctype and "xml" not in ctype and len(resp.text) > 0:
                 # 非 HTML（例如直接的 JSON 接口）——保留原始文本前若干字符
@@ -3747,9 +3759,84 @@ def fact_sources(sources: list[dict]) -> list[dict]:
             for src in sources if src.get("type") not in NEWS_TYPES or src.get("fact_review") is True]
 
 
+def discover_index_offers(src: dict, session: requests.Session, *, timeout: tuple[float, float],
+                          known_urls: set[str] | None = None) -> list[PageResult]:
+    """Read all linked docs within an opt-in official path; retain only offer candidates."""
+    from ops import offer_discovery as discovery
+    prefix = src["offer_index_prefix"]
+    claim_prefix = src.get("offer_claim_prefix") or ""
+    lang = src.get("lang") or ""
+    cookie = src.get("locale_cookie") or ""
+    accept_language = src.get("accept_language") or ""
+    index = fetch_url(session, src["url"], "offer_index", browser=None,
+                      timeout=timeout, retries=0, lang=lang,
+                      locale_cookie=cookie or declared_source_cookie(src["url"]),
+                      accept_language=accept_language)
+    if not index.ok or not index.raw or not _same_site(index.final_url or index.url, src["url"]):
+        print(f"    [offer-index] unavailable: {src['url']}")
+        return [PageResult(src["url"], "activities", error="official offer index unavailable")]
+    urls = discovery.doc_urls(index.raw, prefix)
+    # Bound explicitly configured discovery; never silently treat a partial index as exhaustive.
+    if not urls or len(urls) > 200:
+        print(f"    [offer-index] cannot scan {len(urls)} scoped entries: {src['url']}")
+        return [PageResult(src["url"], "activities", error="missing or oversized offer index scope")]
+    # Clear source failures on a successful index fetch without sending the index to AI.
+    candidates = [PageResult(src["url"], "activities", ok=True)]
+    claims: dict[str, list[PageResult]] = {}
+    known_urls = known_urls or set()
+    for url in urls:
+        page = fetch_url(session, url, "offer_guide", browser=None,
+                         timeout=timeout, retries=0, lang=lang,
+                         locale_cookie=cookie or declared_source_cookie(url),
+                         accept_language=accept_language)
+        final = page.final_url or page.url
+        if not page.ok or not discovery.in_scope(final, prefix) or page.is_login:
+            print(f"    [offer-index] guide unavailable: {url}")
+            if url in known_urls:
+                candidates.append(PageResult(url, "activities", error="official offer guide unavailable"))
+            continue
+        excerpt = discovery.offer_excerpt(page.text)
+        if not excerpt and final not in known_urls:
+            continue
+        page.stype = "activities"
+        page.offer_discovered = True
+        # Keep original line coordinates; only the snapshot filter selects offer windows.
+        candidates.append(page)
+        claim_links = discovery.claim_urls(excerpt, claim_prefix)
+        # No enrollment evidence is not proof of an expired or available offer.
+        page.offer_hold = not claim_links
+        for claim in claim_links:
+            claims.setdefault(claim, []).append(page)
+    for url, guides in claims.items():
+        landing = fetch_url(session, url, "referral", browser=None,
+                            timeout=timeout, retries=0, lang=lang,
+                            locale_cookie=cookie or declared_source_cookie(url),
+                            accept_language=accept_language)
+        if not _same_site(landing.final_url or landing.url, url):
+            for guide in guides:
+                guide.offer_hold = True
+            continue
+        landing.offer_discovered = True
+        # A short public registration form can be sparse but still contain literal offer evidence.
+        excerpt = discovery.offer_excerpt(landing.text)
+        if landing.ok and excerpt and not landing.is_login:
+            landing.snapshot_text = landing.text
+            landing.snapshot_ok = True
+        state = discovery.claim_review_state(
+            "\n".join(g.text for g in guides), landing.text if landing.ok and not landing.is_login else "")
+        landing.offer_hold = state == "hold"
+        for guide in guides:
+            guide.offer_hold = guide.offer_hold or landing.offer_hold
+        landing.title = f"{landing.title} [offer evidence: {state}]".strip()
+        candidates.append(landing)
+    print(f"    [offer-index] {len(urls)} docs, {len(candidates) - 1} offer evidence pages")
+    return candidates
+
+
 def crawl_vendor(vendor: dict, sources: list[dict], session: requests.Session,
                  delay: float, browser: "BrowserSession | None" = None,
-                 timeout: tuple[float, float] = (8.0, 20.0)) -> VendorIntel:
+                 timeout: tuple[float, float] = (8.0, 20.0),
+                 known_offer_urls: set[str] | None = None) -> VendorIntel:
     """抓取单个厂商的全部相关入口并提取证据。
 
     timeout 透传自 main（--timeout）：此前 --timeout 只作用于 --backfill-dates，
@@ -3778,6 +3865,10 @@ def crawl_vendor(vendor: dict, sources: list[dict], session: requests.Session,
         else:
             # api_docs / docs / console / hf_org 等入口：不深度抓取
             intel.skipped_sources.append(src)
+            continue
+        if stype == "activities" and src.get("offer_index_prefix"):
+            intel.intel_pages.extend(discover_index_offers(
+                src, session, timeout=timeout, known_urls=known_offer_urls))
             continue
         post = src.get("post")
         headers = src.get("headers")
@@ -4084,6 +4175,11 @@ def sanitize_profile_view(prof: dict, today: date | None = None) -> dict:
     """渲染视图：时效字段里已过期的片段不进产物。源（yaml / 档案 / overlay）一个字不动。"""
     cleaned = {key: strip_dead_promos(prof[key], today) for key in _PROMO_TEXT_FIELDS
                if isinstance(prof.get(key), str) and prof[key]}
+    if isinstance(prof.get("free_models"), list):
+        cleaned["free_models"] = [row for row in prof["free_models"]
+                                  if not isinstance(row, str) or not (
+                                      re.search(r"限时|限免|活动|赠额|\b(?:limited|promotion|trial)\b", row, re.I)
+                                      and _promo_fragment_expired(row, today or date.today()))]
     if all(cleaned[key] == prof[key] for key in cleaned):
         return prof
     return {**prof, **cleaned}
@@ -10646,15 +10742,23 @@ def vendor_snapshot_digest(entries: dict, vid: str) -> str:
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
-def _snapshot_fact_text(text: str, lifecycle: bool = False, *, positions: list[int] | None = None) -> str:
+def _snapshot_fact_text(text: str, lifecycle: bool = False, *, positions: list[int] | None = None,
+                        offer_discovered: bool = False) -> str:
     kept = []
     rate_rows = set()
     lines = review_material.stable_lines(text or "", rate_rows=rate_rows)
+    offer_positions = None
+    if offer_discovered:
+        from ops.offer_discovery import offer_line_positions
+        offer_positions = offer_line_positions(lines)
     for i, line in enumerate(lines):
         line = re.sub(r"\s+", " ", line).strip()
         if not line or line == review_material.OMITTED:
             continue
-        if lifecycle:
+        if offer_positions is not None:
+            if i not in offer_positions:
+                continue
+        elif lifecycle:
             # Tables are flattened to one cell per line. Keep IDs, replacements,
             # dates and their order, even for short model names like "o1".
             if line in {"导航", "Skip to content", "Skip to main content"}:
@@ -10743,17 +10847,24 @@ class SnapshotState:
             key = _snapshot_key(vendor_id, page)
             lifecycle = page.stype == "lifecycle"
             positions = []
-            fact = _snapshot_fact_text(page.snapshot_text, lifecycle, positions=positions)
-            entry = {"sha256": hashlib.sha256(fact.encode("utf-8", "ignore")).hexdigest(), "fact": fact}
+            fact = _snapshot_fact_text(page.snapshot_text, lifecycle, positions=positions,
+                                       offer_discovered=page.offer_discovered)
+            # A claim page becoming inaccessible changes the evidence disposition even
+            # if the official guide text itself remains identical.
+            fingerprint = fact
+            if page.offer_discovered:
+                fingerprint += "\n[offer-hold=" + str(page.offer_hold) + "]"
+            entry = {"sha256": hashlib.sha256(fingerprint.encode("utf-8", "ignore")).hexdigest(), "fact": fact}
             staged[key] = entry
             old = self.entries.get(key)
-            # 首次见到这条源（新加的 URL / 新加的类型）只落基线快照，**不当变化去核**：
+            # 手填新源仅建基线；官方索引自动发现且命中候选的源首次也须核查。
             # 没有旧事实就没有 diff 可核；把它算成变化的话，AI 一旦失败（免费层限流、
             # 厂商整体跳过），这条源的快照连同该厂商其它变化一起被回滚，下一轮又从头
             # 重来——新源会长期进不了 entries，等于加了源也没开变化检测。
-            if not self.baseline and old is not None and old.get("sha256") != entry["sha256"]:
+            if not self.baseline and (old is not None or page.offer_discovered) \
+                    and (old or {}).get("sha256") != entry["sha256"]:
                 changed.append(page)
-                self._record_focus(vendor_id, page, old.get("fact", ""), fact, positions)
+                self._record_focus(vendor_id, page, (old or {}).get("fact", ""), fact, positions)
         # AI 失败退避：变化条目全部仍在冷却期内时，本次不触发 AI（旧哈希保留），
         # 避免同一批顽固变化每天都消耗免费层 RPD。
         if changed and ai_enabled and not self.baseline:
@@ -10838,6 +10949,10 @@ class SnapshotState:
     def commit_vendor(self, vendor_id: str) -> None:
         # 新条目覆盖旧条目（含 sha256/fact），同时清除 ai_attempts / ai_retry_after
         self.entries.update(self._staged.pop(vendor_id, {}))
+
+    def known_offer_urls(self, vendor_id: str) -> set[str]:
+        return {k.split("|", 2)[-1] for k in self.entries
+                if k.startswith(f"{vendor_id}|activities|")}
 
     def staged_snapshot(self, vendor_id: str) -> dict:
         """本轮实抓快照，供导包和重验时对照。"""
@@ -10946,7 +11061,7 @@ def build_review_prompt(intel: VendorIntel, focus: list | None = None, *,
     """
     import ai_review
     payload = [{"url": p.final_url or p.url, "stype": p.stype,
-                "title": p.title, "text": p.text}
+                "title": p.title, "text": p.text, "offer_hold": p.offer_hold}
                for p in intel.intel_pages
                if p.ok and p.text.strip() and p.stype not in NEWS_TYPES]
     if not payload:
@@ -11055,7 +11170,7 @@ def run_local_review(root: Path, changed_map: dict, intel_by_id: dict,
                 raise ai_review.AiReviewError("核查包与本轮任务或原文不匹配")
             if intel is None:
                 raise ai_review.AiReviewError(f"{vid} 不在本次巡检清单")
-            evidence_by_url: dict[str, list[str]] = {}
+            evidence_by_url = ai_review.EvidenceCorpus()
             prompt = build_review_prompt(intel, snapshots.focus.get(vid),
                                          evidence_by_url=evidence_by_url)
             if not prompt:
@@ -12538,7 +12653,8 @@ def main(args, root):
             applied = apply_review_packets(
                 root, snapshots, vendors, grouped,
                 lambda vendor, sources: crawl_vendor(
-                    vendor, sources, session, args.delay, browser=browser, timeout=timeout),
+                    vendor, sources, session, args.delay, browser=browser, timeout=timeout,
+                    known_offer_urls=snapshots.known_offer_urls(vendor["id"])),
             )
         # The local patch advances the facts without crawling other vendors.
         # Rebuild the complete README from accepted profiles, including on a retry
@@ -12600,8 +12716,10 @@ def main(args, root):
                           + ("…" if len(skipped_src) > 3 else ""))
                 print(f"  [{idx}/{len(vendors)}] {brand} ({vid}) — {len(v_sources)} 个入口")
                 try:
+                    known_offer_urls = snapshots.known_offer_urls(vid)
                     intel = crawl_vendor(vendor, v_sources, session, args.delay,
-                                         browser=browser, timeout=timeout)
+                                         browser=browser, timeout=timeout,
+                                         known_offer_urls=known_offer_urls)
                 except Exception as exc:  # 单厂商失败不终止整体
                     print(f"    [error] 厂商巡检异常，已跳过: {type(exc).__name__}: {exc}",
                           file=sys.stderr)
@@ -12722,7 +12840,7 @@ def main(args, root):
                     prof = get_provider_profile(vid, intel.brand, intel.homepage)
                     payload = [
                         {"url": p.final_url or p.url, "stype": p.stype,
-                         "title": p.title, "text": p.text}
+                         "title": p.title, "text": p.text, "offer_hold": p.offer_hold}
                         for p in intel.intel_pages
                         if p.ok and p.text.strip() and p.stype not in NEWS_TYPES
                     ]

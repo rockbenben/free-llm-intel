@@ -181,14 +181,14 @@ SYSTEM_PROMPT = """你是「免费 LLM API 情报」核查员，服务于一个�
 铁律：
 1. 只能依据本次给出的官方页面文本，禁止使用你的记忆或外部知识；页面没写的内容一律视为未知。
 2. 只有当页面原文能证明事实相对当前档案发生变化时才输出 changed=true；措辞重排、营销内容、\
-一般新闻宣传、导航噪音不构成事实变化 → changed=false。明确的模型下线、免费期终止、计费或端点迁移公告是独立事实证据：须交叉核对定价、可用目录和同一模型 ID，区分生效时间、接口、地区和账号范围；已生效的具体公告优先于旧 FAQ 示例。若仅有标题、相似型号或证据冲突，保留待核，不以缺失推断已下线或整个平台免费。
+一般新闻宣传、导航噪音不构成事实变化 → changed=false。明确的模型下线、免费期终止、计费或端点迁移公告是独立事实证据：须交叉核对定价、可用目录和同一模型 ID，区分生效时间、接口、地区和账号范围；已生效的具体公告优先于旧 FAQ 示例。若仅有标题、相似型号或证据冲突，保留待核，不以缺失推断已下线或整个平台免费。 官方合作教程的赠额与领取入口必须按同一活动、产品、账号地区核对；领取页仅展示通用邀请码金额、缺少期限/范围、HTTP 200 或登录墙不证明渠道券可领、已过期或可叠加。将冲突标为待核，不升为免费攻略档位。付费推广佣金、套餐首单折扣及首充赠券不得混作无门槛免费 API。活动领取截止与已发券有效期分别记录，活动到期不等于已发券作废。
 3. changed=true 时：fields 只放发生变化的字段，且列表/多句字段（如 free_models）必须给出\
 该字段的完整新内容（不是只给差异行）；每条 free_models 字符串格式为「模型名 —— 内联额度/限速」，\
 可使用 Markdown 加粗与反引号，中文撰写。
 4. evidence 给出 1-6 条页面原文逐字摘录（不要翻译、不要改写、不要省略号拼接），\
    url 必须使用该引文所在页面的来源地址，按来源栏逐字填写。\
 每条必须能在给定页面文本中连续找到；所有数字、模型名必须与原文一致。
-5. 攻略归类 guide_meta 仅在归类确实需要变化时给出：tiers 取值 permanent（当前常设的免费用量）、onetime（一次性赠额或试用）、recurring（常设免费额度按周期刷新）、limited（限时免费或公测）、evaluation（专供非生产评估或研究的额度）、selfhost（开源权重自托管）。按已证实的具体权益归类；如一次性或限时权益有官方明确的领取截止日期，可通过 tier_deadlines（如 {"limited":"2026-12-31"}）独立设置到期退出；延期或取消时同时更新该映射，空对象表示不再保留旧截止日期。short 写清适用产品、档位和门槛，避免将临时权益写成常设。限时活动、试用、仅存量用户可用或非生产评估的额度即使周期发放，也不能归入 permanent 或 recurring。付费订阅、首充、申请制扶持的福利写入 promotions，不算普遍可领的额度。 已明确提供托管文本模型推理 API 才设置 model_api=true，只有经官方证据确认免费模型 API 无需付款方式时才设置 no_card=true；付费订阅、BYOK、自托管、网页聊天、工具调用、嵌入/语音专用 API 不能证明免费文本模型 API。未知不填，官方明确取消或不适用时设 false。自带 API Key 免费、费率表写 0 元、套餐名为 Free 均不足以证明新用户能免费使用托管模型；需核实账号能否调用及是否要先付费。\
+5. 攻略归类 guide_meta 仅在归类确实需要变化时给出：tiers 取值 permanent（当前常设的免费用量）、onetime（一次性赠额或试用）、recurring（常设免费额度按周期刷新）、limited（限时免费或公测）、evaluation（专供非生产评估或研究的额度）、selfhost（开源权重自托管）。按已证实的具体权益归类；如一次性或限时权益有官方明确的领取截止日期，可通过 tier_deadlines（如 {"limited":"2026-12-31"}）独立设置到期退出；明确精确时间和时区时使用 ISO 8601（如 2027-01-04T10:00:00+08:00），不明确时不要猜。延期或取消时同时更新该映射，空对象表示不再保留旧截止日期。short 写清适用产品、档位和门槛，避免将临时权益写成常设。限时活动、试用、仅存量用户可用或非生产评估的额度即使周期发放，也不能归入 permanent 或 recurring。付费订阅、首充、申请制扶持的福利写入 promotions，不算普遍可领的额度。 已明确提供托管文本模型推理 API 才设置 model_api=true，只有经官方证据确认免费模型 API 无需付款方式时才设置 no_card=true；付费订阅、BYOK、自托管、网页聊天、工具调用、嵌入/语音专用 API 不能证明免费文本模型 API。未知不填，官方明确取消或不适用时设 false。自带 API Key 免费、费率表写 0 元、套餐名为 Free 均不足以证明新用户能免费使用托管模型；需核实账号能否调用及是否要先付费。\
 signup 取值 email/phone/card（email=邮箱或 OAuth、或邮箱与手机号并列可选；phone=中国大陆账号以手机号为必需/主注册通道（+86 短信验证码、常伴随实名），邮箱仅为可选绑定或海外入口；card=需绑卡），scenarios 取值 code/flagship/longctx/multimodal/image/embed/deploy/credit/referral/student，\
 short 是一句话额度摘要，tip 是一句话防扣费提示；注册页 / 官方文档证明手机号是必需或主注册通道时 signup 取 phone，邮箱与手机号真正并列可选时仍取 email。
 6. 输出只能是一个 JSON 对象，不要输出解释、Markdown 代码块或多余文字。"""
@@ -259,6 +259,13 @@ def _norm(s: str) -> str:
     return re.sub(r"\s+", "", s or "").lower()
 
 
+class EvidenceCorpus(dict):
+    """Literal evidence slices plus script-derived offer holds, not quotable text."""
+    def __init__(self):
+        super().__init__()
+        self.held_offer_urls: set[str] = set()
+
+
 def build_user_prompt(
         vendor_id: str, brand: str, profile: dict, guide_meta: dict,
         pages: list[dict], char_budget: int = TOTAL_CHAR_BUDGET,
@@ -290,6 +297,12 @@ def build_user_prompt(
         material = json.dumps([(p["url"], p["stype"], p["text"]) for p in pages], ensure_ascii=False)
         parts.append("完整核查材料指纹：" + hashlib.sha256(material.encode()).hexdigest())
     page_urls = {page["url"] for page in pages}
+    held = sorted({page["url"] for page in pages if page.get("offer_hold")})
+    if held:
+        parts.append("【权益证据暂缓】以下来源的领取证据缺失或金额冲突，不可单凭其更新已确认权益：")
+        parts.extend(held)
+        if isinstance(evidence_by_url, EvidenceCorpus):
+            evidence_by_url.held_offer_urls.update(held)
 
     def source_excerpt(url: str, text: str, limit: int | None = None) -> str:
         # Never make the two sides of a discarded row one quotable fragment.
@@ -759,16 +772,15 @@ def validate_patch(data: dict, evidence_by_url: dict[str, list[str]]) -> dict:
                 raise AiReviewError("guide_meta.tiers 非法")
             guide_meta["tiers"] = tiers
         if "tier_deadlines" in gm:
-            from datetime import date
+            from ops.offer_conditions import parse_deadline
             deadlines = gm["tier_deadlines"]
             if not isinstance(deadlines, dict) or not all(
                     key in {"onetime", "limited"} and isinstance(value, str)
-                    and re.fullmatch(r"\d{4}-\d{2}-\d{2}", value)
                     for key, value in deadlines.items()):
                 raise AiReviewError("guide_meta.tier_deadlines 非法")
             try:
                 for value in deadlines.values():
-                    date.fromisoformat(value)
+                    parse_deadline(value)
             except ValueError as exc:
                 raise AiReviewError("guide_meta.tier_deadlines 日期非法") from exc
             guide_meta["tier_deadlines"] = deadlines
@@ -814,6 +826,11 @@ def validate_patch(data: dict, evidence_by_url: dict[str, list[str]]) -> dict:
         clean_evidence.append({"url": url, "quote": quote})
     if not clean_evidence:
         raise AiReviewError("没有有效证据")
+    held = getattr(evidence_by_url, "held_offer_urls", set())
+    if held and all(item["url"] in held for item in clean_evidence):
+        if (set(clean_fields) & {"free_quota", "free_models", "validity", "invite_reward", "student_benefit"}
+                or guide_meta and (guide_meta.get("tiers") or "short" in guide_meta)):
+            raise AiReviewError("候选活动缺乏匹配的领取证据，不得仅据暂缓来源更新确定权益")
 
     summary = str(data.get("summary", "")).strip() or "官方页面事实变化"
     return {
@@ -833,7 +850,7 @@ def review_vendor(vendor_id: str, brand: str, profile: dict, guide_meta: dict,
     backend = resolve_backend(backend)
     if not model:
         model = default_model(backend)
-    evidence_by_url: dict[str, list[str]] = {}
+    evidence_by_url = EvidenceCorpus()
     prompt = build_user_prompt(vendor_id, brand, profile, guide_meta, pages,
                                char_budget=TOTAL_CHAR_BUDGET, focus=focus,
                                evidence_by_url=evidence_by_url)

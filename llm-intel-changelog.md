@@ -8,6 +8,24 @@
 - 摘要：1000万免费 Token 限官网人工创建 Key，机器人、脚本、AI Agent、控制台创建及达到每日免费 Key 上限均不发放
 - `free_quota`：新用户 API Key 含一次性 **10M tokens 免费额度**（官方定价页），免费赠额限非商用；额度用尽后可购买 token 包 → 新用户在 jina.ai/api-key 官网亲自创建 API Key，符合条件含一次性 **10M tokens 免费额度**，限非商用；机器人、脚本、AI Agent 或控制台创建的 Key 不赠额，达到当日免费 Key 上限时新 Key 也无额度；用尽后可购买 token 包。
 - `preconditions`：GitHub 账号登录获取 API Key，免绑定信用卡 → 通过 jina.ai/api-key 亲自创建 Key；仅人工创建且当日免费 Key 名额未用尽时含赠额，dashboard、机器人和脚本/AI agent 创建的 Key 不赠额；Reader 的免 Key 入口独立。
+### 火山引擎 (火山方舟 / 豆包)（`volcengine_doubao`）
+- 摘要：新 Agent Plan 邀请活动为付费套餐优惠，不增加免费 API 额度；旧 Coding Plan 活动已结束。
+- `invite_reward`：Coding Plan 旧活动链接失效，当前奖励未核实 → Agent Plan Small/Medium：活动截止 2026-12-31，实名邀请者可在好友首次有效支付后获首单实付金额 5% 的套餐抵扣券，新客首单 9.5 折（仅抵扣这两个套餐，不是免费 API 额度）。
+### 通义千问 (阿里云)（`aliyun_qwen`）
+- 摘要：阿里云云大使产品返佣机制独立于千问 AI 平台的免费额度，不能跨产品套用。
+- `invite_reward`：旧云大使入口不可达，旧返利比例不予采信 → 阿里云云大使按符合条件的付费产品返佣，2026 年 5 月起不再按等级确定返利；具体产品与比例见每月官方规则。不能将其认作千问 AI 平台免费额度。
+### Kimi (月之暗面)（`moonshot_kimi`）
+- 摘要：官方帮助中心明确首充测试券自发放日起三个月有效，适用范围仅 K3/K3.1 Pro。
+- `validity`：券面有效期未载明 → 自代金券发放日起 3 个月，到期失效。
+### Fireworks AI（`fireworks_ai`）
+- 摘要：补齐当期官方训练活动及明确截止日期，不包含推理。
+- `validity`：Inkling 2 Small 与 GLM-5.3-Flash 免费训练活动截至 1 月 7 日 → 免费训练活动截止 2027-01-07。
+### PPIO 派欧云 (分布式大模型算力)（`ppio`）
+- 摘要：逐篇核对官方文档索引中的 52 篇指南：6 个合作渠道宣传 50 元券，领取页均只显示通用 5 元；1 篇 Trae 教程宣传 15 元邀请码券，当前资格待核。
+- `promotions`：Token Plan；未核实公开注册赠金 → 提供付费 Token Plan。OpenDesign、Nod、Kilo Code、OMP、Strix、Zed 六份官方接入指南宣传渠道专属 50 元券，注册页仅展示通用受邀 5 元文案；实际到账、叠加、期限与范围待核。Trae 接入教程另称邀请码可领 15 元，现行资格待核。
+### Morph Labs（`morph_labs`）
+- 摘要：现行公开定价明确首充赠额，但已不能确认原每月免费 200 次的适用资格；不推断取消。
+- `free_quota`：免费层 **每月 200 次请求**，邮箱注册取 Key、按月重置；付费按量充值 **$10 起**，新用户首次充值额外送 **$5**。并无随工具附带的每月 $10 免费算力额度。 → 现行公开定价按量充值 $10 起，首次充值赠 $5。旧每月 200 次免费请求的当前可用性与适用范围待核实。
 
 ## 2026-12-27
 ### Cloudflare Workers AI（`cloudflare_workers_ai`）
