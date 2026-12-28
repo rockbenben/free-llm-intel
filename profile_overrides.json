@@ -1408,6 +1408,13 @@
     ],
     "validity": "常设免费；免费 CPU Studio 每次会话上限 4 小时需手动重启"
   },
+  "longcat_meituan": {
+    "_evidence": [],
+    "_summary": "旧活动说明页跳回首页，邀请及控制台价格登录后才能查看；只公开跟踪独立按量计费文档和 Token 资源包规则。",
+    "_updated": "2026-12-28 08:26:40",
+    "invite_reward": "邀请入口须登录美团账号，公开页面未能核实当前金额、适用条件或有效期。",
+    "promotions": "公开文档仅确认按量计费和 Token 资源包规则；账号邀请活动须登录核对，不据此确认免费赠额。"
+  },
   "mancer": {
     "_evidence": [
       {
@@ -2861,22 +2868,44 @@
       {
         "quote": "结束：2026年12月21日23:59:59",
         "url": "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-discount.md"
+      },
+      {
+        "quote": "50w token 免费额度",
+        "url": "https://ark.volcengine.com/region:cn-beijing/docs/free-tokens-only-mode.md"
+      },
+      {
+        "quote": "**30 小时 Agent 运行时** + **500 次",
+        "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-pricing.md"
+      },
+      {
+        "quote": "已开通模型服务并关闭安心体验模式",
+        "url": "https://ark.volcengine.com/region:cn-beijing/docs/collaboration-reward-program.md"
+      },
+      {
+        "quote": "有效期为30天的等量免费资源包",
+        "url": "https://ark.volcengine.com/region:cn-beijing/docs/collaboration-reward-program.md"
+      },
+      {
+        "quote": "合作期延长至2026年9月30日",
+        "url": "https://ark.volcengine.com/region:cn-beijing/docs/collaboration-reward-program.md"
       }
     ],
-    "_summary": "核对官方活动目录七个现行公告入口；Small/Medium 前两个月 2.5 折、连续包季/年折扣及邀请活动均属付费权益。指定模型折扣按逐条起止日，MiniMax-M4 已过期，即使栏目仍标进行中。",
-    "_updated": "2026-12-28 08:08:46",
+    "_summary": "拆分 API 定价、免费额度、安心模式和协作奖励的独立证据，移除旧通用营销入口；协作奖励有授权/付费条件，最新合作期限及资格待核。",
+    "_updated": "2026-12-28 08:26:40",
     "free_models": [
-      "**豆包系列大语言模型（Doubao-Seed 等）** —— 分别提供 **50 万 tokens** 免费推理额度",
+      "**适用的豆包大语言模型** —— 安心体验模式列有 50 万 tokens 免费额度；按模型分别计算、主账号共享，是否适用以开通管理页为准。",
       "**Managed Agents（Agent 编排）** —— 赠送 **30 小时运行时长 + 500 次 web_search 工具调用，有效期 2 年**"
     ],
-    "free_quota": "豆包模型分别提供 **50 万 tokens** 免费推理额度；另提供 Managed Agents 免费运行时长包",
+    "free_quota": "适用豆包模型的安心体验模式列有 50 万 tokens 免费推理额度，按模型独立计算；实际适用模型及余额以开通管理页为准。Managed Agents 首次开通另赠 30 小时运行时长和 500 次 web_search 调用。",
     "guide_meta": {
       "short": "方舟新用户可试用部分模型，各模型额度以开通管理页为准",
       "tiers": [
         "onetime"
       ],
       "tip": "在控制台开启「安心体验模式」，超限即停，避免自动扣费。"
-    }
+    },
+    "promotions": "Agent Plan Small/Medium 付费邀请活动（截止 2026-12-31）：实名邀请者获好友首单实付金额 5% 的套餐券，受邀新客首单 9.5 折，不计入免费推理额度。Small/Medium 前两个月 2.5 折普惠活动（截止 2027-03-31）：Small ¥9.9/月、Medium ¥49.9/月，每账号最多两个月且名额有限。连续包季 9.7 折、包年 9.5 折自动续费首个订阅周期活动（截止 2028-05-19），续费按届时规则。Agent/Coding Plan 指定模型抵扣系数优惠为付费套餐内抵扣，逐模型期限见官方活动公告。协作奖励计划的公开文档仍列授权入口与资源包机制，但旧合作期条款与现行入口并存，当前实际资格及合作期限待核。需实名、开通模型服务、关闭安心模式并明确授权推理数据用于模型优化，不作为普遍可领取免费额度。",
+    "student_benefit": "未核实当前高校师生专属 API 免费额度。"
   },
   "xai_grok": {
     "_evidence": [
@@ -3041,11 +3070,23 @@
       {
         "quote": "GLM-5.4 模型 API 上线",
         "url": "https://docs.bigmodel.cn/cn/update/new-releases"
+      },
+      {
+        "quote": "| GLM-4.7-Flash | 200K | 免费 | 免费 |",
+        "url": "https://docs.bigmodel.cn/cn/guide/start/pricing.md"
+      },
+      {
+        "quote": "邀请好友注册认证，狂得2亿最新模型Tokens！",
+        "url": "https://www.bigmodel.cn/special_area"
+      },
+      {
+        "quote": "累计成功邀请满 3 名有效好友",
+        "url": "https://docs.bigmodel.cn/cn/coding-plan/credit-campaign-rules.md"
       }
     ],
-    "_summary": "GLM-5.4 已上线标准 API；旧 4.7-Flash、4.6V-Flash 仍明确免费，5.x 旗舰按量计费。",
-    "_updated": "2026-12-24 07:29:00",
-    "free_quota": "此前官方公示新用户注册专享 2000 万 Tokens 及 120 次图像/视频资源包；当前账户实际发放待核。官方当前仍明确 GLM-4.7-Flash 与 GLM-4.6V-Flash 本身免费。",
+    "_summary": "官方 API Markdown 价表集中验证免费模型；公开邀请页仍宣传最高2亿 Tokens，具体双方金额与领取规则未登录无法核实；付费 Coding Plan 拼好模另列。旧清言校园卡入口已跳回首页。",
+    "_updated": "2026-12-28 08:26:40",
+    "free_quota": "此前官方公示新用户注册专享 2000 万 Tokens 及 120 次图像/视频资源包；当前账户实际发放待核。官方价格表的历史 4.x 模型区明确列有多个输入、输出均免费的 Flash 模型；实际可用性仍以模型目录及独立下线公告为准。",
     "guide_meta": {
       "scenarios": [
         "code",
@@ -3060,9 +3101,12 @@
       ],
       "tip": "0 元只限 4.x 代，GLM-5.4 与 5.3 系列按量计费；此前官方公示的新用户赠额以控制台实际发放为准。"
     },
-    "notes": "GLM-5.4 最新旗舰标准价输入 8 元、输出 28 元、缓存命中 2 元/百万 tokens；5.3-Flash 标准价输入 0.8 元、输出 2.8 元、缓存命中 0.23 元/百万 tokens。注册赠额沿用此前官方公示，当前定价页仍明确两款 4.x 免费；实际到账与适用范围需登录确认。",
+    "invite_reward": "官方活动专区公开宣传邀请好友注册认证最高可得 2 亿 Tokens 资源包；个人实际发放额度、活动期限、适用模型及双方领取条件须登录查看，不再采用旧前端文案中的固定金额。",
+    "notes": "GLM-5.4 最新旗舰标准价输入 8 元、输出 28 元、缓存命中 2 元/百万 tokens；5.3-Flash 标准价输入 0.8 元、输出 2.8 元、缓存命中 0.23 元/百万 tokens。注册赠额沿用此前官方公示，当前官方价表仍列出多个历史 4.x 免费模型，但价格标注不等同于实际模型可用性；实际到账与适用范围需登录确认。",
+    "promotions": "活动专区公开宣传邀请好友注册认证最高可得 2 亿 Tokens 资源包，详细资格待核。GLM Coding「拼好模」是独立付费订阅优惠：受邀者首单 9 折，邀请人满 3 个有效付费好友后发放首单实付金额 10% 赠金，非无门槛免费 API。",
+    "student_benefit": "未核实当前学生专属 API 免费额度；教育专区若有付费优惠，以实际资格与页面规则为准。",
     "tier_caveats": [
-      "**版本代差**：0 元仅明确覆盖 4.x 的两款 Flash，当前 GLM-5.4、5.3 系列均按量收费；赠额抵扣须以账户实际适用范围为准。",
+      "**版本代差**：4.x 免费 Flash 与 5.x 付费旗舰须区分；历史价格表不能证明旧模型仍可调用，当前 GLM-5.4、5.3 系列均按量收费；赠额抵扣须以账户实际适用范围为准。",
       "**限速按模型独立设置且数值不公开**：官方速率限制文档未给统一 RPM/TPM 数值，需登录控制台「速率限制」页查看本账户额度；触发限流返回错误码 1302、平台过载返回 1305；可申请提并发",
       "**旧模型会下线**：GLM-4.5-Flash 已于 2026-01-30 下线（自动路由至 4.7-Flash）；调用方不应把免费 model id 写死，需关注官方下线公告",
       "此前官方公示注册赠送 2000 万 Tokens 和 120 次图像/视频资源包；当前实际发放、模型范围以控制台为准。"

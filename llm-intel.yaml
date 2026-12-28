@@ -589,6 +589,9 @@ vendors:
 sources:
   # OpenAI
   - vendor_id: openai
+    type: billing
+    url: https://developers.openai.com/api/docs/guides/chatgpt-api-credits.md
+  - vendor_id: openai
     type: api_docs
     url: https://developers.openai.com/api/docs
   - vendor_id: openai
@@ -743,7 +746,7 @@ sources:
   # DeepSeek
   - vendor_id: deepseek
     type: pricing
-    url: https://api-docs.deepseek.com/zh-cn/quick_start/pricing
+    url: https://api-docs.deepseek.com/zh-cn/quick_start/pricing/
   - vendor_id: deepseek
     type: api_docs
     url: https://platform.deepseek.com/
@@ -761,14 +764,11 @@ sources:
 
   # 智谱 GLM
   - vendor_id: zhipu_glm
-    type: api_docs
-    url: https://bigmodel.cn/
+    type: referral
+    url: https://docs.bigmodel.cn/cn/coding-plan/credit-campaign-rules.md
   - vendor_id: zhipu_glm
     type: pricing
-    url: https://bigmodel.cn/pricing
-  - vendor_id: zhipu_glm
-    type: free_model
-    url: https://docs.bigmodel.cn/cn/guide/models/free/glm-4-flash-250414
+    url: https://docs.bigmodel.cn/cn/guide/start/pricing.md
   - vendor_id: zhipu_glm
     type: glm53_flash_docs
     url: https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash
@@ -781,18 +781,8 @@ sources:
   - vendor_id: zhipu_glm
     type: referral
     url: https://www.bigmodel.cn/special_area
-  - vendor_id: zhipu_glm
-    type: referral
-    url: https://www.bigmodel.cn/invite
-  # 高校师生福利（清言「开学季送会员卡」，未登录可读）
-  - vendor_id: zhipu_glm
-    type: student_program
-    url: https://chatglm.cn/activity/giftVip
 
   # 通义千问 / 百炼
-  - vendor_id: aliyun_qwen
-    type: referral
-    url: https://help.aliyun.com/zh/document_detail/125318.html
   - vendor_id: aliyun_qwen
     type: free_quota
     url: https://platform.qianwenai.com/docs/resources/free-quota
@@ -879,6 +869,9 @@ sources:
   # 豆包 / 火山方舟
   - vendor_id: volcengine_doubao
     type: activities
+    url: https://ark.volcengine.com/region:cn-beijing/docs/collaboration-reward-program.md
+  - vendor_id: volcengine_doubao
+    type: activities
     url: https://docs.volcengine.com/docs/ark/agent-plan-personal-announcements?lang=zh
     lang: zh
     offer_index_prefix: https://docs.volcengine.com/docs/ark/
@@ -887,28 +880,15 @@ sources:
     offer_doc_base: https://ark.volcengine.com/region:cn-beijing/docs/
   - vendor_id: volcengine_doubao
     type: pricing
-    url: https://docs.volcengine.com/docs/ark/product-overview?lang=zh
+    url: https://ark.volcengine.com/region:cn-beijing/docs/model-pricing.md
   - vendor_id: volcengine_doubao
     type: free_quota
-    url: https://docs.volcengine.com/docs/ark/free-inference-quota?lang=zh
-  - vendor_id: volcengine_doubao
-    type: pricing
-    url: https://www.volcengine.com/pricing?product=ark
-  - vendor_id: volcengine_doubao
-    type: product
-    url: https://www.volcengine.com/product/doubao
-  - vendor_id: volcengine_doubao
-    type: ark_product
-    url: https://www.volcengine.com/product/ark
-  # 独立安心体验模式文档：避免把通用接入指南当作免费政策。
+    url: https://ark.volcengine.com/region:cn-beijing/docs/free-inference-quota.md
   - vendor_id: volcengine_doubao
     type: free_quota
-    url: https://docs.volcengine.com/docs/ark/free-tokens-only-mode?lang=zh
+    url: https://ark.volcengine.com/region:cn-beijing/docs/free-tokens-only-mode.md
 
   # 百度千帆
-  - vendor_id: baidu_qianfan
-    type: product
-    url: https://cloud.baidu.com/product/qianfan.html
   - vendor_id: baidu_qianfan
     type: free_quota
     url: https://cloud.baidu.com/doc/qianfan/s/Imi2rpirg
@@ -1159,6 +1139,9 @@ sources:
   # Mistral
   - vendor_id: mistral
     type: pricing
+    url: https://docs.mistral.ai/inference/pricing
+  - vendor_id: mistral
+    type: pricing
     url: https://mistral.ai/pricing/
   - vendor_id: mistral
     type: docs
@@ -1169,9 +1152,6 @@ sources:
   - vendor_id: mistral
     type: api_chat_docs
     url: https://docs.mistral.ai/api/endpoint/chat
-  - vendor_id: mistral
-    type: console
-    url: https://console.mistral.ai/
   - vendor_id: mistral
     type: news
     lang: en
@@ -1241,9 +1221,6 @@ sources:
     url: https://huggingface.co/blog/feed.xml
 
   # Cloudflare Workers AI
-  - vendor_id: cloudflare_workers_ai
-    type: docs
-    url: https://developers.cloudflare.com/workers-ai/
   - vendor_id: cloudflare_workers_ai
     type: pricing
     url: https://developers.cloudflare.com/workers-ai/platform/pricing/
@@ -1359,9 +1336,6 @@ sources:
 
   # Azure OpenAI / Azure AI Foundry
   - vendor_id: azure_openai
-    type: product
-    url: https://azure.microsoft.com/en-us/products/ai/
-  - vendor_id: azure_openai
     type: docs
     url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
   - vendor_id: azure_openai
@@ -1410,9 +1384,6 @@ sources:
     type: pricing
     url: https://docs.together.ai/docs/serverless/models
   - vendor_id: together_ai
-    type: api_docs
-    url: https://api.together.ai/
-  - vendor_id: together_ai
     type: platform_docs
     url: https://docs.together.ai/intro
   # 官网自带原生 RSS（实测 81 条，含日期）
@@ -1431,9 +1402,6 @@ sources:
     url: https://docs.deepinfra.com
 
   # IBM watsonx.ai
-  - vendor_id: ibm_watsonx
-    type: product
-    url: https://www.ibm.com/products/watsonx
   - vendor_id: ibm_watsonx
     type: pricing
     url: https://www.ibm.com/products/watsonx-ai/pricing
@@ -1464,19 +1432,6 @@ sources:
     url: https://stability.ai/stable-image
 
   # LongCat (美团)
-  - vendor_id: longcat_meituan
-    type: pricing
-    url: https://longcat.chat/platform/pricing
-  - vendor_id: longcat_meituan
-    type: product
-    url: https://longcat.chat/platform/
-  # 邀请返佣活动页 + 活动说明页（均为 200，前端渲染，正文需浏览器抓取）
-  - vendor_id: longcat_meituan
-    type: referral
-    url: https://longcat.chat/platform/referral
-  - vendor_id: longcat_meituan
-    type: referral
-    url: https://longcat.chat/about
   # 最新研究（2026-11-21 换源）：原 `updates` 指向 longcat.chat 的 ChangeLog —— 那是
   # **一个页面上的版本锚点**（`#版本-2026-11-02`），15 条「文章」其实共用同一份发布
   # 记录，正文是从同页切出来的段落，不是文章。官网 longcat.ai 首页底部的「最新研究」
@@ -1510,9 +1465,6 @@ sources:
   - vendor_id: streamlake
     type: models_docs
     url: https://www.streamlake.com/document/WANQING/mdrax1ixkgpgh1ms1na
-  - vendor_id: streamlake
-    type: product
-    url: https://www.streamlake.com/
   # 产品更新公告（实测 8 条，带日期）。正文同样是**表格**（更新时间列 + 功能说明列），
   # 且日期只写「8月14日」、年份在月份分节标题 `<h3>发布时间：2026年8月</h3>` 里 ——
   # 靠 crawler 的「结构 7」提取（取不到年份的行会被丢弃，不猜）。
@@ -1531,9 +1483,6 @@ sources:
   - vendor_id: china_telecom_tianyi
     type: pricing
     url: https://www.ctyun.cn/price/
-  - vendor_id: china_telecom_tianyi
-    type: product
-    url: https://www.ctyun.cn/
 
   # 中国移动 九天人工智能平台
   - vendor_id: china_mobile_moma
@@ -1572,8 +1521,9 @@ sources:
 
   # Jina AI
   - vendor_id: jina_ai
-    type: product
-    url: https://jina.ai/
+    type: pricing
+    url: https://jina.ai/api-dashboard/pricing/
+    accept: text/markdown
   - vendor_id: jina_ai
     type: free_tier
     url: https://jina.ai/reader/
@@ -1588,17 +1538,11 @@ sources:
   - vendor_id: poolside
     type: pricing
     url: https://poolside.ai/models
-  - vendor_id: poolside
-    type: product
-    url: https://poolside.ai/
 
   # Modal
   - vendor_id: modal
     type: pricing
     url: https://modal.com/pricing
-  - vendor_id: modal
-    type: product
-    url: https://modal.com/
   # ⚠️ 2026-09-22 起**不再为 modal 配 News 源**：133 条里只有 16% 与模型相关，
   # 主体是平台功能（dashboard、sandbox、sidecars）与客户案例。
   # modal 本身仍在厂商总表与攻略里（它有每月周期性免费额度）。
@@ -1613,19 +1557,11 @@ sources:
   # ⚠️ 2026-09-22 起**不再为 baseten 配 News 源**：232 条里 62 条是纯平台功能
   # （CLI、RBAC、日志下载、autoscaling），与模型相关的只占 35%。
   # Baseten 仍在厂商总表。Startup Program 需申请，不能视作普遍注册赠额。
-  - vendor_id: baseten
-    type: product
-    url: https://www.baseten.co/
 
   # Modular（BentoML/BentoCloud 已被 Modular 收购）
   - vendor_id: modular_cloud
     type: pricing
     url: https://www.modular.com/pricing
-  - vendor_id: modular_cloud
-    type: product
-    # 原为 https://www.bentoml.com/ —— **BentoML 是另一家公司**，配错了。
-    # （这类错误链接健康检查查不出来：bentoml.com 返回 200，只是站点不对。）
-    url: https://www.modular.com/
   - vendor_id: modular_cloud
     # 官方博客 RSS（100 条全带日期，条目如「Modular 26.6: Open compiler contributions…」）。
     type: feed
@@ -1636,17 +1572,11 @@ sources:
   - vendor_id: morph_labs
     type: pricing
     url: https://www.morphllm.com/pricing
-  - vendor_id: morph_labs
-    type: product
-    url: https://www.morphllm.com/
 
   # Relace
   - vendor_id: relace
     type: pricing
     url: https://relace.ai/pricing
-  - vendor_id: relace
-    type: product
-    url: https://relace.ai/
 
   # Mancer
   - vendor_id: mancer
@@ -1655,9 +1585,6 @@ sources:
   - vendor_id: mancer
     type: free_tier
     url: https://mancer.tech/models
-  - vendor_id: mancer
-    type: product
-    url: https://mancer.tech/
 
   # 科大讯飞星火
   - vendor_id: iflytek_spark
@@ -1718,9 +1645,6 @@ sources:
   - vendor_id: inference_net
     type: pricing
     url: https://inference.net/subscription/
-  - vendor_id: inference_net
-    type: api_docs
-    url: https://inference.net/
 
   # Mara（根站 www.mara.com 为比特币矿企 MARA Holdings，非 LLM 平台）
   - vendor_id: mara
@@ -1819,7 +1743,7 @@ sources:
     url: https://docs.github.com/en/copilot/get-started/plans
   - vendor_id: kiro
     type: pricing
-    url: https://kiro.dev/pricing
+    url: https://kiro.dev/pricing/
   - vendor_id: kiro
     type: free_model
     # 官方 Markdown 版保留 Free 等档位列的空单元格。
@@ -1840,16 +1764,16 @@ sources:
     url: https://www.akamai.com/cloud/pricing/north-america
   - vendor_id: lightning_ai
     type: pricing
-    url: https://www.lightning.ai/pricing
+    url: https://lightning.ai/pricing
   - vendor_id: regolo_ai
     type: pricing
-    url: https://regolo.ai/pricing
+    url: https://regolo.ai/pricing/
   - vendor_id: arcade_dev
     type: pricing
-    url: https://www.arcade.dev/pricing
+    url: https://www.arcade.dev/pricing/
   - vendor_id: crewai
     type: pricing
-    url: https://www.crewai.com/pricing
+    url: https://crewai.com/pricing
   - vendor_id: dify
     type: pricing
     url: https://dify.ai/pricing

@@ -1169,7 +1169,7 @@ BODY_RAW_LIMIT = 12_000_000
 
 
 def request_headers(url: str, *, lang: str = "", locale_cookie: str = "",
-                    accept_language: str = "") -> dict[str, str] | None:
+                    accept_language: str = "", accept: str = "") -> dict[str, str] | None:
     """这一条请求要带的**非默认**头；空字典返回 None（requests 用会话默认值）。
 
     优先级从低到高：`lang`（源声明语言）→ `locale_cookie`（只看 cookie 的站）
@@ -1184,6 +1184,8 @@ def request_headers(url: str, *, lang: str = "", locale_cookie: str = "",
     # 源级覆盖排在语言头之后：覆盖面只到这一条源，别的源照旧按 `lang` 发
     if accept_language:
         headers["Accept-Language"] = accept_language
+    if accept:
+        headers["Accept"] = accept
     host_ua = HOST_USER_AGENT_OVERRIDES.get(urlparse(url).hostname or "")
     if host_ua:
         headers["User-Agent"] = host_ua
@@ -1195,7 +1197,7 @@ def _fetch_with_requests(session: requests.Session, url: str, stype: str,
                          lang: str = "", locale_cookie: str = "",
                          raw_limit: int = 2_000_000,
                          post: dict | None = None,
-                         accept_language: str = "") -> PageResult:
+                         accept_language: str = "", accept: str = "") -> PageResult:
     """用 requests 抓取，任何异常都封装进 PageResult，不向上抛出。
 
     `lang` 是这条**源自己声明的语言**：给定就按它发 `Accept-Language`，
@@ -1210,7 +1212,7 @@ def _fetch_with_requests(session: requests.Session, url: str, stype: str,
     """
     result = PageResult(url=url, stype=stype, final_url=url)
     headers = request_headers(url, lang=lang, locale_cookie=locale_cookie,
-                              accept_language=accept_language)
+                              accept_language=accept_language, accept=accept)
     last_err = ""
     for attempt in range(retries + 1):
         try:
@@ -1245,12 +1247,13 @@ def _fetch_with_requests(session: requests.Session, url: str, stype: str,
                 result.ok = True
                 result.sparse = len(result.raw) < 200
                 return result
-            if stype in {"offer_index", "offer_guide"} and "html" not in ctype:
+            if ((stype in {"offer_index", "offer_guide"} and "html" not in ctype)
+                    or (ctype.startswith("text/markdown") and stype in INTEL_TYPES | CONDITION_TYPES)):
                 result.raw = resp.text[:raw_limit]
                 # Treat truncated/non-text responses as incomplete; no offer inference.
                 result.ok = bool(result.raw) and len(resp.text) <= raw_limit and (
                     ctype.startswith("text/plain") or ctype.startswith("text/markdown"))
-                result.error = "" if result.ok else "incomplete official offer source"
+                result.error = "" if result.ok else "incomplete official text source"
                 result.text = result.snapshot_text = result.raw
                 result.snapshot_ok = result.ok
                 result.sparse = not result.ok
@@ -1312,7 +1315,7 @@ def fetch_url(session: requests.Session, url: str, stype: str,
               retries: int = 1, lang: str = "",
               locale_cookie: str = "", raw_limit: int = 2_000_000,
               post: dict | None = None,
-              accept_language: str = "") -> PageResult:
+              accept_language: str = "", accept: str = "") -> PageResult:
     """
     抓取单个 URL：优先 requests；若被反爬拦截（401/403/429 等）或抓到 JS 空壳，
     且提供了 browser，则用真实浏览器重渲染兜底。任何异常都不向上抛出。
@@ -1323,7 +1326,7 @@ def fetch_url(session: requests.Session, url: str, stype: str,
     """
     result = _fetch_with_requests(session, url, stype, timeout, retries, lang,
                                   locale_cookie, raw_limit=raw_limit,
-                                  post=post, accept_language=accept_language)
+                                  post=post, accept_language=accept_language, accept=accept)
 
     if LOGIN_PATTERNS.search(result.final_url):
         result.is_login = True
@@ -1335,7 +1338,7 @@ def fetch_url(session: requests.Session, url: str, stype: str,
         result = _fetch_with_requests(session, url, stype, timeout, retries=0,
                                               lang=lang, locale_cookie=locale_cookie,
                                               raw_limit=raw_limit, post=post,
-                                              accept_language=accept_language)
+                                              accept_language=accept_language, accept=accept)
         # 首抓已判定的登录跳转不得因重试丢失：重试结果若是失败壳（final_url 回落
         # 到原 url），LOGIN_PATTERNS 判不出来，is_login 会静默变回 False
         if was_login or LOGIN_PATTERNS.search(result.final_url):
@@ -3899,12 +3902,12 @@ def crawl_vendor(vendor: dict, sources: list[dict], session: requests.Session,
                 src, session, timeout=timeout, known_urls=known_offer_urls))
             continue
         post = src.get("post")
-        headers = src.get("headers")
         page = fetch_url(session, url, stype, browser=browser, timeout=timeout,
                          lang=src.get("lang") or "",
                          locale_cookie=(src.get("locale_cookie") or "").strip(),
                          post=post if isinstance(post, dict) else None,
-                         accept_language=(src.get("accept_language") or "").strip())
+                         accept_language=(src.get("accept_language") or "").strip(),
+                         accept=(src.get("accept") or "").strip())
         # 源是数据接口时，yaml 的 `page` 给出人类可读地址：产出物（归档 /
         # llm-news-feeds.md 的「订阅入口」）印它，不印接口长串。
         page.display_url = src.get("page") or ""

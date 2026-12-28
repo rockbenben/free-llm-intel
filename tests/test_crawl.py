@@ -593,6 +593,40 @@ class TestRequestHeaderHonesty(unittest.TestCase):
         self.assertEqual(list(h), ["Accept-Language"])
 
 
+class TestStructuredFactSources(unittest.TestCase):
+    def test_complete_markdown_and_explicit_accept(self):
+        body = "# Pricing\n" + "x" * 21000 + "\nFinal entitlement evidence."
+        response = mock.Mock(status_code=200, url="https://example.test/pricing",
+                             encoding="utf-8", text=body,
+                             headers={"Content-Type": "text/markdown; charset=utf-8"})
+        session = mock.Mock()
+        session.get.return_value = response
+        page = crawler_llm_intel.fetch_url(session, response.url, "pricing",
+                                          lang="en", accept="text/markdown")
+        self.assertTrue(page.snapshot_ok)
+        self.assertEqual(page.snapshot_text, body)
+        self.assertEqual(session.get.call_args.kwargs["headers"]["Accept"], "text/markdown")
+
+    def test_truncated_markdown_is_not_verified(self):
+        response = mock.Mock(status_code=200, url="https://example.test/pricing",
+                             encoding="utf-8", text="# Pricing\n" + "x" * 1000,
+                             headers={"Content-Type": "text/markdown"})
+        session = mock.Mock()
+        session.get.return_value = response
+        page = crawler_llm_intel.fetch_url(session, response.url, "pricing", raw_limit=500)
+        self.assertFalse(page.snapshot_ok)
+        self.assertFalse(page.ok)
+
+    def test_config_no_duplicate_homepage_fallback(self):
+        c = crawler_llm_intel
+        vendors, sources = c.parse_yaml(ROOT / "llm-intel.yaml")
+        homepage = {v["id"]: c._norm_url(v.get("homepage", "")) for v in vendors}
+        explicit_types = c.INTEL_TYPES | c.CONDITION_TYPES | c.NEWS_TYPES
+        for source in sources:
+            if source["type"] not in explicit_types:
+                self.assertNotEqual(c._norm_url(source["url"]), homepage[source["vendor_id"]], source)
+
+
 class TestLowSeverityFixes(unittest.TestCase):
     """低危批量修复的回归守卫。
 

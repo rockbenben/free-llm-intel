@@ -132,7 +132,6 @@
 ### 5. 限时 / 易变信息（最容易过期，看到请先核对官方页）
 
 - [DeepSeek](#1-deepseek-深度求索)：语音 API 限时 5 折：语音合成（TTS）1.5 元/万字符（刊例 3 元）、语音识别（ASR）0.39 元/小时音频（刊例 0.78 元）
-- [智谱 GLM](#3-智谱-glm)：无需付费/充值，页面无截止日期，按月滚动
 - [火山引擎](#6-火山引擎-火山方舟--豆包)：Agent Plan Small/Medium 付费邀请活动（截止 2026-12-31）：实名邀请者获好友首单实付金额 5% 的套餐券，受邀新客首单 9.5 折，不计入免费推理额度
 - [小米 MiMo](#7-小米-mimo)：另有 MiMo Claw 限时特惠 ¥14.9 / 月
 - [商汤 日日新](#10-商汤-日日新-sensenova)：Token Plan 公测期免费（¥0/月，限时放量）：通用积分池滚动 5 小时 120,000 积分 + 每周 1,200,000 积分
@@ -141,6 +140,7 @@
 - [硅基流动](#14-硅基流动-siliconflow)：推荐官计划截止 2026-12-31，符合邀请条件的双方各获 16 元通用券，可用于 API、批量推理、微调及 Pro 模型
 - [蚂蚁数科 Ling](#15-蚂蚁数科-ling)：lingsante-3.1-flash —— 限时免费（截至北京时间 2027-01-04 10:00，随后按量计费）
 - [云知声 Token Hub](#17-云知声-token-hub)：页面顶部横幅标注：U Plan 正式上线，Free 档免费领，套餐升级限时 7 折，低至 41.3 元/月
+- [摩尔线程 MUSA Coding Plan](#18-摩尔线程-musa-coding-plan)：Free Trial 即左栏 30 天免费试用（每日限量 100 名），无独立注册赠金
 
 ### 6. 免费额度用完之后
 
@@ -246,16 +246,15 @@
 |------|------|
 | **平台名称** | [智谱 GLM](https://bigmodel.cn/) |
 | **免费模型与额度** | • **免费的是 4.x 代 Flash，不含 5.x 新旗舰**：`glm-4.7-flash`（30B 级、200K 上下文、Agentic Coding 强化；GLM-4.5-Flash 下线后自动路由至此）、`glm-4-flash-250414`（智谱首个免费大模型 API）、`glm-z1-flash`（推理）—— 0 元<br>• 视觉（4.x 代）：`glm-4v-flash`（首个免费图像理解模型）、`glm-4.6v-flash`、`glm-4.1v-thinking-flash` —— 0 元<br>• 多模态生成：`CogView-3-Flash`（图像）、`CogVideoX-Flash`（视频）—— 0 元<br>• **当前旗舰 `glm-5.3-flash`（1M 上下文、原生多模态）是付费模型**，定价为 GLM-5.3 的 1/10，免费层不覆盖；`glm-5.3` / `glm-5.2` 同为付费（资源包抵扣以控制台券面为准） |
-| **注册福利 / 账户赠送** | 此前官方公示新用户注册专享 2000 万 Tokens 及 120 次图像/视频资源包；当前账户实际发放待核。官方当前仍明确 GLM-4.7-Flash 与 GLM-4.6V-Flash 本身免费。 |
+| **注册福利 / 账户赠送** | 此前官方公示新用户注册专享 2000 万 Tokens 及 120 次图像/视频资源包；当前账户实际发放待核。官方价格表的历史 4.x 模型区明确列有多个输入、输出均免费的 Flash 模型；实际可用性仍以模型目录及独立下线公告为准。 |
 | **额度有效期** | 免费模型长期 0 元但**会换代**：旧版下线后请求自动路由到新版（如 GLM-4.5-Flash 2026-01-30 下线后自动路由至 GLM-4.7-Flash），旧 model id 可能失效 |
 | **前置条件 / 限制** | 注册并完成实名认证 |
-| **免费层限制 / 注意事项** | • **版本代差**：0 元仅明确覆盖 4.x 的两款 Flash，当前 GLM-5.4、5.3 系列均按量收费；赠额抵扣须以账户实际适用范围为准。<br>• **限速按模型独立设置且数值不公开**：官方速率限制文档未给统一 RPM/TPM 数值，需登录控制台「速率限制」页查看本账户额度；触发限流返回错误码 1302、平台过载返回 1305；可申请提并发<br>• **旧模型会下线**：GLM-4.5-Flash 已于 2026-01-30 下线（自动路由至 4.7-Flash）；调用方不应把免费 model id 写死，需关注官方下线公告<br>• 此前官方公示注册赠送 2000 万 Tokens 和 120 次图像/视频资源包；当前实际发放、模型范围以控制台为准。 |
-| **邀请 / 特惠活动** | 官方定价页原文：邀好友实名注册得 Tokens，**最高可领取总计 2 亿 Tokens 资源包**（活动规则与奖励以活动页公示为准）。 |
-| **邀请 / 拉新奖励** | **官方邀请活动（已复核）**：成功邀请 1 名新用户完成**实名注册**，**邀请双方各得 2000 万 Tokens** 资源包；**每月可邀请 10 人，上限 2 亿 Tokens**；无需付费/充值，页面无截止日期，按月滚动。文案取自官方前端 bundle 的 i18n 原文（`inviteNewUser` / `placard`）—— 注意 bundle 自身不一致：`tips` 写 GLM-4-Air，其余字段写 GLM-4.5-Air。入口：`bigmodel.cn/special_area`（未登录可读）、`bigmodel.cn/invite`（完整规则在登录墙后）。 |
-| **学生 / 高校扶持** | **原「智谱 AI 校园计划」官方页已下线**：`bigmodel.cn/university` 前端路由 redirect 至「活动已下线」页；`zhipu.ai/activity/campus` 经 302 跳转后目标 404。第三方情报库所称「学生认证送 200 万 tokens / 1 个月」无在架官方页，**不予采信**。**现存两处官方入口**：① 清言「开学季送会员卡」`chatglm.cn/activity/giftVip` —— 免费赠送价值 **399 元**智谱清言会员卡年卡，**在校学生与教职工**，每账号限领 1 次，需完成认证（消费端会员，非 API 额度）；② `bigmodel.cn/special_area` 教育专区 —— 高校师生专享低至 6 折**付费**资源包（页面文案未见「学生认证」字样，认证校验规则未公示）。 |
-| **实时巡检证据** | • 邀请好友注册认证，狂得2亿最新模型Tokens！<br>• 大模型特惠活动·限时3折起<br>• 特惠 Coding 套餐 |
-| **官方直达** | [官方主页](https://bigmodel.cn/) ｜ [定价中心（新用户资源包与免费模型标注）](https://bigmodel.cn/pricing) ｜ [API Key 申请直达](https://bigmodel.cn/usercenter/apikeys) ｜ [免费模型 GLM-4.7-Flash 文档](https://docs.bigmodel.cn/cn/guide/models/free/glm-4.7-flash) ｜ [免费模型 GLM-4V-Flash 文档](https://docs.bigmodel.cn/cn/guide/models/free/glm-4v-flash) ｜ [速率限制说明（1302/1305 错误码）](https://docs.bigmodel.cn/cn/api/rate-limit) |
-| **特别说明** | GLM-5.4 最新旗舰标准价输入 8 元、输出 28 元、缓存命中 2 元/百万 tokens；5.3-Flash 标准价输入 0.8 元、输出 2.8 元、缓存命中 0.23 元/百万 tokens。注册赠额沿用此前官方公示，当前定价页仍明确两款 4.x 免费；实际到账与适用范围需登录确认。 |
+| **免费层限制 / 注意事项** | • **版本代差**：4.x 免费 Flash 与 5.x 付费旗舰须区分；历史价格表不能证明旧模型仍可调用，当前 GLM-5.4、5.3 系列均按量收费；赠额抵扣须以账户实际适用范围为准。<br>• **限速按模型独立设置且数值不公开**：官方速率限制文档未给统一 RPM/TPM 数值，需登录控制台「速率限制」页查看本账户额度；触发限流返回错误码 1302、平台过载返回 1305；可申请提并发<br>• **旧模型会下线**：GLM-4.5-Flash 已于 2026-01-30 下线（自动路由至 4.7-Flash）；调用方不应把免费 model id 写死，需关注官方下线公告<br>• 此前官方公示注册赠送 2000 万 Tokens 和 120 次图像/视频资源包；当前实际发放、模型范围以控制台为准。 |
+| **邀请 / 特惠活动** | 活动专区公开宣传邀请好友注册认证最高可得 2 亿 Tokens 资源包，详细资格待核。GLM Coding「拼好模」是独立付费订阅优惠：受邀者首单 9 折，邀请人满 3 个有效付费好友后发放首单实付金额 10% 赠金，非无门槛免费 API。 |
+| **邀请 / 拉新奖励** | 官方活动专区公开宣传邀请好友注册认证最高可得 2 亿 Tokens 资源包；个人实际发放额度、活动期限、适用模型及双方领取条件须登录查看，不再采用旧前端文案中的固定金额。 |
+| **学生 / 高校扶持** | 未核实当前学生专属 API 免费额度；教育专区若有付费优惠，以实际资格与页面规则为准。 |
+| **官方直达** | [官方主页](https://bigmodel.cn/) ｜ [官方 API 定价（包括免费模型）](https://docs.bigmodel.cn/cn/guide/start/pricing) ｜ [活动专区](https://www.bigmodel.cn/special_area) ｜ [Coding Plan 拼好模（付费订阅）](https://docs.bigmodel.cn/cn/coding-plan/credit-campaign-rules) ｜ [API Key 申请直达](https://bigmodel.cn/usercenter/apikeys) ｜ [免费模型 GLM-4.7-Flash 文档](https://docs.bigmodel.cn/cn/guide/models/free/glm-4.7-flash) ｜ [免费模型 GLM-4V-Flash 文档](https://docs.bigmodel.cn/cn/guide/models/free/glm-4v-flash) ｜ [速率限制说明（1302/1305 错误码）](https://docs.bigmodel.cn/cn/api/rate-limit) |
+| **特别说明** | GLM-5.4 最新旗舰标准价输入 8 元、输出 28 元、缓存命中 2 元/百万 tokens；5.3-Flash 标准价输入 0.8 元、输出 2.8 元、缓存命中 0.23 元/百万 tokens。注册赠额沿用此前官方公示，当前官方价表仍列出多个历史 4.x 免费模型，但价格标注不等同于实际模型可用性；实际到账与适用范围需登录确认。 |
 
 ### 4. Kimi (月之暗面)
 
@@ -291,15 +290,15 @@
 | 字段 | 详情 |
 |------|------|
 | **平台名称** | [火山引擎 (火山方舟 / 豆包)](https://www.volcengine.com/product/doubao) |
-| **免费模型与额度** | • **豆包系列大语言模型（Doubao-Seed 等）** —— 分别提供 **50 万 tokens** 免费推理额度<br>• **Managed Agents（Agent 编排）** —— 赠送 **30 小时运行时长 + 500 次 web_search 工具调用，有效期 2 年** |
-| **注册福利 / 账户赠送** | 豆包模型分别提供 **50 万 tokens** 免费推理额度；另提供 Managed Agents 免费运行时长包 |
+| **免费模型与额度** | • **适用的豆包大语言模型** —— 安心体验模式列有 50 万 tokens 免费额度；按模型分别计算、主账号共享，是否适用以开通管理页为准。<br>• **Managed Agents（Agent 编排）** —— 赠送 **30 小时运行时长 + 500 次 web_search 工具调用，有效期 2 年** |
+| **注册福利 / 账户赠送** | 适用豆包模型的安心体验模式列有 50 万 tokens 免费推理额度，按模型独立计算；实际适用模型及余额以开通管理页为准。Managed Agents 首次开通另赠 30 小时运行时长和 500 次 web_search 调用。 |
 | **额度有效期** | Agent 免费额度有效期 **2 年**；文本模型以开通页展示为准 |
 | **前置条件 / 限制** | 注册火山引擎账号并完成实名认证 |
 | **免费层限制 / 注意事项** | • 免费推理试用按模型分开，仅抵扣符合条件的在线推理；批量推理、插件和缓存存储等费用另计。 |
-| **邀请 / 特惠活动** | Agent Plan Small/Medium 付费邀请活动（截止 2026-12-31）：实名邀请者获好友首单实付金额 5% 的套餐券，受邀新客首单 9.5 折，不计入免费推理额度。Small/Medium 前两个月 2.5 折普惠活动（截止 2027-03-31）：Small ¥9.9/月、Medium ¥49.9/月，每账号最多两个月且名额有限。连续包季 9.7 折、包年 9.5 折自动续费首个订阅周期活动（截止 2028-05-19），续费按届时规则。Agent/Coding Plan 指定模型抵扣系数优惠为付费套餐内抵扣，逐模型期限见官方活动公告。 |
+| **邀请 / 特惠活动** | Agent Plan Small/Medium 付费邀请活动（截止 2026-12-31）：实名邀请者获好友首单实付金额 5% 的套餐券，受邀新客首单 9.5 折，不计入免费推理额度。Small/Medium 前两个月 2.5 折普惠活动（截止 2027-03-31）：Small ¥9.9/月、Medium ¥49.9/月，每账号最多两个月且名额有限。连续包季 9.7 折、包年 9.5 折自动续费首个订阅周期活动（截止 2028-05-19），续费按届时规则。Agent/Coding Plan 指定模型抵扣系数优惠为付费套餐内抵扣，逐模型期限见官方活动公告。协作奖励计划的公开文档仍列授权入口与资源包机制，但旧合作期条款与现行入口并存，当前实际资格及合作期限待核。需实名、开通模型服务、关闭安心模式并明确授权推理数据用于模型优化，不作为普遍可领取免费额度。 |
 | **邀请 / 拉新奖励** | Agent Plan Small/Medium：活动截止 2026-12-31，实名邀请者可在好友首次有效支付后获首单实付金额 5% 的套餐抵扣券，新客首单 9.5 折（仅抵扣这两个套餐，不是免费 API 额度）。 |
-| **学生 / 高校扶持** | **高校师生扶持未找到官方活动页**：第三方情报库所指 `volcengine.com/docs/82379/1340426` 已 404；现行免费额度文档为 `docs/82379/1522733`（原 1263512 亦 301 重定向至此），其中未见师生专属额度。所称「最高 1 亿 tokens」不予采信。 |
-| **官方直达** | [Agent Plan 活动及公告](https://docs.volcengine.com/docs/ark/agent-plan-personal-announcements?lang=zh) ｜ [Agent Plan Small/Medium 邀请规则](https://docs.volcengine.com/docs/ark/agent-plan-personal-small-medium-invitation?lang=zh) ｜ [Small/Medium 普惠活动](https://docs.volcengine.com/docs/ark/agent-plan-personal-universal-promotion?lang=zh) ｜ [指定模型抵扣系数折扣](https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh) ｜ [连续包季/包年活动](https://docs.volcengine.com/docs/ark/agent-plan-personal-annual-quarterly?lang=zh) ｜ [火山方舟产品页](https://www.volcengine.com/product/ark) ｜ [火山方舟控制台直达](https://console.volcengine.com/ark/region:cn-beijing/overview) ｜ [新用户免费推理试用](https://docs.volcengine.com/docs/ark/free-inference-quota?lang=zh) ｜ [计费说明文档](https://docs.volcengine.com/docs/ark/product-overview?lang=zh) |
+| **学生 / 高校扶持** | 未核实当前高校师生专属 API 免费额度。 |
+| **官方直达** | [Agent Plan 活动及公告](https://docs.volcengine.com/docs/ark/agent-plan-personal-announcements?lang=zh) ｜ [Agent Plan Small/Medium 邀请规则](https://docs.volcengine.com/docs/ark/agent-plan-personal-small-medium-invitation?lang=zh) ｜ [Small/Medium 普惠活动](https://docs.volcengine.com/docs/ark/agent-plan-personal-universal-promotion?lang=zh) ｜ [指定模型抵扣系数折扣](https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh) ｜ [连续包季/包年活动](https://docs.volcengine.com/docs/ark/agent-plan-personal-annual-quarterly?lang=zh) ｜ [火山方舟产品页](https://www.volcengine.com/product/ark) ｜ [火山方舟控制台直达](https://console.volcengine.com/ark/region:cn-beijing/overview) ｜ [新用户免费推理试用](https://docs.volcengine.com/docs/ark/free-inference-quota?lang=zh) ｜ [模型服务价格](https://docs.volcengine.com/docs/ark/model-pricing?lang=zh) ｜ [安心体验模式](https://docs.volcengine.com/docs/ark/free-tokens-only-mode?lang=zh) ｜ [协作奖励计划（有数据授权条件）](https://ark.volcengine.com/region:cn-beijing/docs/collaboration-reward-program) |
 | **特别说明** | 方舟（Ark）为模型接入平台，豆包为自研模型系列；支持安心体验模式防止超额扣费。已发放的 Agent Plan Small/Medium 邀请券有效至 2027-03-31。 |
 
 ### 7. 小米 MiMo
@@ -402,10 +401,9 @@
 | **额度有效期** | 公开文档的 30 日有效期适用于购买的 Token 资源包；到账赠额按账户显示 |
 | **前置条件 / 限制** | 注册并登录开放平台（定价与资源包页需登录查看） |
 | **免费层限制 / 注意事项** | • 官方更新日志中的每日体验额度属于旧 LongCat-2.0-Preview 内测，不能沿用于现行 LongCat-2.5。<br>• 开放平台协议提到免费额度，以产品页公示为准。公开 FAQ 未说明所有新账号的到账条件或重置周期。 |
-| **邀请 / 特惠活动** | 平台有“老带新”邀请活动入口，但奖励规则未在公开页面公示，以控制台内活动页为准。 |
-| **邀请 / 拉新奖励** | 官方邀请返佣页：`longcat.chat/platform/referral` 与活动说明页 `longcat.chat/about`（均为前端渲染，巡检需浏览器抓取）；所称「邀请双方各 20% / 10%、被邀者额外 20%」等比例未能在静态页面复核，以页面公示为准。 |
-| **实时巡检证据** | • 最小退款金额为 ¥0.01。<br>• 充入余额长期有效、无过期时间，随用随扣。若账户同时存在赠送额度，赠送额度优先于充值余额扣减。<br>• A： API 充值是充值余额后按实际调用量实时扣费；Token 资源包是一次性购买固定 Token 额度，购买后 30 天内有效，叠加在现有额度之上，适合短期内有大量 Token 需求的场景。 |
-| **官方直达** | [官方 FAQ](https://longcat.chat/platform/docs/zh/FAQ.html) ｜ [计费与资源包更新日志](https://longcat.chat/platform/docs/zh/ChangeLog.html) ｜ [开放平台协议](https://longcat.chat/platform/private/zh/) |
+| **邀请 / 特惠活动** | 公开文档仅确认按量计费和 Token 资源包规则；账号邀请活动须登录核对，不据此确认免费赠额。 |
+| **邀请 / 拉新奖励** | 邀请入口须登录美团账号，公开页面未能核实当前金额、适用条件或有效期。 |
+| **官方直达** | [官方 FAQ](https://longcat.chat/platform/docs/zh/FAQ.html) ｜ [按量计费](https://longcat.chat/platform/docs/zh/api-pay-as-you-go) ｜ [Token 资源包](https://longcat.chat/platform/docs/zh/token-pack) ｜ [邀请活动（需登录）](https://longcat.chat/platform/referral) ｜ [开放平台协议](https://longcat.chat/platform/private/zh/) |
 | **特别说明** | 兼容 OpenAI 接口格式；缓存命中（Cache Hit）部分按更低费率计费。 |
 
 ### 14. 硅基流动 (SiliconFlow)
@@ -1268,8 +1266,7 @@
 | **前置条件 / 限制** | 注册账号即可，Free 档明写 No credit card、No commitments；注册环节含手机号验证 |
 | **免费层限制 / 注意事项** | • 官网已全面下线「起步赠送 30 credits / 50 免费 GPU 小时」政策，免费档不再赠送任何初始 credits<br>• 免费 CPU Studio 限制单会话 4 小时，超时需重启<br>• 若需并发运行多个 Studio 或挂载 GPU，必须自行充值购买 credits |
 | **邀请 / 特惠活动** | — |
-| **实时巡检证据** | • 是的！免费套餐是真正免费的！您可以免费运行 1 个 Studio。<br>• 最多 2 个并发 GPU |
-| **官方直达** | [定价页（含 Free 档与价目表）](https://www.lightning.ai/pricing) |
+| **官方直达** | [定价页（含 Free 档与价目表）](https://lightning.ai/pricing) |
 | **特别说明** | 官网定价页已移除「30 credits / 50 GPU hours」及绑卡赠额说明，新版 Free 档仅支持 1 个 4 小时会话限制的免费 CPU Studio。 |
 
 ### 73. Kernel (托管云浏览器)
@@ -1450,8 +1447,7 @@
 | **前置条件 / 限制** | 注册 app.crewai.com 账号即可 |
 | **免费层限制 / 注意事项** | • 每月 50 次是**编排执行次数**，模型 token 另算；不是模型腿<br>• 对比表里 Basic 与 Enterprise 之间不留中间档 |
 | **邀请 / 特惠活动** | — |
-| **实时巡检证据** | • ClaudeGPTDeepSeek V3 · 开放重量级 |
-| **官方直达** | [定价页](https://www.crewai.com/pricing) ｜ [控制台](https://app.crewai.com/) |
+| **官方直达** | [定价页](https://crewai.com/pricing) ｜ [控制台](https://app.crewai.com/) |
 
 ### 85. Dify (云版 Sandbox)
 
