@@ -1139,26 +1139,25 @@
       "homepage": "https://platform.moss.cn/",
       "anchor": "19-复旦-moss-mosi",
       "signup": "email",
-      "tiers": [
-        "limited"
-      ],
+      "tiers": [],
       "model_api": false,
-      "summary": "MOSS-MOVA-1.1 音视频生成限免截至北京时间 2026-12-28 15:00（非文本推理免费额度）",
-      "summary_en": "MOSS-MOVA-1.1 audio/video generation free until 2026-12-28 15:00 China Standard Time (not a free text inference allowance)",
+      "summary": "未核实当前免费额度；MOSS-MOVA-1.1 计费待核实",
+      "summary_en": "No verified current free allowance; MOSS-MOVA-1.1 billing remains unverified.",
       "no_card": false,
-      "in_guide": true,
-      "free_quota": "未见账户级注册赠金。MOSS-MOVA-1.1 音视频生成限免截至北京时间 2026-12-28 15:00。",
-      "validity": "MOSS-MOVA-1.1 免费期截至北京时间 2026-12-28 15:00。",
+      "in_guide": false,
+      "free_quota": "未见账户级注册赠金；当前免费额度未核实。",
+      "validity": "MOSS-MOVA-1.1 公告的计费生效时间为北京时间 2026-12-28 15:00，已过该时间。模型页仍标 0 积分，具体新费率待官方明确，不视为当前免费权益。",
       "free_models": [
-        "MOSS-MOVA-1.1 —— 音视频生成，POST /v1/videos/generations，当前 0 积分限时免费（截至北京时间 2026-12-28 15:00，随后计费）。",
+        "未核实当前可用的免费模型。",
         "已付费：MOSS-VL-1.0（输入 ¥1、输出 ¥6/百万 tokens），MOSS-VL-Realtime-1.0（¥0.04/分钟）；MOSS-Live-1.1 语音/视听活跃 ¥0.25/¥0.40、待机 ¥0.05/¥0.08 每分钟；Nex-N2.6 输入 ¥0.80、缓存读 ¥0.23、输出 ¥2.80/百万 tokens。"
       ],
       "tier_caveats": [
         "MOSS-MOVA-1.1 使用视频生成协议，不适用 Chat Completions；VL 与 Live 使用各自 Responses/实时协议。",
-        "Nex-N2.6 是付费推理模型，需留足输出 token 预算。"
+        "Nex-N2.6 是付费推理模型，需留足输出 token 预算。",
+        "MOSS-MOVA-1.1 官方公告与模型页计费文案不一致，不应据旧 0 积分提示推断可免费调用。"
       ],
       "preconditions": "注册 MOSS 开放平台账号并创建 API Key（`sk-` 开头），控制台获取；调用带 `Authorization: Bearer <key>`",
-      "promotions": "MOSS-MOVA-1.1 音视频生成限时免费（截至北京时间 2026-12-28 15:00，随后计费）。",
+      "promotions": "",
       "openai_compat": {
         "api_key_label": "控制台创建",
         "api_key_url": "https://platform.moss.cn/app/api-keys/",
@@ -1176,6 +1175,14 @@
           "https://platform.moss.cn/docs/models/nex-n2.6"
         ],
         [
+          "MOSS-MOVA-1.1 模型详情",
+          "https://platform.moss.cn/docs/models/moss-mova-1.1"
+        ],
+        [
+          "官方价目表",
+          "https://platform.moss.cn/pricing"
+        ],
+        [
           "MOSS 开放平台",
           "https://platform.moss.cn/"
         ],
@@ -1189,9 +1196,12 @@
         ]
       ],
       "reviewed": "2026-12-27",
-      "profile_updated": "2026-12-26",
+      "profile_updated": "2026-12-28",
       "evidence_urls": [
         "https://platform.moss.cn/docs/models",
+        "https://platform.moss.cn/ja/docs/models",
+        "https://platform.moss.cn/docs/models/moss-mova-1.1",
+        "https://platform.moss.cn/pricing",
         "https://platform.moss.cn/docs/getting-started/quickstart"
       ]
     },

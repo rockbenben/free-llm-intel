@@ -185,6 +185,23 @@ class TestOfferExpiry(unittest.TestCase):
         self.assertNotIn("Hy4 preview", str(c.sanitize_profile_view(
             profiles.get_provider_profile("codebuddy_workbuddy"), date(2026,12,28))["free_models"]))
 
+    def test_moss_expired_offer_remains_unverified_without_claiming_paid_rate(self):
+        now = datetime(2026, 12, 28, 7, 21, tzinfo=timezone.utc)
+        moss = c.sanitize_profile_view(profiles.get_provider_profile("moss"), now)
+        meta = profiles.get_guide_meta("moss", now)
+        self.assertEqual(meta["tiers"], [])
+        self.assertFalse(meta.get("model_api"))
+        self.assertEqual(moss["promotions"], "")
+        self.assertIn("新费率待官方明确", moss["validity"])
+        self.assertIn("0 积分", moss["validity"])
+        self.assertNotIn("当前 0 积分限时免费", str(moss["free_models"]))
+        vendors, _ = c.parse_yaml(Path(c.__file__).with_name("llm-intel.yaml"))
+        row = next(r for r in c.build_quotas_payload(vendors, {})["vendors"] if r["id"] == "moss")
+        self.assertFalse(row["in_guide"])
+        self.assertFalse(row["model_api"])
+        self.assertEqual(row["tiers"], [])
+        self.assertIn("billing remains unverified", row["summary_en"])
+
     def test_paid_and_unverified_entitlements_do_not_become_free_tiers(self):
         for vid in ("ppio", "moonshot_kimi", "morph_labs"):
             self.assertFalse(profiles.get_guide_meta(vid).get("tiers", []), vid)

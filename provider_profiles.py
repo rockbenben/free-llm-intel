@@ -1545,6 +1545,8 @@ PROVIDER_PROFILES: dict[str, dict] = {
         "links": [
             ("模型列表（官方全文，含计费标准）", "https://platform.moss.cn/docs/models"),
             ("Nex-N2.6 计费公告与价格", "https://platform.moss.cn/docs/models/nex-n2.6"),
+            ("MOSS-MOVA-1.1 模型详情", "https://platform.moss.cn/docs/models/moss-mova-1.1"),
+            ("官方价目表", "https://platform.moss.cn/pricing"),
             ("MOSS 开放平台", "https://platform.moss.cn/"),
             ("快速开始（API Key 与接入示例）", "https://platform.moss.cn/docs/getting-started/quickstart"),
             ("请求限制", "https://platform.moss.cn/docs/errors-and-limits/limits"),

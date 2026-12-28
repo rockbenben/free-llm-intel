@@ -33,6 +33,14 @@
 - 摘要：现行公开定价明确首充赠额，但已不能确认原每月免费 200 次的适用资格；不推断取消。
 - `free_quota`：免费层 **每月 200 次请求**，邮箱注册取 Key、按月重置；付费按量充值 **$10 起**，新用户首次充值额外送 **$5**。并无随工具附带的每月 $10 免费算力额度。 → 现行公开定价按量充值 $10 起，首次充值赠 $5。旧每月 200 次免费请求的当前可用性与适用范围待核实。
 <!-- intel-events:v1 {"record_id":"c4e21bbd0b491522f0d4391cbc6699e2fd7894afefc78b99b86311722b691ca8","evidence":[{"quote":"200 req\nfree every month","url":"https://www.morphllm.com/pricing"},{"quote":"Any model, +$5 free on your first top-up","url":"https://www.morphllm.com/pricing"}],"events":[{"type":"usage_terms","scope":{},"free_access":"unknown","status":"uncertain","effective":{},"summary":"旧每月 200 次免费请求适用范围待核，不能推断取消或仍可使用。","evidence_refs":[0]},{"type":"usage_terms","scope":{},"free_access":"paid_only","status":"confirmed","effective":{},"summary":"现行定价首充赠 $5，不等于无门槛免费额度。","evidence_refs":[1]}]} -->
+### 复旦 MOSS (MOSI)（`moss`）
+- 摘要：MOSS-MOVA-1.1 公告计费时间已过，模型页仍标 0 积分，新费率待核实；不再列入当前免费权益。
+- `free_models`：MOSS-MOVA-1.1 —— 音视频生成，POST /v1/videos/generations，当前 0 积分限时免费（截至北京时间 2026-12-28 15:00，随后计费）。、已付费：MOSS-VL-1.0（输入 ¥1、输出 ¥6/百万 tokens），MOSS-VL-Realtime-1.0（¥0.04/分钟）；MOSS-Live-1.1 语音/视听活跃 ¥0.25/¥0.40、待机 ¥0.05/¥0.08 每分钟；Nex-N2.6 输入 ¥0.80、缓存读 ¥0.23、输出 ¥2.80/百万 tokens。 → 未核实当前可用的免费模型。、已付费：MOSS-VL-1.0（输入 ¥1、输出 ¥6/百万 tokens），MOSS-VL-Realtime-1.0（¥0.04/分钟）；MOSS-Live-1.1 语音/视听活跃 ¥0.25/¥0.40、待机 ¥0.05/¥0.08 每分钟；Nex-N2.6 输入 ¥0.80、缓存读 ¥0.23、输出 ¥2.80/百万 tokens。
+- `free_quota`：未见账户级注册赠金。MOSS-MOVA-1.1 音视频生成限免截至北京时间 2026-12-28 15:00。 → 未见账户级注册赠金；当前免费额度未核实。
+- `validity`：MOSS-MOVA-1.1 免费期截至北京时间 2026-12-28 15:00。 → MOSS-MOVA-1.1 公告的计费生效时间为北京时间 2026-12-28 15:00，已过该时间。模型页仍标 0 积分，具体新费率待官方明确，不视为当前免费权益。
+- `promotions`：MOSS-MOVA-1.1 音视频生成限时免费（截至北京时间 2026-12-28 15:00，随后计费）。 → 
+- `tier_caveats`：MOSS-MOVA-1.1 使用视频生成协议，不适用 Chat Completions；VL 与 Live 使用各自 Responses/实时协议。、Nex-N2.6 是付费推理模型，需留足输出 token 预算。 → MOSS-MOVA-1.1 使用视频生成协议，不适用 Chat Completions；VL 与 Live 使用各自 Responses/实时协议。、Nex-N2.6 是付费推理模型，需留足输出 token 预算。、MOSS-MOVA-1.1 官方公告与模型页计费文案不一致，不应据旧 0 积分提示推断可免费调用。
+<!-- intel-events:v1 {"record_id":"15f5480771ce9937845cb27011dc459f41d6b7b4fc40198040e9b6c25508a075","evidence":[{"quote":"MOSS-MOVA-1.1 于 12 月 28 日 15:00 开始计费","url":"https://platform.moss.cn/docs/models"},{"quote":"MOSS-MOVA-1.1は12月28日15:00（中国標準時）に課金を開始します。","url":"https://platform.moss.cn/ja/docs/models"},{"quote":"限时免费，收费安排另行公告。免费期间不冻结或扣除积分（0 积分）。","url":"https://platform.moss.cn/docs/models/moss-mova-1.1"},{"quote":"MOSS-MOVA-1.1 于 12 月 28 日 15:00 开始计费","url":"https://platform.moss.cn/pricing"}],"events":[{"type":"usage_terms","scope":{"models":["MOSS-MOVA-1.1"],"capabilities":["video_generation"]},"free_access":"unknown","status":"uncertain","effective":{},"summary":"MOSS-MOVA-1.1 公告计费时间已过，模型页仍标 0 积分，新费率待核实；不再列入当前免费权益。","evidence_refs":[0,1,2,3]}]} -->
 
 ## 2026-12-27
 ### Cloudflare Workers AI（`cloudflare_workers_ai`）
