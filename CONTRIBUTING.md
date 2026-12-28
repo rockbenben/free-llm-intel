@@ -178,6 +178,16 @@ Hugging Face 博客正文中，已知作者的隐私增强 YouTube 播放器仅�
 
 核查必须区分活动领取截止日、已发券使用期限、适用产品、地区、用户资格、先付费条件及抵扣范围。合作教程与领取页金额冲突时暂缓，不推断叠加或将通用文案当作实际发券金额。返点佣金、首充返券和付费套餐折扣不归入普遍免费推理档位；定期复查及到期过滤复用既有流程。
 
+### 结构化政策变化事件
+
+`docs/feeds/intel-changes.json` 保留原 `count` / `fields` / `items`（7 列与顺序不变）；RSS、GUID、周月报和浏览页继续使用原记录。新增 `event_schema_version=1`、`event_records`（原记录索引、内容指纹 `record_id`、原 RSS `parent_guid`、核查状态）及扁平 `events`。同一天同厂商多次变化使用独立内容指纹，不能只用 GUID 关联；每个事件有稳定 `id`、`record_id`、`observed_on`、`vendor`、`type`、`scope`、`free_access`、`status`、`effective`、`summary`、逐字官方 `evidence`，可选 `before`/`after`。
+
+- `type` 仅 5 类：`entitlement` 权益（额度、资格、活动、套餐），`pricing` 价格，`rate_limit` 限速，`availability` 可用性（模型/服务上线或下线），`integration` 接入（端点、Key 等）。具体的产品、模型、接口与日期由范围和其他属性表达，不再细分类型。
+- `free_access` 的 `affected` 仅表示涉及已核实免费权益，不代表新赠额；`unchanged` 是明确不变，`paid_only` 仅付费条件，`unknown` 不推断。`status` 表示当次核查观察（confirmed/announced/uncertain），不是今天仍然有效的承诺。只关心免费 Chat API 可筛选 `scope.capabilities` 含 `chat`、`free_access=affected`、`status` 非 uncertain。缺能力或范围不是全局匹配；未列范围不代表不适用。
+- `effective` 只存官方明确的时间，不以 `observed_on` 推生效日；无年份或时区的时间只能保留原文片段或日期精度，不生成绝对时间。付款折扣、音频、训练、IDE 与免费文本推理独立；一条旧记录可拆多个事件。
+- 语义分类随现有厂商核查一次完成：CI 与 Agent 使用同一 `events` 约定及 `evidence_refs` 零起始索引，引用当次已过逐字证据闸门的原文。明确的结构化新旧 API URL 且有官方迁移证据由脚本提取；其他不得用字段/关键词推断。无证据或无合法事件时保留 `unclassified` 原记录，`reviewed` 只表示已有合格注释，不保证覆盖其中每个事实。禁止生成假的补齐结果或额外推理请求。
+- 注释随变更日志在同一写入事务中持久化，隐藏的 `intel-events:v1` JSON 绑定记录指纹和当时证据。历史补录仅在已有当次官方原文可复核时进行；不能把当前厂商档案的证据套给历史条目。原记录修改会令旧注释失效，分类须重新核对。旧记录无注释仍可完整阅读和订阅。
+
 ## 生成与验证
 
 | 改动 | 生成方式 |

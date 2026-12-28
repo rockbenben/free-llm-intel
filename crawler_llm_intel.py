@@ -67,7 +67,7 @@ import yaml
 
 from atomic_io import atomic_write_text as _atomic_write_text, backup_corrupt
 from state_transaction import Batch, StateError, recover, writer_lock
-from ops import daily_facts, review_material
+from ops import daily_facts, intel_events, review_material
 from ops.recurring import valid_recurring, valid_short_summary
 
 # Playwright 可选依赖安装细节（用途见模块 docstring）：
@@ -8222,11 +8222,18 @@ def append_intel_changelog(path: Path, run_date: str, entries: list[dict], *, ba
     for e in entries:
         chunks.append(f"### {e['brand']}（`{e['vendor_id']}`）")
         chunks.append(f"- 摘要：{e['summary']}")
+        diffs = []
         for field, old, new in e["diffs"]:
             # 保留字段内箭头的可读性，同时给改前 / 改后分隔符留出唯一匹配。
             old = old.replace(" → ", "\u00a0→\u00a0")
             new = new.replace(" → ", "\u00a0→\u00a0")
-            chunks.append(f"- `{field}`：{old} → {new}")
+            change = f"{old} → {new}"
+            diffs.append((field, change))
+            chunks.append(f"- `{field}`：{change}")
+        annotation = intel_events.metadata_line(
+            {**e, "date": run_date, "diffs": diffs}, e.get("events", []), e.get("evidence", []))
+        if annotation:
+            chunks.append(annotation)
     idx = next((i for i, blk in enumerate(day_blocks)
                 if blk[0] == run_date), None)
     if idx is None:
@@ -8242,12 +8249,15 @@ def append_intel_changelog(path: Path, run_date: str, entries: list[dict], *, ba
                     blocks.append([line])
                 elif blocks:
                     blocks[-1].append(line)
-            return {"\n".join(b) for b in blocks}
+            return {"\n".join(line for line in b if not line.startswith(intel_events.PREFIX)).strip()
+                    for b in blocks}
 
         existing_blocks = _vendor_blocks(day_blocks[idx][1:])
         deduped: list[str] = []
         for chunk in re.split(r"(?m)^(?=### )", "\n".join(chunks)):
-            if chunk.strip() and chunk.strip("\n") in existing_blocks:
+            key = "\n".join(line for line in chunk.splitlines()
+                            if not line.startswith(intel_events.PREFIX)).strip()
+            if key and key in existing_blocks:
                 continue
             deduped.append(chunk)
         day_blocks[idx].extend(
@@ -8544,6 +8554,16 @@ def parse_intel_changelog(text: str) -> list[dict]:
     entries: list[dict] = []
     day = ""
     cur: dict | None = None
+    annotation = ""
+
+    def finish():
+        if cur is not None:
+            if annotation:
+                meta = intel_events.parse_metadata(cur, annotation)
+                if meta:
+                    cur["event_metadata"] = meta
+            entries.append(cur)
+
     for line in text.splitlines():
         m = re.match(r"^## (\d{4}-\d{2}-\d{2})", line)
         if m:
@@ -8551,21 +8571,22 @@ def parse_intel_changelog(text: str) -> list[dict]:
             continue
         m = re.match(r"^### (.+?)（`([^`]+)`）", line)
         if m and day:
-            if cur:
-                entries.append(cur)
+            finish()
+            annotation = ""
             cur = {"date": day, "brand": m.group(1), "vendor_id": m.group(2),
                    "summary": "", "diffs": []}
             continue
         if cur is None:
             continue
-        if line.startswith("- 摘要："):
+        if line.startswith(intel_events.PREFIX):
+            annotation = line if not annotation else "invalid duplicate annotation"
+        elif line.startswith("- 摘要："):
             cur["summary"] = line.removeprefix("- 摘要：").strip()
         else:
             m = re.match(r"^- `([^`]+)`：(.*)$", line)
             if m:
                 cur["diffs"].append((m.group(1), m.group(2)))
-    if cur:
-        entries.append(cur)
+    finish()
     return entries
 
 
@@ -8681,8 +8702,9 @@ def write_intel_changes_feed(out_dir: Path, changelog_text: str,
     确定性产物：lastBuildDate 取最新事件日期（同其余自建源）。
     返回收录条数。
     """
+    entries = sorted(parse_intel_changelog(changelog_text), key=lambda e: e["date"], reverse=True)[:INTEL_CHANGES_LIMIT]
     items: list[dict] = []  # {date,kind,vendor,brand,title,text,url,guid}
-    for e in parse_intel_changelog(changelog_text):
+    for e in entries:
         anchor = (anchors or {}).get(e["vendor_id"], "")
         items.append({
             "date": e["date"], "kind": "quota", "vendor": e["vendor_id"],
@@ -8692,8 +8714,6 @@ def write_intel_changes_feed(out_dir: Path, changelog_text: str,
             "url": f"{REPO_URL}#{anchor}" if anchor else REPO_URL,
             "guid": f"changelog-{e['date']}-{e['vendor_id']}",
         })
-    items.sort(key=lambda t: t["date"], reverse=True)
-    items = items[:INTEL_CHANGES_LIMIT]
     if not items:
         return 0
     xml_items = []
@@ -8719,7 +8739,8 @@ def write_intel_changes_feed(out_dir: Path, changelog_text: str,
                 {"count": len(items),
                  "fields": ["date", "kind", "vendor", "brand", "title", "text", "url"],
                  "items": [[it["date"], it["kind"], it["vendor"], it["brand"],
-                            it["title"], it["text"], it["url"]] for it in items]})
+                            it["title"], it["text"], it["url"]] for it in items],
+                 **intel_events.event_index(entries)})
     return len(items)
 
 
@@ -11231,11 +11252,20 @@ def adopt_patches(root: Path, ai_patches: dict, intel_by_id: dict, *, batch=None
     for vid, p in ai_patches.items():
         intel = intel_by_id[vid]
         base = get_provider_profile(vid, intel.brand, intel.homepage)
+        fields = p.get("fields") or {}
+        evidence = p.get("evidence") or []
+        events = list(p.get("events") or [])
+        migration = intel_events.exact_base_url_event(base.get("openai_compat"), fields.get("openai_compat"), evidence)
+        if migration and not any(e.get("type") == "integration" and
+                                 e.get("scope", {}).get("endpoint") == migration["scope"]["endpoint"]
+                                 for e in events):
+            events.append(migration)
         changelog_entries.append({
             "vendor_id": vid, "brand": intel.brand,
             "summary": p.get("summary") or "官方页面事实变化",
             "diffs": [(f, _changelog_fmt(base.get(f)), _changelog_fmt(v))
-                      for f, v in (p.get("fields") or {}).items()],
+                      for f, v in fields.items()],
+            "events": events, "evidence": evidence,
         })
     own_batch = batch is None
     if own_batch:

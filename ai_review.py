@@ -39,7 +39,7 @@ from pathlib import Path
 import requests
 
 from atomic_io import atomic_write_text, backup_corrupt
-from ops import review_material
+from ops import intel_events, review_material
 
 GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
 GEMINI_DECISIONS_URL = f"{GEMINI_BASE_URL}/decisions"
@@ -191,7 +191,7 @@ SYSTEM_PROMPT = """你是「免费 LLM API 情报」核查员，服务于一个�
 5. 攻略归类 guide_meta 仅在归类确实需要变化时给出：tiers 取值 permanent（当前常设的免费用量）、onetime（一次性赠额或试用）、recurring（常设免费额度按周期刷新）、limited（限时免费或公测）、evaluation（专供非生产评估或研究的额度）、selfhost（开源权重自托管）。按已证实的具体权益归类；如一次性或限时权益有官方明确的领取截止日期，可通过 tier_deadlines（如 {"limited":"2026-12-31"}）独立设置到期退出；明确精确时间和时区时使用 ISO 8601（如 2027-01-04T10:00:00+08:00），不明确时不要猜。延期或取消时同时更新该映射，空对象表示不再保留旧截止日期。short 写清适用产品、档位和门槛，避免将临时权益写成常设。限时活动、试用、仅存量用户可用或非生产评估的额度即使周期发放，也不能归入 permanent 或 recurring。付费订阅、首充、申请制扶持的福利写入 promotions，不算普遍可领的额度。 已明确提供托管文本模型推理 API 才设置 model_api=true，只有经官方证据确认免费模型 API 无需付款方式时才设置 no_card=true；付费订阅、BYOK、自托管、网页聊天、工具调用、嵌入/语音专用 API 不能证明免费文本模型 API。未知不填，官方明确取消或不适用时设 false。自带 API Key 免费、费率表写 0 元、套餐名为 Free 均不足以证明新用户能免费使用托管模型；需核实账号能否调用及是否要先付费。\
 signup 取值 email/phone/card（email=邮箱或 OAuth、或邮箱与手机号并列可选；phone=中国大陆账号以手机号为必需/主注册通道（+86 短信验证码、常伴随实名），邮箱仅为可选绑定或海外入口；card=需绑卡），scenarios 取值 code/flagship/longctx/multimodal/image/embed/deploy/credit/referral/student，\
 short 是一句话额度摘要，tip 是一句话防扣费提示；注册页 / 官方文档证明手机号是必需或主注册通道时 signup 取 phone，邮箱与手机号真正并列可选时仍取 email。
-6. 输出只能是一个 JSON 对象，不要输出解释、Markdown 代码块或多余文字。"""
+6. 输出只能是一个 JSON 对象，不要输出解释、Markdown 代码块或多余文字。""" + "\n\n" + intel_events.REVIEW_RULES
 
 
 class AiReviewError(RuntimeError):
@@ -358,6 +358,8 @@ def build_user_prompt(
         if total >= char_budget:
             break
     parts.append("")
+    if local_packet:
+        parts.append(intel_events.REVIEW_RULES)
     parts.append("【输出格式】")
     parts.append(json.dumps({
         "changed": True,
@@ -366,6 +368,9 @@ def build_user_prompt(
         "guide_meta": {"tiers": ["permanent"], "signup": "email",
                        "scenarios": ["code"], "short": "…", "tip": "…"},
         "evidence": [{"url": "https://…", "quote": "页面原文逐字片段"}],
+        "events": [{"type": "rate_limit", "scope": {"capabilities": ["audio_transcription"]},
+                    "free_access": "affected", "status": "confirmed", "effective": {},
+                    "summary": "本次独立变化", "evidence_refs": [0]}],
     }, ensure_ascii=False, indent=2))
     parts.append("无事实变化时输出：" + json.dumps({"changed": False}, ensure_ascii=False))
     return "\n".join(parts)
@@ -833,12 +838,19 @@ def validate_patch(data: dict, evidence_by_url: dict[str, list[str]]) -> dict:
             raise AiReviewError("候选活动缺乏匹配的领取证据，不得仅据暂缓来源更新确定权益")
 
     summary = str(data.get("summary", "")).strip() or "官方页面事实变化"
+    events = intel_events.validate_events(data.get("events"), clean_evidence)
+    # Held sources cannot independently establish verified events even when another
+    # part of the same patch cites a valid source.
+    events = [event for event in events if not held or
+              event["status"] == "uncertain" or
+              all(clean_evidence[i]["url"] not in held for i in event["evidence_refs"])]
     return {
         "changed": True,
         "summary": summary[:200],
         "fields": clean_fields,
         "guide_meta": guide_meta,
         "evidence": clean_evidence,
+        **({"events": events} if events else {}),
     }
 
 
