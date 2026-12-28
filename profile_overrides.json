@@ -261,6 +261,21 @@
     "free_quota": "主页标示最高可获 **$500 Credits**（原文：\"Get started with up to $500 credit\"）；定价页注册即送 **$100 Anyscale Credits**（原文：\"Get started with $100 credit\"）；另有 **KubeRay 专项 $500 Credits**（原文：\"$500 in Credits for KubeRay\"）；项目模板一键启动额度分别为 **Multimodal AI 工作流 $3、LLM 训练与推理 $5、微调 PI0.5 VLA $5**（原文：\"Launch project with $3\"、\"Launch project with $5\"）",
     "promotions": "提供 **KubeRay 专项 $500 Credits**（原文：\"$500 in Credits for KubeRay\"）；Committed contracts 批量折扣需商务接触。"
   },
+  "arcade_dev": {
+    "_evidence": [
+      {
+        "quote": "New user signups",
+        "url": "https://status.arcade.dev/incidents/gcs1yvzpqz6p"
+      },
+      {
+        "quote": "March 2, 2027",
+        "url": "https://docs.arcade.dev/en/resources/faq"
+      }
+    ],
+    "_summary": "注册暂停事件已恢复；个人 Key 迁移不是免费模型 API 变更。",
+    "_updated": "2026-12-28 20:40:00",
+    "notes": "2026-12-16 曾暂停新注册，12-19 已恢复；旧托管 OAuth 集成可能需重授权。个人 API Key 将于 2027-03-02 停用，应迁移项目 Key；工具调用额度不等于 LLM 推理。"
+  },
   "aws_bedrock": {
     "_evidence": [
       {
@@ -278,14 +293,37 @@
       {
         "quote": "新客户最高可获得 200 美元的服务抵扣金",
         "url": "https://aws.amazon.com/cn/free/"
+      },
+      {
+        "quote": "No credit card required for most new customers",
+        "url": "https://aws.amazon.com/start-here/"
+      },
+      {
+        "quote": "Anthropic",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html"
       }
     ],
-    "_summary": "AWS 免费套餐抵扣金为开户立得 $100、最高再得 $100，6 个月内合计最高 $200，档案与攻略中“$100+最高 $200/合计 $300”的数字与官方页不符",
-    "_updated": "2026-09-27 07:48:50",
-    "free_quota": "新 AWS 免费套餐账户开户即得 **$100** 服务抵扣金，探索关键服务最多再得 **$100**，6 个月内合计最高 **$200**（需绑信用卡；账户在开户 6 个月后或抵扣金用完时自行关闭，以先到者为准）；**AWS Activate** 初创计划最高可申请 **$200,000** 抵扣",
+    "_summary": "普通新版 Free Plan 多数注册无需付款方式，风控例外；Bedrock 模型另有权限条件。",
+    "_updated": "2026-12-28 20:40:00",
+    "free_quota": "新 AWS Free Plan 新账号获 $100 云抵扣金，完成探索任务最多再得 $100，最长 6 个月；通常无需付款方式，风控可能要求验证。不是长期免费 LLM 层。",
     "guide_meta": {
-      "short": "开户立得 $100，6 个月内最高合计 $200 抵扣金（需信用卡）"
-    }
+      "no_card": false,
+      "short": "新 AWS Free Plan $100，完成任务最多合计 $200 / 6 个月；部分账号需付款方式",
+      "signup": ""
+    },
+    "notes": "与 AWS 生态（IAM、Lambda、S3）集成；免费套餐政策以 aws.amazon.com/free 实时页面为准。 Anthropic 首次调用可能需提交用途；以所选账户、模型与区域实际部署资格为准。",
+    "preconditions": "新版 AWS Free Plan 多数新用户无需信用卡，部分风控要求支付方式；Bedrock 模型需账户权限，部分第三方模型涉及 Marketplace 订阅或地区限制。"
+  },
+  "azure_openai": {
+    "_evidence": [
+      {
+        "quote": "Tier 0",
+        "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/quotas-limits#tier-0"
+      }
+    ],
+    "_summary": "通用试用金不保证所有 Foundry 模型可部署或抵扣。",
+    "_updated": "2026-12-28 20:40:00",
+    "notes": "企业级合规与数据隔离。$200/30 天是通用 Azure 试用金；具体 Foundry 模型能否部署及抵扣取决于订阅级别、地区和账户权限，Tier 0 速率限制不是赠送 token。"
   },
   "baidu_qianfan": {
     "_evidence": [
@@ -365,6 +403,17 @@
     ],
     "promotions": "Developer (Pay as You Go) 层：inkling-2-small 为 500 RPM / 100K uncached TPM（500K total TPM）；gpt-oss-120b 为 1K RPM / 500K uncached TPM（1.5M total TPM）；qwen-3.8-27b 为 300 RPM / 150K uncached TPM（临时提升至 750K total TPM），无小时与每日 Token 限制。"
   },
+  "china_mobile_moma": {
+    "_evidence": [
+      {
+        "quote": "2500万Token",
+        "url": "https://www1.10086.cn/aboutus/news/groupnews/index_detail_55572.html"
+      }
+    ],
+    "_summary": "中国移动公告曾披露新实名用户 2,500 万 Token；当前领取及有效期无法复核。",
+    "_updated": "2026-12-28 20:41:00",
+    "free_quota": "中国移动集团公告曾披露新认证用户可领取 2,500 万 Token；官方门户当前未登录无法核实实际领取、适用模型、有效期，暂不列已证实可领额度。"
+  },
   "china_telecom_tianyi": {
     "_evidence": [
       {
@@ -386,20 +435,28 @@
       {
         "quote": "注册并完成实名认证，最高可得2000元试用体验金",
         "url": "https://www.ctyun.cn/act/trial/central"
+      },
+      {
+        "quote": "免费量包",
+        "url": "https://www.ctyun.cn/document/11061839/11100599"
       }
     ],
-    "_summary": "天翼云大模型专项页当前显示 Token Plan 畅享版 29.9 元/月对应 4000 万 Tokens，档案“2500 万 tokens 对应 29.9 元畅享版”与页面数字不符，且页面新增编程 Token Plan 付费系列",
-    "_updated": "2026-09-27 07:48:50",
+    "_summary": "新版星辰 TokenHub 免费量包以控制台适用模型及余额为准。",
+    "_updated": "2026-12-28 20:41:00",
     "free_models": [
-      "星辰大模型专区托管 GLM、DeepSeek V4/V3.2、Qwen 系列 —— 专区设有 **50 万免费 tokens** 领取入口（以体验中心实际到账为准）",
-      "电信自研 `TeleChat3`（TeleChat3-36B-Thinking、TeleChat3-Coder-36B 等）由 Tele-AI 发布并开源在 Hugging Face，**非息壤在售清单**（可自行下载部署）",
-      "注意：**4000 万 tokens 对应的是 29.9 元/月付费套餐（畅享版），不是免费额度**；Token Plan 轻享版 9.9 元/月含 1000 万 tokens（限 DeepSeek V3.2）；另有编程 Token Plan 3000/10000/25000/50000/100000 积分套餐（29–699 元/月，均为付费限时特惠）"
+      "星辰 TokenHub 支持免费量包的模型 —— 以控制台当前可领列表为准；旧版体验与升级赠额为不同权益。"
     ],
+    "free_quota": "星辰 TokenHub 部分模型可一次领取免费量包；同模型已领过体验量包不能重复领取；具体模型额度、有效期以控制台为准。旧最高 2,000 元云体验金的当前领取条件未复核。",
+    "guide_meta": {
+      "model_api": true,
+      "short": "星辰 TokenHub 部分模型一次性免费量包，具体以控制台为准"
+    },
     "notes": "旧档案“2500 万 tokens”说法有误：现行官方页畅享版 29.9 元/月对应 4000 万 tokens（2500 万已不在页面出现），均为付费套餐而非免费额度；免费入口仅 50 万 tokens 领取与试用中心体验金。",
+    "preconditions": "实名天翼云账号并开通相应服务；企业/个人可领取资格以控制台为准。",
     "tier_caveats": [
-      "「最高 2000 元」是试用中心**多档活动的上限、不是注册即得全额**，实际到账金额与有效期以试用中心规则为准",
-      "星辰大模型专区另有 50 万 tokens 领取入口；注意 **4000 万 tokens 对应的是 29.9 元/月付费畅享版**，不是免费额度"
-    ]
+      "量包耗尽或到期后存在按量扣费风险；如控制台支持，选择自动关停相应服务。"
+    ],
+    "validity": "一次领取；具体到期以量包为准。"
   },
   "cloudflare_workers_ai": {
     "_evidence": [
@@ -434,14 +491,23 @@
       {
         "quote": "Some models require a paid billing method. This applies to @cf/moonshotai/kimi-k2.6, @cf/moonshotai/kimi-k2.7-code, @cf/zai-org/glm-5.2, @cf/zai-org/glm-5.3, @cf/zai-org/glm-5.3-flash, @cf/deepseek-ai/deepseek-v4-flash-0731, @cf/deepseek-ai/deepseek-v4.1-flash-1017, @cf/deepseek-ai/deepseek-v4.1-flash-1214, @cf/deepseek-ai/deepseek-v4-pro-0813, and @cf/thinkingmachines/inkling-2-small. You can access these models with either the Workers Paid plan or prepaid AI Gateway credits.",
         "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+      },
+      {
+        "quote": "Workers Free  | 10,000 Neurons per day",
+        "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+      },
+      {
+        "quote": "9091 neurons per M input tokens",
+        "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/"
       }
     ],
-    "_summary": "明确 Workers AI 需要付费计费方式的前沿模型范围，免费共享额度不变。",
-    "_updated": "2026-12-27 06:26:16",
+    "_summary": "补充可换算的 Gemma 免费用量边界。",
+    "_updated": "2026-12-28 20:40:00",
     "free_models": [
       "目录内可免费使用的模型共享 **每日 10,000 Neurons 免费额度**（官方定价页原文 “use a total of 10,000 Neurons per day at no charge”），UTC 0 点刷新；代表模型 `@cf/meta/llama-4-scout-17b`、`llama-3.3-70b-fp8`、`@cf/openai/gpt-oss-120b/20b`、`@cf/qwen/qwen3.8-27b` 等；部分模型（例如 `@cf/zai-org/glm-5.3`、`@cf/deepseek-ai/deepseek-v4.1-flash-1017`）**需 Workers Paid 或预付 AI Gateway credits**",
       "下列模型需 Workers Paid 或预付 AI Gateway credits，不能仅凭免费账户使用：`@cf/moonshotai/kimi-k2.6`、`@cf/moonshotai/kimi-k2.7-code`、`@cf/zai-org/glm-5.2`、`@cf/zai-org/glm-5.3`、`@cf/zai-org/glm-5.3-flash`、`@cf/deepseek-ai/deepseek-v4-flash-0731`、`@cf/deepseek-ai/deepseek-v4.1-flash-1017`、`@cf/deepseek-ai/deepseek-v4.1-flash-1214`、`@cf/deepseek-ai/deepseek-v4-pro-0813`、`@cf/thinkingmachines/inkling-2-small`。"
     ],
+    "notes": "超额后开通 Workers Paid 按 **$0.011 / 1,000 Neurons** 计费（官方定价页原文）。 Gemma 4 26B 示例：输入每百万 9,091 Neurons，输出每百万 27,273 Neurons；单独计算约 110 万输入或 36.7 万输出 tokens/日，实际混合消耗共享每日 10,000 Neurons。",
     "tier_caveats": [
       "免费额度是账号级 **每日 10,000 Neurons 共享总额度**（不是每模型各 1 万），所有限额每日 00:00 UTC 重置；超额按 $0.011 / 1,000 Neurons 计费，需开通 Workers Paid",
       "限速按任务类型划分：Text Generation 模型默认限速 300 请求/分钟；System One 模型（clef、clairic 系列）限速 500 请求/分钟；要求付费计费方式的模型按账户、按模型限速，Workers Paid 为 20 请求/分钟，预付 AI Gateway credits 为 50 请求/分钟",
@@ -457,12 +523,43 @@
       {
         "quote": "每月 500 积分\nAuto模型调度（限免全模型）\n5000次代码实时补全（限免无限次）",
         "url": "https://www.codebuddy.cn/pricing/"
+      },
+      {
+        "quote": "25",
+        "url": "https://www.workbuddy.ai/docs/workbuddy/check-in-credits"
+      },
+      {
+        "quote": "100",
+        "url": "https://www.workbuddy.ai/docs/workbuddy/pricing"
+      },
+      {
+        "quote": "500",
+        "url": "https://www.codebuddy.cn/docs/workbuddy/Pricing"
       }
     ],
-    "_summary": "CodeBuddy 国内站升级为 WorkBuddy Code；体验版限时免费权益仍为每月 500 积分。",
-    "_updated": "2026-12-24 07:29:00",
+    "_summary": "国际版新签到取代旧30积分每日活跃奖励；国内外订阅独立。",
+    "_updated": "2026-12-28 20:40:00",
     "display_name": "腾讯云 WorkBuddy Code (原 CodeBuddy)",
-    "notes": "国内站 WorkBuddy Code 是 CodeBuddy 升级品牌；体验版限时免费权益以国内订阅页为准，国际版权益需单独查看。"
+    "free_models": [
+      "Free 使用指定模型；国内外模型目录独立，限时扩展以订阅页为准。",
+      "代码补全基础 5,000 次/月、定时任务 3 个；临时无限补全和 99 任务不保证长期。"
+    ],
+    "free_quota": "国内体验版每月 500 积分，代码补全 5,000 次/月、自动任务 3 个（限时增强以官网为准）。国际版 Free 每月 100 基础积分；客户端手动签到每日 25，月内累计 3/7/14 天分别额外 50/50/100，当月清零。旧每日活跃奖励不再发放，250 新人积分是否仍有待核。",
+    "guide_meta": {
+      "short": "国内每月 500 积分；国际每月 100 基础积分、手动签到 25/日；限时加码另计",
+      "tiers": [
+        "recurring",
+        "limited"
+      ],
+      "tip": "新签到替代旧30每日活跃奖励；实际可选模型和临时增强以当期规则为准。"
+    },
+    "notes": "国内站 WorkBuddy Code 是 CodeBuddy 升级品牌；体验版限时免费权益以国内订阅页为准，国际版权益需单独查看。",
+    "preconditions": "国内支持微信、手机号及适用邮箱登录；国际版按 WorkBuddy 国际账号登录，地区账号体系分别适用。",
+    "tier_caveats": [
+      "旧每日活跃奖励 30 已被新签到替代；需客户端手动操作，不支持自动签到。",
+      "国际 Free 只开放指定模型；工具额度不是模型 API。"
+    ],
+    "validity": "国内和国际基础积分按月发放；国际手动签到积分当月有效，次月 1 日清零。"
   },
   "cohere": {
     "_evidence": [
@@ -491,31 +588,32 @@
         "url": "https://docs.cohere.com/docs/rate-limits"
       },
       {
-        "quote": "Trial keys (and prod keys on newer Chat model variants) are limited to 1,000 API calls a month.",
+        "quote": "Audio Transcriptions\n20 req / min, 1,000 req / month\nContact sales@cohere.com",
         "url": "https://docs.cohere.com/docs/rate-limits"
       },
       {
-        "quote": "Audio Transcriptions\n20 req / min, 1,000 req / month\nContact sales@cohere.com",
-        "url": "https://docs.cohere.com/docs/rate-limits"
+        "quote": "Trial keys are rate-limited depending on the endpoint you want to use, and the monthly limit is 1000 calls per month.",
+        "url": "https://docs.cohere.com/docs/cohere-faqs"
       }
     ],
-    "_summary": "Trial Key 的 Audio Transcriptions 官方限速为 20 req/min、每月 1,000 次，不再为 5 req/min。",
-    "_updated": "2026-12-27 06:26:16",
+    "_summary": "Trial Key 免费每月 1000 次，非生产用途；常设周期与评估标签同时保留。",
+    "_updated": "2026-12-28 19:58:00",
     "free_models": [
-      "`Command A+`、`Command A Reasoning`、`Command A Translate`、`Command A Vision`、`Command A`、`Command R+`、`Command R`、`Command R7B`、`North Mini Code` —— Trial Key **每月 1,000 次调用免费**，Chat 端点 Trial 速率 **20 req/min**",
-      "`Embed` —— 文本 Trial 速率 **2,000 inputs/min**，图像 `Embed (Images)` Trial 速率 **5 inputs/min**，`EmbedJob` **5 req/min**",
-      "`Rerank` —— Trial 速率 **10 req/min**",
-      "`Audio Transcriptions` —— Trial 速率 **20 req/min、每月 1,000 次**",
-      "`Parse` / `Default` —— Trial 速率 **500 req/min**；`Tokenize` —— Trial 速率 **100 req/min**"
+      "`Command A+`、`Command A Reasoning`、`Command A Translate`、`Command A Vision`、`Command A`、`Command R+`、`Command R`、`Command R7B`、`North Mini Code` —— 免费评估密钥 **每月 1,000 次调用免费**，Chat 端点 评估速率 **20 req/min**",
+      "`Embed` —— 文本 评估速率 **2,000 inputs/min**，图像 `Embed (Images)` 评估速率 **5 inputs/min**，`EmbedJob` **5 req/min**",
+      "`Rerank` —— 评估速率 **10 req/min**",
+      "`Audio Transcriptions` —— 评估速率 **20 req/min、每月 1,000 次**",
+      "`Parse` / `Default` —— 评估速率 **500 req/min**；`Tokenize` —— 评估速率 **100 req/min**"
     ],
-    "notes": "文档表格端点名称为 Embed 与 Rerank（未区分 4 或 3.5/4 命名），且包含 Audio Transcriptions (20 req/min)、Parse (500 req/min) 等接口。",
+    "free_quota": "免费评估密钥每月最多 1,000 次 API 调用，仅供非商业开发测试。邮箱注册，免信用卡。",
+    "notes": "官方自助免费密钥名称为 Trial Key；另外的 Evaluation Key（需官方批准、生产级速率）以及按量计费 Production Key 是不同产品。",
+    "preconditions": "邮箱注册即可，免信用卡；仅供非商业开发测试。",
     "promotions": "Trial 速率：Chat 20 req/min、Embed 2,000 inputs/min（Images 5 inputs/min）、Rerank 10 req/min、Audio Transcriptions 20 req/min、Parse 500 req/min。另提供免费 Evaluation Key（与生产级限速相同，需联系 sales@cohere.com 申请）；生产 key 按量计费",
     "tier_caveats": [
-      "**Trial Key 明令禁止生产 / 商业用途**（官方原文 “not permitted to be used for production or commercial purposes”）；商用需升级生产 key（按量计费）",
-      "Trial Key（以及新 Chat 模型变体的 Prod key）每月总计限制 **1,000 次 API 调用**",
-      "Trial 速率限制：Chat 各模型 20 req/min，Rerank 10 req/min，Embed 2,000 inputs/min（图像 5 inputs/min），Audio Transcriptions 20 req/min",
-      "官方另外提供免费的 **Evaluation Key**，具备与 Production Key 相同的速率限制，但需联系 sales@cohere.com 申请由官方授予"
-    ]
+      "免费评估密钥仅供非商业开发测试；不允许生产或商业用途。",
+      "每月总计最多 1,000 次 API 调用；Chat 20 RPM、Rerank 10 RPM、Embed 2,000 inputs/min（图像 5 inputs/min）、Audio Transcriptions 20 req/min。"
+    ],
+    "validity": "按月重置；无公开固定结束日期。"
   },
   "comate": {
     "_evidence": [
@@ -850,34 +948,38 @@
         "url": "https://github.com/features/copilot/plans"
       },
       {
-        "quote": "No credit card required. Verified students have access to the GitHub Copilot Student plan. Learn more",
-        "url": "https://github.com/features/copilot/plans"
+        "quote": "Verified teachers and maintainers of popular open source projects may be eligible for free access to Copilot Pro.",
+        "url": "https://docs.github.com/en/copilot/get-started/plans"
       },
       {
-        "quote": "Verified teachers and maintainers of popular open source projects may be eligible for free access to Copilot Pro.",
+        "quote": "Copilot Free  | Free  | An allowance of GitHub AI Credits  | Limited  | Auto model selection only",
         "url": "https://docs.github.com/en/copilot/get-started/plans"
       }
     ],
-    "_summary": "已验证学生专属 Copilot Student；教师和热门开源维护者仍可能免费获得 Copilot Pro。",
-    "_updated": "2026-12-27 06:26:16",
+    "_summary": "官方免费档改为仅 Auto 自动选模型，受限 AI Credits；非独立模型 API。",
+    "_updated": "2026-12-28 20:40:00",
     "free_models": [
       "代码补全 —— 2,000 次/月",
-      "Copilot Chat / Agent Mode（Haiku 4.5、GPT-5 mini 等入门级模型） —— 受限聊天与 Agent 用量（Limited chat and agent usage）",
-      "Copilot CLI —— 免费层已包含"
+      "Copilot Chat / Agent：仅 Auto 自动选择模型，AI Credits 有限，官方未公布统一数额。",
+      "Copilot CLI 与 Copilot app 包含在计划内。"
     ],
-    "free_quota": "**长期免费层**：每月 2,000 次代码补全（2,000 completions per month），受限的聊天与 Agent 用量（Limited chat and agent usage），支持访问 Haiku 4.5、GPT-5 mini 等入门级模型（entry level models）及 Copilot CLI",
+    "free_quota": "Copilot Free 每月 2,000 次代码补全，有限 GitHub AI Credits 和 Agent 用量；仅 Auto 自动选模型，实际额度以账户为准。",
     "guide_meta": {
       "scenarios": [
         "code"
       ],
-      "short": "Free 层每月 2,000 次代码补全，受限聊天与 Agent 用量（支持 Haiku 4.5、GPT-5 mini 等入门模型及 CLI）",
+      "short": "Free 每月 2,000 次补全，有限 AI Credits 与 Agent；仅 Auto 自动选模型",
       "signup": "email",
       "tiers": [
         "permanent"
       ],
       "tip": "无需信用卡；已验证学生可使用 Student plan，教师及热门开源维护者可申请免费 Copilot Pro"
     },
-    "promotions": "**已验证学生可免费使用 Copilot Student；已验证教师及热门开源项目维护者可能有资格免费获得 Copilot Pro**。付费 Pro / Pro+ / Max / Business / Enterprise 档解锁更多额度与模型。"
+    "preconditions": "GitHub 个人账号；无组织/企业 Copilot 权限才适用免费计划，开通资格以账户为准。",
+    "promotions": "**已验证学生可免费使用 Copilot Student；已验证教师及热门开源项目维护者可能有资格免费获得 Copilot Pro**。付费 Pro / Pro+ / Max / Business / Enterprise 档解锁更多额度与模型。",
+    "tier_caveats": [
+      "不保证特定可手选模型；工具用量不等于独立 LLM API Key。"
+    ]
   },
   "google_gemini": {
     "_evidence": [
@@ -950,20 +1052,20 @@
         "url": "https://aistudio.google.com/docs/rate-limits.md"
       },
       {
-        "quote": "Gemini 4 Neon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.",
-        "url": "https://aistudio.google.com/docs/pricing.md"
-      },
-      {
         "quote": "*  Free input & output tokens",
         "url": "https://aistudio.google.com/docs/pricing.md"
       },
       {
         "quote": "> The Gemini API Contributor Tier is invite-only and gives you 50% off Standard\n> token rates. In exchange, Google may use your prompts and responses on\n> participating models to improve our products. Speed and reliability match",
         "url": "https://aistudio.google.com/docs/pricing.md"
+      },
+      {
+        "quote": "Google AI Studio and the Gemini API require mobile device verification on some free tier projects and accounts.",
+        "url": "https://aistudio.google.com/docs/verification"
       }
     ],
-    "_summary": "新增 Contributor Tier 邀请制标准推理折扣，并非免费额度。",
-    "_updated": "2026-12-27 06:26:16",
+    "_summary": "补充免费项目或账号设备验证条件。",
+    "_updated": "2026-12-28 20:40:00",
     "free_models": [
       "`Gemini 3.x Flash`、`Gemma 4`、Gemini Embedding 系列 —— **免费层可用**，多数模型官方不公开逐模型限额，调用前以 AI Studio 的 Rate Limit 页为准",
       "`Gemini Decision 1` —— **免费层可用**：200 RPM / 50,000 TPM / 10,000 RPD（Decisions API；不支持 Batch API）",
@@ -974,6 +1076,9 @@
       "`Gemini 4 Carbon`、`Gemini 4 Neon`、`Gemini 4 Argon`、`Genie 4`、`Gemini 3.1 Pro Preview`、`Gemini Omni Flash` (`gemini-omni-1.2-flash`) 与 Nano Banana 图像系列 —— **无免费层**（Free tier 明确标注 Not available / Not supported）",
       "`Lyria 4`（`lyria-4`）—— **无免费层**（rate-limits 页 Free 档 RPM / TPM / RPD 均为 Not supported）"
     ],
+    "free_quota": "符合免费资格的 Google AI Studio 账号可使用常设免费层，无需绑卡；部分免费项目或账号需手机设备验证。2026 年 3 月起 $300 Google Cloud 试用金不能支付 Gemini API / AI Studio 费用；付费层需关联结算账户并预付最低 $5。",
+    "notes": "自 2026 年 12 月 1 日起，发往 `gemini-2.5-flash` 的 API 请求自动转到 `gemini-3.5-flash-lite`，并适用后者的费率。**2026 年 3 月起，$300 Google Cloud 试用金不能用于支付 Gemini API / AI Studio 费用**。旧“Gemini 1.5 Flash/Pro、Gemma 2、15 RPM/1500 RPD”等型号与数字均已换代或下架。 新账号或项目实际免费资格以控制台为准；额外项目或账户异常可能要求设备验证，无法完成时不能将免费定价等同实际可用。",
+    "preconditions": "Google 账号即可申请 API Key，免费层免绑卡；部分免费项目或账号需手机扫码验证，免费层数据可能用于产品改进。",
     "promotions": "付费层预付 $5 起；与 Google Gemini Enterprise Agent Platform（原 Vertex AI）深度集成。 Contributor Tier 仅邀请制：参与模型的 Standard token 费率优惠 50%，换取 Google 可使用提示和回复改进产品；不是免费额度。",
     "tier_caveats": [
       "**不是所有模型都有免费层**：Flash 级部分模型 / Gemma 4 / Embedding 系列可用，但官方不再逐一公示；`Gemini 4 Carbon/Argon/Neon`、`Genie 4`、`Gemini 3.1 Pro Preview`、`Gemini Omni Flash`、Nano Banana 图像系列**无免费层**，调错模型会直接付费或报错",
@@ -1061,6 +1166,41 @@
       "PRO 用户每月含 $2 通用额度，可用于 Inference Providers、Inference Endpoints、Spaces 硬件等"
     ],
     "validity": "PRO 会员额度**按月发放**；免费用户无额度"
+  },
+  "ibm_watsonx": {
+    "_evidence": [
+      {
+        "quote": "credit card",
+        "url": "https://cloud.ibm.com/docs/account?topic=account-accountfaqs"
+      },
+      {
+        "quote": "300,000 tokens",
+        "url": "https://www.ibm.com/docs/en/watsonx/saas?topic=cloud-watsonxai-runtime-plans"
+      }
+    ],
+    "_summary": "明确 IBM Cloud 注册付款验证及独立的 Lite 月度评估 API。",
+    "_updated": "2026-12-28 20:40:00",
+    "free_models": [
+      "Runtime Lite 基础模型 API —— 每月 300,000 tokens（输入输出合计）、2 RPS、20 CUH、100 文档页，仅评估。"
+    ],
+    "free_quota": "Runtime Lite 每月最多 300,000 tokens 免费评估（输入输出合计），另有 20 CUH 和 100 文档页上限。",
+    "guide_meta": {
+      "model_api": true,
+      "no_card": false,
+      "short": "Runtime Lite 每月 300,000 tokens 免费评估，普通新账号需绑卡验证",
+      "signup": "card",
+      "tiers": [
+        "recurring",
+        "evaluation"
+      ]
+    },
+    "notes": "普通新 IBM Cloud 账号的通用 30 天试用与 Lite 月度免费是不同权益。",
+    "preconditions": "普通新 IBM Cloud 账号需信用卡验证；开通 watsonx.ai Runtime Lite 后使用 IAM token 调用。",
+    "tier_caveats": [
+      "仅适合评估。",
+      "具体模型和速率以实际账户为准。"
+    ],
+    "validity": "Lite 每月重置；闲置 30 天可能删除服务实例。"
   },
   "iflytek_maas": {
     "_evidence": [
@@ -1242,26 +1382,33 @@
       {
         "quote": "Hosted models keep running in the standard queue with no hard cutoff. You can also enable pay-as-you-go overage in settings. Starter resets monthly; Pro and Fleet reset weekly.",
         "url": "https://inference.net/subscription/"
+      },
+      {
+        "quote": "Eligible teams with no prior credits receive $5 in non-expiring credit without purchasing.",
+        "url": "https://inference.net/docs/billing/"
       }
     ],
-    "_summary": "Inference Pass 高速额度用完后托管模型仍可走标准队列；另可选按量超额，仍属付费订阅而非免费权益。",
-    "_updated": "2026-12-26 06:25:05",
+    "_summary": "有资格且未领过额度的团队通过手机号验证可一次性领 $5，和首充优惠分开。",
+    "_updated": "2026-12-28 20:41:00",
     "free_models": [
       "未核实无需付费的免费推理模型；Inference Pass 是付费订阅。"
     ],
-    "free_quota": "未核实无需付费即可领取的免费推理额度。首次符合资格的付款赠 $5，属于付费优惠。",
+    "free_quota": "控制台有 Credits banner 且团队符合资格时，经手机号验证可免费领取 $5（不购买、不可重复、额度不设到期）；每手机号仅一次。另有首次符合资格付款赠 $5，需先付费。",
     "guide_meta": {
       "model_api": true,
-      "short": "托管推理按量付费或购买 Inference Pass；未核实无需付款的免费额度",
-      "tiers": []
+      "no_card": false,
+      "short": "符合资格的团队经手机号验证一次性领 $5，无需购买；非普遍赠额",
+      "tiers": [
+        "onetime"
+      ]
     },
     "notes": "平台已从早期的 Gateway 观测平台转型为托管 Serverless LLM API 平台。提供 OpenAI 兼容端点（`/v1/chat/completions`、`/v1/responses`）以及 Anthropic 原生端点（`/v1/messages`），支持 Prompt Caching，默认开启零数据留存（ZDR）。 广告支持模型涉及向广告合作伙伴分享请求与响应，不等同免费推理。",
+    "preconditions": "注册账号，只有出现 Credits banner 且团队符合资格才可领手机号验证赠额；其他账户须充值或订阅。",
     "promotions": "首次符合资格的付款赠 $5；Inference Pass Starter $20/月、Pro $100/月、Fleet $200/月，均为付费订阅。",
     "tier_caveats": [
-      "用尽付费订阅高速额度后托管模型仍可进入标准队列，不自动硬停；可在设置中另启按量超额。合作方模型的标准队列适用范围未确认。",
-      "首次符合资格的付款赠 $5 不是无付款门槛的免费额度。"
+      "用户资格与手机验证码实际可用性以控制台为准；余额为零且无其他可用额度时返回 402。"
     ],
-    "validity": "不适用（无已核实免费推理权益）；付费 Starter 高速额度按月重置，Pro/Fleet 按周重置。"
+    "validity": "手机号验证赠额一次性、不设到期；不得当作普遍新客权益或周期刷新。"
   },
   "infini_ai": {
     "_evidence": [
@@ -1381,26 +1528,34 @@
       {
         "quote": "You can create unlimited Studios. At any one time, you can run one (CPU) Studio for free. If you want to run more at the same time, you must buy credits.",
         "url": "https://lightning.ai/pricing"
+      },
+      {
+        "quote": "Free plan",
+        "url": "https://lightning.ai/docs/platform/overview/faq/billing"
+      },
+      {
+        "quote": "Free",
+        "url": "https://lightning.ai/pricing"
       }
     ],
-    "_summary": "官网移除了起步赠送的 30 credits / 50 GPU hours 说明，免费档仅保留 1 个需每 4 小时重启的免费 CPU Studio",
-    "_updated": "2026-12-10 15:06:13",
+    "_summary": "官方 billing 列有合格 Free 用户优惠积分，实际范围待核。",
+    "_updated": "2026-12-28 20:40:00",
     "free_models": [
       "**无模型级免费层与免费 GPU 额度** —— 免费权益仅为 1 个 Default (CPU) 16 GB Studio，每 4 小时需重启一次；GPU 算力需按秒付费购买 credits"
     ],
-    "free_quota": "Free $0 档：**无赠送算力 credits**；提供 1 个免费活跃 CPU Studio（Default CPU 16GB 免费，24/7 运行、每 4 小时需重启一次）；最多 2 席、50GB 持久存储、10GB 免费存储",
+    "free_quota": "Free 档确认有 1 个免费活跃 CPU Studio（每 4 小时需重启）、10GB 免费存储；Billing 文档提示符合资格的用户可获促销 credits，金额与续期、实际 GPU/API 用途待核。",
     "guide_meta": {
       "scenarios": [
         "deploy"
       ],
-      "short": "Free 档提供 1 个免费 CPU Studio（每 4 小时需重启），无免费 GPU 额度",
+      "short": "Free 档含 1 个免费 CPU Studio（每 4 小时需重启）；GPU 促销额度资格待核",
       "signup": "email",
       "tiers": [
         "permanent"
       ],
-      "tip": "免费 Studio 仅限 CPU 且每 4 小时需重启，原 30 credits 赠额已下线"
+      "tip": "公开常设 CPU 免费，促销 credits 金额和续期待核，不算常设模型 API。"
     },
-    "notes": "官网定价页已移除「30 credits / 50 GPU hours」及绑卡赠额说明，新版 Free 档仅支持 1 个 4 小时会话限制的免费 CPU Studio。",
+    "notes": "不将旧 30 credits 或 GPU 小时数当作新用户普遍免费权益；当前公开价表未确认普遍免费 GPU 或模型 API 额度。",
     "tier_caveats": [
       "官网已全面下线「起步赠送 30 credits / 50 免费 GPU 小时」政策，免费档不再赠送任何初始 credits",
       "免费 CPU Studio 限制单会话 4 小时，超时需重启",
@@ -1440,6 +1595,26 @@
       "当前模型列表中仅 `MythoLite` 标注为 **FREE**，其余角色扮演及通用模型（如 MythoMax、Magnum 72B 等）均需消耗积分计费",
       "若退款导致账户积分变为负数，官方明确仍可继续调用免费模型"
     ]
+  },
+  "meta_llama": {
+    "_evidence": [
+      {
+        "quote": "Llama models aren't run for you through Model API.",
+        "url": "https://dev.meta.ai/help/about-model-api/llama-and-model-api"
+      },
+      {
+        "quote": "Use our models with pay-as-you-go billing on Meta Model API",
+        "url": "https://dev.meta.ai/docs/pricing-rate-limits"
+      }
+    ],
+    "_summary": "Meta Model API 当前为 Muse 按量收费；Llama 开放权重自托管独立。",
+    "_updated": "2026-12-28 20:41:00",
+    "free_quota": "权重本身**免费免版税**（自托管零授权费）；许可限制：上自然月活跃用户超过 **7 亿（700 million MAU）** 的实体需另行向 Meta 申请授权 Meta 托管 Model API 提供 Muse 系列，按量付费，未核实通用免费层。",
+    "guide_meta": {
+      "short": "Llama/Muse 开放权重自托管；Meta 托管 Muse Model API 按量收费"
+    },
+    "notes": "Llama 4 等开放权重自托管与 Meta 托管 Muse Model API 不同；Muse Spark Open/Glimmer 开放权重不代表官方托管免费。",
+    "preconditions": "遵守 Llama 4 社区许可；上自然月活跃用户超过 **7 亿（700 million MAU）** 的实体需另行向 Meta 申请授权 Model API 另需符合官方账号地区资格和付款条件。"
   },
   "minimax": {
     "_evidence": [
@@ -1516,14 +1691,81 @@
       {
         "quote": "Included usage applies to compute: Functions and Sandboxes, billed by the second for CPU, memory, and GPU time.",
         "url": "https://modal.com/pricing"
+      },
+      {
+        "quote": "Model APIs",
+        "url": "https://modal.com/pricing"
+      },
+      {
+        "quote": "valid payment method",
+        "url": "https://modal.com/resources/best-free-llm-apis-open-weight-models"
       }
     ],
-    "_summary": "官方页面确认 Starter 每月 $30 仅用于算力，不适用于 Model APIs；模型 API 从首次请求起计费。",
-    "_updated": "2026-12-20 07:01:53",
+    "_summary": "免费算力并非模型 API；GPU 使用需有效付款方式。",
+    "_updated": "2026-12-28 20:40:00",
     "free_models": [
       "通用 Serverless GPU/CPU 平台，可自行部署应用、LLM 推理及其他容器化工作负载 —— Starter 每月 $30 compute 额度，可用于 Functions 和 Sandboxes 的 CPU、内存、GPU 使用；Model APIs 不包含在内，token 从首次请求起计费"
     ],
-    "free_quota": "Starter 无月费，每月包含 $30 compute（GPU、CPU、内存）额度；不适用于 Model APIs，模型 API 从首次请求起按 token 计费。"
+    "free_quota": "Starter 无月费，每月包含 $30 compute（GPU、CPU、内存）额度；不适用于 Model APIs，模型 API 从首次请求起按 token 计费。",
+    "notes": "免费额度可抵扣适用 GPU/CPU 资源，超出后按量计费；Model APIs 自首次请求起按 token 收费。",
+    "preconditions": "GitHub/Google/SSO 注册；GPU 使用需有效付款方式，$30/月算力仅抵扣 Functions/Sandboxes。"
+  },
+  "modelscope": {
+    "_evidence": [
+      {
+        "quote": "基础额度：注册并登录魔搭社区，每日登录即可领取 200 魔粒。",
+        "url": "https://modelscope.cn/posts/435591"
+      },
+      {
+        "quote": "API-Inference 纳入魔粒消费体系，支持使用魔粒抵扣调用消耗。",
+        "url": "https://modelscope.cn/posts/435591"
+      }
+    ],
+    "_summary": "魔粒每日登录发放，可直接用于官方托管 API-Inference。",
+    "_updated": "2026-12-28 19:58:00"
+  },
+  "modular_cloud": {
+    "_evidence": [
+      {
+        "quote": "Free credits, no card required",
+        "url": "https://docs.modular.com/administration/billing"
+      },
+      {
+        "quote": "Sign up with your work email",
+        "url": "https://docs.modular.com/quickstart"
+      }
+    ],
+    "_summary": "新版 Modular Cloud 新组织自动获 Free credits，免卡但额度和续期未公布。",
+    "_updated": "2026-12-28 20:40:00",
+    "free_models": [
+      "共享端点 Tier 1 —— 按输入输出 token 扣除 credits，余额零时返回 401；具体模型价格以控制台为准。",
+      "Self-Hosted Community Edition —— 自带兼容 GPU 免费自托管。"
+    ],
+    "free_quota": "新组织自动获 Free credits，可免卡调用共享推理端点；额度数字、有效期及续期未公开，不保证长期刷新。",
+    "guide_meta": {
+      "model_api": true,
+      "no_card": true,
+      "short": "新组织免卡获 Free credits；额度与续期未公布，社区版可免费自托管",
+      "signup": "email",
+      "tiers": [
+        "onetime",
+        "selfhost"
+      ]
+    },
+    "openai_compat": {
+      "api_key_label": "Modular API Key",
+      "api_key_url": "https://console.modular.com/",
+      "base_url": "https://api.modular.com/v1",
+      "models": [
+        "MiniMaxAI/MiniMax-M3.1-Flash"
+      ],
+      "summary": "Free credits 可用于共享文本推理端点"
+    },
+    "preconditions": "以工作邮箱注册 Modular Cloud，创建 API Key；充值才需要绑卡。",
+    "tier_caveats": [
+      "免费共享端点消耗赠送 credits，不是免费无限调用；不可据此推断月度发放；独享端点需企业计划。"
+    ],
+    "validity": "新组织赠额的有效期及重复领取规则未公布；社区版自托管免费许可。"
   },
   "moonshot_kimi": {
     "_evidence": [
@@ -1803,6 +2045,28 @@
     ],
     "validity": "MOSS-MOVA-1.1 公告的计费生效时间为北京时间 2026-12-28 15:00，已过该时间。模型页仍标 0 积分，具体新费率待官方明确，不视为当前免费权益。"
   },
+  "munito_ai": {
+    "_evidence": [
+      {
+        "quote": "A new account with a verified phone number can use the free tier, when capacity is available.",
+        "url": "https://docs.munito.ai/pricing"
+      },
+      {
+        "quote": "Input tokens, cache reads included, and output tokens count. The limits reset at 00:00 UTC.",
+        "url": "https://docs.munito.ai/rate-limits"
+      },
+      {
+        "quote": "The Free tier daily limit of DeepSeek-V4.1-Flash-1214, DeepSeek-V4.1-Flash-1017, GLM-5.3-Flash and DeepSeek-V4-Flash is now 1,000,000 tokens a day each",
+        "url": "https://docs.munito.ai/changelog"
+      },
+      {
+        "quote": "2.5 RPM",
+        "url": "https://docs.munito.ai/models/deepseek-ai-deepseek-v4-1-flash-1214"
+      }
+    ],
+    "_summary": "新增官方每日刷新 Free 档，未重复计算弃用或别名的模型。",
+    "_updated": "2026-12-28 19:58:00"
+  },
   "nango": {
     "_evidence": [
       {
@@ -1972,10 +2236,14 @@
       {
         "quote": "Filters (1)28 models",
         "url": "https://build.nvidia.com/models?filters=nimType%3Anim_type_preview"
+      },
+      {
+        "quote": "Members of the NVIDIA Developer Program have free access to NIM API endpoints for prototyping",
+        "url": "https://docs.api.nvidia.com/nim/docs/product"
       }
     ],
-    "_summary": "官方动态目录当前显示 28 个 Free Endpoint；去掉长期固定数量和不保证的统一 RPM，按目录和开发者权限使用。",
-    "_updated": "2026-12-24 07:33:00",
+    "_summary": "官方开发者计划持续免费提供原型开发端点，生产用途仍受限。",
+    "_updated": "2026-12-28 19:58:00",
     "free_models": [
       "[官方 Free Endpoint 动态目录](https://build.nvidia.com/models?filters=nimType%3Anim_type_preview)（2026-12-24 核对显示 28 个，包含多种模态而非全部对话模型），例如 kimi-k3.1-pro、minimax-m3.1-flash、Nemotron 3.5 Super、Step 5 Preview；模型与限速以目录及账户为准。",
       "**免费端点按用户量共享容量**：高峰期排队、响应明显变慢（官方未承诺可用性），适合试用与轻量调用，不建议压生产流量"
@@ -2109,6 +2377,17 @@
       "只有所有候选模型端点均免费且不使用付费插件的请求才跳过预算检查；付费网页搜索等辅助服务可能另计费，即使模型调用失败也不代表工具免费。"
     ]
   },
+  "oracle_oci_ai": {
+    "_evidence": [
+      {
+        "quote": "Always Free",
+        "url": "https://www.oracle.com/cloud/free/faq/"
+      }
+    ],
+    "_summary": "Always Free 不包含通用 LLM 推理额度。",
+    "_updated": "2026-12-28 20:40:00",
+    "notes": "$300/30 日通用试用金仅限合格新用户及适用服务；生成式 AI 模型能否部署或抵扣须核对实际账户、区域和产品资格，Always Free 资源清单不含通用 LLM API。"
+  },
   "parallel_ai": {
     "_evidence": [
       {
@@ -2138,13 +2417,21 @@
       {
         "quote": "Portkey offers a free plan with 10k requests per month",
         "url": "https://portkey.ai/docs/introduction/what-is-portkey"
+      },
+      {
+        "quote": "Portkey",
+        "url": "https://portkey.ai/docs/introduction/what-is-portkey"
+      },
+      {
+        "quote": "Strata Cloud Manager",
+        "url": "https://portkey.ai/docs/aigw/api-reference/inference-api/authentication"
       }
     ],
-    "_summary": "Portkey 更名 Prisma AIRS AI Gateway，原定价页 404；官方 FAQ 仍明示托管网关免费 10K 次/月。",
-    "_updated": "2026-12-24 07:24:00",
+    "_summary": "品牌整合后新账号免费网关开通资格待核，上游模型收费独立。",
+    "_updated": "2026-12-28 20:41:00",
     "display_name": "Portkey (Prisma AIRS AI Gateway)",
     "free_quota": "官方 FAQ 仍列托管网关每月 10,000 次免费请求；开源 Gateway 免费自托管。",
-    "notes": "Portkey 已更名 Prisma AIRS AI Gateway；旧定价页失效，网关请求并不是模型 API 免费 tokens。",
+    "notes": "旧公开 FAQ 列 Free 网关每月 10,000 请求；新 Prisma AIRS 接入文档含 Strata Cloud Manager 账户条件，普通新账号是否可开通现行 Free 待核。上游模型额度独立。",
     "preconditions": "官方 FAQ 为当前公开依据；控制台未能核实实际开通权益。"
   },
   "ppio": {
@@ -2176,10 +2463,15 @@
       {
         "quote": "新用户受邀注册，立得 ¥5 免费额度",
         "url": "https://ppio.com/user/register?utm_source=official_wechat&utm_campaign=zed"
+      },
+      {
+        "quote": "1 RPM",
+        "url": "https://resource.ppio.com/docs/model/get-start"
       }
     ],
-    "_summary": "逐篇核对官方文档索引中的 52 篇指南：6 个合作渠道宣传 50 元券，领取页均只显示通用 5 元；1 篇 Trae 教程宣传 15 元邀请码券，当前资格待核。",
-    "_updated": "2026-12-28 07:57:04"
+    "_summary": "未完成实名存在 1 RPM 限制，渠道券仍不等于普遍权益。",
+    "_updated": "2026-12-28 20:41:00",
+    "preconditions": "手机号或支持账号注册；未实名认证调用限 1 RPM，购买资源与部署受限，按量付费。"
   },
   "qiniu": {
     "_evidence": [
@@ -2198,23 +2490,33 @@
       {
         "quote": "新用户专享300 万 Token\n快速体验行业顶级 Agent 能力注册即领+企业认证再领 1200 万 Token",
         "url": "https://www.qiniu.com/ai"
+      },
+      {
+        "quote": "该模型免费，但不承诺稳定性",
+        "url": "https://www.qiniu.com/ai/model/nvidia/nemotron-3-ultra-550b-a55b0-free"
+      },
+      {
+        "quote": "具体配额与限速以平台实际配置为准。",
+        "url": "https://www.qiniu.com/ai/model/nvidia/nemotron-3-ultra-550b-a55b0-free"
       }
     ],
-    "_summary": "七牛首页另列新用户 300 万 Token、企业认证再领 1200 万；与 Conatus 活动分开，具体适用模型和期限待核。",
-    "_updated": "2026-12-24 07:24:00",
+    "_summary": "Conatus 活动与另有的 Nemotron 免费研究模型分开。",
+    "_updated": "2026-12-28 20:41:00",
     "free_models": [
-      "**qiniu/conatus-free** —— 聚合多种顶级模型的统一入口（活动期对外只展示这一模型标识）；1M 上下文 / 128K 最大输出；支持工具调用、深度思考、图像理解、结构化输出（限时活动截至 2026-12-31）"
+      "**qiniu/conatus-free** —— 聚合多种顶级模型的统一入口（活动期对外只展示这一模型标识）；1M 上下文 / 128K 最大输出；支持工具调用、深度思考、图像理解、结构化输出（限时活动截至 2026-12-31）",
+      "`nvidia/nemotron-3-ultra-550b-a55b0-free` —— 独立免费版本，配额和限速以平台实际配置为准，仅非生产用途，不承诺稳定性。"
     ],
-    "free_quota": "Conatus 活动截至 2026-12-31：已实名认证用户每日 1 亿 Token，任意一笔大于 100 元且已到账的充值（多笔不累计）后每日 10 亿 Token，每日 00:00 重置，当日未用不结转，按输入+输出 Token 计量（缓存命中输入也计入），不扣减账户余额/资源包/订阅额度/积分。",
+    "free_quota": "Conatus 活动截至 2026-12-31：已实名认证用户每日 1 亿 Token，任意一笔大于 100 元且已到账的充值（多笔不累计）后每日 10 亿 Token，每日 00:00 重置，当日未用不结转，按输入+输出 Token 计量（缓存命中输入也计入），不扣减账户余额/资源包/订阅额度/积分。 独立 Nemotron 免费版本未公布固定截止日或额度数字；不能套用 Conatus 的活动上限。",
     "guide_meta": {
       "scenarios": [
         "code"
       ],
-      "short": "Conatus 限免截至 2026-12-31，实名用户活动期每日 1 亿 Token",
+      "short": "Nemotron 免费评估模型，额度待核。Conatus 限免截至 2026-12-31，实名用户每日 1 亿 Token",
       "tier_deadlines": {
         "limited": "2026-12-31"
       },
       "tiers": [
+        "evaluation",
         "limited"
       ],
       "tip": "Conatus 活动截至 2026-12-31，单笔充值大于 100 元才可提升至每日 10 亿 Token，活动结束后停止调用。"
@@ -2224,11 +2526,17 @@
       "api_key_label": "七牛云 API Key",
       "api_key_url": "https://portal.qiniu.com/",
       "base_url": "https://api.qnaigc.com/v1",
-      "models": "qiniu/conatus-free",
-      "summary": "实名每日 1 亿 Token；单笔充值大于 100 元后每日 10 亿（活动至 12-31）"
+      "models": "nvidia/nemotron-3-ultra-550b-a55b0-free",
+      "summary": "独立 Nemotron 免费非生产评估端点，额度以平台配置为准"
     },
+    "preconditions": "七牛云账号登录并实名认证。Conatus 大额活动档另有充值条件（活动截止 2026-12-31）。",
     "promotions": "Conatus 1024 程序员节限时活动截至 2026-12-31。",
-    "validity": "Conatus 活动截至 2026-12-31，结束后停止调用，不自动转付费。"
+    "tier_caveats": [
+      "Conatus 活动期额度按账号发放，每日 00:00 重置，不结转。",
+      "Conatus 活动期用尽后拒绝请求，不自动扣费，活动结束后停止调用。",
+      "Nemotron 免费版本不是 Conatus 额度，不能用于生产，独立限速以平台配置为准。"
+    ],
+    "validity": "Conatus 活动截至 2026-12-31，结束后停止调用，不自动转付费。 Nemotron 免费版本未公布固定到期日。"
   },
   "qoder": {
     "_evidence": [
@@ -2404,10 +2712,6 @@
         "url": "https://docs.siliconflow.cn/docs/release-notes/overview"
       },
       {
-        "quote": "THUDM/GLM-Z1-9B-0414\n免费\n免费",
-        "url": "https://www.siliconflow.cn/pricing"
-      },
-      {
         "quote": "请所有持有 2026 年 12 月 9 日 20 点前创建的旧版 API Key 的用户，尽快登录 siliconflow.cn 控制台创建新版 API Key，在您的业务代码或应用中完成替换后，及时删除旧版 Key。\n所有未完成轮转的旧版 API Key 将于 2027 年 1 月 1 日统一失效并清理。请您务必在此之前完成切换，避免影响正常业务运行。",
         "url": "https://docs.siliconflow.cn/docs/release-notes/overview"
       },
@@ -2438,10 +2742,18 @@
       {
         "quote": "未完成实名认证的账户将无法使用平台功能",
         "url": "https://docs.siliconflow.cn/docs/release-notes/overview"
+      },
+      {
+        "quote": "实名认证后使用全部的免费模型。",
+        "url": "https://docs.siliconflow.cn/docs/userguide/faqs/rate-limit-and-upgradation"
+      },
+      {
+        "quote": "不具有以上证件的用户，暂时不支持线上个人认证",
+        "url": "https://docs.siliconflow.cn/docs/userguide/faqs/authentication"
       }
     ],
-    "_summary": "修正国内站认证与推荐官优惠：实名领取及符合邀请资格双方各 16 元，活动截止 2026-12-31，已获券 180 天有效。保留已核实模型和限流事实。",
-    "_updated": "2026-12-28 07:12:00",
+    "_summary": "确认国内免费模型实名认证与注册方式。",
+    "_updated": "2026-12-28 20:40:00",
     "free_models": [
       "`PaddleOCR-VL-1.5`（OCR）、`Hunyuan-MT-7B`（翻译）、`GLM-Z1-9B-0414`（对话）—— 当前官方定价页标注免费；`Xing4.1-Preview` 为付费（输入 ¥0.30、输出 ¥1.20、缓存 ¥0.015/百万 tokens）。",
       "向量 `bge-m3`、`bge-large-zh-v1.5`、`bge-large-en-v1.5` 与重排 `bge-reranker-v2-m3` —— **0 元免费**（Pro 版标价 ¥0.07/M tokens）",
@@ -2449,6 +2761,9 @@
       "付费旗舰（符合条件的代金券可抵扣）：DeepSeek-V4/V4.1 系列、GLM-5.3/5.2、Kimi-K2.7-Code、LongCat-2.0、Qwen3.x 等"
     ],
     "free_quota": "国内站活动期内首次有效实名认证后，可在活动中心手动领取 16 元通用代金券（截止 2026-12-31）。",
+    "guide_meta": {
+      "signup": "phone"
+    },
     "invite_reward": "邀请人先取得推荐官资格，新用户通过邀请注册并实名后双方各获 16 元券、邀请人数不限（截止 2026-12-31），重复认证不重复发券。",
     "notes": "免费模型清单随平台调整，以定价页「免费」标签为准；旗舰模型按 token 计费，可用代金券抵扣。 国内 siliconflow.cn 站：2026-12-09 20:00 前创建的旧版 API Key 需在 2027-01-01 前完成轮转，未轮转旧 Key 将失效；国际站及 tokenplus.cn 不受本次公告影响。",
     "openai_compat": {
@@ -2458,7 +2773,7 @@
       "models": "`THUDM/GLM-Z1-9B-0414`, `PaddlePaddle/PaddleOCR-VL-1.5`, `BAAI/bge-m3`, `Kolors`",
       "summary": "指定免费模型可直接调用"
     },
-    "preconditions": "国内站注册并完成实名认证；指定免费模型不收取调用费用。",
+    "preconditions": "国内站手机号注册并完成实名认证（个人可用支持的证件和支付宝扫码人脸识别）；指定免费模型不收取调用费用。",
     "promotions": "推荐官计划截止 2026-12-31，符合邀请条件的双方各获 16 元通用券，可用于 API、批量推理、微调及 Pro 模型。",
     "tier_caveats": [
       "**0 元只覆盖指定对话/翻译、向量/重排、画图/OCR/语音模型**（PaddleOCR-VL、Hunyuan-MT、bge 系列、Kolors、SenseVoiceSmall 等）；Xing4.1-Preview 与 XingChenASR 系列多款已标价，DeepSeek-V4、GLM-5.x、Kimi-K2.7 等旗舰按量计费，可用赠券抵扣。",
@@ -2550,6 +2865,22 @@
       "收录依据：阶跃星辰自研 Step 系列与 StepAudio 语音模型，并提供 DeepSeek V4.1 Flash 的付费托管推理。",
       "StepAudio 3 Realtime、Chat、Gen、Music 的四个 -preview ID 公告于北京时间 2026-12-31 失效，迁移到正式 ID；step-router-v1 已于 12 月 22 日 12:00 在 Step Plan 停止服务。"
     ]
+  },
+  "streamlake": {
+    "_evidence": [
+      {
+        "quote": "实名认证",
+        "url": "https://www.streamlake.com/document/WANQING/mdptab9x4xn2v4vyo9v"
+      },
+      {
+        "quote": "免费额度",
+        "url": "https://streamlake.com/document/WANQING/mdsor5767ob7s796sp6"
+      }
+    ],
+    "_summary": "明确实名认证与免费量包耗尽后的后付费风险。",
+    "_updated": "2026-12-28 20:41:00",
+    "notes": "“Air 永久免费”“Pro 送 2000 万 tokens/30 天”无官方依据（原活动说明页已 404），不予采信。 免费额度耗尽后继续调用可能后付费，先核对开通的计费项和余额。",
+    "preconditions": "注册并完成实名认证后开通 StreamLake 服务。"
   },
   "tencent_hunyuan": {
     "_evidence": [
@@ -2694,6 +3025,29 @@
     "preconditions": "注册账号并完成组织首次最低 $15 充值（后续充值最低 $5）",
     "promotions": "无"
   },
+  "tongyi_lingma": {
+    "_evidence": [
+      {
+        "quote": "300 Credits",
+        "url": "https://docs.qoder.cn/product-overview/billing-description"
+      },
+      {
+        "quote": "免费基础模型",
+        "url": "https://docs.qoder.cn/user-guide/model-selector"
+      }
+    ],
+    "_summary": "Qoder CN 个人体验版试用耗尽仍有受限的免费基础模型。",
+    "_updated": "2026-12-28 20:40:00",
+    "free_quota": "Qoder CN 个人体验版含有限补全与 14 天试用 300 Credits；试用积分耗尽后仍可使用受日/月限制的免费基础模型。旧社区版存量资格为独立规则。",
+    "guide_meta": {
+      "short": "Qoder CN 免费基础模型（限量）、14 天体验 300 Credits；旧社区版另有存量规则",
+      "tiers": [
+        "permanent",
+        "onetime"
+      ]
+    },
+    "preconditions": "中国版阿里云主账号及手机号绑定；子账号无个人赠送 Credits。"
+  },
   "trae": {
     "_evidence": [
       {
@@ -2715,19 +3069,27 @@
       {
         "quote": "每月 500 积分",
         "url": "https://www.trae.cn/pricing"
+      },
+      {
+        "quote": "500",
+        "url": "https://docs.trae.cn/ide_plans-and-billing"
+      },
+      {
+        "quote": "抖音",
+        "url": "https://docs.trae.cn/ide_important-notice-for-trae-account-upgrade-and-integration"
       }
     ],
-    "_summary": "再次核对国际版和国内版各自权益：国际版一次性 AI 用量、每月 5000 补全；国内版 500 积分/月。",
-    "_updated": "2026-12-24 07:33:00",
+    "_summary": "国内账号升级至豆包/飞书，国内外免费权益独立。",
+    "_updated": "2026-12-28 20:40:00",
     "free_models": [
       "Auto mode —— 仅支持 Auto 模式调度，含有限一次性用量（one-time allowance）及 5,000 次/月代码补全，并发云端任务 2 个"
     ],
-    "free_quota": "国际版 Free 档 $0：**仅支持 Auto 模式（Auto mode only）**，包含**有限的一次性使用额度**（one-time allowance，不按月重置）以及**每月 5,000 次代码补全**（5000 / month Autocompletion），支持 **2 个云端任务并发执行**（Standard 队列）。付费档为 Pro（$20/月，$20 额度/月 + 无限补全）、Pro+（$60/月）、Ultra（$200/月）。中国版仍为每月 500 积分体系",
+    "free_quota": "国际版 Free 档 $0：**仅支持 Auto 模式（Auto mode only）**，包含**有限的一次性使用额度**（one-time allowance，不按月重置）以及**每月 5,000 次代码补全**（5000 / month Autocompletion），支持 **2 个云端任务并发执行**（Standard 队列）。付费档为 Pro（$20/月，$20 额度/月 + 无限补全）、Pro+（$60/月）、Ultra（$200/月）。中国版免费用户每月登录领 500 积分（当月有效），新账号另有一次性 1,000 积分，31 天有效；每日签到奖励属限时活动。",
     "guide_meta": {
       "scenarios": [
         "code"
       ],
-      "short": "国际版 Free 档 Auto 模式：一次性用量额度 + 每月 5,000 次代码补全 + 2 个并发云端任务",
+      "short": "国内每月登录领 500 积分、新号 1,000 一次性；国际 Free 一次性 AI 用量 + 每月 5,000 次补全",
       "signup": "phone",
       "tiers": [
         "onetime",
@@ -2735,6 +3097,7 @@
       ]
     },
     "notes": "国际版定价页公开索引确认 Free 为一次性用量、每月 5,000 次补全及 2 个云端并发；中国版定价独立，本次官方中文页确认每月 500 积分。",
+    "preconditions": "中国版个人账号并入豆包/飞书账号体系，手机号验证码登录，旧抖音登录方式不再支持；国际账号独立。",
     "promotions": "国际版定价调整为 Pro $20/月、Pro+ $60/月、Ultra $200/月，年付省 17%。",
     "tier_caveats": [
       "国际版 Free 档无法自由选择全部模型（Auto + all models 为 Pro 及以上专属），仅限 Auto mode",
@@ -2742,6 +3105,20 @@
       "Free 档代码补全上限为 5,000 次/月，标准排队优先级（Standard queue）"
     ],
     "validity": "国际版 Free 档的基本 AI 用量是一次性额度，用完不按月刷新（doesn't reset monthly）；代码补全额度为 5,000 次/月；付费档额度在每个订阅周期开始时刷新"
+  },
+  "typhoon": {
+    "_evidence": [
+      {
+        "quote": "The Typhoon API is a research showcase and free to use.",
+        "url": "https://docs.opentyphoon.ai/en/faq/"
+      },
+      {
+        "quote": "typhoon-v2.5-30b-a3b-instruct  | 5  | 200",
+        "url": "https://docs.opentyphoon.ai/en/rate-limits/"
+      }
+    ],
+    "_summary": "持续免费研究 showcase，文本模型官方限速 200 RPM。",
+    "_updated": "2026-12-28 19:58:00"
   },
   "unisound_shanhai": {
     "_evidence": [
@@ -2806,33 +3183,77 @@
         "url": "https://maas.unisound.com/docs/guide/quickstart"
       },
       {
-        "quote": "U Plan：领取或订阅成功后，通过「控制台 > 订阅管理 > U Plan」获取套餐专属 API Key（随套餐自动分配，每账户唯一一把）。",
-        "url": "https://maas.unisound.com/docs/guide/quickstart"
+        "quote": "Weekly points  | 2,500  | 10,000  | 60,000",
+        "url": "https://maas.unisound.com/docs/token-plan/overview"
+      },
+      {
+        "quote": "5-hour dynamic window points  | 500  | 2,000  | 12,000",
+        "url": "https://maas.unisound.com/docs/token-plan/overview"
+      },
+      {
+        "quote": "Weekly points: Refresh every 7 days from plan purchase time.",
+        "url": "https://maas.unisound.com/docs/token-plan/overview"
+      },
+      {
+        "quote": "After expiry, you may purchase any tier again.",
+        "url": "https://maas.unisound.com/docs/token-plan/overview"
       }
     ],
-    "_summary": "U Plan 限时升级折扣由 5 折（低至 29.5 元/月）调整为 7 折（低至 41.3 元/月），Free 档免费权益与模型清单未变。",
-    "_updated": "2026-11-21 15:01:10",
+    "_summary": "官方 U Plan 现公开 Free 档双窗口与赠送模型权益；具体套餐有效期及再次免费领取资格待核。",
+    "_updated": "2026-12-28 19:58:00",
     "free_models": [
-      "`U2-Flash`、`U2-Med` —— U Plan Free 档免费领取（套餐权益）",
-      "ASR（语音识别）、TTS（语音合成）、OCR（视觉理解）模型 —— U Plan Free 档免费送模型权益"
+      "U2-Flash、U2-Med 按积分计量；U2-Flash 输入系数 1、缓存命中 0.2、输出 2，再除以 10000；U2-Med 系数分别为 2、0.5、7。",
+      "套餐周期内赠送 U2-RadiMed 475,000 tokens、U2-ASR 8 小时、U2-TTS 40,000 字符、U2-OCR 与 U2-OCR-Med 各 7,375,000 tokens。"
     ],
-    "free_quota": "原实名认证资源包礼包明细已下线，现变更为「U Plan」订阅体系：提供 Free 档免费领取，赠送 U2-Flash、U2-Med 及 ASR、TTS、OCR 模型权益；具体额度与有效期需查阅 U Plan 订阅概要",
+    "free_quota": "U Plan Free 档免费领取：每周 2,500 积分与每 5 小时 500 积分，按模型系数扣减；具体套餐有效期及再次免费领取资格以账户订阅概要为准。",
     "guide_meta": {
       "scenarios": [
         "embed"
       ],
-      "short": "U Plan Free 档免费领：含 U2-Flash、U2-Med、ASR、TTS、OCR 权益，需专属 Key",
+      "short": "U Plan Free：每周 2,500 积分、每 5 小时 500 积分；套餐有效期与再次领取以账户为准",
       "signup": "phone",
       "tiers": [
         "recurring"
       ],
-      "tip": "套餐专属 Key 与按量计费 Key 不互换，仅在套餐有效期内可用"
+      "tip": "仅套餐专属 Key 在有效期内可用；Free 再次领取资格与具体周期待核，不按无限续期推荐。"
     },
     "promotions": "页面顶部横幅标注：U Plan 正式上线，Free 档免费领，套餐升级限时 7 折，低至 41.3 元/月；U2-Flash、U2-Med 超耐用，ASR、TTS、OCR 模型权益免费送。",
     "tier_caveats": [
       "U Plan 领取或订阅成功后，需通过「控制台 > 订阅管理 > U Plan」获取套餐专属 API Key（随套餐自动分配，每账户唯一一把）",
-      "套餐专属 Key 用于套餐额度，与按量计费 API Key 不可互换，且仅在套餐有效期内可用"
-    ]
+      "套餐专属 Key 用于套餐额度，与按量计费 API Key 不可互换，且仅在套餐有效期内可用",
+      "当前套餐有效期与再次免费领取资格未公开确认，不视为无条件永久续期。"
+    ],
+    "validity": "套餐有效期间，每 7 天刷新周积分，首次消费起 5 小时刷新动态窗口；不跨窗口结转，赠送模型权益在当前套餐周期内用完即止。"
+  },
+  "v0_vercel": {
+    "_evidence": [
+      {
+        "quote": "Existing Free users keep their $5 monthly allowance.",
+        "url": "https://v0.app/docs/pricing#free-credits"
+      },
+      {
+        "quote": "New users who sign up under the one-time Free credit offer receive $5 once per user",
+        "url": "https://v0.app/docs/pricing#free-credits"
+      }
+    ],
+    "_summary": "新用户一次 $5，存量 Free 仍 $5/月，7条只是每日限制。",
+    "_updated": "2026-12-28 20:40:00",
+    "free_models": [
+      "v0 生成：按账户 credits 消耗，每日最多 7 条；不可折算为每月保证 210 次。"
+    ],
+    "free_quota": "新用户 Free 当前一次性 $5 赠额；存量 Free 保留 $5/月。每日最多 7 条消息只是上限，额度用完即暂停。",
+    "guide_meta": {
+      "short": "新用户一次性 $5；存量 Free $5/月，每日最多 7 条消息",
+      "tiers": [
+        "onetime"
+      ],
+      "tip": "7 条是上限非额度保证；余额用完暂停，存量月额不可当作新用户周期权益。"
+    },
+    "tier_caveats": [
+      "免费账户的每日条数是限制，不保证有足够 credits；付费计划每日 $2 登录赠额不适用于 Free。",
+      "部署产物的流量与函数按 Vercel 独立计费。"
+    ],
+    "validity": "新用户赠额不续期；已有 Free 账户按月 $5，具体到期日看账单。"
   },
   "volcengine_doubao": {
     "_evidence": [
@@ -2887,10 +3308,14 @@
       {
         "quote": "合作期延长至2026年9月30日",
         "url": "https://ark.volcengine.com/region:cn-beijing/docs/collaboration-reward-program.md"
+      },
+      {
+        "quote": "注册即可领取体验",
+        "url": "https://docs.volcengine.com/docs/ark/free-inference-quota?lang=zh&redirect=1"
       }
     ],
-    "_summary": "拆分 API 定价、免费额度、安心模式和协作奖励的独立证据，移除旧通用营销入口；协作奖励有授权/付费条件，最新合作期限及资格待核。",
-    "_updated": "2026-12-28 08:26:40",
+    "_summary": "自助注册可领取初次免费试用，后续开通需实名。",
+    "_updated": "2026-12-28 20:40:00",
     "free_models": [
       "**适用的豆包大语言模型** —— 安心体验模式列有 50 万 tokens 免费额度；按模型分别计算、主账号共享，是否适用以开通管理页为准。",
       "**Managed Agents（Agent 编排）** —— 赠送 **30 小时运行时长 + 500 次 web_search 工具调用，有效期 2 年**"
@@ -2903,6 +3328,7 @@
       ],
       "tip": "在控制台开启「安心体验模式」，超限即停，避免自动扣费。"
     },
+    "preconditions": "注册火山引擎账号可领取符合条件的免费试用并创建 API Key；额度耗尽后需实名认证、手动开通后续服务。",
     "promotions": "Agent Plan Small/Medium 付费邀请活动（截止 2026-12-31）：实名邀请者获好友首单实付金额 5% 的套餐券，受邀新客首单 9.5 折，不计入免费推理额度。Small/Medium 前两个月 2.5 折普惠活动（截止 2027-03-31）：Small ¥9.9/月、Medium ¥49.9/月，每账号最多两个月且名额有限。连续包季 9.7 折、包年 9.5 折自动续费首个订阅周期活动（截止 2028-05-19），续费按届时规则。Agent/Coding Plan 指定模型抵扣系数优惠为付费套餐内抵扣，逐模型期限见官方活动公告。协作奖励计划的公开文档仍列授权入口与资源包机制，但旧合作期条款与现行入口并存，当前实际资格及合作期限待核。需实名、开通模型服务、关闭安心模式并明确授权推理数据用于模型优化，不作为普遍可领取免费额度。",
     "student_benefit": "未核实当前高校师生专属 API 免费额度。"
   },
@@ -2996,16 +3422,16 @@
         "url": "https://zed.dev/pricing"
       },
       {
-        "quote": "We offer a 14-day free trial of Pro with $5 of GPT-6 Luna usage and unlimited accepted edit predictions.",
+        "quote": "Once you use up your included monthly credits, you’ll be billed for additional token usage at API list price +10%.",
         "url": "https://zed.dev/pricing"
       },
       {
-        "quote": "Once you use up your included monthly credits, you’ll be billed for additional token usage at API list price +10%.",
-        "url": "https://zed.dev/pricing"
+        "quote": "14-day free trial",
+        "url": "https://zed.dev/docs/account/plans-and-pricing"
       }
     ],
-    "_summary": "Personal 免费档不再含 2,000 次编辑预测：官方定价页现只承诺编辑器永久免费 + 自带 Key / 外接 Agent 不限次，编辑预测为 Pro/Business 权益（试用期内不限次）。",
-    "_updated": "2026-12-06 11:29:17",
+    "_summary": "仅编辑器免费，另有独立新客试用。",
+    "_updated": "2026-12-28 20:40:00",
     "free_models": [
       "编辑预测（edit predictions）—— Personal 档无免费次数；Pro / Business 为 Unlimited，Pro 免费试用期内不限次",
       "BYOK / 外部 Agent（Claude Agent、Codex CLI 等）—— 免费编辑器内不限次使用",
@@ -3019,7 +3445,8 @@
       "short": "Personal 档 $0 forever：仅编辑器免费，自带 Key / 外接 Agent 不限次；托管模型与编辑预测需 Pro（试用 14 天含 $5）",
       "signup": "email",
       "tiers": [
-        "permanent"
+        "permanent",
+        "onetime"
       ],
       "tip": "免费档不含任何托管额度；用内置模型会走到 Pro（$10/月含 $5 tokens，超出按 list price +10%），建议先设 spending cap 防止试用结束后自动扣费"
     },
@@ -3110,5 +3537,25 @@
       "**旧模型会下线**：GLM-4.5-Flash 已于 2026-01-30 下线（自动路由至 4.7-Flash）；调用方不应把免费 model id 写死，需关注官方下线公告",
       "此前官方公示注册赠送 2000 万 Tokens 和 120 次图像/视频资源包；当前实际发放、模型范围以控制台为准。"
     ]
+  },
+  "zilliz_cloud": {
+    "_evidence": [
+      {
+        "quote": "work email",
+        "url": "https://docs.zilliz.com/docs/register-with-zilliz-cloud"
+      },
+      {
+        "quote": "Free",
+        "url": "https://docs.zilliz.com/docs/limits"
+      }
+    ],
+    "_summary": "Free Cluster 与按量 Serverless 分离；工作邮箱试用金另算。",
+    "_updated": "2026-12-28 20:40:00",
+    "free_quota": "独立 Free Cluster：5GB 存储、每月 2.5M vCU、最多 5 collections、每组织 1 个。非 Serverless 按量档，非 LLM 模型 API。",
+    "guide_meta": {
+      "short": "Free Cluster：5GB 存储 + 2.5M vCU/月 + 5 collections（每组织 1 个）"
+    },
+    "notes": "额外云试用金和 Free Cluster 独立；Serverless/Dedicated 试用结束可能冻结。",
+    "preconditions": "Google/GitHub 或邮箱注册；工作邮箱合格用户另有 $100/30 日试用金，个人邮箱不享有；Free Cluster 免卡。"
   }
 }

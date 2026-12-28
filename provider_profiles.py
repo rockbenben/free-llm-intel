@@ -587,7 +587,7 @@ VENDOR_RANK: tuple[str, ...] = (
     # 第五梯队：海外推理 / 部署平台与长尾
     "cerebras", "together_ai", "fireworks_ai", "deepinfra", "nebius", "baseten",
     "modal", "modular_cloud", "stability_ai", "ai21_labs", "jina_ai",
-    "morph_labs", "relace", "poolside", "mancer", "anyscale",
+    "morph_labs", "relace", "poolside", "mancer", "anyscale", "munito_ai",
     "digitalocean_genai", "inception_labs", "inference_net", "ncompass", "mara",
     # 2026-11-07 新增：海外云 / 推理 / 数据 API
     "akamai_cloud", "lightning_ai", "regolo_ai", "onkernel", "novita_ai", "parallel_ai", "zilliz_cloud",
@@ -661,10 +661,10 @@ GUIDE_META: dict[str, dict] = {
     "zed": {"tiers": ["permanent"], "signup": "email", "scenarios": ["code"],
             "short": "Personal 档 $0 forever：2,000 次 accepted edit predictions；自带 Key 不限次",
             "tip": "内置模型免费只覆盖编辑预测额度；跑对话/Agent 需 Pro 试用（$5 / 14 天）或 BYOK"},
-    "modelscope": {"tiers": ["recurring", "onetime"], "signup": "phone", "scenarios": ["code"],
-                  "short": "魔粒制：每日登录 +200 魔粒（当日有效）+ 绑阿里云 +50 魔粒/日；按次扣减 0.5/1/2 魔粒",
+    "modelscope": {"model_api": True, "tiers": ["recurring", "onetime"], "signup": "phone", "scenarios": ["code"],
+                  "short": "每日登录免费领取 200 积分（魔粒），需绑定阿里云并实名",
                   "tip": "魔粒是按次消耗的积分、每日登录奖励当日有效不累计；必须绑阿里云账号并实名（否则 401），勿按「每天 2000 次」旧口径排期"},
-    "typhoon": {"model_api": True, "tiers": ["evaluation"], "signup": "email", "scenarios": ["code"],
+    "typhoon": {"model_api": True, "tiers": ["permanent", "evaluation"], "signup": "email", "scenarios": ["code"],
                 "short": "research showcase 免费：文本 5 RPS / 200 RPM，OCR 20 RPM，ASR 100 RPM",
                 "tip": "beta 服务无正式支持或 SLA；官方收集调用数据用于改进模型与 API，敏感内容先核对隐私条款"},
     # ---- 国内 ----
@@ -730,7 +730,7 @@ GUIDE_META: dict[str, dict] = {
     # ---- 国际 ----
     "google_gemini": {"model_api": True, "no_card": True, "tiers": ["permanent"], "signup": "email", "scenarios": ["flagship"],
                       "short": "AI Studio：Gemini 3.x Flash 免费层",
-                      "pick": "**多模态 API**。`gemini-3.8-flash` 的标准输入和输出在 Gemini API 免费层为 0 元。每日请求额度按项目刷新，具体限额见 AI Studio。"},
+                      "pick": "**多模态 API**。`gemini-3.8-flash` 的标准输入和输出在 Gemini API 免费层为 0 元。每日请求额度按项目刷新，具体限额见 AI Studio。 部分免费项目需设备验证，按账户实际资格为准。"},
     "groq": {"model_api": True, "no_card": True, "tiers": ["permanent"], "signup": "email", "scenarios": ["code"],
              "short": "gpt-oss 免费层 10 RPM / 100 RPD",
              "pick": "**低延迟文本推理**。Free Plan 的 `openai/gpt-oss-120b` 官方基础限速为 10 RPM、100 RPD、8K TPM，适合轻量试用。",
@@ -744,11 +744,14 @@ GUIDE_META: dict[str, dict] = {
                    "short": "免费路由与 :free 模型，免费档 20 RPM / 50 RPD",
                    "pick": "**多模型试用与备用**。`openrouter/free` 自动选择符合请求能力要求的免费模型。未充值可用 20 RPM、50 RPD，实际模型会随请求和供给变化。",
                    "tip": "只用 `openrouter/free` 或目录中的 `:free` 模型。自行配置付费模型作为回退时，命中后按该模型计费。"},
-    "nvidia_nim": {"model_api": True, "tiers": ["evaluation"], "signup": "email",
-                   "short": "Developer Program 的 NIM 端点仅供开发、测试和评估",
+    "nvidia_nim": {"model_api": True, "tiers": ["permanent", "evaluation"], "signup": "email",
+                   "short": "Developer Program 的免费 NIM 端点持续开放，无公开固定期限；仅限开发评估",
                    "tip": "免费接口面向开发评估，不可用于生产环境。"},
-    "cohere": {"model_api": True, "no_card": True, "tiers": ["evaluation"], "signup": "email",
-               "short": "Trial Key 每月最多 1,000 次，仅限评估",
+    "munito_ai": {"model_api": True, "tiers": ["recurring"], "signup": "email", "scenarios": ["code"],
+                  "short": "Free 档 DeepSeek-V4.1-Flash-1214 每日 1,000,000 tokens，需手机验证",
+                  "tip": "输入、缓存读取、输出均计入每日上限；免费请求使用闲置容量，禁止将旧模型别名重复计入额度。"},
+    "cohere": {"model_api": True, "no_card": True, "tiers": ["recurring", "evaluation"], "signup": "email",
+               "short": "免费评估密钥每月最多 1,000 次，仅供非商业开发测试",
                "tip": "Trial Key 明确仅限非商业用途，商用需升级付费套餐。"},
     "jina_ai": {"tiers": ["permanent", "onetime"], "signup": "email", "scenarios": ["embed"],
                 "short": "Reader 网页转 Markdown 免 Key 限速可用；新用户另有一次性 1,000 万 tokens"},
@@ -1634,7 +1637,8 @@ PROVIDER_PROFILES: dict[str, dict] = {
         "promotions": "平台聚焦语音与医疗场景，提供语音识别/合成与 OCR 全栈接口。",
         "notes": "开放平台已统一为 maas.unisound.com（Token Hub）。",
         "links": [
-            ("快速入门（新人礼包说明）", "https://maas.unisound.com/docs/guide/quickstart"),
+            ("U Plan 免费权益与额度", "https://maas.unisound.com/docs/token-plan/overview"),
+            ("快速入门（注册及 API Key）", "https://maas.unisound.com/docs/guide/quickstart"),
             ("平台文档总览", "https://maas.unisound.com/docs/guide/overview"),
             ("Token Hub 主页", "https://maas.unisound.com/"),
         ],
@@ -1982,28 +1986,60 @@ PROVIDER_PROFILES: dict[str, dict] = {
             ("会员定价", "https://huggingface.co/pricing"),
         ],
     },
+    "munito_ai": {
+        "category": "international",
+        "display_name": "Munito AI",
+        "free_quota": "Free 档经手机号验证后在闲置容量上推理；DeepSeek-V4.1-Flash-1214 每组织每日 100 万 tokens（含输入、缓存读取及输出）。",
+        "validity": "常设 Free 档每日 UTC 00:00 重置，零余额可继续使用免费档；官方未公布固定截止日。",
+        "free_models": [
+            "deepseek-ai/deepseek-v4.1-flash-1214 —— Free 档每日 100 万 tokens；单次输入输出合计最多 256,000 tokens；模型文档当前为 2.5 RPM、输入 250K TPM、输出 2K TPM。",
+            "2026-12-22 公告另列旧版 DeepSeek-V4.1-Flash-1017 与 GLM-5.3-Flash 同为每日 100 万 tokens，但已标弃用；旧 ID、别名、替换模型不重复计额。其他聊天模型文档列 400 万/日，实际目录与资格需确认。",
+        ],
+        "tier_caveats": [
+            "专属免费用量是组织级、按模型计量；Free 档以低优先级闲置容量提供服务，限流或过载可返回 429 / 503。",
+            "指定模型没有免费档；余额为零仍可继续 Free 档。",
+            "手机号验证支持的地区和账号开通以控制台为准；不可将文档标价或弃用模型按独立免费额度合计。",
+        ],
+        "preconditions": "注册并验证手机号；无需充值即可使用 Free 档，实际注册地区及可用容量以官方为准。",
+        "notes": "充值与自动补款另行计费；仅打算使用免费档时勿开启自动充值。",
+        "openai_compat": {
+            "summary": "OpenAI 与 Anthropic 兼容；Free 档有模型限制",
+            "api_key_label": "Munito API Key",
+            "api_key_url": "https://console.munito.ai/",
+            "base_url": "https://api.munito.ai/inference/v1",
+            "models": ["deepseek-ai/deepseek-v4.1-flash-1214"],
+        },
+        "links": [
+            ("定价与 Free 档", "https://docs.munito.ai/pricing"),
+            ("免费限额", "https://docs.munito.ai/rate-limits"),
+            ("更新与替换公告", "https://docs.munito.ai/changelog"),
+            ("公司主体", "https://legal.munito.ai/notice"),
+        ],
+    },
     "nvidia_nim": {
         "category": "international",
         "display_name": "NVIDIA NIM (API Catalog)",
-        "free_quota": "Developer Program 开放 NIM 端点用于原型开发、测试、研究和评估；NVIDIA AI Enterprise 90 天评估属于独立试用。",
-        "validity": "按免费开发者计划及端点条款使用；Enterprise 评估另有 90 天期限",
+        "free_quota": "NVIDIA Developer Program 常设免费 NIM 端点，仅供开发、测试和评估。",
+        "validity": "按免费开发者计划及端点条款使用，未公布固定结束日期。",
         "free_models": [
             "API 目录代表模型 `nvidia/nemotron-3-ultra-550b-a55b`、`nemotron-3.5-lightning-30b`、`nemotron-3-super-120b`、`deepseek-v4-pro/flash`、`kimi-k3`、`gpt-oss-120b/20b`、`glm-5.2`、`llama-3.3-70b` —— 免费层官方页面原文**“多数模型限速 40 RPM、不按 token 计费”**",
             "旧 nemotron-4-340b、llama-3.1-405b 已不在现行目录；“1,000 credits / 90 天”等旧数字查不到",
         ],
         "tier_caveats": [
-            "多数模型限速约 **40 RPM、不按 token 计费**；仅供**开发评估**，官方 Trial Terms 不允许生产环境使用",
+            "多数模型此前公开限速约 **40 RPM、不按 token 计费**；仅供开发、测试和评估，官方条款不许生产使用",
             "模型目录变动频繁（旧 nemotron-4-340b、llama-3.1-405b 已撤出）；生产用量需走各模型厂商或 NIM 自建",
         ],
         "preconditions": "注册 NVIDIA 开发者账号",
-        "promotions": "支持一键导出 NIM Docker 容器镜像本地部署；企业试用另见官方条款。",
-        "notes": "“1,000 credits / 90 天”等旧数字在现行公开页面查不到；免费层 40 RPM 为官网当前公示；旧 nemotron-4-340b、llama-3.1-405b 已不在现行目录。",
+        "promotions": "支持一键导出 NIM Docker 容器镜像本地部署；NVIDIA AI Enterprise 90 天评估是独立企业试用，另见官方条款。",
+        "notes": "“1,000 credits / 90 天”等旧数字在现行公开页面查不到；免费层 40 RPM 为官网当前公示；旧 nemotron-4-340b、llama-3.1-405b 已不在现行目录。 NVIDIA 官方论坛已确认账号验证存在困难，近期仍有中国大陆 +86 手机号无法通过验证、无法创建 API Key 的反馈；不代表所有地区或账号均不可用，暂不列首选。",
         "links": [
             ("体验中心", "https://build.nvidia.com/"),
             ("免费端点目录（Free Endpoint 筛选）",
              "https://build.nvidia.com/models?filters=nimType%3Anim_type_preview"),
             ("API 模型目录", "https://docs.api.nvidia.com/nim/reference/llm-apis"),
             ("开发者与 Enterprise 评估区别", "https://docs.api.nvidia.com/nim/docs/product"),
+            ("官方账户验证问题说明", "https://forums.developer.nvidia.com/t/account-access-verification-update/360900"),
+            ("账户验证支持", "https://forums.developer.nvidia.com/t/resolving-account-access-issues/345920"),
             ("开发者条款", "https://developer.nvidia.com/legal/terms"),
         ],
     },
@@ -2764,7 +2800,7 @@ PROVIDER_PROFILES: dict[str, dict] = {
     "modelscope": {
         "category": "domestic",
         "display_name": "ModelScope 魔搭社区",
-        "free_quota": "魔粒制：每日登录 +200 魔粒（短期、当日有效）；绑定阿里云账号 +50 魔粒/日（短期、每日最多 1 次）；收藏/喜欢 +2 魔粒/次（短期、每日最多 10 次）；验证邮箱、编辑个人介绍、配置个人主页各 +50 魔粒（长期、首次发放）；发布 AIGC 作品 +10 魔粒/次（每日最多 10 次）、发布 AIGC 模型 +10 魔粒/次（每日最多 5 次）；影响力激励 20–50 魔粒/次。",
+        "free_quota": "每日登录免费领取 200 积分（魔粒）；绑定阿里云账号 +50 魔粒/日（短期、每日最多 1 次）；收藏/喜欢 +2 魔粒/次（短期、每日最多 10 次）；验证邮箱、编辑个人介绍、配置个人主页各 +50 魔粒（长期、首次发放）；发布 AIGC 作品 +10 魔粒/次（每日最多 10 次）、发布 AIGC 模型 +10 魔粒/次（每日最多 5 次）；影响力激励 20–50 魔粒/次。",
         "validity": "魔粒分短期（生效时长 24 小时）与长期（生效时长 90 天），过期时间自发放时刻起算；使用时效期内发放与此前攒下的魔粒等价，系统自动优先扣减最临近过期的。API-Inference 按次扣减魔粒（平均）：轻量 0.5 魔粒/次、主流 1 魔粒/次、旗舰 2 魔粒/次。",
         "free_models": [
             "API-Inference 共享池在架模型按魔粒按次计费（轻量约 0.5 魔粒/次、主流 1、旗舰 2）",
@@ -2812,7 +2848,7 @@ PROVIDER_PROFILES: dict[str, dict] = {
     "typhoon": {
         "category": "international",
         "display_name": "Typhoon (OpenTyphoon)",
-        "free_quota": "官方提供免费的 research showcase API，非账户级注册赠金。",
+        "free_quota": "官方提供常设免费的 research showcase API：文本模型 5 RPS / 200 RPM，仅供研究评估。",
         "validity": "research showcase 当前免费；beta 服务，官方未承诺永久可用或 SLA。",
         "free_models": [
             "`typhoon-v2.5-30b-a3b-instruct`、`typhoon-v2.1-12b-instruct` —— 免费，各 5 RPS / 200 RPM",
@@ -2822,7 +2858,7 @@ PROVIDER_PROFILES: dict[str, dict] = {
         "tier_caveats": [
             "免费 research showcase，由 SCB 10X 开发维护；处于 beta，按现状提供，无正式支持或 SLA",
             "官方收集 API 使用数据以改进模型和 API，并称不向第三方分享；发送敏感内容前请先核对数据使用条款",
-            "按模型执行 RPS / RPM 限流，超限返回 429；生产级服务建议使用官方合作的付费推理平台",
+            "按模型执行 RPS / RPM 限流，超限返回 429；生产级服务建议使用官方合作平台",
         ],
         "preconditions": "在 Typhoon Playground 注册并创建 API Key",
         "openai_compat": {
@@ -2944,7 +2980,8 @@ def get_guide_meta(vendor_id: str, today=None) -> dict:
     meta = dict(GUIDE_META.get(vendor_id, {}))
     patch = _PROFILE_OVERRIDES.get(vendor_id)
     if isinstance(patch, dict) and isinstance(patch.get("guide_meta"), dict):
-        meta.update(patch["guide_meta"])
+        # 推荐是编辑判断，不能由自动事实补丁新增或覆盖。
+        meta.update({k: v for k, v in patch["guide_meta"].items() if k != "pick"})
     # For explicitly dated grants, stop advertising the expired tier even
     # when the official announcement and historical evidence remain online.
     from ops.offer_conditions import deadline_active, strip_dead_promos

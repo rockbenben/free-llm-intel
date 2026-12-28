@@ -14,9 +14,24 @@ class FreeApiMetadataTests(unittest.TestCase):
         self.assertIs(rows["modelscope"]["no_card"], False)
         self.assertIs(rows["meta_llama"]["model_api"], False)
         self.assertIs(rows["inference_net"]["model_api"], True)
-        self.assertEqual(rows["inference_net"]["tiers"], [])
-        self.assertIs(rows["inference_net"]["in_guide"], False)
+        self.assertEqual(rows["inference_net"]["tiers"], ["onetime"])
+        self.assertIs(rows["inference_net"]["in_guide"], True)
         self.assertIs(rows["inference_net"]["no_card"], False)
+
+    def test_editorial_picks_are_not_added_by_automatic_quota_updates(self):
+        for vid in ("munito_ai", "typhoon", "sakura_ai", "modelscope", "amd_token_factory", "nvidia_nim"):
+            self.assertNotIn("pick", provider_profiles.get_guide_meta(vid))
+        from pathlib import Path
+        from crawler_llm_intel import parse_yaml
+        vendors, sources = parse_yaml(Path(__file__).resolve().parents[1] / "llm-intel.yaml")
+        self.assertNotIn("amd_token_factory", {v["id"] for v in vendors})
+        self.assertNotIn("sakura_ai", {v["id"] for v in vendors})
+        self.assertNotIn("amd_token_factory", {v["vendor_id"] for v in sources})
+        self.assertNotIn("sakura_ai", {v["vendor_id"] for v in sources})
+        self.assertIn("nvidia_nim", {v["vendor_id"] for v in sources})
+        with patch.dict(provider_profiles._PROFILE_OVERRIDES, {"munito_ai": {"guide_meta": {"pick": "Unreviewed", "tiers": ["recurring"]}}}):
+            self.assertNotIn("pick", provider_profiles.get_guide_meta("munito_ai"))
+            self.assertEqual(provider_profiles.get_guide_meta("munito_ai")["tiers"], ["recurring"])
 
     def test_groq_current_free_limits_consistent_in_all_views(self):
         profile = provider_profiles.get_provider_profile("groq")
@@ -29,14 +44,14 @@ class FreeApiMetadataTests(unittest.TestCase):
     def test_paid_only_inference_and_hf_do_not_return_free_tiers(self):
         for overrides in (provider_profiles._PROFILE_OVERRIDES, {}):
             with patch.object(provider_profiles, "_PROFILE_OVERRIDES", overrides):
-                for vid in ("huggingface", "inference_net"):
+                for vid in ("huggingface",):
                     self.assertEqual(provider_profiles.get_guide_meta(vid)["tiers"], [])
                     profile = provider_profiles.get_provider_profile(vid)
                     self.assertNotIn("$0.10/月", " ".join(profile["free_models"]))
                     self.assertNotIn("$20/月", " ".join(profile["free_models"]))
 
     def test_withdrawn_trial_is_not_counted(self):
-        vendors = [{"id": vid} for vid in ("anthropic", "ai21_labs", "huggingface", "inference_net")]
+        vendors = [{"id": vid} for vid in ("anthropic", "ai21_labs", "huggingface")]
         rows = build_quotas_payload(vendors, {})["vendors"]
         for row in rows:
             self.assertEqual(row["tiers"], [], row["id"])

@@ -366,6 +366,12 @@ vendors:
       - nim-api-catalog
     homepage: https://build.nvidia.com/
 
+  - id: munito_ai
+    brand: Munito AI
+    products:
+      - Munito AI Inference
+    homepage: https://munito.ai/
+
   - id: mthreads_coding
     brand: 摩尔线程 MUSA Coding Plan
     products:
@@ -1505,11 +1511,8 @@ sources:
 
   # 云知声 Token Hub (MaaS)
   - vendor_id: unisound_shanhai
-    type: api_docs
-    url: https://maas.unisound.com/docs/guide/overview
-  - vendor_id: unisound_shanhai
     type: free_quota
-    url: https://maas.unisound.com/docs/guide/quickstart
+    url: https://maas.unisound.com/docs/token-plan/overview
 
   # AI21 Labs
   - vendor_id: ai21_labs
@@ -1561,7 +1564,7 @@ sources:
   # Modular（BentoML/BentoCloud 已被 Modular 收购）
   - vendor_id: modular_cloud
     type: pricing
-    url: https://www.modular.com/pricing
+    url: https://docs.modular.com/administration/billing
   - vendor_id: modular_cloud
     # 官方博客 RSS（100 条全带日期，条目如「Modular 26.6: Open compiler contributions…」）。
     type: feed
@@ -1600,7 +1603,15 @@ sources:
     url: https://build.nvidia.com/
   - vendor_id: nvidia_nim
     type: docs
-    url: https://docs.api.nvidia.com/
+    url: https://docs.api.nvidia.com/nim/docs/product
+
+  # Munito AI 自营推理平台
+  - vendor_id: munito_ai
+    type: pricing
+    url: https://docs.munito.ai/pricing
+  - vendor_id: munito_ai
+    type: rate_limits
+    url: https://docs.munito.ai/rate-limits
 
   # 摩尔线程 Coding Plan
   - vendor_id: mthreads_coding
@@ -1717,7 +1728,7 @@ sources:
     url: https://www.codebuddy.cn/pricing/
   - vendor_id: codebuddy_workbuddy
     type: free_quota
-    url: https://www.tencentcloud.com/techpedia/144275
+    url: https://www.workbuddy.ai/docs/workbuddy/pricing
   # 国际版 codebuddy.ai 与 trae.cn 同款处置：CI 机房访问超时（2026-09-26 实测
   # 浏览器 45s 超时 + requests ConnectTimeout），退出巡检源；双版额度差异的
   # 逐字证据保留在档案 links，页面级复核需国内网络。
@@ -1731,7 +1742,7 @@ sources:
     url: https://www.trae.ai/pricing
   - vendor_id: tongyi_lingma
     type: pricing
-    url: https://help.aliyun.com/zh/lingma/billing-description
+    url: https://docs.qoder.cn/product-overview/billing-description
   - vendor_id: comate
     type: pricing
     url: https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a
@@ -1800,7 +1811,7 @@ sources:
     url: https://portkey.ai/docs/introduction/what-is-portkey
   - vendor_id: v0_vercel
     type: pricing
-    url: https://v0.app/pricing
+    url: https://v0.app/docs/pricing
   - vendor_id: zilliz_cloud
     type: pricing
     url: https://zilliz.com/pricing

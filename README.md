@@ -30,11 +30,11 @@
 
 ### 0. 懒人首选：不知道选谁，先注册这 6 个
 
-> 这 6 家都提供**常设免费 API**，权益来自官方免费模型或定期刷新的免费档。按用途挑选，接入前核对免费模型和限额。已核实免绑卡或明确需绑卡的平台会单独标注，其他按官方说明核实。
+> 这 6 家都是有成熟行业或开发者生态的知名平台，提供**常设免费 API**，权益来自官方免费模型或定期刷新的免费档。常设不等于永远不变，开发／研究评估不等于生产授权。按用途挑选，接入前核对免费模型、限额与使用条款。已核实绑卡条件会单独标注。
 
 1. [智谱 GLM](#3-智谱-glm) —— **国内对话与图片理解**。官方免费模型包括 `glm-4.7-flash`（文本）和 `glm-4.6v-flash`（视觉）。具体限速以控制台为准。
 2. [硅基流动](#14-硅基流动-siliconflow)（免绑卡） —— **国内向量检索与重排**。官方定价表将 `BAAI/bge-m3` 和 `BAAI/bge-reranker-v2-m3` 列为免费模型，可直接用 API 接入。
-3. [Google Gemini](#29-google-gemini-google-ai-studio)（免绑卡） —— **多模态 API**。`gemini-3.8-flash` 的标准输入和输出在 Gemini API 免费层为 0 元。每日请求额度按项目刷新，具体限额见 AI Studio。
+3. [Google Gemini](#29-google-gemini-google-ai-studio)（免绑卡） —— **多模态 API**。`gemini-3.8-flash` 的标准输入和输出在 Gemini API 免费层为 0 元。每日请求额度按项目刷新，具体限额见 AI Studio。 部分免费项目需设备验证，按账户实际资格为准。
 4. [Groq Cloud](#32-groq-cloud-lpu-推理)（免绑卡） —— **低延迟文本推理**。Free Plan 的 `openai/gpt-oss-120b` 官方基础限速为 10 RPM、100 RPD、8K TPM，适合轻量试用。
 5. [OpenRouter](#34-openrouter-模型统一网关)（免绑卡） —— **多模型试用与备用**。`openrouter/free` 自动选择符合请求能力要求的免费模型。未充值可用 20 RPM、50 RPD，实际模型会随请求和供给变化。
 6. [Cloudflare Workers AI](#35-cloudflare-workers-ai)（免绑卡） —— **备用对话 API**。Workers Free 可调用 `@cf/google/gemma-4-26b-a4b-it`，每日共享 10,000 Neurons，UTC 00:00 重置。
@@ -47,30 +47,30 @@
 
 | 类型 | 特点与正确用法 | 代表平台（点击跳下方档案） |
 |---|---|---|
-| **A. 常设免费权益** | 现行方案提供常设免费用量，未标注需验证付款方式；具体领取条件和适用范围以官方规则为准 | 国内：[智谱 GLM](#3-智谱-glm)（GLM-4.7-Flash 与 GLM-4.6V-Flash 0 元；历史注册赠额以控制台为准）、[科大讯飞星火](#11-科大讯飞星火-spark-api)（Spark-X2.5-1.7B 标免费，Spark-X2.6-4B 标限时免费；按产品页面领取）、[硅基流动](#14-硅基流动-siliconflow)（bge/OCR/画图等指定模型 0 元调用）、[云知声 Token Hub](#17-云知声-token-hub)（U Plan Free 档免费领：含 U2-Flash、U2-Med、ASR、TTS、OCR 权益，需专属 Key）、[ModelScope 魔搭社区](#25-modelscope-魔搭社区)（魔粒制：每日登录 +200 魔粒（当日有效）+ 绑阿里云 +50 魔粒/日；按次扣减 0.5/1/2 魔粒）、[腾讯云 WorkBuddy Code](#76-腾讯云-workbuddy-code-原-codebuddy)（国际版 Free 每月 100 基础积分；首次登录 250 积分，另有每日 30 积分限时奖励。国内档以国内定价页为准。）、[Trae](#77-trae-字节跳动-ai-ide--中国版为主)（国际版 Free 档 Auto 模式：一次性用量额度 + 每月 5,000 次代码补全 + 2 个并发云端任务）、[文心快码 Comate](#79-文心快码-comate-百度智能云)（个人标准版长期免费：智能补全免费 + 首次赠 5000 积分（7天有效））<br>海外：[Google Gemini](#29-google-gemini-google-ai-studio)（AI Studio：Gemini 3.x Flash 免费层）、[Groq Cloud](#32-groq-cloud-lpu-推理)（gpt-oss 免费层 10 RPM / 100 RPD）、[OpenRouter](#34-openrouter-模型统一网关)（免费路由与 :free 模型，免费档 20 RPM / 50 RPD）、[Cloudflare Workers AI](#35-cloudflare-workers-ai)（每日 1 万 Neurons（kimi / GLM-5 / DeepSeek-V4 等前沿模型需付费））、[Jina AI](#46-jina-ai-reader--embeddings--reranker)（Reader 网页转 Markdown 免 Key 限速可用；人工官网创建 Key 符合条件另赠一次性 1,000 万 tokens）、[Mancer](#50-mancer)（页面标 FREE 的角色扮演向模型 0 元调用）、[Modal](#68-modal-serverless-ai-云平台)（$30 / 月免费算力，按月重置）、[Lightning AI](#72-lightning-ai-gpu-云--studio)（Free 档提供 1 个免费 CPU Studio（每 4 小时需重启），无免费 GPU 额度）、[Kernel](#73-kernel-托管云浏览器)（free $0/月：每月 $5 用量额度 + 5 并发云浏览器、1 天 session replay（免绑卡））、[Zilliz Cloud](#74-zilliz-cloud-托管-milvus-向量库)（Serverless Free $0/月：5GB 存储 + 2.5M vCU/月 + 5 collections）、[Qoder](#75-qoder-agentic-coding-platform--国际版)（Free 档限量使用基础模型；符合资格的新用户可试用 Pro 14 天，含 300 Credits）、[GitHub Copilot Free](#80-github-copilot-free)（Free 层每月 2,000 次代码补全，受限聊天与 Agent 用量（支持 Haiku 4.5、GPT-5 mini 等入门模型及 CLI））、[Kiro](#81-kiro-aws-背景-agentic-ide)（Kiro Free 每月 50 Credits；首次升级 Pro 另有试用权益）、[Zed](#82-zed-编辑器--ai-托管额度)（Personal 档 $0 forever：仅编辑器免费，自带 Key / 外接 Agent 不限次；托管模型与编辑预测需 Pro（试用 14 天含 $5））、[Arcade](#83-arcade-agent-工具调用层)（Free $0/月：每月 2,000 次 tool calls（Agent 工具层，非模型 token））、[CrewAI](#84-crewai-多-agent-编排)（Basic 免费：每月 50 次 workflow executions（编排执行次数，模型 token 另算））、[Dify](#85-dify-云版-sandbox)（Dify Cloud Sandbox 免费：基础模型 200 AI credits 一次性额度、每月 500 次应用运行，另含 5 Apps、50 个知识库文档及 50 MB 向量存储。）、[Nango](#86-nango-第三方集成--api-连接)（Free 档每月 10 小时集成计算、10 GB 数据传输、10k 次工具调用、20k 个 webhook、20k 次代理请求；另有 10 个连接）、[Portkey](#87-portkey-prisma-airs-ai-gateway)（官方文档：托管网关 Free 档每月 10,000 请求；上游模型另计）、[v0 by Vercel](#88-v0-by-vercel-生成式前端)（Free $0/月：每天 7 条消息（按天重置），含部署到 Vercel） |
-| **B. 一次性赠额或试用** | 未标注需验证付款方式；核对领取资格、有效期和适用范围 | 国内：[通义千问](#2-通义千问-阿里云)（北京地域部分模型各有独立免费额度，通常为 100 万 Token、有效期通常 90 天；其他地域不适用。）、[火山引擎](#6-火山引擎-火山方舟--豆包)（方舟新用户可试用部分模型，各模型额度以开通管理页为准）、[小米 MiMo](#7-小米-mimo)（中国大陆账号首次实名赠 ¥5，一账号一次，到账后 40 天有效。TTS 系列限免。）、[腾讯混元](#8-腾讯混元-tokenhub)（TokenHub 新人体验包领取活动截至 2026-12-31，语言和多模态理解各 100 万 Tokens，主账号共享）、[文心 ERNIE](#9-文心-ernie-百度千帆)（17 个模型各 100 万 / 3 个月 + 20 元券）、[蚂蚁数科 Ling](#15-蚂蚁数科-ling)（Token Plan for Agent 新客 ¥0 领 1,000 Credits（一次性、跨模型共用）；LingSante-3.1-Flash 限免截至北京时间 2027-01-04 10:00）、[StreamLake](#16-streamlake-快手万擎)（注册开通后分批送免费调用次数（仅基础模型推理））、[摩尔线程 MUSA Coding Plan](#18-摩尔线程-musa-coding-plan)（MUSA Coding Plan 限时开放一次 30 天试用，名额以官方页面为准）、[中国电信](#22-中国电信-天翼云--息壤智算)（实名最高 2,000 元试用体验金）、[360 智脑](#24-360-智脑)（官方文档列出 50 元新用户体验金；Mem360 记忆库为限时免费）、[通义灵码 / Qoder CN](#78-通义灵码--qoder-cn-阿里云)（新用户个人体验版含 14 天 Pro 试用和 300 Credits；旧社区版补全额度仅面向存量用户）<br>海外：[Stability AI](#44-stability-ai)（新号 25 积分；开源权重年营收 < $100 万免费）、[InceptionLabs](#52-inceptionlabs)（Mercury API 新号 1 亿 free tokens，免信用卡（服务截止 2026-12-28））、[Regolo.ai](#56-regoloai-欧盟托管推理)（30 天试用：每日 100 万 tokens，全部 Core Chat 模型） |
-| **C. 需绑卡 · 大额云试用金** | 需信用卡或身份验证（可能有验证扣款）；额度最大，但**注册后立刻设预算告警**，记下到期日并主动关停 | 海外：[Cerebras Inference](#39-cerebras-inference-晶圆级推理)（$5 赠金 / 30 天（需添加付款方式后发放））、[Anyscale](#51-anyscale)（$100 注册额度（需工作邮箱；无独立免费层，抵扣 Ray 算力））、[Parallel Web API](#58-parallel-web-api-数据--搜索-api)（Build 绑卡后每月获 $5，最多抵 5,000 次 Search 或 Extract 请求；注册最高另赠 $80）、[Amazon Bedrock](#62-amazon-bedrock-aws-free-tier)（开户立得 $100，6 个月内最高合计 $200 抵扣金（需信用卡））、[Azure OpenAI / Azure AI Foundry](#63-azure-openai--azure-ai-foundry)（$200 / 30 天（需信用卡或身份验证））、[Oracle OCI Generative AI](#65-oracle-oci-generative-ai)（$300 / 30 天 + Always Free（需信用卡验证））、[DigitalOcean Inference Engine](#70-digitalocean-inference-engine)（$5 / 90 天通用试用金（非 LLM 免费层，需绑卡））、[Akamai Cloud](#71-akamai-cloud-原-linode)（新客 $100 云抵扣额度 / 60 天（需绑卡）） |
-| **D. 开源权重 / 自托管** | 没有「额度」概念，自己出算力；也可走 A 类平台免费托管调用 | 国内：[小米 MiMo](#7-小米-mimo)（中国大陆账号首次实名赠 ¥5，一账号一次，到账后 40 天有效。TTS 系列限免。）<br>海外：[Meta Llama](#38-meta-llama-开源权重)（Llama 4 Scout/Maverick 免版税权重（可经 Groq/Cloudflare 免费托管调用））、[Stability AI](#44-stability-ai)（新号 25 积分；开源权重年营收 < $100 万免费）、[Poolside](#49-poolside)（代码模型限时免费（官方未公布截止日））、[Modular](#69-modular-原-bentocloudbentoml)（Community Edition 可免费自托管；云端共享端点按 token 计费） |
-| **E. 限时免费 / 公测** | 活动或公测期间可用，关注截止时间和资格变更 | 国内：[小米 MiMo](#7-小米-mimo)（中国大陆账号首次实名赠 ¥5，一账号一次，到账后 40 天有效。TTS 系列限免。）、[腾讯混元](#8-腾讯混元-tokenhub)（TokenHub 新人体验包领取活动截至 2026-12-31，语言和多模态理解各 100 万 Tokens，主账号共享）、[商汤 日日新](#10-商汤-日日新-sensenova)（Token Plan 公测免费：5 小时 12 万 + 每周 120 万积分）、[科大讯飞星火](#11-科大讯飞星火-spark-api)（Spark-X2.5-1.7B 标免费，Spark-X2.6-4B 标限时免费；按产品页面领取）、[讯飞星辰](#12-讯飞星辰)（官方活动列出注册后手动领取 Spark-X2.6 的 10 亿 tokens）、[蚂蚁数科 Ling](#15-蚂蚁数科-ling)（Token Plan for Agent 新客 ¥0 领 1,000 Credits（一次性、跨模型共用）；LingSante-3.1-Flash 限免截至北京时间 2027-01-04 10:00）、[摩尔线程 MUSA Coding Plan](#18-摩尔线程-musa-coding-plan)（MUSA Coding Plan 限时开放一次 30 天试用，名额以官方页面为准）、[七牛云 Conatus](#20-七牛云-conatus)（Conatus 限免截至 2026-12-31，实名用户活动期每日 1 亿 Token）、[360 智脑](#24-360-智脑)（官方文档列出 50 元新用户体验金；Mem360 记忆库为限时免费）、[腾讯云 WorkBuddy Code](#76-腾讯云-workbuddy-code-原-codebuddy)（国际版 Free 每月 100 基础积分；首次登录 250 积分，另有每日 30 积分限时奖励。国内档以国内定价页为准。）<br>海外：[Fireworks AI](#41-fireworks-ai)（Inkling 2 Small 与 GLM-5.3-Flash 训练限免至 2027-01-07）、[Poolside](#49-poolside)（代码模型限时免费（官方未公布截止日））、[无问芯穹 Infini AI](#61-无问芯穹-infini-ai-genstudio)（网页体验与指定嵌入/重排接口当前暂不计费，常规推理 API 按量付费） |
-| **F. 免费评估 / 研究** | 供开发评估或研究体验，按官方条件使用，生产用途需另行核对授权 | 海外：[Cohere](#36-cohere)（Trial Key 每月最多 1,000 次，仅限评估）、[NVIDIA NIM](#37-nvidia-nim-api-catalog)（Developer Program 的 NIM 端点仅供开发、测试和评估）、[Typhoon](#60-typhoon-opentyphoon)（research showcase 免费：文本 5 RPS / 200 RPM，OCR 20 RPM，ASR 100 RPM）、[IBM watsonx.ai](#66-ibm-watsonxai-free-toolbox)（Free Toolbox / Lite 面向试用；新 IBM Cloud 账号可申请 30 天试用） |
+| **A. 常设免费权益** | 现行方案提供常设免费用量，未标注需验证付款方式；具体领取条件和适用范围以官方规则为准 | 国内：[智谱 GLM](#3-智谱-glm)（GLM-4.7-Flash 与 GLM-4.6V-Flash 0 元；历史注册赠额以控制台为准）、[科大讯飞星火](#11-科大讯飞星火-spark-api)（Spark-X2.5-1.7B 标免费，Spark-X2.6-4B 标限时免费；按产品页面领取）、[硅基流动](#14-硅基流动-siliconflow)（bge/OCR/画图等指定模型 0 元调用）、[云知声 Token Hub](#17-云知声-token-hub)（U Plan Free：每周 2,500 积分、每 5 小时 500 积分；套餐有效期与再次领取以账户为准）、[ModelScope 魔搭社区](#25-modelscope-魔搭社区)（每日登录免费领取 200 积分（魔粒），需绑定阿里云并实名）、[腾讯云 WorkBuddy Code](#77-腾讯云-workbuddy-code-原-codebuddy)（国内每月 500 积分；国际每月 100 基础积分、手动签到 25/日；限时加码另计）、[Trae](#78-trae-字节跳动-ai-ide--中国版为主)（国内每月登录领 500 积分、新号 1,000 一次性；国际 Free 一次性 AI 用量 + 每月 5,000 次补全）、[通义灵码 / Qoder CN](#79-通义灵码--qoder-cn-阿里云)（Qoder CN 免费基础模型（限量）、14 天体验 300 Credits；旧社区版另有存量规则）、[文心快码 Comate](#80-文心快码-comate-百度智能云)（个人标准版长期免费：智能补全免费 + 首次赠 5000 积分（7天有效））<br>海外：[Google Gemini](#29-google-gemini-google-ai-studio)（AI Studio：Gemini 3.x Flash 免费层）、[Groq Cloud](#32-groq-cloud-lpu-推理)（gpt-oss 免费层 10 RPM / 100 RPD）、[OpenRouter](#34-openrouter-模型统一网关)（免费路由与 :free 模型，免费档 20 RPM / 50 RPD）、[Cloudflare Workers AI](#35-cloudflare-workers-ai)（每日 1 万 Neurons（kimi / GLM-5 / DeepSeek-V4 等前沿模型需付费））、[Cohere](#36-cohere)（免费评估密钥每月最多 1,000 次，仅供非商业开发测试）、[NVIDIA NIM](#37-nvidia-nim-api-catalog)（Developer Program 的免费 NIM 端点持续开放，无公开固定期限；仅限开发评估）、[Jina AI](#46-jina-ai-reader--embeddings--reranker)（Reader 网页转 Markdown 免 Key 限速可用；人工官网创建 Key 符合条件另赠一次性 1,000 万 tokens）、[Mancer](#50-mancer)（页面标 FREE 的角色扮演向模型 0 元调用）、[Munito AI](#52-munito-ai)（Free 档 DeepSeek-V4.1-Flash-1214 每日 1,000,000 tokens，需手机验证）、[Typhoon](#61-typhoon-opentyphoon)（research showcase 免费：文本 5 RPS / 200 RPM，OCR 20 RPM，ASR 100 RPM）、[Modal](#69-modal-serverless-ai-云平台)（$30 / 月免费算力，按月重置）、[Lightning AI](#73-lightning-ai-gpu-云--studio)（Free 档含 1 个免费 CPU Studio（每 4 小时需重启）；GPU 促销额度资格待核）、[Kernel](#74-kernel-托管云浏览器)（free $0/月：每月 $5 用量额度 + 5 并发云浏览器、1 天 session replay（免绑卡））、[Zilliz Cloud](#75-zilliz-cloud-托管-milvus-向量库)（Free Cluster：5GB 存储 + 2.5M vCU/月 + 5 collections（每组织 1 个））、[Qoder](#76-qoder-agentic-coding-platform--国际版)（Free 档限量使用基础模型；符合资格的新用户可试用 Pro 14 天，含 300 Credits）、[GitHub Copilot Free](#81-github-copilot-free)（Free 每月 2,000 次补全，有限 AI Credits 与 Agent；仅 Auto 自动选模型）、[Kiro](#82-kiro-aws-背景-agentic-ide)（Kiro Free 每月 50 Credits；首次升级 Pro 另有试用权益）、[Zed](#83-zed-编辑器--ai-托管额度)（Personal 档 $0 forever：仅编辑器免费，自带 Key / 外接 Agent 不限次；托管模型与编辑预测需 Pro（试用 14 天含 $5））、[Arcade](#84-arcade-agent-工具调用层)（Free $0/月：每月 2,000 次 tool calls（Agent 工具层，非模型 token））、[CrewAI](#85-crewai-多-agent-编排)（Basic 免费：每月 50 次 workflow executions（编排执行次数，模型 token 另算））、[Dify](#86-dify-云版-sandbox)（Dify Cloud Sandbox 免费：基础模型 200 AI credits 一次性额度、每月 500 次应用运行，另含 5 Apps、50 个知识库文档及 50 MB 向量存储。）、[Nango](#87-nango-第三方集成--api-连接)（Free 档每月 10 小时集成计算、10 GB 数据传输、10k 次工具调用、20k 个 webhook、20k 次代理请求；另有 10 个连接）、[Portkey](#88-portkey-prisma-airs-ai-gateway)（官方文档：托管网关 Free 档每月 10,000 请求；上游模型另计） |
+| **B. 一次性赠额或试用** | 未标注需验证付款方式；核对领取资格、有效期和适用范围 | 国内：[通义千问](#2-通义千问-阿里云)（北京地域部分模型各有独立免费额度，通常为 100 万 Token、有效期通常 90 天；其他地域不适用。）、[火山引擎](#6-火山引擎-火山方舟--豆包)（方舟新用户可试用部分模型，各模型额度以开通管理页为准）、[小米 MiMo](#7-小米-mimo)（中国大陆账号首次实名赠 ¥5，一账号一次，到账后 40 天有效。TTS 系列限免。）、[腾讯混元](#8-腾讯混元-tokenhub)（TokenHub 新人体验包领取活动截至 2026-12-31，语言和多模态理解各 100 万 Tokens，主账号共享）、[文心 ERNIE](#9-文心-ernie-百度千帆)（17 个模型各 100 万 / 3 个月 + 20 元券）、[蚂蚁数科 Ling](#15-蚂蚁数科-ling)（Token Plan for Agent 新客 ¥0 领 1,000 Credits（一次性、跨模型共用）；LingSante-3.1-Flash 限免截至北京时间 2027-01-04 10:00）、[StreamLake](#16-streamlake-快手万擎)（注册开通后分批送免费调用次数（仅基础模型推理））、[摩尔线程 MUSA Coding Plan](#18-摩尔线程-musa-coding-plan)（MUSA Coding Plan 限时开放一次 30 天试用，名额以官方页面为准）、[中国电信](#22-中国电信-天翼云--息壤智算)（星辰 TokenHub 部分模型一次性免费量包，具体以控制台为准）、[360 智脑](#24-360-智脑)（官方文档列出 50 元新用户体验金；Mem360 记忆库为限时免费）<br>海外：[Stability AI](#44-stability-ai)（新号 25 积分；开源权重年营收 < $100 万免费）、[InceptionLabs](#53-inceptionlabs)（Mercury API 新号 1 亿 free tokens，免信用卡（服务截止 2026-12-28））、[Inference.net](#54-inferencenet)（符合资格的团队经手机号验证一次性领 $5，无需购买；非普遍赠额）、[Regolo.ai](#57-regoloai-欧盟托管推理)（30 天试用：每日 100 万 tokens，全部 Core Chat 模型）、[Amazon Bedrock](#63-amazon-bedrock-aws-free-tier)（新 AWS Free Plan $100，完成任务最多合计 $200 / 6 个月；部分账号需付款方式）、[Modular](#70-modular-原-bentocloudbentoml)（新组织免卡获 Free credits；额度与续期未公布，社区版可免费自托管）、[v0 by Vercel](#89-v0-by-vercel-生成式前端)（新用户一次性 $5；存量 Free $5/月，每日最多 7 条消息） |
+| **C. 需绑卡 · 免费额度或试用** | 需注册付款方式（可能有验证扣款）；按具体免费计划核对用量、到期日和超额计费，设置预算并避免自动扣款 | 海外：[Cerebras Inference](#39-cerebras-inference-晶圆级推理)（$5 赠金 / 30 天（需添加付款方式后发放））、[Anyscale](#51-anyscale)（$100 注册额度（需工作邮箱；无独立免费层，抵扣 Ray 算力））、[Parallel Web API](#59-parallel-web-api-数据--搜索-api)（Build 绑卡后每月获 $5，最多抵 5,000 次 Search 或 Extract 请求；注册最高另赠 $80）、[Azure OpenAI / Azure AI Foundry](#64-azure-openai--azure-ai-foundry)（$200 / 30 天（需信用卡或身份验证））、[Oracle OCI Generative AI](#66-oracle-oci-generative-ai)（$300 / 30 天 + Always Free（需信用卡验证））、[IBM watsonx.ai](#67-ibm-watsonxai-free-toolbox)（Runtime Lite 每月 300,000 tokens 免费评估，普通新账号需绑卡验证）、[DigitalOcean Inference Engine](#71-digitalocean-inference-engine)（$5 / 90 天通用试用金（非 LLM 免费层，需绑卡））、[Akamai Cloud](#72-akamai-cloud-原-linode)（新客 $100 云抵扣额度 / 60 天（需绑卡）） |
+| **D. 开源权重 / 自托管** | 没有「额度」概念，自己出算力；也可走 A 类平台免费托管调用 | 国内：[小米 MiMo](#7-小米-mimo)（中国大陆账号首次实名赠 ¥5，一账号一次，到账后 40 天有效。TTS 系列限免。）<br>海外：[Meta Llama](#38-meta-llama-开源权重)（Llama/Muse 开放权重自托管；Meta 托管 Muse Model API 按量收费）、[Stability AI](#44-stability-ai)（新号 25 积分；开源权重年营收 < $100 万免费）、[Poolside](#49-poolside)（代码模型限时免费（官方未公布截止日））、[Modular](#70-modular-原-bentocloudbentoml)（新组织免卡获 Free credits；额度与续期未公布，社区版可免费自托管） |
+| **E. 限时免费 / 公测** | 活动或公测期间可用，关注截止时间和资格变更 | 国内：[小米 MiMo](#7-小米-mimo)（中国大陆账号首次实名赠 ¥5，一账号一次，到账后 40 天有效。TTS 系列限免。）、[腾讯混元](#8-腾讯混元-tokenhub)（TokenHub 新人体验包领取活动截至 2026-12-31，语言和多模态理解各 100 万 Tokens，主账号共享）、[商汤 日日新](#10-商汤-日日新-sensenova)（Token Plan 公测免费：5 小时 12 万 + 每周 120 万积分）、[科大讯飞星火](#11-科大讯飞星火-spark-api)（Spark-X2.5-1.7B 标免费，Spark-X2.6-4B 标限时免费；按产品页面领取）、[讯飞星辰](#12-讯飞星辰)（官方活动列出注册后手动领取 Spark-X2.6 的 10 亿 tokens）、[蚂蚁数科 Ling](#15-蚂蚁数科-ling)（Token Plan for Agent 新客 ¥0 领 1,000 Credits（一次性、跨模型共用）；LingSante-3.1-Flash 限免截至北京时间 2027-01-04 10:00）、[摩尔线程 MUSA Coding Plan](#18-摩尔线程-musa-coding-plan)（MUSA Coding Plan 限时开放一次 30 天试用，名额以官方页面为准）、[七牛云 Conatus](#20-七牛云-conatus)（Nemotron 免费评估模型，额度待核。Conatus 限免截至 2026-12-31，实名用户每日 1 亿 Token）、[360 智脑](#24-360-智脑)（官方文档列出 50 元新用户体验金；Mem360 记忆库为限时免费）、[腾讯云 WorkBuddy Code](#77-腾讯云-workbuddy-code-原-codebuddy)（国内每月 500 积分；国际每月 100 基础积分、手动签到 25/日；限时加码另计）<br>海外：[Fireworks AI](#41-fireworks-ai)（Inkling 2 Small 与 GLM-5.3-Flash 训练限免至 2027-01-07）、[Poolside](#49-poolside)（代码模型限时免费（官方未公布截止日））、[无问芯穹 Infini AI](#62-无问芯穹-infini-ai-genstudio)（网页体验与指定嵌入/重排接口当前暂不计费，常规推理 API 按量付费） |
+| **F. 免费评估 / 研究** | 供开发评估或研究体验，按官方条件使用，生产用途需另行核对授权 | 国内：[七牛云 Conatus](#20-七牛云-conatus)（Nemotron 免费评估模型，额度待核。Conatus 限免截至 2026-12-31，实名用户每日 1 亿 Token）<br>海外：[Cohere](#36-cohere)（免费评估密钥每月最多 1,000 次，仅供非商业开发测试）、[NVIDIA NIM](#37-nvidia-nim-api-catalog)（Developer Program 的免费 NIM 端点持续开放，无公开固定期限；仅限开发评估）、[Typhoon](#61-typhoon-opentyphoon)（research showcase 免费：文本 5 RPS / 200 RPM，OCR 20 RPM，ASR 100 RPM）、[IBM watsonx.ai](#67-ibm-watsonxai-free-toolbox)（Runtime Lite 每月 300,000 tokens 免费评估，普通新账号需绑卡验证） |
 
 ### 2. 付款方式要求
 
 - 已标注 **10 家需验证付款方式**。账号验证、试用资格和额度领取条件见各家档案。
-- ⚠️ **需绑卡**（可能有验证扣款或最低首付，赠金到账后也请立即设预算告警）：[Cerebras Inference](#39-cerebras-inference-晶圆级推理)、[Nebius](#43-nebius-token-factory--ai-cloud)、[Anyscale](#51-anyscale)、[Parallel Web API](#58-parallel-web-api-数据--搜索-api)、[Amazon Bedrock](#62-amazon-bedrock-aws-free-tier)、[Azure OpenAI / Azure AI Foundry](#63-azure-openai--azure-ai-foundry)、[Google Gemini Enterprise Agent Platform](#64-google-gemini-enterprise-agent-platform)、[Oracle OCI Generative AI](#65-oracle-oci-generative-ai)、[DigitalOcean Inference Engine](#70-digitalocean-inference-engine)、[Akamai Cloud](#71-akamai-cloud-原-linode)。
+- ⚠️ **需绑卡**（可能有验证扣款或最低首付，赠金到账后也请立即设预算告警）：[Cerebras Inference](#39-cerebras-inference-晶圆级推理)、[Nebius](#43-nebius-token-factory--ai-cloud)、[Anyscale](#51-anyscale)、[Parallel Web API](#59-parallel-web-api-数据--搜索-api)、[Azure OpenAI / Azure AI Foundry](#64-azure-openai--azure-ai-foundry)、[Google Gemini Enterprise Agent Platform](#65-google-gemini-enterprise-agent-platform)、[Oracle OCI Generative AI](#66-oracle-oci-generative-ai)、[IBM watsonx.ai](#67-ibm-watsonxai-free-toolbox)、[DigitalOcean Inference Engine](#71-digitalocean-inference-engine)、[Akamai Cloud](#72-akamai-cloud-原-linode)。
 - 邮箱、手机号或实名仅表示注册渠道或身份要求，不代表已确认免绑卡。具体付款方式与免费额度领取条件请核对官方说明。
 
 ### 3. 按场景选
 
-- **写代码 / 编程 Agent**：[智谱 GLM](#3-智谱-glm)（GLM-4.7-Flash 与 GLM-4.6V-Flash 0 元；历史注册赠额以控制台为准）、[StreamLake](#16-streamlake-快手万擎)（注册开通后分批送免费调用次数（仅基础模型推理））、[摩尔线程 MUSA Coding Plan](#18-摩尔线程-musa-coding-plan)（MUSA Coding Plan 限时开放一次 30 天试用，名额以官方页面为准）、[七牛云 Conatus](#20-七牛云-conatus)（Conatus 限免截至 2026-12-31，实名用户活动期每日 1 亿 Token）、[ModelScope 魔搭社区](#25-modelscope-魔搭社区)（魔粒制：每日登录 +200 魔粒（当日有效）+ 绑阿里云 +50 魔粒/日；按次扣减 0.5/1/2 魔粒）、[Groq Cloud](#32-groq-cloud-lpu-推理)（gpt-oss 免费层 10 RPM / 100 RPD）、[OpenRouter](#34-openrouter-模型统一网关)（免费路由与 :free 模型，免费档 20 RPM / 50 RPD）、[Cloudflare Workers AI](#35-cloudflare-workers-ai)（每日 1 万 Neurons（kimi / GLM-5 / DeepSeek-V4 等前沿模型需付费））、[Poolside](#49-poolside)（代码模型限时免费（官方未公布截止日））、[InceptionLabs](#52-inceptionlabs)（Mercury API 新号 1 亿 free tokens，免信用卡（服务截止 2026-12-28））、[Regolo.ai](#56-regoloai-欧盟托管推理)（30 天试用：每日 100 万 tokens，全部 Core Chat 模型）、[Parallel Web API](#58-parallel-web-api-数据--搜索-api)（Build 绑卡后每月获 $5，最多抵 5,000 次 Search 或 Extract 请求；注册最高另赠 $80）、[Typhoon](#60-typhoon-opentyphoon)（research showcase 免费：文本 5 RPS / 200 RPM，OCR 20 RPM，ASR 100 RPM）、[Qoder](#75-qoder-agentic-coding-platform--国际版)（Free 档限量使用基础模型；符合资格的新用户可试用 Pro 14 天，含 300 Credits）、[腾讯云 WorkBuddy Code](#76-腾讯云-workbuddy-code-原-codebuddy)（国际版 Free 每月 100 基础积分；首次登录 250 积分，另有每日 30 积分限时奖励。国内档以国内定价页为准。）、[Trae](#77-trae-字节跳动-ai-ide--中国版为主)（国际版 Free 档 Auto 模式：一次性用量额度 + 每月 5,000 次代码补全 + 2 个并发云端任务）、[通义灵码 / Qoder CN](#78-通义灵码--qoder-cn-阿里云)（新用户个人体验版含 14 天 Pro 试用和 300 Credits；旧社区版补全额度仅面向存量用户）、[文心快码 Comate](#79-文心快码-comate-百度智能云)（个人标准版长期免费：智能补全免费 + 首次赠 5000 积分（7天有效））、[GitHub Copilot Free](#80-github-copilot-free)（Free 层每月 2,000 次代码补全，受限聊天与 Agent 用量（支持 Haiku 4.5、GPT-5 mini 等入门模型及 CLI））、[Kiro](#81-kiro-aws-背景-agentic-ide)（Kiro Free 每月 50 Credits；首次升级 Pro 另有试用权益）、[Zed](#82-zed-编辑器--ai-托管额度)（Personal 档 $0 forever：仅编辑器免费，自带 Key / 外接 Agent 不限次；托管模型与编辑预测需 Pro（试用 14 天含 $5））、[Arcade](#83-arcade-agent-工具调用层)（Free $0/月：每月 2,000 次 tool calls（Agent 工具层，非模型 token））、[CrewAI](#84-crewai-多-agent-编排)（Basic 免费：每月 50 次 workflow executions（编排执行次数，模型 token 另算））、[Dify](#85-dify-云版-sandbox)（Dify Cloud Sandbox 免费：基础模型 200 AI credits 一次性额度、每月 500 次应用运行，另含 5 Apps、50 个知识库文档及 50 MB 向量存储。）、[Nango](#86-nango-第三方集成--api-连接)（Free 档每月 10 小时集成计算、10 GB 数据传输、10k 次工具调用、20k 个 webhook、20k 次代理请求；另有 10 个连接）、[v0 by Vercel](#88-v0-by-vercel-生成式前端)（Free $0/月：每天 7 条消息（按天重置），含部署到 Vercel）。
+- **写代码 / 编程 Agent**：[智谱 GLM](#3-智谱-glm)（GLM-4.7-Flash 与 GLM-4.6V-Flash 0 元；历史注册赠额以控制台为准）、[StreamLake](#16-streamlake-快手万擎)（注册开通后分批送免费调用次数（仅基础模型推理））、[摩尔线程 MUSA Coding Plan](#18-摩尔线程-musa-coding-plan)（MUSA Coding Plan 限时开放一次 30 天试用，名额以官方页面为准）、[七牛云 Conatus](#20-七牛云-conatus)（Nemotron 免费评估模型，额度待核。Conatus 限免截至 2026-12-31，实名用户每日 1 亿 Token）、[ModelScope 魔搭社区](#25-modelscope-魔搭社区)（每日登录免费领取 200 积分（魔粒），需绑定阿里云并实名）、[Groq Cloud](#32-groq-cloud-lpu-推理)（gpt-oss 免费层 10 RPM / 100 RPD）、[OpenRouter](#34-openrouter-模型统一网关)（免费路由与 :free 模型，免费档 20 RPM / 50 RPD）、[Cloudflare Workers AI](#35-cloudflare-workers-ai)（每日 1 万 Neurons（kimi / GLM-5 / DeepSeek-V4 等前沿模型需付费））、[Poolside](#49-poolside)（代码模型限时免费（官方未公布截止日））、[Munito AI](#52-munito-ai)（Free 档 DeepSeek-V4.1-Flash-1214 每日 1,000,000 tokens，需手机验证）、[InceptionLabs](#53-inceptionlabs)（Mercury API 新号 1 亿 free tokens，免信用卡（服务截止 2026-12-28））、[Regolo.ai](#57-regoloai-欧盟托管推理)（30 天试用：每日 100 万 tokens，全部 Core Chat 模型）、[Parallel Web API](#59-parallel-web-api-数据--搜索-api)（Build 绑卡后每月获 $5，最多抵 5,000 次 Search 或 Extract 请求；注册最高另赠 $80）、[Typhoon](#61-typhoon-opentyphoon)（research showcase 免费：文本 5 RPS / 200 RPM，OCR 20 RPM，ASR 100 RPM）、[Qoder](#76-qoder-agentic-coding-platform--国际版)（Free 档限量使用基础模型；符合资格的新用户可试用 Pro 14 天，含 300 Credits）、[腾讯云 WorkBuddy Code](#77-腾讯云-workbuddy-code-原-codebuddy)（国内每月 500 积分；国际每月 100 基础积分、手动签到 25/日；限时加码另计）、[Trae](#78-trae-字节跳动-ai-ide--中国版为主)（国内每月登录领 500 积分、新号 1,000 一次性；国际 Free 一次性 AI 用量 + 每月 5,000 次补全）、[通义灵码 / Qoder CN](#79-通义灵码--qoder-cn-阿里云)（Qoder CN 免费基础模型（限量）、14 天体验 300 Credits；旧社区版另有存量规则）、[文心快码 Comate](#80-文心快码-comate-百度智能云)（个人标准版长期免费：智能补全免费 + 首次赠 5000 积分（7天有效））、[GitHub Copilot Free](#81-github-copilot-free)（Free 每月 2,000 次补全，有限 AI Credits 与 Agent；仅 Auto 自动选模型）、[Kiro](#82-kiro-aws-背景-agentic-ide)（Kiro Free 每月 50 Credits；首次升级 Pro 另有试用权益）、[Zed](#83-zed-编辑器--ai-托管额度)（Personal 档 $0 forever：仅编辑器免费，自带 Key / 外接 Agent 不限次；托管模型与编辑预测需 Pro（试用 14 天含 $5））、[Arcade](#84-arcade-agent-工具调用层)（Free $0/月：每月 2,000 次 tool calls（Agent 工具层，非模型 token））、[CrewAI](#85-crewai-多-agent-编排)（Basic 免费：每月 50 次 workflow executions（编排执行次数，模型 token 另算））、[Dify](#86-dify-云版-sandbox)（Dify Cloud Sandbox 免费：基础模型 200 AI credits 一次性额度、每月 500 次应用运行，另含 5 Apps、50 个知识库文档及 50 MB 向量存储。）、[Nango](#87-nango-第三方集成--api-连接)（Free 档每月 10 小时集成计算、10 GB 数据传输、10k 次工具调用、20k 个 webhook、20k 次代理请求；另有 10 个连接）、[v0 by Vercel](#89-v0-by-vercel-生成式前端)（新用户一次性 $5；存量 Free $5/月，每日最多 7 条消息）。
 - **免费体验旗舰通用模型**：[通义千问](#2-通义千问-阿里云)（北京地域部分模型各有独立免费额度，通常为 100 万 Token、有效期通常 90 天；其他地域不适用。）、[文心 ERNIE](#9-文心-ernie-百度千帆)（17 个模型各 100 万 / 3 个月 + 20 元券）、[Google Gemini](#29-google-gemini-google-ai-studio)（AI Studio：Gemini 3.x Flash 免费层）。
-- **超长上下文（约 1M tokens）**：[科大讯飞星火](#11-科大讯飞星火-spark-api)（Spark-X2.5-1.7B 标免费，Spark-X2.6-4B 标限时免费；按产品页面领取）、[Parallel Web API](#58-parallel-web-api-数据--搜索-api)（Build 绑卡后每月获 $5，最多抵 5,000 次 Search 或 Extract 请求；注册最高另赠 $80）。
+- **超长上下文（约 1M tokens）**：[科大讯飞星火](#11-科大讯飞星火-spark-api)（Spark-X2.5-1.7B 标免费，Spark-X2.6-4B 标限时免费；按产品页面领取）、[Parallel Web API](#59-parallel-web-api-数据--搜索-api)（Build 绑卡后每月获 $5，最多抵 5,000 次 Search 或 Extract 请求；注册最高另赠 $80）。
 - **图像 / 视频生成**：[智谱 GLM](#3-智谱-glm)（GLM-4.7-Flash 与 GLM-4.6V-Flash 0 元；历史注册赠额以控制台为准）、[Stability AI](#44-stability-ai)（新号 25 积分；开源权重年营收 < $100 万免费）。
-- **Embedding / Rerank / OCR / 语音**：[小米 MiMo](#7-小米-mimo)（中国大陆账号首次实名赠 ¥5，一账号一次，到账后 40 天有效。TTS 系列限免。）、[腾讯混元](#8-腾讯混元-tokenhub)（TokenHub 新人体验包领取活动截至 2026-12-31，语言和多模态理解各 100 万 Tokens，主账号共享）、[硅基流动](#14-硅基流动-siliconflow)（bge/OCR/画图等指定模型 0 元调用）、[云知声 Token Hub](#17-云知声-token-hub)（U Plan Free 档免费领：含 U2-Flash、U2-Med、ASR、TTS、OCR 权益，需专属 Key）、[Jina AI](#46-jina-ai-reader--embeddings--reranker)（Reader 网页转 Markdown 免 Key 限速可用；人工官网创建 Key 符合条件另赠一次性 1,000 万 tokens）、[无问芯穹 Infini AI](#61-无问芯穹-infini-ai-genstudio)（网页体验与指定嵌入/重排接口当前暂不计费，常规推理 API 按量付费）、[Zilliz Cloud](#74-zilliz-cloud-托管-milvus-向量库)（Serverless Free $0/月：5GB 存储 + 2.5M vCU/月 + 5 collections）。
-- **自建私有端点 / 跑任意开源模型**：[Fireworks AI](#41-fireworks-ai)（Inkling 2 Small 与 GLM-5.3-Flash 训练限免至 2027-01-07）、[Parallel Web API](#58-parallel-web-api-数据--搜索-api)（Build 绑卡后每月获 $5，最多抵 5,000 次 Search 或 Extract 请求；注册最高另赠 $80）、[Modal](#68-modal-serverless-ai-云平台)（$30 / 月免费算力，按月重置）、[Modular](#69-modular-原-bentocloudbentoml)（Community Edition 可免费自托管；云端共享端点按 token 计费）、[Lightning AI](#72-lightning-ai-gpu-云--studio)（Free 档提供 1 个免费 CPU Studio（每 4 小时需重启），无免费 GPU 额度）、[Kernel](#73-kernel-托管云浏览器)（free $0/月：每月 $5 用量额度 + 5 并发云浏览器、1 天 session replay（免绑卡））。
+- **Embedding / Rerank / OCR / 语音**：[小米 MiMo](#7-小米-mimo)（中国大陆账号首次实名赠 ¥5，一账号一次，到账后 40 天有效。TTS 系列限免。）、[腾讯混元](#8-腾讯混元-tokenhub)（TokenHub 新人体验包领取活动截至 2026-12-31，语言和多模态理解各 100 万 Tokens，主账号共享）、[硅基流动](#14-硅基流动-siliconflow)（bge/OCR/画图等指定模型 0 元调用）、[云知声 Token Hub](#17-云知声-token-hub)（U Plan Free：每周 2,500 积分、每 5 小时 500 积分；套餐有效期与再次领取以账户为准）、[Jina AI](#46-jina-ai-reader--embeddings--reranker)（Reader 网页转 Markdown 免 Key 限速可用；人工官网创建 Key 符合条件另赠一次性 1,000 万 tokens）、[无问芯穹 Infini AI](#62-无问芯穹-infini-ai-genstudio)（网页体验与指定嵌入/重排接口当前暂不计费，常规推理 API 按量付费）、[Zilliz Cloud](#75-zilliz-cloud-托管-milvus-向量库)（Free Cluster：5GB 存储 + 2.5M vCU/月 + 5 collections（每组织 1 个））。
+- **自建私有端点 / 跑任意开源模型**：[Fireworks AI](#41-fireworks-ai)（Inkling 2 Small 与 GLM-5.3-Flash 训练限免至 2027-01-07）、[Parallel Web API](#59-parallel-web-api-数据--搜索-api)（Build 绑卡后每月获 $5，最多抵 5,000 次 Search 或 Extract 请求；注册最高另赠 $80）、[Modal](#69-modal-serverless-ai-云平台)（$30 / 月免费算力，按月重置）、[Modular](#70-modular-原-bentocloudbentoml)（新组织免卡获 Free credits；额度与续期未公布，社区版可免费自托管）、[Lightning AI](#73-lightning-ai-gpu-云--studio)（Free 档含 1 个免费 CPU Studio（每 4 小时需重启）；GPU 促销额度资格待核）、[Kernel](#74-kernel-托管云浏览器)（free $0/月：每月 $5 用量额度 + 5 并发云浏览器、1 天 session replay（免绑卡））。
 - **邀请返利 / 拉新奖励**：[智谱 GLM](#3-智谱-glm)（GLM-4.7-Flash 与 GLM-4.6V-Flash 0 元；历史注册赠额以控制台为准）、[小米 MiMo](#7-小米-mimo)（中国大陆账号首次实名赠 ¥5，一账号一次，到账后 40 天有效。TTS 系列限免。）。
 - **学生 / 高校师生扶持**：[智谱 GLM](#3-智谱-glm)（GLM-4.7-Flash 与 GLM-4.6V-Flash 0 元；历史注册赠额以控制台为准）。
-- **大额云厂商体验金（海外需绑卡，国内需实名）**：[中国电信](#22-中国电信-天翼云--息壤智算)（实名最高 2,000 元试用体验金）、[Parallel Web API](#58-parallel-web-api-数据--搜索-api)（Build 绑卡后每月获 $5，最多抵 5,000 次 Search 或 Extract 请求；注册最高另赠 $80）、[Amazon Bedrock](#62-amazon-bedrock-aws-free-tier)（开户立得 $100，6 个月内最高合计 $200 抵扣金（需信用卡））、[Azure OpenAI / Azure AI Foundry](#63-azure-openai--azure-ai-foundry)（$200 / 30 天（需信用卡或身份验证））、[Oracle OCI Generative AI](#65-oracle-oci-generative-ai)（$300 / 30 天 + Always Free（需信用卡验证））、[DigitalOcean Inference Engine](#70-digitalocean-inference-engine)（$5 / 90 天通用试用金（非 LLM 免费层，需绑卡））、[Akamai Cloud](#71-akamai-cloud-原-linode)（新客 $100 云抵扣额度 / 60 天（需绑卡））。
+- **大额云厂商体验金（海外需绑卡，国内需实名）**：[中国电信](#22-中国电信-天翼云--息壤智算)（星辰 TokenHub 部分模型一次性免费量包，具体以控制台为准）、[Parallel Web API](#59-parallel-web-api-数据--搜索-api)（Build 绑卡后每月获 $5，最多抵 5,000 次 Search 或 Extract 请求；注册最高另赠 $80）、[Amazon Bedrock](#63-amazon-bedrock-aws-free-tier)（新 AWS Free Plan $100，完成任务最多合计 $200 / 6 个月；部分账号需付款方式）、[Azure OpenAI / Azure AI Foundry](#64-azure-openai--azure-ai-foundry)（$200 / 30 天（需信用卡或身份验证））、[Oracle OCI Generative AI](#66-oracle-oci-generative-ai)（$300 / 30 天 + Always Free（需信用卡验证））、[DigitalOcean Inference Engine](#71-digitalocean-inference-engine)（$5 / 90 天通用试用金（非 LLM 免费层，需绑卡））、[Akamai Cloud](#72-akamai-cloud-原-linode)（新客 $100 云抵扣额度 / 60 天（需绑卡））。
 
 ### 4. 防扣费清单（白嫖最容易翻车的地方）
 
@@ -85,7 +85,7 @@
 9. [讯飞星辰](#12-讯飞星辰)：活动页未公布领取截止日或到账后有效期，账户资格与额度以控制台为准。
 10. [蚂蚁数科 Ling](#15-蚂蚁数科-ling)：只用对应套餐专属 Key；通用按量计费 Key 不抵扣套餐。另一个以 Prompt 计量的 Token Plan 免费版新客开通资格仍待核。
 11. [StreamLake](#16-streamlake-快手万擎)：免费额度**分批发放**（初识/探索/首金礼包）、**仅限基础模型推理**、**不可抵扣 Batch 批量推理**，具体额度以活动说明为准 ——「Air 永久免费」与「Pro 送 2000 万 tokens/30 天」均无官方依据，不予采信。
-12. [云知声 Token Hub](#17-云知声-token-hub)：套餐专属 Key 与按量计费 Key 不互换，仅在套餐有效期内可用
+12. [云知声 Token Hub](#17-云知声-token-hub)：仅套餐专属 Key 在有效期内可用；Free 再次领取资格与具体周期待核，不按无限续期推荐。
 13. [复旦 MOSS](#19-复旦-moss-mosi)：公告时间已过，具体费率待官方明确；使用前核对控制台计费。
 14. [七牛云 Conatus](#20-七牛云-conatus)：Conatus 活动截至 2026-12-31，单笔充值大于 100 元才可提升至每日 10 亿 Token，活动结束后停止调用。
 15. [PPIO 派欧云](#21-ppio-派欧云-分布式大模型算力)：未实名认证用户有请求频率限制；注册页通用金额不证明渠道券实际到账。
@@ -102,31 +102,32 @@
 26. [Jina AI](#46-jina-ai-reader--embeddings--reranker)：赠额限非商用；dashboard、机器人、脚本、AI Agent 创建或超过当日免费 Key 名额均无赠额。
 27. [Morph Labs](#47-morph-labs)：按量预付费，余额扣到 $0 时请求会暂停；若不希望被提前扣款，注意别开启 Auto-reload 自动充值。
 28. [Relace](#48-relace)：没有免费额度兜底，调用即产生 token 费用，务必先设预算与用量告警。
-29. [InceptionLabs](#52-inceptionlabs)：Mercury API 服务截止 2026-12-28，注意提前导出数据。
-30. [Regolo.ai](#56-regoloai-欧盟托管推理)：30 天后不订阅即无法按试用条件调用；试用档带更严限速与 fair usage throttling
-31. [Novita AI](#57-novita-ai)：历史上线价不作为当前免费用量，调用前先核对模型目录。
-32. [Parallel Web API](#58-parallel-web-api-数据--搜索-api)：月度额度月底清零；超额按标准费率扣卡
-33. [Typhoon](#60-typhoon-opentyphoon)：beta 服务无正式支持或 SLA；官方收集调用数据用于改进模型与 API，敏感内容先核对隐私条款
-34. [无问芯穹 Infini AI](#61-无问芯穹-infini-ai-genstudio)：免费的是**嵌入 / 重排接口**与**网页体验**；GenStudio **API 推理不设试用额度**、按量付费（官方计费文档已明确），「注册送 200 万 token」是旧说法，不予采信。
-35. [Baseten](#67-baseten)：试用额度**金额未公开**，以注册后控制台显示为准；Startup Program（最高 $25,000 算力 + $2,500 Model APIs）需申请审核，非注册即得。
-36. [Akamai Cloud](#71-akamai-cloud-原-linode)：超额计入绑卡账单；GPU 套餐与 Marketplace 不参与；窗口结束后仍在运行的服务照标准价扣费
-37. [Lightning AI](#72-lightning-ai-gpu-云--studio)：免费 Studio 仅限 CPU 且每 4 小时需重启，原 30 credits 赠额已下线
-38. [Kernel](#73-kernel-托管云浏览器)：浏览器按 $0.0000166667/GB-sec 计费（闲置不计费），$5 用尽即产生费用；免费代理额度有限
-39. [Zilliz Cloud](#74-zilliz-cloud-托管-milvus-向量库)：vCU 是计算单元，向量检索密集时消耗快；Dedicated 档另算
-40. [Qoder](#75-qoder-agentic-coding-platform--国际版)：自 2026-11-19 起 Free 用户不再享有每日 100 Credits 领取资格（仅 Pro 试用期或付费订阅可用）；已领 Credits 30 天有效且跨日结转
-41. [腾讯云 WorkBuddy Code](#76-腾讯云-workbuddy-code-原-codebuddy)：「限免」条目（全模型 / 无限补全 / 99 任务）随时可能回收，以页面「限免生效中」标注为准
-42. [通义灵码 / Qoder CN](#78-通义灵码--qoder-cn-阿里云)：已并入 Qoder CN 品牌（原通义灵码）；VSC 插件停止演进，团队版覆盖范围与个人版不同
-43. [文心快码 Comate](#79-文心快码-comate-百度智能云)：首次赠送的 5000 积分仅 7 天有效；个人版额度体系已由代金券调整为积分制
-44. [GitHub Copilot Free](#80-github-copilot-free)：无需信用卡；已验证学生可使用 Student plan，教师及热门开源维护者可申请免费 Copilot Pro
-45. [Kiro](#81-kiro-aws-背景-agentic-ide)：MiniMax M2.1 可用；Kimi K3 从 Pro 起可用。部分模型受地区与速率限制
-46. [Zed](#82-zed-编辑器--ai-托管额度)：免费档不含任何托管额度；用内置模型会走到 Pro（$10/月含 $5 tokens，超出按 list price +10%），建议先设 spending cap 防止试用结束后自动扣费
-47. [Dify](#85-dify-云版-sandbox)：200 AI credits 是一次性额度；每月 500 次应用运行与 credits 是不同额度，用完 credits 后使用自己的 API Key 将按提供商费率计费。
-48. [Nango](#86-nango-第三方集成--api-连接)：Free 档额度每月重置且为硬上限；超出需升级，Pay-as-you-go 从首个用量开始计费。Startup Program 需申请。
-49. [Portkey](#87-portkey-prisma-airs-ai-gateway)：免费用量属于网关；上游模型由供应商单独计费。
-50. [v0 by Vercel](#88-v0-by-vercel-生成式前端)：「每天 7 条」是档位长期限制非促销；部署产物的流量/函数按 Vercel Hobby 档另计
-51. 所有绑卡平台（见第 2 节名单）注册后立刻设置 **Budget 预算与用量告警**，记下赠金到期日，到期前关停资源、删除计费实例。
-52. 使用免费层跑批量任务前，先核对请求频率与额度上限。
-53. 站外遇到的第三方聚合中转（非官方转售平台）存在跑路风险，只放低敏测试流量，不要充大额余额。
+29. [Munito AI](#52-munito-ai)：输入、缓存读取、输出均计入每日上限；免费请求使用闲置容量，禁止将旧模型别名重复计入额度。
+30. [InceptionLabs](#53-inceptionlabs)：Mercury API 服务截止 2026-12-28，注意提前导出数据。
+31. [Regolo.ai](#57-regoloai-欧盟托管推理)：30 天后不订阅即无法按试用条件调用；试用档带更严限速与 fair usage throttling
+32. [Novita AI](#58-novita-ai)：历史上线价不作为当前免费用量，调用前先核对模型目录。
+33. [Parallel Web API](#59-parallel-web-api-数据--搜索-api)：月度额度月底清零；超额按标准费率扣卡
+34. [Typhoon](#61-typhoon-opentyphoon)：beta 服务无正式支持或 SLA；官方收集调用数据用于改进模型与 API，敏感内容先核对隐私条款
+35. [无问芯穹 Infini AI](#62-无问芯穹-infini-ai-genstudio)：免费的是**嵌入 / 重排接口**与**网页体验**；GenStudio **API 推理不设试用额度**、按量付费（官方计费文档已明确），「注册送 200 万 token」是旧说法，不予采信。
+36. [Baseten](#68-baseten)：试用额度**金额未公开**，以注册后控制台显示为准；Startup Program（最高 $25,000 算力 + $2,500 Model APIs）需申请审核，非注册即得。
+37. [Akamai Cloud](#72-akamai-cloud-原-linode)：超额计入绑卡账单；GPU 套餐与 Marketplace 不参与；窗口结束后仍在运行的服务照标准价扣费
+38. [Lightning AI](#73-lightning-ai-gpu-云--studio)：公开常设 CPU 免费，促销 credits 金额和续期待核，不算常设模型 API。
+39. [Kernel](#74-kernel-托管云浏览器)：浏览器按 $0.0000166667/GB-sec 计费（闲置不计费），$5 用尽即产生费用；免费代理额度有限
+40. [Zilliz Cloud](#75-zilliz-cloud-托管-milvus-向量库)：vCU 是计算单元，向量检索密集时消耗快；Dedicated 档另算
+41. [Qoder](#76-qoder-agentic-coding-platform--国际版)：自 2026-11-19 起 Free 用户不再享有每日 100 Credits 领取资格（仅 Pro 试用期或付费订阅可用）；已领 Credits 30 天有效且跨日结转
+42. [腾讯云 WorkBuddy Code](#77-腾讯云-workbuddy-code-原-codebuddy)：新签到替代旧30每日活跃奖励；实际可选模型和临时增强以当期规则为准。
+43. [通义灵码 / Qoder CN](#79-通义灵码--qoder-cn-阿里云)：已并入 Qoder CN 品牌（原通义灵码）；VSC 插件停止演进，团队版覆盖范围与个人版不同
+44. [文心快码 Comate](#80-文心快码-comate-百度智能云)：首次赠送的 5000 积分仅 7 天有效；个人版额度体系已由代金券调整为积分制
+45. [GitHub Copilot Free](#81-github-copilot-free)：无需信用卡；已验证学生可使用 Student plan，教师及热门开源维护者可申请免费 Copilot Pro
+46. [Kiro](#82-kiro-aws-背景-agentic-ide)：MiniMax M2.1 可用；Kimi K3 从 Pro 起可用。部分模型受地区与速率限制
+47. [Zed](#83-zed-编辑器--ai-托管额度)：免费档不含任何托管额度；用内置模型会走到 Pro（$10/月含 $5 tokens，超出按 list price +10%），建议先设 spending cap 防止试用结束后自动扣费
+48. [Dify](#86-dify-云版-sandbox)：200 AI credits 是一次性额度；每月 500 次应用运行与 credits 是不同额度，用完 credits 后使用自己的 API Key 将按提供商费率计费。
+49. [Nango](#87-nango-第三方集成--api-连接)：Free 档额度每月重置且为硬上限；超出需升级，Pay-as-you-go 从首个用量开始计费。Startup Program 需申请。
+50. [Portkey](#88-portkey-prisma-airs-ai-gateway)：免费用量属于网关；上游模型由供应商单独计费。
+51. [v0 by Vercel](#89-v0-by-vercel-生成式前端)：7 条是上限非额度保证；余额用完暂停，存量月额不可当作新用户周期权益。
+52. 所有绑卡平台（见第 2 节名单）注册后立刻设置 **Budget 预算与用量告警**，记下赠金到期日，到期前关停资源、删除计费实例。
+53. 使用免费层跑批量任务前，先核对请求频率与额度上限。
+54. 站外遇到的第三方聚合中转（非官方转售平台）存在跑路风险，只放低敏测试流量，不要充大额余额。
 
 ### 5. 限时 / 易变信息（最容易过期，看到请先核对官方页）
 
@@ -166,14 +167,16 @@
 | **硅基流动** | 指定免费模型可直接调用 | [控制台申请](https://cloud.siliconflow.cn/account/ak) | `https://api.siliconflow.cn/v1` | `THUDM/GLM-Z1-9B-0414`, `PaddlePaddle/PaddleOCR-VL-1.5`, `BAAI/bge-m3`, `Kolors` |
 | **蚂蚁数科 Ling** | 新客 ¥0 领取 1,000 Credits（一次性） | [控制台获取对应套餐 API Key](https://maas.antdigital.com/dt-maas-docs/console/api-key) | `https://maas-api.antdigital.com/v1` | `ling-3.2-air`, `qwen3.7-plus`, `deepseek-v4.1-flash-1017`（以对应套餐可用模型为准） |
 | **复旦 MOSS** | Nex-N2.6 为多模态语言模型，采用标准价格按 Token 计费 | [控制台创建](https://platform.moss.cn/app/api-keys/) | `https://api.moss.cn/v1` | `nex-n2.6`, `nex-n2.6-2026-11-05` |
-| **七牛云 Conatus** | 实名每日 1 亿 Token；单笔充值大于 100 元后每日 10 亿（活动至 12-31） | [七牛云 API Key](https://portal.qiniu.com/) | `https://api.qnaigc.com/v1` | qiniu/conatus-free |
+| **七牛云 Conatus** | 独立 Nemotron 免费非生产评估端点，额度以平台配置为准 | [七牛云 API Key](https://portal.qiniu.com/) | `https://api.qnaigc.com/v1` | nvidia/nemotron-3-ultra-550b-a55b0-free |
 | **ModelScope 魔搭社区** | OpenAI 兼容（API-Inference 共享池） | [ModelScope SDK 令牌](https://modelscope.cn/my/myaccesstoken) | `https://api-inference.modelscope.cn/v1` | ['Qwen/Qwen3.5-35B-A3B', 'Qwen/Qwen2.5-Coder-32B-Instruct'] |
 | **Google Gemini** | 免绑卡；RPD 在太平洋时间午夜重置（12 月北京时间 16:00） | [AI Studio 申请](https://aistudio.google.com/apikey) | `https://generativelanguage.googleapis.com/v1beta/openai/` | `gemini-3.5-flash-lite`, `gemini-3.8-flash` |
 | **Groq Cloud** | 10 RPM / 100 RPD 高速推理（免绑卡） | [控制台申请](https://console.groq.com/keys) | `https://api.groq.com/openai/v1` | `openai/gpt-oss-120b`, `qwen/qwen3.8-27b` |
 | **OpenRouter** | 免费档 20 RPM / 50 RPD（未购满 $10 额度） | [控制台申请](https://openrouter.ai/keys) | `https://openrouter.ai/api/v1` | `openrouter/free`，或从目录选带 `:free` 后缀的模型 |
+| **Munito AI** | OpenAI 与 Anthropic 兼容；Free 档有模型限制 | [Munito API Key](https://console.munito.ai/) | `https://api.munito.ai/inference/v1` | ['deepseek-ai/deepseek-v4.1-flash-1214'] |
 | **InceptionLabs** | 新号 1 亿 free tokens，免信用卡 | [Dashboard 申请](https://platform.inceptionlabs.ai/dashboard/api-keys) | `https://api.inceptionlabs.ai/v1` | `mercury-3` |
 | **Regolo.ai** | 30 天试用：每日 100 万 tokens（免绑卡） | [官网注册开通](https://regolo.ai/) | `https://api.regolo.ai/v1` | glm5.2、qwen3.8-27b、qwen3.5-122b、qwen3.5-9b、mistral-small-4-119b、gemma4-31b、apertus-70b 等（价表 Subscription 列标 Included） |
 | **Typhoon** | research showcase 免费，文本 5 RPS / 200 RPM | [Typhoon Playground](https://playground.opentyphoon.ai/) | `https://api.opentyphoon.ai/v1` | ['typhoon-v2.5-30b-a3b-instruct', 'typhoon-v2.1-12b-instruct'] |
+| **Modular** | Free credits 可用于共享文本推理端点 | [Modular API Key](https://console.modular.com/) | `https://api.modular.com/v1` | ['MiniMaxAI/MiniMax-M3.1-Flash'] |
 
 <!-- LLM-GUIDE:END -->
 
@@ -196,7 +199,7 @@
 > 实时追踪国内外大语言模型（LLM）厂商官方公开的**免费 API 额度**、**永久免费模型**与**限时活动调用**情报。
 > 本区块由 `crawler_llm_intel.py` 在**每次运行时**实时巡检官方页面生成（非人工编辑、非服务端持续监控），最近一次巡检：**2026-12-28 06:38:26**；本地手动运行与 GitHub Actions 定时刷新的方法见文首「快速开始 / 更新机制」。
 >
-> 💡 **核心特性**：覆盖 **88 家厂商**（深度抓取 **189 个情报页 + 52 个动态页**）；海外一手情报自动汉化（品牌与型号名保留原文）；自动过滤页面抓取状态噪点，直接展示具体额度（Tokens/代金券/免费层）、可用模型、有效期与限制条件。
+> 💡 **核心特性**：覆盖 **89 家厂商**（上次全量巡检深度抓取 **189 个情报页 + 52 个动态页**）；海外一手情报自动汉化（品牌与型号名保留原文）；自动过滤页面抓取状态噪点，直接展示具体额度（Tokens/代金券/免费层）、可用模型、有效期与限制条件。
 > 📡 **博客动态订阅**：各厂商官方技术博客与更新日志单独维护至 [`llm-news-feeds.md`](llm-news-feeds.md)（共 36 个厂商），可导入 [`llm-news-feeds.opml`](llm-news-feeds.opml) 至 RSS 阅读器跟踪官方动态。
 > 📡 **自建 RSS**（官方没有原生订阅源的厂商也能订）：[网页浏览 / 一键订阅](https://free-llm-intel.aishort.top/) ｜ [全厂商精选资讯（中文）](https://free-llm-intel.aishort.top/feeds/llm-news-all.xml) ｜ [全厂商精选资讯（英文）](https://free-llm-intel.aishort.top/feeds/llm-news-all.en.xml) ｜ 单厂商源 `https://free-llm-intel.aishort.top/feeds/llm-news-{vendor_id}.xml`（英文加 `.en.xml`）。精选资讯排除常规服务公告与企业动态；精选资讯与单厂商完整动态都带 `<content:encoded>` 全文（正文来自 `docs/articles/`），阅读器里就地读完；feed 正文顶部也带在线阅读（中 / EN）链接；浏览页每条都有独立的中 / EN 深链（单语条目只给存在的一版，`?read=` 可分享），点开即就地读对应语言正文；中英两版按语言偏好**二选一**订阅（同订会看到重复条目，`guid` 已用 `?li=1` 区分）。
 > 🛰 **额度变化订阅**（新活动 / 额度调整，前值 → 后值）：[llm-intel-changes.xml](https://free-llm-intel.aishort.top/feeds/llm-intel-changes.xml)
@@ -293,7 +296,7 @@
 | **免费模型与额度** | • **适用的豆包大语言模型** —— 安心体验模式列有 50 万 tokens 免费额度；按模型分别计算、主账号共享，是否适用以开通管理页为准。<br>• **Managed Agents（Agent 编排）** —— 赠送 **30 小时运行时长 + 500 次 web_search 工具调用，有效期 2 年** |
 | **注册福利 / 账户赠送** | 适用豆包模型的安心体验模式列有 50 万 tokens 免费推理额度，按模型独立计算；实际适用模型及余额以开通管理页为准。Managed Agents 首次开通另赠 30 小时运行时长和 500 次 web_search 调用。 |
 | **额度有效期** | Agent 免费额度有效期 **2 年**；文本模型以开通页展示为准 |
-| **前置条件 / 限制** | 注册火山引擎账号并完成实名认证 |
+| **前置条件 / 限制** | 注册火山引擎账号可领取符合条件的免费试用并创建 API Key；额度耗尽后需实名认证、手动开通后续服务。 |
 | **免费层限制 / 注意事项** | • 免费推理试用按模型分开，仅抵扣符合条件的在线推理；批量推理、插件和缓存存储等费用另计。 |
 | **邀请 / 特惠活动** | Agent Plan Small/Medium 付费邀请活动（截止 2026-12-31）：实名邀请者获好友首单实付金额 5% 的套餐券，受邀新客首单 9.5 折，不计入免费推理额度。Small/Medium 前两个月 2.5 折普惠活动（截止 2027-03-31）：Small ¥9.9/月、Medium ¥49.9/月，每账号最多两个月且名额有限。连续包季 9.7 折、包年 9.5 折自动续费首个订阅周期活动（截止 2028-05-19），续费按届时规则。Agent/Coding Plan 指定模型抵扣系数优惠为付费套餐内抵扣，逐模型期限见官方活动公告。协作奖励计划的公开文档仍列授权入口与资源包机制，但旧合作期条款与现行入口并存，当前实际资格及合作期限待核。需实名、开通模型服务、关闭安心模式并明确授权推理数据用于模型优化，不作为普遍可领取免费额度。 |
 | **邀请 / 拉新奖励** | Agent Plan Small/Medium：活动截止 2026-12-31，实名邀请者可在好友首次有效支付后获首单实付金额 5% 的套餐抵扣券，新客首单 9.5 折（仅抵扣这两个套餐，不是免费 API 额度）。 |
@@ -414,7 +417,7 @@
 | **免费模型与额度** | • `PaddleOCR-VL-1.5`（OCR）、`Hunyuan-MT-7B`（翻译）、`GLM-Z1-9B-0414`（对话）—— 当前官方定价页标注免费；`Xing4.1-Preview` 为付费（输入 ¥0.30、输出 ¥1.20、缓存 ¥0.015/百万 tokens）。<br>• 向量 `bge-m3`、`bge-large-zh-v1.5`、`bge-large-en-v1.5` 与重排 `bge-reranker-v2-m3` —— **0 元免费**（Pro 版标价 ¥0.07/M tokens）<br>• 图像 `Kolors` —— 生成图片每图片免费；语音 `SenseVoiceSmall` —— 免费。XingChenASR 系列多款按 ¥0.000168/秒计费，其他语音模型以价目表为准。<br>• 付费旗舰（符合条件的代金券可抵扣）：DeepSeek-V4/V4.1 系列、GLM-5.3/5.2、Kimi-K2.7-Code、LongCat-2.0、Qwen3.x 等 |
 | **注册福利 / 账户赠送** | 国内站活动期内首次有效实名认证后，可在活动中心手动领取 16 元通用代金券（截止 2026-12-31）。 |
 | **额度有效期** | 指定免费模型以价目表为准；已获得的推荐官活动代金券自获得日起 180 天有效，领取截止日不等于券失效日。 |
-| **前置条件 / 限制** | 国内站注册并完成实名认证；指定免费模型不收取调用费用。 |
+| **前置条件 / 限制** | 国内站手机号注册并完成实名认证（个人可用支持的证件和支付宝扫码人脸识别）；指定免费模型不收取调用费用。 |
 | **免费层限制 / 注意事项** | • **0 元只覆盖指定对话/翻译、向量/重排、画图/OCR/语音模型**（PaddleOCR-VL、Hunyuan-MT、bge 系列、Kolors、SenseVoiceSmall 等）；Xing4.1-Preview 与 XingChenASR 系列多款已标价，DeepSeek-V4、GLM-5.x、Kimi-K2.7 等旗舰按量计费，可用赠券抵扣。<br>• 免费模型清单随定价调整，接入前核对当前价目表和生命周期公告。官方公告明示 `XingChenAGI/Xing4.0-29B` 于 2026-12-04 下线，`XingChenAGI/XingChenGSR-V1.0` 于 2026-12-25 下线；旧 FAQ 免费示例不能证明当前可调用。各模型实际限流以平台模型详情为准。<br>• 已开启动态限流的模型不再沿用 L0–L5 固定权益，未接入模型保持按等级限流；2027-01-08 计划下线 DeepSeek-R1、DeepSeek-V3、DeepSeek-V3.1-Terminus（含 Pro 版本）。 |
 | **邀请 / 特惠活动** | 推荐官计划截止 2026-12-31，符合邀请条件的双方各获 16 元通用券，可用于 API、批量推理、微调及 Pro 模型。 |
 | **邀请 / 拉新奖励** | 邀请人先取得推荐官资格，新用户通过邀请注册并实名后双方各获 16 元券、邀请人数不限（截止 2026-12-31），重复认证不重复发券。 |
@@ -443,26 +446,24 @@
 | **免费模型与额度** | • **基础模型推理** —— 注册开通后分批获得免费调用次数（不可抵扣 Batch 批量推理；具体次数以活动说明为准）<br>• 在架模型：自研 `KAT-Coder-Pro-V2.5`/`KAT-Coder-Air-V2.5`（均为 256K 上下文/80K 输出）及托管 DeepSeek-V4-Flash/Pro、GLM-5.x、MiniMax-M2.x、Kimi-K2.x、MiMo-V2-Pro、Qwen3、Keye-VL 等；KAT-Coder V1 已下线，“快意 KwaiYii”已不在模型列表 |
 | **注册福利 / 账户赠送** | 免费资源包**分批发放**（初识礼包/探索礼包/首金礼包）：官方免费资源包文档原文“注册并开通服务，即可分批获得一定额度的免费调用模型推理服务的次数”“免费额度仅限基础模型推理使用”“具体发放额度以活动说明为准” |
 | **额度有效期** | 各资源包有效期以活动说明为准（官方文档无“永久免费”表述） |
-| **前置条件 / 限制** | 注册 StreamLake 账号并开通服务 |
+| **前置条件 / 限制** | 注册并完成实名认证后开通 StreamLake 服务。 |
 | **免费层限制 / 注意事项** | • 免费额度**分批发放**（初识礼包 / 探索礼包 / 首金礼包），各资源包有效期以活动说明为准 —— 官方文档**无「永久免费」表述**<br>• 免费额度**仅限基础模型推理**，且**不可抵扣 Batch 批量推理**调用<br>• 具体发放额度官方文档未写明（原文「以活动说明为准」）；「Air 永久免费」「Pro 送 2000 万 tokens / 30 天」无官方依据，不予采信 |
 | **邀请 / 特惠活动** | 免费额度不可抵扣批量推理（Batch）调用；快手旗下代码与推理模型平台。 |
-| **实时巡检证据** | • 2 .免费额度无法抵扣批量推理调用产生的 token。<br>• 活动期间，可能会获得多个免费额度资源包，如「初识礼包」「探索礼包」「首金礼包」等，系统会按照如下优先级进行抵扣：失效时间 > 生效时间 |
 | **官方直达** | [官方主页](https://www.streamlake.com/) ｜ [免费资源包说明](https://www.streamlake.com/document/WANQING/mdsor5767ob7s796sp6) ｜ [模型列表文档](https://www.streamlake.com/document/WANQING/mdrax1ixkgpgh1ms1na) |
-| **特别说明** | “Air 永久免费”“Pro 送 2000 万 tokens/30 天”无官方依据（原活动说明页已 404），不予采信。 |
+| **特别说明** | “Air 永久免费”“Pro 送 2000 万 tokens/30 天”无官方依据（原活动说明页已 404），不予采信。 免费额度耗尽后继续调用可能后付费，先核对开通的计费项和余额。 |
 
 ### 17. 云知声 Token Hub
 
 | 字段 | 详情 |
 |------|------|
 | **平台名称** | [云知声 Token Hub](https://maas.unisound.com/) |
-| **免费模型与额度** | • `U2-Flash`、`U2-Med` —— U Plan Free 档免费领取（套餐权益）<br>• ASR（语音识别）、TTS（语音合成）、OCR（视觉理解）模型 —— U Plan Free 档免费送模型权益 |
-| **注册福利 / 账户赠送** | 原实名认证资源包礼包明细已下线，现变更为「U Plan」订阅体系：提供 Free 档免费领取，赠送 U2-Flash、U2-Med 及 ASR、TTS、OCR 模型权益；具体额度与有效期需查阅 U Plan 订阅概要 |
-| **额度有效期** | 以账户内资源包标注为准（官方文档未标注有效期） |
+| **免费模型与额度** | • U2-Flash、U2-Med 按积分计量；U2-Flash 输入系数 1、缓存命中 0.2、输出 2，再除以 10000；U2-Med 系数分别为 2、0.5、7。<br>• 套餐周期内赠送 U2-RadiMed 475,000 tokens、U2-ASR 8 小时、U2-TTS 40,000 字符、U2-OCR 与 U2-OCR-Med 各 7,375,000 tokens。 |
+| **注册福利 / 账户赠送** | U Plan Free 档免费领取：每周 2,500 积分与每 5 小时 500 积分，按模型系数扣减；具体套餐有效期及再次免费领取资格以账户订阅概要为准。 |
+| **额度有效期** | 套餐有效期间，每 7 天刷新周积分，首次消费起 5 小时刷新动态窗口；不跨窗口结转，赠送模型权益在当前套餐周期内用完即止。 |
 | **前置条件 / 限制** | 注册并完成实名认证（无需企业审核） |
-| **免费层限制 / 注意事项** | • U Plan 领取或订阅成功后，需通过「控制台 > 订阅管理 > U Plan」获取套餐专属 API Key（随套餐自动分配，每账户唯一一把）<br>• 套餐专属 Key 用于套餐额度，与按量计费 API Key 不可互换，且仅在套餐有效期内可用 |
+| **免费层限制 / 注意事项** | • U Plan 领取或订阅成功后，需通过「控制台 > 订阅管理 > U Plan」获取套餐专属 API Key（随套餐自动分配，每账户唯一一把）<br>• 套餐专属 Key 用于套餐额度，与按量计费 API Key 不可互换，且仅在套餐有效期内可用<br>• 当前套餐有效期与再次免费领取资格未公开确认，不视为无条件永久续期。 |
 | **邀请 / 特惠活动** | 页面顶部横幅标注：U Plan 正式上线，Free 档免费领，套餐升级限时 7 折，低至 41.3 元/月；U2-Flash、U2-Med 超耐用，ASR、TTS、OCR 模型权益免费送。 |
-| **实时巡检证据** | • U Plan 正式上线！Free 档免费领，套餐升级限时7折，低至41.3元/月！U2-Flash、U2-Med 超耐用，ASR、TTS、OCR 模型权益免费送！ |
-| **官方直达** | [快速入门（新人礼包说明）](https://maas.unisound.com/docs/guide/quickstart) ｜ [平台文档总览](https://maas.unisound.com/docs/guide/overview) ｜ [Token Hub 主页](https://maas.unisound.com/) |
+| **官方直达** | [U Plan 免费权益与额度](https://maas.unisound.com/docs/token-plan/overview) ｜ [快速入门（注册及 API Key）](https://maas.unisound.com/docs/guide/quickstart) ｜ [平台文档总览](https://maas.unisound.com/docs/guide/overview) ｜ [Token Hub 主页](https://maas.unisound.com/) |
 | **特别说明** | 开放平台已统一为 maas.unisound.com（Token Hub）。 |
 
 ### 18. 摩尔线程 MUSA Coding Plan
@@ -499,11 +500,11 @@
 | 字段 | 详情 |
 |------|------|
 | **平台名称** | [七牛云 Conatus](https://www.qiniu.com/ai) |
-| **免费模型与额度** | • **qiniu/conatus-free** —— 聚合多种顶级模型的统一入口（活动期对外只展示这一模型标识）；1M 上下文 / 128K 最大输出；支持工具调用、深度思考、图像理解、结构化输出（限时活动截至 2026-12-31） |
-| **注册福利 / 账户赠送** | Conatus 活动截至 2026-12-31：已实名认证用户每日 1 亿 Token，任意一笔大于 100 元且已到账的充值（多笔不累计）后每日 10 亿 Token，每日 00:00 重置，当日未用不结转，按输入+输出 Token 计量（缓存命中输入也计入），不扣减账户余额/资源包/订阅额度/积分。 |
-| **额度有效期** | Conatus 活动截至 2026-12-31，结束后停止调用，不自动转付费。 |
-| **前置条件 / 限制** | 七牛云账号登录 + 实名认证；每日 10 亿档另需任意一笔大于 100 元已到账充值（多笔不累计） |
-| **免费层限制 / 注意事项** | • 免费额度按账号发放，同一账号下所有 API Key 共享；每日 00:00 重置、当日未用额度不结转<br>• 额度用尽后请求被直接拒绝：不扣余额/资源包/订阅/积分，也不自动切换其他收费模型<br>• 未登录/未实名认证不可调用（0 Token）；每日 10 亿档需满足单笔 >100 元充值门槛<br>• 活动结束后即使仍有剩余额度也不能继续调用 |
+| **免费模型与额度** | • **qiniu/conatus-free** —— 聚合多种顶级模型的统一入口（活动期对外只展示这一模型标识）；1M 上下文 / 128K 最大输出；支持工具调用、深度思考、图像理解、结构化输出（限时活动截至 2026-12-31）<br>• `nvidia/nemotron-3-ultra-550b-a55b0-free` —— 独立免费版本，配额和限速以平台实际配置为准，仅非生产用途，不承诺稳定性。 |
+| **注册福利 / 账户赠送** | Conatus 活动截至 2026-12-31：已实名认证用户每日 1 亿 Token，任意一笔大于 100 元且已到账的充值（多笔不累计）后每日 10 亿 Token，每日 00:00 重置，当日未用不结转，按输入+输出 Token 计量（缓存命中输入也计入），不扣减账户余额/资源包/订阅额度/积分。独立 Nemotron 免费版本未公布固定截止日或额度数字；不能套用 Conatus 的活动上限。 |
+| **额度有效期** | Conatus 活动截至 2026-12-31，结束后停止调用，不自动转付费。Nemotron 免费版本未公布固定到期日。 |
+| **前置条件 / 限制** | 七牛云账号登录并实名认证。Conatus 大额活动档另有充值条件（活动截止 2026-12-31）。 |
+| **免费层限制 / 注意事项** | • Conatus 活动期额度按账号发放，每日 00:00 重置，不结转。<br>• Conatus 活动期用尽后拒绝请求，不自动扣费，活动结束后停止调用。<br>• Nemotron 免费版本不是 Conatus 额度，不能用于生产，独立限速以平台配置为准。 |
 | **邀请 / 特惠活动** | Conatus 1024 程序员节限时活动截至 2026-12-31。 |
 | **官方直达** | [Conatus Free 活动页（额度与规则全文）](https://www.qiniu.com/ai/free-models/conatus-2026) ｜ [七牛云 AI 大模型页](https://www.qiniu.com/ai) ｜ [控制台（额度查询 / API Key）](https://portal.qiniu.com/) |
 | **特别说明** | 主页另列注册 300 万 Token 和企业认证再领 1200 万 Token，未公开具体适用模型、到账及有效期；与 Conatus 每日活动额度分开，不按已验证模型权益统计。 |
@@ -516,7 +517,7 @@
 | **免费模型与额度** | • **无免费模型层**，全部按量付费：DeepSeek V4 Pro/Flash/Vision Exp、V3.2、DeepSeek OCR 2；Qwen3.8 Max/Flash、Qwen3.7 Max、Qwen3 Coder Next；GLM 5.3/5.2/5.1；Kimi K3/K2.7 Code/K2.6；MiniMax-M3/M2.7；小米 MiMo V2.5/Pro；Fusion 融合模型（Beta）。**清单中已无 Llama** |
 | **注册福利 / 账户赠送** | 未核实普遍适用的注册赠额或免费模型；部分官方合作教程宣传渠道专属代金券，但公示的领取页与教程金额不同，暂不列为可领取额度。 |
 | **额度有效期** | 合作渠道活动的领取期限、券有效期及抵扣范围尚未核实。 |
-| **前置条件 / 限制** | 注册账号并绑定手机号；按量付费 |
+| **前置条件 / 限制** | 手机号或支持账号注册；未实名认证调用限 1 RPM，购买资源与部署受限，按量付费。 |
 | **邀请 / 特惠活动** | 提供付费 Token Plan。OpenDesign、Nod、Kilo Code、OMP、Strix、Zed 六份官方接入指南宣传渠道专属 50 元券，注册页仅展示通用受邀 5 元文案；实际到账、叠加、期限与范围待核。Trae 接入教程另称邀请码可领 15 元，现行资格待核。 |
 | **官方直达** | [Kilo Code 官方接入指南（渠道券待核）](https://ppio.com/docs/third-party/kilo-code.md) ｜ [OpenDesign 官方接入指南（渠道券待核）](https://ppio.com/docs/third-party/open-design.md) ｜ [Nod 官方接入指南（渠道券待核）](https://ppio.com/docs/third-party/nod-use.md) ｜ [大模型 API 定价与模型清单](https://ppio.com/ai-computing/llm-api) ｜ [官方公告（活动记录）](https://ppio.com/docs/announcement/announcement.md) ｜ [Token Plan](https://ppio.com/token-plan) |
 | **特别说明** | 分布式 GPU 云，OpenAI 兼容接口，国内多节点加速。 |
@@ -526,13 +527,12 @@
 | 字段 | 详情 |
 |------|------|
 | **平台名称** | [中国电信 (天翼云 / 息壤智算)](https://www.ctyun.cn/) |
-| **免费模型与额度** | • 星辰大模型专区托管 GLM、DeepSeek V4/V3.2、Qwen 系列 —— 专区设有 **50 万免费 tokens** 领取入口（以体验中心实际到账为准）<br>• 电信自研 `TeleChat3`（TeleChat3-36B-Thinking、TeleChat3-Coder-36B 等）由 Tele-AI 发布并开源在 Hugging Face，**非息壤在售清单**（可自行下载部署）<br>• 注意：**4000 万 tokens 对应的是 29.9 元/月付费套餐（畅享版），不是免费额度**；Token Plan 轻享版 9.9 元/月含 1000 万 tokens（限 DeepSeek V3.2）；另有编程 Token Plan 3000/10000/25000/50000/100000 积分套餐（29–699 元/月，均为付费限时特惠） |
-| **注册福利 / 账户赠送** | 注册并完成实名认证，**最高可得 2000 元试用体验金**（天翼云试用中心官方原文）；有效期以试用中心规则为准 |
-| **额度有效期** | 试用体验金与 tokens 有效期以试用中心规则为准 |
-| **前置条件 / 限制** | 实名认证天翼云账号 |
-| **免费层限制 / 注意事项** | • 「最高 2000 元」是试用中心**多档活动的上限、不是注册即得全额**，实际到账金额与有效期以试用中心规则为准<br>• 星辰大模型专区另有 50 万 tokens 领取入口；注意 **4000 万 tokens 对应的是 29.9 元/月付费畅享版**，不是免费额度 |
+| **免费模型与额度** | • 星辰 TokenHub 支持免费量包的模型 —— 以控制台当前可领列表为准；旧版体验与升级赠额为不同权益。 |
+| **注册福利 / 账户赠送** | 星辰 TokenHub 部分模型可一次领取免费量包；同模型已领过体验量包不能重复领取；具体模型额度、有效期以控制台为准。旧最高 2,000 元云体验金的当前领取条件未复核。 |
+| **额度有效期** | 一次领取；具体到期以量包为准。 |
+| **前置条件 / 限制** | 实名天翼云账号并开通相应服务；企业/个人可领取资格以控制台为准。 |
+| **免费层限制 / 注意事项** | • 量包耗尽或到期后存在按量扣费风险；如控制台支持，选择自动关停相应服务。 |
 | **邀请 / 特惠活动** | Token Plan 订阅：轻享版 **9.9 元/月含 1000 万 tokens**（限 DeepSeek V3.2）、畅享版 29.9 元/4000 万、尊享版 49.9 元/8000 万。 |
-| **实时巡检证据** | • 50万免费tokens<br>• 如您无法参与免费试用活动，可能是以下情况导致：（1）您已试用或购买过相应类型的天翼云产品（2）您名下同一用户账号（同一用户指：在天翼云注册、登录、使用过程中的实名认证信息、手机号、邮箱、设备或地址如果一样，则视为同一用户）已经参与过活动，…<br>• 限时特惠·编程Token Plan订购 |
 | **官方直达** | [试用中心（2000 元体验金）](https://www.ctyun.cn/act/trial/central) ｜ [星辰大模型专区](https://www.ctyun.cn/act/AI/zhuanxiang) ｜ [Tele-AI 官方文档站](https://www.teleai.com.cn/docOverview) |
 | **特别说明** | 旧档案“2500 万 tokens”说法有误：现行官方页畅享版 29.9 元/月对应 4000 万 tokens（2500 万已不在页面出现），均为付费套餐而非免费额度；免费入口仅 50 万 tokens 领取与试用中心体验金。 |
 
@@ -542,7 +542,7 @@
 |------|------|
 | **平台名称** | [中国移动 九天 (MoMA)](https://ecloud.10086.cn/) |
 | **免费模型与额度** | • 集团公告列出 MoMA 接入多家厂商。各模型的免费范围与额度条件需登录九天控制台核对。 |
-| **注册福利 / 账户赠送** | 中国移动集团公告确认 MoMA 提供聚合模型服务，未披露新客或周期免费 API 额度。九天门户和帮助中心对未登录访问均返回 HTTP 401，无法核实账户权益。 |
+| **注册福利 / 账户赠送** | 中国移动集团公告曾披露新认证用户可领取 2,500 万 Token；官方门户当前未登录无法核实实际领取、适用模型、有效期，暂不列已证实可领额度。 |
 | **额度有效期** | 需登录控制台核实 |
 | **前置条件 / 限制** | 注册中国移动/移动云账号并完成实名认证 |
 | **邀请 / 特惠活动** | 面向行业开发者的赋能计划以官方公告为准。 |
@@ -570,12 +570,11 @@
 |------|------|
 | **平台名称** | [ModelScope 魔搭社区](https://modelscope.cn) |
 | **免费模型与额度** | • API-Inference 共享池在架模型按魔粒按次计费（轻量约 0.5 魔粒/次、主流 1、旗舰 2） |
-| **注册福利 / 账户赠送** | 魔粒制：每日登录 +200 魔粒（短期、当日有效）；绑定阿里云账号 +50 魔粒/日（短期、每日最多 1 次）；收藏/喜欢 +2 魔粒/次（短期、每日最多 10 次）；验证邮箱、编辑个人介绍、配置个人主页各 +50 魔粒（长期、首次发放）；发布 AIGC 作品 +10 魔粒/次（每日最多 10 次）、发布 AIGC 模型 +10 魔粒/次（每日最多 5 次）；影响力激励 20–50 魔粒/次。 |
+| **注册福利 / 账户赠送** | 每日登录免费领取 200 积分（魔粒）；绑定阿里云账号 +50 魔粒/日（短期、每日最多 1 次）；收藏/喜欢 +2 魔粒/次（短期、每日最多 10 次）；验证邮箱、编辑个人介绍、配置个人主页各 +50 魔粒（长期、首次发放）；发布 AIGC 作品 +10 魔粒/次（每日最多 10 次）、发布 AIGC 模型 +10 魔粒/次（每日最多 5 次）；影响力激励 20–50 魔粒/次。 |
 | **额度有效期** | 魔粒分短期（生效时长 24 小时）与长期（生效时长 90 天），过期时间自发放时刻起算；使用时效期内发放与此前攒下的魔粒等价，系统自动优先扣减最临近过期的。API-Inference 按次扣减魔粒（平均）：轻量 0.5 魔粒/次、主流 1 魔粒/次、旗舰 2 魔粒/次。 |
 | **前置条件 / 限制** | 需绑定阿里云账号并完成实名 |
 | **免费层限制 / 注意事项** | • 旧口径「每天 2000 次免费调用」已作废（2026-08 魔粒制上线），第三方文档仍在流传——勿按 2000 次/天排期<br>• 魔粒是按次消耗的积分：每日登录奖励当日（短期魔粒 24 小时）有效、不累计；勿按固定调用次数或累计余额排期，余额随每次调用下降<br>• 必须绑定阿里云账号并实名，否则 API 返回 401（please bind your alibaba cloud account before use）<br>• 官方警告：勿用于需要高并发与 SLA 保障的线上任务；并发为动态限流，无公开 RPM/TPM 数字（以控制台为准）<br>• 老模型会从 API-Inference 下架；魔粒余额与 AIGC 生图、模型训练共用<br>• 系统原因导致的推理/训练失败全额返还魔粒；用户主动取消：训练仍扣、推理返还<br>• 国际站入口 https://api-inference.modelscope.ai/ ，token 页 https://modelscope.ai/my/myaccesstoken<br>• 收录依据：ModelScope 平台自身提供 API-Inference 推理服务（官方文档称免费推理由阿里云提供算力支持），服务对象是平台托管的开源模型——非转售上游闭源模型 API 的中转站 |
 | **邀请 / 特惠活动** | — |
-| **实时巡检证据** | • ModelScope旨在打造下一代开源的模型即服务共享平台，为泛AI开发者提供灵活、易用、低成本的一站式模型服务产品，让模型应用更简单！ ModelScope社区于 2022 年 11 月初正式发布，是一个模型开源社区及创新平台，由阿里巴…<br>• 注意：账号注册后需绑定阿里云账号，并且通过实名认证后才可使用API-Inference。 |
 | **官方直达** | [魔粒计费文档](https://modelscope.cn/docs/magicube/intro) ｜ [魔粒公告](https://modelscope.cn/headlines/detail/342) |
 
 ### 26. 阶跃星辰 StepFun
@@ -634,14 +633,13 @@
 |------|------|
 | **平台名称** | [Google Gemini (Google AI Studio)](https://aistudio.google.com/welcome) |
 | **免费模型与额度** | • `Gemini 3.x Flash`、`Gemma 4`、Gemini Embedding 系列 —— **免费层可用**，多数模型官方不公开逐模型限额，调用前以 AI Studio 的 Rate Limit 页为准<br>• `Gemini Decision 1` —— **免费层可用**：200 RPM / 50,000 TPM / 10,000 RPD（Decisions API；不支持 Batch API）<br>• `gemini-4-live` —— **免费层可用**（Gemini Live API）：**TPM 65,000**，RPM / RPD 官方标注 Not set<br>• `gemini-4-live-translate` —— **免费层可用**（Gemini Live API / Live Translate）：**TPM 20,000**，RPM / RPD 官方标注 Not set<br>• `gemini-transcribe-1` —— **免费层可用**（Interactions API 与 `generateContent`）：30 RPM / 100,000 TPM / 300 RPD；不支持 Batch、Flex、Priority<br>• `gemini-transcribe-live-1` —— **免费层可用**（Gemini Live API / Live Transcribe）：**TPM 50,000**，RPM / RPD 官方标注 Not set<br>• `Gemini 4 Carbon`、`Gemini 4 Neon`、`Gemini 4 Argon`、`Genie 4`、`Gemini 3.1 Pro Preview`、`Gemini Omni Flash` (`gemini-omni-1.2-flash`) 与 Nano Banana 图像系列 —— **无免费层**（Free tier 明确标注 Not available / Not supported）<br>• `Lyria 4`（`lyria-4`）—— **无免费层**（rate-limits 页 Free 档 RPM / TPM / RPD 均为 Not supported） |
-| **注册福利 / 账户赠送** | **AI Studio 免费层（Free Tier）长期存在**（官方计费文档原文 “New accounts begin on the Free Tier”），仅需 Google 账号、免绑信用卡；注意：**2026 年 3 月起 $300 Google Cloud 试用金不能用于支付 Gemini API / AI Studio 费用**；付费层需关联结算账户并预付最低 **$5** |
+| **注册福利 / 账户赠送** | 符合免费资格的 Google AI Studio 账号可使用常设免费层，无需绑卡；部分免费项目或账号需手机设备验证。2026 年 3 月起 $300 Google Cloud 试用金不能支付 Gemini API / AI Studio 费用；付费层需关联结算账户并预付最低 $5。 |
 | **额度有效期** | 每日请求额度（RPD）按项目在太平洋时间午夜重置（12 月为北京时间 16:00） |
-| **前置条件 / 限制** | 仅需 Google 账号即可生成 API Key，免绑信用卡；免费层数据可能用于产品改进 |
+| **前置条件 / 限制** | Google 账号即可申请 API Key，免费层免绑卡；部分免费项目或账号需手机扫码验证，免费层数据可能用于产品改进。 |
 | **免费层限制 / 注意事项** | • **不是所有模型都有免费层**：Flash 级部分模型 / Gemma 4 / Embedding 系列可用，但官方不再逐一公示；`Gemini 4 Carbon/Argon/Neon`、`Genie 4`、`Gemini 3.1 Pro Preview`、`Gemini Omni Flash`、Nano Banana 图像系列**无免费层**，调错模型会直接付费或报错<br>• **隐私代价**：免费层输入/输出数据可能被用于改进 Google 产品；敏感数据不要走免费层<br>• 免费层限速官方已不再公开固定数值，以 AI Studio 内 Rate Limit 页为准；RPD 按太平洋时间午夜重置<br>• $300 Google Cloud 试用金**不能**用于 Gemini API / AI Studio（2026 年 3 月起）；付费层需关联结算账户并预付最低 $5 |
 | **邀请 / 特惠活动** | 付费层预付 $5 起；与 Google Gemini Enterprise Agent Platform（原 Vertex AI）深度集成。Contributor Tier 仅邀请制：参与模型的 Standard token 费率优惠 50%，换取 Google 可使用提示和回复改进产品；不是免费额度。 |
-| **实时巡检证据** | • 2. 找到您想要升级到付费套餐的免费套餐项目，然后单击<br>• | **免费** | [活跃项目](https://aistudio.google.com/docs/api-key#google-cloud-projects) 或免费试用；一些项目需要验证…<br>• > 从 2027 年 1 月 12 日开始，所有 Gemini 4 型号上的缓存写入成本为 1.25x 您的服务层的基本输入速率。作为交换，快速缓存通过 defa 变得更加可预测...... |
 | **官方直达** | [API Key 申请直达 (AI Studio)](https://aistudio.google.com/apikey) ｜ [OpenAI 兼容端点快速入门](https://aistudio.google.com/docs/openai) ｜ [AI Studio 官网](https://aistudio.google.com/welcome) ｜ [API 定价文档](https://aistudio.google.com/docs/pricing) ｜ [计费与免费层说明](https://aistudio.google.com/docs/billing) ｜ [速率限制说明](https://aistudio.google.com/docs/rate-limits) ｜ [Gemini 2.5 Flash 迁移](https://aistudio.google.com/docs/whats-new-gemini-3.6#migrate-to-gemini-3-5-flash-lite) |
-| **特别说明** | 自 2026 年 12 月 1 日起，发往 `gemini-2.5-flash` 的 API 请求自动转到 `gemini-3.5-flash-lite`，并适用后者的费率。**2026 年 3 月起，$300 Google Cloud 试用金不能用于支付 Gemini API / AI Studio 费用**。旧“Gemini 1.5 Flash/Pro、Gemma 2、15 RPM/1500 RPD”等型号与数字均已换代或下架。 |
+| **特别说明** | 自 2026 年 12 月 1 日起，发往 `gemini-2.5-flash` 的 API 请求自动转到 `gemini-3.5-flash-lite`，并适用后者的费率。**2026 年 3 月起，$300 Google Cloud 试用金不能用于支付 Gemini API / AI Studio 费用**。旧“Gemini 1.5 Flash/Pro、Gemma 2、15 RPM/1500 RPD”等型号与数字均已换代或下架。 新账号或项目实际免费资格以控制台为准；额外项目或账户异常可能要求设备验证，无法完成时不能将免费定价等同实际可用。 |
 
 <a id="80-cursor-现-grok-build"></a>
 
@@ -731,24 +729,22 @@
 | **前置条件 / 限制** | 注册 Cloudflare 账号即可使用，免绑卡 |
 | **免费层限制 / 注意事项** | • 免费额度是账号级 **每日 10,000 Neurons 共享总额度**（不是每模型各 1 万），所有限额每日 00:00 UTC 重置；超额按 $0.011 / 1,000 Neurons 计费，需开通 Workers Paid<br>• 限速按任务类型划分：Text Generation 模型默认限速 300 请求/分钟；System One 模型（clef、clairic 系列）限速 500 请求/分钟；要求付费计费方式的模型按账户、按模型限速，Workers Paid 为 20 请求/分钟，预付 AI Gateway credits 为 50 请求/分钟<br>• 免费层主要面向 Workers 平台内调用；Neurons 换算随模型不同 |
 | **邀请 / 特惠活动** | 与 Cloudflare Workers、Vectorize 向量库、AI Gateway 边缘集成。 |
-| **实时巡检证据** | • 1 Workers Free 计划包括有限的 Workers KV 使用。日常的<br>• 每分钟 720 个请求 |
 | **官方直达** | [Workers AI 文档](https://developers.cloudflare.com/workers-ai/) ｜ [模型目录](https://developers.cloudflare.com/workers-ai/models/) ｜ [定价说明](https://developers.cloudflare.com/workers-ai/platform/pricing/) ｜ [配额与限制](https://developers.cloudflare.com/workers-ai/platform/limits/) |
-| **特别说明** | 超额后开通 Workers Paid 按 **$0.011 / 1,000 Neurons** 计费（官方定价页原文）。 |
+| **特别说明** | 超额后开通 Workers Paid 按 **$0.011 / 1,000 Neurons** 计费（官方定价页原文）。 Gemma 4 26B 示例：输入每百万 9,091 Neurons，输出每百万 27,273 Neurons；单独计算约 110 万输入或 36.7 万输出 tokens/日，实际混合消耗共享每日 10,000 Neurons。 |
 
 ### 36. Cohere
 
 | 字段 | 详情 |
 |------|------|
 | **平台名称** | [Cohere](https://cohere.com/) |
-| **免费模型与额度** | • `Command A+`、`Command A Reasoning`、`Command A Translate`、`Command A Vision`、`Command A`、`Command R+`、`Command R`、`Command R7B`、`North Mini Code` —— Trial Key **每月 1,000 次调用免费**，Chat 端点 Trial 速率 **20 req/min**<br>• `Embed` —— 文本 Trial 速率 **2,000 inputs/min**，图像 `Embed (Images)` Trial 速率 **5 inputs/min**，`EmbedJob` **5 req/min**<br>• `Rerank` —— Trial 速率 **10 req/min**<br>• `Audio Transcriptions` —— Trial 速率 **20 req/min、每月 1,000 次**<br>• `Parse` / `Default` —— Trial 速率 **500 req/min**；`Tokenize` —— Trial 速率 **100 req/min** |
-| **注册福利 / 账户赠送** | **Trial Key 免费**：官方定价页原文 “API calls made from a Trial API key are free”，邮箱注册、免信用卡；但**禁止用于生产或商业用途**（“not permitted to be used for production or commercial purposes”），生产 key 按量计费 |
-| **额度有效期** | 每月 1 日重置 1,000 次 |
-| **前置条件 / 限制** | 邮箱注册即可，免信用卡；Trial Key 仅限非商用开发测试 |
-| **免费层限制 / 注意事项** | • **Trial Key 明令禁止生产 / 商业用途**（官方原文 “not permitted to be used for production or commercial purposes”）；商用需升级生产 key（按量计费）<br>• Trial Key（以及新 Chat 模型变体的 Prod key）每月总计限制 **1,000 次 API 调用**<br>• Trial 速率限制：Chat 各模型 20 req/min，Rerank 10 req/min，Embed 2,000 inputs/min（图像 5 inputs/min），Audio Transcriptions 20 req/min<br>• 官方另外提供免费的 **Evaluation Key**，具备与 Production Key 相同的速率限制，但需联系 sales@cohere.com 申请由官方授予 |
+| **免费模型与额度** | • `Command A+`、`Command A Reasoning`、`Command A Translate`、`Command A Vision`、`Command A`、`Command R+`、`Command R`、`Command R7B`、`North Mini Code` —— 免费评估密钥 **每月 1,000 次调用免费**，Chat 端点 评估速率 **20 req/min**<br>• `Embed` —— 文本 评估速率 **2,000 inputs/min**，图像 `Embed (Images)` 评估速率 **5 inputs/min**，`EmbedJob` **5 req/min**<br>• `Rerank` —— 评估速率 **10 req/min**<br>• `Audio Transcriptions` —— 评估速率 **20 req/min、每月 1,000 次**<br>• `Parse` / `Default` —— 评估速率 **500 req/min**；`Tokenize` —— 评估速率 **100 req/min** |
+| **注册福利 / 账户赠送** | 免费评估密钥每月最多 1,000 次 API 调用，仅供非商业开发测试。邮箱注册，免信用卡。 |
+| **额度有效期** | 按月重置；无公开固定结束日期。 |
+| **前置条件 / 限制** | 邮箱注册即可，免信用卡；仅供非商业开发测试。 |
+| **免费层限制 / 注意事项** | • 免费评估密钥仅供非商业开发测试；不允许生产或商业用途。<br>• 每月总计最多 1,000 次 API 调用；Chat 20 RPM、Rerank 10 RPM、Embed 2,000 inputs/min（图像 5 inputs/min）、Audio Transcriptions 20 req/min。 |
 | **邀请 / 特惠活动** | Trial 速率：Chat 20 req/min、Embed 2,000 inputs/min（Images 5 inputs/min）、Rerank 10 req/min、Audio Transcriptions 20 req/min、Parse 500 req/min。另提供免费 Evaluation Key（与生产级限速相同，需联系 sales@cohere.com 申请）；生产 key 按量计费 |
-| **实时巡检证据** | • 试用密钥是免费的，但使用次数有限。<br>• 试用密钥（以及较新的 Chat 模型变体上的产品密钥）每月仅限 1,000 次 API 调用。<br>• 如果您有任何疑问或想要讨论提高速率限制的问题，请联系 support@cohere.com。 |
 | **官方直达** | [API Key 控制台直达](https://dashboard.cohere.com/api-keys) ｜ [官方主页](https://cohere.com/) ｜ [定价页](https://cohere.com/pricing) ｜ [速率限制文档](https://docs.cohere.com/docs/rate-limits) |
-| **特别说明** | 文档表格端点名称为 Embed 与 Rerank（未区分 4 或 3.5/4 命名），且包含 Audio Transcriptions (20 req/min)、Parse (500 req/min) 等接口。 |
+| **特别说明** | 官方自助免费密钥名称为 Trial Key；另外的 Evaluation Key（需官方批准、生产级速率）以及按量计费 Production Key 是不同产品。 |
 
 ### 37. NVIDIA NIM (API Catalog)
 
@@ -756,14 +752,13 @@
 |------|------|
 | **平台名称** | [NVIDIA NIM (API Catalog)](https://build.nvidia.com/) |
 | **免费模型与额度** | • [官方 Free Endpoint 动态目录](https://build.nvidia.com/models?filters=nimType%3Anim_type_preview)（2026-12-24 核对显示 28 个，包含多种模态而非全部对话模型），例如 kimi-k3.1-pro、minimax-m3.1-flash、Nemotron 3.5 Super、Step 5 Preview；模型与限速以目录及账户为准。<br>• **免费端点按用户量共享容量**：高峰期排队、响应明显变慢（官方未承诺可用性），适合试用与轻量调用，不建议压生产流量 |
-| **注册福利 / 账户赠送** | Developer Program 开放 NIM 端点用于原型开发、测试、研究和评估；NVIDIA AI Enterprise 90 天评估属于独立试用。 |
-| **额度有效期** | 按免费开发者计划及端点条款使用；Enterprise 评估另有 90 天期限 |
+| **注册福利 / 账户赠送** | NVIDIA Developer Program 常设免费 NIM 端点，仅供开发、测试和评估。 |
+| **额度有效期** | 按免费开发者计划及端点条款使用，未公布固定结束日期。 |
 | **前置条件 / 限制** | 注册 NVIDIA 开发者账号 |
-| **免费层限制 / 注意事项** | • 多数模型限速约 **40 RPM、不按 token 计费**；仅供**开发评估**，官方 Trial Terms 不允许生产环境使用<br>• 模型目录变动频繁（旧 nemotron-4-340b、llama-3.1-405b 已撤出）；生产用量需走各模型厂商或 NIM 自建 |
-| **邀请 / 特惠活动** | 支持一键导出 NIM Docker 容器镜像本地部署；企业试用另见官方条款。 |
-| **实时巡检证据** | • 免费套餐的运行有速率限制 - 大多数型号每分钟最多 40 个请求 (RPM)，并且没有按令牌计费。您的个人速率限制显示在破折号的右上角......<br>• 创建并验证您的帐户以解锁对 NVIDIA NIM API 的完全访问权限。 |
-| **官方直达** | [体验中心](https://build.nvidia.com/) ｜ [免费端点目录（Free Endpoint 筛选）](https://build.nvidia.com/models?filters=nimType%3Anim_type_preview) ｜ [API 模型目录](https://docs.api.nvidia.com/nim/reference/llm-apis) ｜ [开发者与 Enterprise 评估区别](https://docs.api.nvidia.com/nim/docs/product) ｜ [开发者条款](https://developer.nvidia.com/legal/terms) |
-| **特别说明** | “1,000 credits / 90 天”等旧数字在现行公开页面查不到；免费层 40 RPM 为官网当前公示；旧 nemotron-4-340b、llama-3.1-405b 已不在现行目录。 |
+| **免费层限制 / 注意事项** | • 多数模型此前公开限速约 **40 RPM、不按 token 计费**；仅供开发、测试和评估，官方条款不许生产使用<br>• 模型目录变动频繁（旧 nemotron-4-340b、llama-3.1-405b 已撤出）；生产用量需走各模型厂商或 NIM 自建 |
+| **邀请 / 特惠活动** | 支持一键导出 NIM Docker 容器镜像本地部署；NVIDIA AI Enterprise 90 天评估是独立企业试用，另见官方条款。 |
+| **官方直达** | [体验中心](https://build.nvidia.com/) ｜ [免费端点目录（Free Endpoint 筛选）](https://build.nvidia.com/models?filters=nimType%3Anim_type_preview) ｜ [API 模型目录](https://docs.api.nvidia.com/nim/reference/llm-apis) ｜ [开发者与 Enterprise 评估区别](https://docs.api.nvidia.com/nim/docs/product) ｜ [官方账户验证问题说明](https://forums.developer.nvidia.com/t/account-access-verification-update/360900) ｜ [账户验证支持](https://forums.developer.nvidia.com/t/resolving-account-access-issues/345920) ｜ [开发者条款](https://developer.nvidia.com/legal/terms) |
+| **特别说明** | “1,000 credits / 90 天”等旧数字在现行公开页面查不到；免费层 40 RPM 为官网当前公示；旧 nemotron-4-340b、llama-3.1-405b 已不在现行目录。 NVIDIA 官方论坛已确认账号验证存在困难，近期仍有中国大陆 +86 手机号无法通过验证、无法创建 API Key 的反馈；不代表所有地区或账号均不可用，暂不列首选。 |
 
 ### 38. Meta Llama (开源权重)
 
@@ -771,13 +766,12 @@
 |------|------|
 | **平台名称** | [Meta Llama (开源权重)](https://ai.meta.com/) |
 | **免费模型与额度** | • **`Llama 4 Scout`**（17B 激活/109B 总参，10M 上下文）与 **`Llama 4 Maverick`**（17B 激活/400B 总参，原生多模态，2025-04-05 发布）—— **开源权重免版税授权**（Llama 4 Community License 原文 “royalty-free”），可自行部署或经 Groq/Cerebras/Cloudflare/Together/DeepInfra 等托管平台免费/低价调用；Llama 3.x 系列仍可用 |
-| **注册福利 / 账户赠送** | 权重本身**免费免版税**（自托管零授权费）；许可限制：上自然月活跃用户超过 **7 亿（700 million MAU）** 的实体需另行向 Meta 申请授权 |
+| **注册福利 / 账户赠送** | 权重本身**免费免版税**（自托管零授权费）；许可限制：上自然月活跃用户超过 **7 亿（700 million MAU）** 的实体需另行向 Meta 申请授权 Meta 托管 Model API 提供 Muse 系列，按量付费，未核实通用免费层。 |
 | **额度有效期** | 永久有效（遵守许可条款） |
-| **前置条件 / 限制** | 遵守 Llama 4 社区许可；上自然月活跃用户超过 **7 亿（700 million MAU）** 的实体需另行向 Meta 申请授权 |
+| **前置条件 / 限制** | 遵守 Llama 4 社区许可；上自然月活跃用户超过 **7 亿（700 million MAU）** 的实体需另行向 Meta 申请授权 Model API 另需符合官方账号地区资格和付款条件。 |
 | **邀请 / 特惠活动** | 主流推理平台（Groq、Cerebras、Cloudflare、Together、DeepInfra 等）均托管 Llama 4。 |
-| **实时巡检证据** | • LLAMA 4 社区许可协议 |
 | **官方直达** | [Meta AI 开发者站](https://dev.meta.ai/) ｜ [Llama 4 许可协议](https://github.com/meta-llama/llama-models/blob/main/models/llama4/LICENSE) ｜ [Hugging Face 组织](https://huggingface.co/meta-llama) |
-| **特别说明** | 官方主站已迁至 developer.meta.com/ai；llama.com 301 跳转至此；Llama 4 许可页为 /ai/llama4/license/。 |
+| **特别说明** | Llama 4 等开放权重自托管与 Meta 托管 Muse Model API 不同；Muse Spark Open/Glimmer 开放权重不代表官方托管免费。 |
 
 ### 39. Cerebras Inference (晶圆级推理)
 
@@ -963,7 +957,21 @@
 | **官方直达** | [Pricing（$100 额度说明）](https://www.anyscale.com/pricing) ｜ [官方主页](https://www.anyscale.com/) |
 | **特别说明** | 本质是托管 Ray 算力平台而非 LLM 免费层，$100 属于算力试用金；无永久免费层。**注意稳定性风险**：官方 2026-07-30 公告已签署被 **Nscale** 收购的最终协议，额度与产品后续政策可能变动。 |
 
-### 52. InceptionLabs
+### 52. Munito AI
+
+| 字段 | 详情 |
+|------|------|
+| **平台名称** | [Munito AI](https://munito.ai/) |
+| **免费模型与额度** | • deepseek-ai/deepseek-v4.1-flash-1214 —— Free 档每日 100 万 tokens；单次输入输出合计最多 256,000 tokens；模型文档当前为 2.5 RPM、输入 250K TPM、输出 2K TPM。<br>• 2026-12-22 公告另列旧版 DeepSeek-V4.1-Flash-1017 与 GLM-5.3-Flash 同为每日 100 万 tokens，但已标弃用；旧 ID、别名、替换模型不重复计额。其他聊天模型文档列 400 万/日，实际目录与资格需确认。 |
+| **注册福利 / 账户赠送** | Free 档经手机号验证后在闲置容量上推理；DeepSeek-V4.1-Flash-1214 每组织每日 100 万 tokens（含输入、缓存读取及输出）。 |
+| **额度有效期** | 常设 Free 档每日 UTC 00:00 重置，零余额可继续使用免费档；官方未公布固定截止日。 |
+| **前置条件 / 限制** | 注册并验证手机号；无需充值即可使用 Free 档，实际注册地区及可用容量以官方为准。 |
+| **免费层限制 / 注意事项** | • 专属免费用量是组织级、按模型计量；Free 档以低优先级闲置容量提供服务，限流或过载可返回 429 / 503。<br>• 指定模型没有免费档；余额为零仍可继续 Free 档。<br>• 手机号验证支持的地区和账号开通以控制台为准；不可将文档标价或弃用模型按独立免费额度合计。 |
+| **邀请 / 特惠活动** | — |
+| **官方直达** | [定价与 Free 档](https://docs.munito.ai/pricing) ｜ [免费限额](https://docs.munito.ai/rate-limits) ｜ [更新与替换公告](https://docs.munito.ai/changelog) ｜ [公司主体](https://legal.munito.ai/notice) |
+| **特别说明** | 充值与自动补款另行计费；仅打算使用免费档时勿开启自动充值。 |
+
+### 53. InceptionLabs
 
 | 字段 | 详情 |
 |------|------|
@@ -977,21 +985,21 @@
 | **官方直达** | [文档 Quick Start（免费额度说明）](https://docs.inceptionlabs.ai/get-started) ｜ [官方主页](https://www.inceptionlabs.ai/) |
 | **特别说明** | 第三方情报库所称「1000 万 tokens」少了一个数量级，实际为 **1 亿**。**免费额度写在文档站**（`docs.inceptionlabs.ai/get-started`），根站 `/pricing` 路径 404——只查官网首页会误判为「无免费层」。 |
 
-### 53. Inference.net
+### 54. Inference.net
 
 | 字段 | 详情 |
 |------|------|
 | **平台名称** | [Inference.net](https://inference.net/) |
 | **免费模型与额度** | • 未核实无需付费的免费推理模型；Inference Pass 是付费订阅。 |
-| **注册福利 / 账户赠送** | 未核实无需付费即可领取的免费推理额度。首次符合资格的付款赠 $5，属于付费优惠。 |
-| **额度有效期** | 不适用（无已核实免费推理权益）；付费 Starter 高速额度按月重置，Pro/Fleet 按周重置。 |
-| **前置条件 / 限制** | 注册账号并按量付费或购买订阅；具体付款方式以官网为准。 |
-| **免费层限制 / 注意事项** | • 用尽付费订阅高速额度后托管模型仍可进入标准队列，不自动硬停；可在设置中另启按量超额。合作方模型的标准队列适用范围未确认。<br>• 首次符合资格的付款赠 $5 不是无付款门槛的免费额度。 |
+| **注册福利 / 账户赠送** | 控制台有 Credits banner 且团队符合资格时，经手机号验证可免费领取 $5（不购买、不可重复、额度不设到期）；每手机号仅一次。另有首次符合资格付款赠 $5，需先付费。 |
+| **额度有效期** | 手机号验证赠额一次性、不设到期；不得当作普遍新客权益或周期刷新。 |
+| **前置条件 / 限制** | 注册账号，只有出现 Credits banner 且团队符合资格才可领手机号验证赠额；其他账户须充值或订阅。 |
+| **免费层限制 / 注意事项** | • 用户资格与手机验证码实际可用性以控制台为准；余额为零且无其他可用额度时返回 402。 |
 | **邀请 / 特惠活动** | 首次符合资格的付款赠 $5；Inference Pass Starter $20/月、Pro $100/月、Fleet $200/月，均为付费订阅。 |
 | **官方直达** | [官方定价](https://inference.net/subscription/) ｜ [API 快速开始](https://inference.net/docs/api/quickstart/) ｜ [数据保留政策](https://inference.net/docs/data-retention/) ｜ [官方主页](https://inference.net/) |
 | **特别说明** | 平台已从早期的 Gateway 观测平台转型为托管 Serverless LLM API 平台。提供 OpenAI 兼容端点（`/v1/chat/completions`、`/v1/responses`）以及 Anthropic 原生端点（`/v1/messages`），支持 Prompt Caching，默认开启零数据留存（ZDR）。 广告支持模型涉及向广告合作伙伴分享请求与响应，不等同免费推理。 |
 
-### 54. NCompass
+### 55. NCompass
 
 | 字段 | 详情 |
 |------|------|
@@ -1004,7 +1012,7 @@
 | **官方直达** | [官方站](https://ncompass.tech/) |
 | **特别说明** | 复核判定为已转型（非停服），与免费额度无关；条目保留以便下次巡检复核。 |
 
-### 55. Mara
+### 56. Mara
 
 | 字段 | 详情 |
 |------|------|
@@ -1017,7 +1025,7 @@
 | **官方直达** | [原 Inference Dashboard](https://cloud.mara.com/) ｜ [MARA 季报](https://ir.mara.com/sec-filings/all-sec-filings/content/0001507605-26-000028/mara-20260930.htm) |
 | **特别说明** | MARA 季报确认旗下 Exaion 提供面向企业的私有云和推理基础设施，未披露旧开发者控制台赠额。 |
 
-### 56. Regolo.ai (欧盟托管推理)
+### 57. Regolo.ai (欧盟托管推理)
 
 | 字段 | 详情 |
 |------|------|
@@ -1031,7 +1039,7 @@
 | **实时巡检证据** | • 开始 30 天免费试用<br>• Core（每天最多 20M 代币）最适合初创公司、研究人员和 PoC 项目，前 3 个月可享受 70% 的折扣。<br>• 决策模型按每百万个输入代币定价。仅针对输入令牌计费，不包含在订阅计划中。 |
 | **官方直达** | [定价与试用页](https://regolo.ai/pricing) |
 
-### 57. Novita AI
+### 58. Novita AI
 
 | 字段 | 详情 |
 |------|------|
@@ -1045,7 +1053,7 @@
 | **实时巡检证据** | • Novita LLM API 推断是基于使用情况的。如果您的帐户有符合条件的试用积分，则可以根据优惠条款进行使用。在测试前检查可用信用。萨…<br>• 对于支持的模型，批量推理可在输入和输出令牌上享受 50% 的介绍性折扣。了解更多 |
 | **官方直达** | [模型 API 定价表](https://novita.ai/pricing) ｜ [现行模型目录](https://novita.ai/models) ｜ [Apodex 上线促销说明](https://blogs.novita.ai/apodex-1-1-mini-on-novita-ai-api-quickstart-pricing/) |
 
-### 58. Parallel Web API (数据 / 搜索 API)
+### 59. Parallel Web API (数据 / 搜索 API)
 
 | 字段 | 详情 |
 |------|------|
@@ -1059,7 +1067,7 @@
 | **实时巡检证据** | • 符合条件的初创公司可以从 Parallel 获得高达 250 美元的免费积分<br>• 新帐户可获得注册积分，每个帐户每月可获得 5 美元的定期免费津贴。免费积分始终在任何已付余额之前支出，因此您只需支付一次...<br>• 规模每月积分在每个付费月末到期。年度积分在 12 个月内提取。企业项目按合同设定。 |
 | **官方直达** | [定价页](https://parallel.ai/pricing) ｜ [月度免费额度说明](https://parallel.ai/blog/free-tier-parallel) ｜ [控制台](https://platform.parallel.ai/) |
 
-### 59. SambaNova Cloud
+### 60. SambaNova Cloud
 
 | 字段 | 详情 |
 |------|------|
@@ -1072,18 +1080,17 @@
 | **邀请 / 特惠活动** | — |
 | **官方直达** | [Plans 页](https://cloud.sambanova.ai/plans) |
 
-### 60. Typhoon (OpenTyphoon)
+### 61. Typhoon (OpenTyphoon)
 
 | 字段 | 详情 |
 |------|------|
 | **平台名称** | [Typhoon (OpenTyphoon)](https://opentyphoon.ai) |
 | **免费模型与额度** | • `typhoon-v2.5-30b-a3b-instruct`、`typhoon-v2.1-12b-instruct` —— 免费，各 5 RPS / 200 RPM<br>• `typhoon-ocr` —— 免费，2 RPS / 20 RPM<br>• `typhoon-asr-realtime` —— 免费，100 RPM（官方未列 RPS 数值） |
-| **注册福利 / 账户赠送** | 官方提供免费的 research showcase API，非账户级注册赠金。 |
+| **注册福利 / 账户赠送** | 官方提供常设免费的 research showcase API：文本模型 5 RPS / 200 RPM，仅供研究评估。 |
 | **额度有效期** | research showcase 当前免费；beta 服务，官方未承诺永久可用或 SLA。 |
 | **前置条件 / 限制** | 在 Typhoon Playground 注册并创建 API Key |
-| **免费层限制 / 注意事项** | • 免费 research showcase，由 SCB 10X 开发维护；处于 beta，按现状提供，无正式支持或 SLA<br>• 官方收集 API 使用数据以改进模型和 API，并称不向第三方分享；发送敏感内容前请先核对数据使用条款<br>• 按模型执行 RPS / RPM 限流，超限返回 429；生产级服务建议使用官方合作的付费推理平台 |
+| **免费层限制 / 注意事项** | • 免费 research showcase，由 SCB 10X 开发维护；处于 beta，按现状提供，无正式支持或 SLA<br>• 官方收集 API 使用数据以改进模型和 API，并称不向第三方分享；发送敏感内容前请先核对数据使用条款<br>• 按模型执行 RPS / RPM 限流，超限返回 429；生产级服务建议使用官方合作平台 |
 | **邀请 / 特惠活动** | — |
-| **实时巡检证据** | • Typhoon API 是一个研究展示，可免费使用。<br>• "message": "超出速率限制。请在 2024-01-01T12:00:00Z 后重试", |
 | **官方直达** | [官方文档](https://docs.opentyphoon.ai/en/) ｜ [免费政策与数据使用](https://docs.opentyphoon.ai/en/faq/) ｜ [模型限速](https://docs.opentyphoon.ai/en/rate-limits/) |
 
 ---
@@ -1094,7 +1101,7 @@
 
 ---
 
-### 61. 无问芯穹 Infini AI (GenStudio)
+### 62. 无问芯穹 Infini AI (GenStudio)
 
 | 字段 | 详情 |
 |------|------|
@@ -1109,21 +1116,20 @@
 | **官方直达** | [计费说明文档](https://docs.infini-ai.com/gen-studio/api/usage-and-billing/billing.html) ｜ [模型列表文档](https://docs.infini-ai.com/gen-studio/models/) ｜ [GenStudio 定价页](https://cloud.infini-ai.com/pricing) |
 | **特别说明** | 不要轻信“注册送 200 万 token”等旧说法，官方文档已明确无试用额度。 |
 
-### 62. Amazon Bedrock (AWS Free Tier)
+### 63. Amazon Bedrock (AWS Free Tier)
 
 | 字段 | 详情 |
 |------|------|
 | **平台名称** | [Amazon Bedrock (AWS Free Tier)](https://aws.amazon.com/bedrock/) |
 | **免费模型与额度** | • Bedrock 托管 GPT-5.6 系列、Anthropic Claude 最新代、Llama 4、Amazon Nova、Qwen3 等 —— 调用可使用账户额度抵扣，**各模型具体免费额度以 Bedrock 定价页标注为准**；另含 **90 款服务 6 个月免费 + 30+ 款永久免费（Always Free）** |
-| **注册福利 / 账户赠送** | 新 AWS 免费套餐账户开户即得 **$100** 服务抵扣金，探索关键服务最多再得 **$100**，6 个月内合计最高 **$200**（需绑信用卡；账户在开户 6 个月后或抵扣金用完时自行关闭，以先到者为准）；**AWS Activate** 初创计划最高可申请 **$200,000** 抵扣 |
+| **注册福利 / 账户赠送** | 新 AWS Free Plan 新账号获 $100 云抵扣金，完成探索任务最多再得 $100，最长 6 个月；通常无需付款方式，风控可能要求验证。不是长期免费 LLM 层。 |
 | **额度有效期** | 探索额度 **6 个月**；Always Free 永久 |
-| **前置条件 / 限制** | 注册 AWS 账号并绑定信用卡；控制台开通 Model Access |
+| **前置条件 / 限制** | 新版 AWS Free Plan 多数新用户无需信用卡，部分风控要求支付方式；Bedrock 模型需账户权限，部分第三方模型涉及 Marketplace 订阅或地区限制。 |
 | **邀请 / 特惠活动** | **AWS Activate** 初创计划最高可申请 **$200,000** 抵扣。 |
-| **实时巡检证据** | • 当您创建新的 AWS 免费套餐账户时，您将立即获得 100 美元的服务抵扣金。当您探索关键服务时，最多可以多获取 100 美元服务抵扣金。在6个月内构建、拆解内容和进行试验，免费套餐不收取任何费用和意外账单，最高可达200美元。该账户会在…<br>• 通过有限的免费试用来试用选定的付费计划服务。您的试用从您激活服务时开始，任何符合条件的服务抵扣金都将自动应用于试用限额以外的用量。<br>• GPT-5.6 Sol 将按促销价格提供，直至 2026 年 11 月 30 日。从 2026 年 12 月 1 日起，GPT-5.6 Sol 的定价将恢复至非促销费率。 |
 | **官方直达** | [AWS Free Tier 官方页](https://aws.amazon.com/free/) ｜ [Bedrock 定价](https://aws.amazon.com/bedrock/pricing/) ｜ [Bedrock 文档](https://docs.aws.amazon.com/bedrock/) |
-| **特别说明** | 与 AWS 生态（IAM、Lambda、S3）集成；免费套餐政策以 aws.amazon.com/free 实时页面为准。 |
+| **特别说明** | 与 AWS 生态（IAM、Lambda、S3）集成；免费套餐政策以 aws.amazon.com/free 实时页面为准。 Anthropic 首次调用可能需提交用途；以所选账户、模型与区域实际部署资格为准。 |
 
-### 63. Azure OpenAI / Azure AI Foundry
+### 64. Azure OpenAI / Azure AI Foundry
 
 | 字段 | 详情 |
 |------|------|
@@ -1133,11 +1139,10 @@
 | **额度有效期** | $200 赠金 **30 天**；12 个月免费层按服务规则 |
 | **前置条件 / 限制** | 注册 Azure 账号（需信用卡/身份验证）；OpenAI 服务需在 Foundry 中申请接入 |
 | **邀请 / 特惠活动** | **Microsoft for Startups Founders Hub** 最高 **$150,000** Azure 额度。 |
-| **实时巡检证据** | • 200 万字符免费套餐<br>• 如果您注册 Azure 免费帐户并在 30 天结束之前转向按量付费定价，您不会失去信用。当您采取随用随付方式时，您所获得的任何信用...<br>• Batch API：语言模型现在也可在 Batch API 中用于全球部署和三个区域，可在 24 小时内返回完成结果，并在 Globa 上享受 50% 的折扣…… |
 | **官方直达** | [Azure 免费账号页](https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account) ｜ [Azure AI 产品页](https://azure.microsoft.com/en-us/products/ai/) ｜ [Foundry 模型文档](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure) |
-| **特别说明** | 企业级合规与数据隔离；可用 $200 赠金抵扣 Foundry 模型调用。 |
+| **特别说明** | 企业级合规与数据隔离。$200/30 天是通用 Azure 试用金；具体 Foundry 模型能否部署及抵扣取决于订阅级别、地区和账户权限，Tier 0 速率限制不是赠送 token。 |
 
-### 64. Google Gemini Enterprise Agent Platform
+### 65. Google Gemini Enterprise Agent Platform
 
 | 字段 | 详情 |
 |------|------|
@@ -1152,7 +1157,7 @@
 | **官方直达** | [Google Cloud 免费试用与抵扣限制](https://docs.cloud.google.com/free/docs/free-cloud-features) ｜ [Gemini platform 定价](https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing) |
 | **特别说明** | Google Cloud 通用赠金、Gemini platform 托管 API 与 Gemini Developer API 分别按各自条款计费。 |
 
-### 65. Oracle OCI Generative AI
+### 66. Oracle OCI Generative AI
 
 | 字段 | 详情 |
 |------|------|
@@ -1162,26 +1167,24 @@
 | **额度有效期** | $300 额度 **30 天**；Always Free 永久 |
 | **前置条件 / 限制** | 注册 Oracle Cloud 账号（需信用卡做身份验证） |
 | **邀请 / 特惠活动** | 提供专用 AI 集群（Dedicated AI Clusters）与 RDMA 网络。 |
-| **实时巡检证据** | • 如果您参加 Oracle Cloud 免费试用，您可以存储无限数据，并且可以免费使用 20 GB（您使用前 20 GB 不会扣除您的初始...<br>• 对于有资格获得 Always Free 资源的付费或免费试用帐户，可使用相同的 200 GB Always Free 卷资源和 5 个 Always Free 卷备份资源...<br>• 购买足够数量的 Oracle Universal Credits 可让您享受批量折扣。如果您在合同结束前耗尽了所有积分，您仍然可以获得... |
 | **官方直达** | [OCI 预训练模型文档](https://docs.oracle.com/en-us/iaas/Content/generative-ai/pretrained-models.htm) ｜ [Always Free 资源说明](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) ｜ [OCI 定价](https://www.oracle.com/cloud/pricing/) |
-| **特别说明** | $300 额度可抵扣 OCI 生成式 AI 服务用量。 |
+| **特别说明** | $300/30 日通用试用金仅限合格新用户及适用服务；生成式 AI 模型能否部署或抵扣须核对实际账户、区域和产品资格，Always Free 资源清单不含通用 LLM API。 |
 
-### 66. IBM watsonx.ai (Free Toolbox)
+### 67. IBM watsonx.ai (Free Toolbox)
 
 | 字段 | 详情 |
 |------|------|
 | **平台名称** | [IBM watsonx.ai (Free Toolbox)](https://www.ibm.com/products/watsonx) |
-| **免费模型与额度** | • Free Toolbox 定价页列出基础模型最高 300,000 tokens/月、20 CUH/月和 100 个文档/月；实际试用权限以开通页面为准 |
-| **注册福利 / 账户赠送** | Free Toolbox / Lite 用于试用；官方注册指引提供新 IBM Cloud 账号 30 天免费试用。 |
-| **额度有效期** | 新 IBM Cloud 账号的免费试用为 30 天；定价页的月度上限用于说明可用量 |
-| **前置条件 / 限制** | 注册 IBM Cloud 账号（Lite 免费层免信用卡） |
-| **免费层限制 / 注意事项** | • 试用账户的有效期与按月标示的额度上限是两个条件；生产部署查看 Essentials 等付费档 |
+| **免费模型与额度** | • Runtime Lite 基础模型 API —— 每月 300,000 tokens（输入输出合计）、2 RPS、20 CUH、100 文档页，仅评估。 |
+| **注册福利 / 账户赠送** | Runtime Lite 每月最多 300,000 tokens 免费评估（输入输出合计），另有 20 CUH 和 100 文档页上限。 |
+| **额度有效期** | Lite 每月重置；闲置 30 天可能删除服务实例。 |
+| **前置条件 / 限制** | 普通新 IBM Cloud 账号需信用卡验证；开通 watsonx.ai Runtime Lite 后使用 IAM token 调用。 |
+| **免费层限制 / 注意事项** | • 仅适合评估。<br>• 具体模型和速率以实际账户为准。 |
 | **邀请 / 特惠活动** | Granite 开源模型免许可费，面向受监管行业提供治理与版权保障。 |
-| **实时巡检证据** | • 免费试用 watsonx.ai 或继续您的发现之旅。 |
 | **官方直达** | [watsonx.ai 产品页](https://www.ibm.com/products/watsonx) ｜ [watsonx.ai 定价](https://www.ibm.com/products/watsonx-ai/pricing) ｜ [官方试用指引](https://www.ibm.com/products/watsonx/get-started) |
-| **特别说明** | 免费层适合原型验证；生产用途需升级 Standard/Premium。 |
+| **特别说明** | 普通新 IBM Cloud 账号的通用 30 天试用与 Lite 月度免费是不同权益。 |
 
-### 67. Baseten
+### 68. Baseten
 
 | 字段 | 详情 |
 |------|------|
@@ -1196,7 +1199,7 @@
 | **官方直达** | [现行定价](https://www.baseten.co/pricing/) ｜ [Startup Program](https://www.baseten.co/talk-to-us/startup-program/) ｜ [Startup Program 到期条款](https://www.baseten.co/startup-program-legal-disclaimers/) |
 | **特别说明** | 以注册后控制台和官方活动条款为准。 |
 
-### 68. Modal (Serverless AI 云平台)
+### 69. Modal (Serverless AI 云平台)
 
 | 字段 | 详情 |
 |------|------|
@@ -1204,29 +1207,27 @@
 | **免费模型与额度** | • 通用 Serverless GPU/CPU 平台，可自行部署应用、LLM 推理及其他容器化工作负载 —— Starter 每月 $30 compute 额度，可用于 Functions 和 Sandboxes 的 CPU、内存、GPU 使用；Model APIs 不包含在内，token 从首次请求起计费 |
 | **注册福利 / 账户赠送** | Starter 无月费，每月包含 $30 compute（GPU、CPU、内存）额度；不适用于 Model APIs，模型 API 从首次请求起按 token 计费。 |
 | **额度有效期** | **每月重置** |
-| **前置条件 / 限制** | 支持 GitHub/Google/SSO 注册（官方页面未见手机验证要求） |
+| **前置条件 / 限制** | GitHub/Google/SSO 注册；GPU 使用需有效付款方式，$30/月算力仅抵扣 Functions/Sandboxes。 |
 | **免费层限制 / 注意事项** | • $30 是**算力额度而非现成模型 API**：要自己写函数 / 部署 vLLM，模型权重、镜像与代码都要自备；对只想拿 key 调模型的新手门槛高<br>• 额度**按月刷新**，当月用不完不累积；GPU 单价高，A100 类机型 $30 只够很少的时长 |
 | **邀请 / 特惠活动** | 按秒计费、可缩容到零，适合个人开发者托管私有推理端点。 |
-| **实时巡检证据** | • 研究生、实验室和研究人员可以在 Modal 上获得高达 $10k 的免费计算积分。<br>• 在几秒钟内扩展到 100 万个并发沙箱工程 |
 | **官方直达** | [开发文档直达](https://modal.com/docs) ｜ [定价页（$30/月免费额度）](https://modal.com/pricing) ｜ [官方主页](https://modal.com/) |
-| **特别说明** | 免费额度可抵扣 GPU/CPU 使用；超出后按量计费。 |
+| **特别说明** | 免费额度可抵扣适用 GPU/CPU 资源，超出后按量计费；Model APIs 自首次请求起按 token 收费。 |
 
-### 69. Modular (原 BentoCloud/BentoML)
+### 70. Modular (原 BentoCloud/BentoML)
 
 | 字段 | 详情 |
 |------|------|
 | **平台名称** | [Modular (原 BentoCloud/BentoML)](https://www.modular.com/) |
-| **免费模型与额度** | • 共享云端推理端点 —— 以 token 用量计费；独享部署按算力时间计费<br>• Self-Hosted Community Edition —— 可免费自托管，需自备兼容 GPU |
-| **注册福利 / 账户赠送** | **无公开注册赠金**（历史“$10 注册赠金”无法在当前官方页复核，BentoML 已被 Modular 收购）；免费项见左栏 |
-| **额度有效期** | 自托管社区版免费许可；托管调用按实时价表计费 |
-| **前置条件 / 限制** | 官网注册（云托管）；开源自托管无需账号 |
-| **免费层限制 / 注意事项** | • 云端 Free / Starter 套餐的共享端点仍按 token 收费；自托管需要自备算力 |
+| **免费模型与额度** | • 共享端点 Tier 1 —— 按输入输出 token 扣除 credits，余额零时返回 401；具体模型价格以控制台为准。<br>• Self-Hosted Community Edition —— 自带兼容 GPU 免费自托管。 |
+| **注册福利 / 账户赠送** | 新组织自动获 Free credits，可免卡调用共享推理端点；额度数字、有效期及续期未公开，不保证长期刷新。 |
+| **额度有效期** | 新组织赠额的有效期及重复领取规则未公布；社区版自托管免费许可。 |
+| **前置条件 / 限制** | 以工作邮箱注册 Modular Cloud，创建 API Key；充值才需要绑卡。 |
+| **免费层限制 / 注意事项** | • 免费共享端点消耗赠送 credits，不是免费无限调用；不可据此推断月度发放；独享端点需企业计划。 |
 | **邀请 / 特惠活动** | BentoML/MAX 开源生态，Python 代码一键打包为生产推理服务。 |
-| **实时巡检证据** | • 前沿模型端点与前沿部署的Modular工程师优化您的工作负载。首先免费测试共享端点，然后转向专用端点。<br>• Modular 在我们的计算机上的共享端点（共享 GPU，按美元/代币计费）或专用端点（专用 GPU，按美元/每分钟计费）中运行所有最新的开放模型…… |
 | **官方直达** | [Modular 定价页](https://www.modular.com/pricing) ｜ [Modular 官网](https://www.modular.com/) ｜ [BentoML（开源框架）](https://www.bentoml.com/) |
 | **特别说明** | 品牌与平台已迁移至 modular.com；bentoml.com 保留开源框架文档。 |
 
-### 70. DigitalOcean Inference Engine
+### 71. DigitalOcean Inference Engine
 
 | 字段 | 详情 |
 |------|------|
@@ -1240,7 +1241,7 @@
 | **官方直达** | [Signup Credit 文档（$5 / 90 天）](https://docs.digitalocean.com/platform/billing/signup-credit/) ｜ [Pricing](https://www.digitalocean.com/pricing) ｜ [Inference Engine 产品页](https://www.digitalocean.com/products/inference-engine) |
 | **特别说明** | 第三方情报库所称「$200 / 60 天」**已过期，不予采信**；现行官方口径为 **$5 / 90 天且需绑卡**。**不属于 LLM 免费层**，收录意义在于给需要 GPU 的实验留一个低门槛入口。 |
 
-### 71. Akamai Cloud (原 Linode)
+### 72. Akamai Cloud (原 Linode)
 
 | 字段 | 详情 |
 |------|------|
@@ -1255,21 +1256,21 @@
 | **官方直达** | [试用活动页（官方域，中文）](https://www.akamai.com/zh/lp/akamai-cloud-computing-freetrial) ｜ [邀请注册赠额说明](https://techdocs.akamai.com/cloud-computing/docs/referral-program) ｜ [北美定价页（FAQ 含 $100/60 天口径）](https://www.akamai.com/cloud/pricing/north-america) ｜ [注册入口](https://login.linode.com/signup) |
 | **特别说明** | 官方本轮可访问的邀请计划文档确认新用户通过邀请链接注册可得 $100/60 天，须添加有效付款方式；普通试用的当前 eligibility 与 GPU 适用性未能从受限活动页复核，不等同免费模型 API。 |
 
-### 72. Lightning AI (GPU 云 / Studio)
+### 73. Lightning AI (GPU 云 / Studio)
 
 | 字段 | 详情 |
 |------|------|
 | **平台名称** | [Lightning AI (GPU 云 / Studio)](https://lightning.ai) |
 | **免费模型与额度** | • **无模型级免费层与免费 GPU 额度** —— 免费权益仅为 1 个 Default (CPU) 16 GB Studio，每 4 小时需重启一次；GPU 算力需按秒付费购买 credits |
-| **注册福利 / 账户赠送** | Free $0 档：**无赠送算力 credits**；提供 1 个免费活跃 CPU Studio（Default CPU 16GB 免费，24/7 运行、每 4 小时需重启一次）；最多 2 席、50GB 持久存储、10GB 免费存储 |
+| **注册福利 / 账户赠送** | Free 档确认有 1 个免费活跃 CPU Studio（每 4 小时需重启）、10GB 免费存储；Billing 文档提示符合资格的用户可获促销 credits，金额与续期、实际 GPU/API 用途待核。 |
 | **额度有效期** | 常设免费；免费 CPU Studio 每次会话上限 4 小时需手动重启 |
 | **前置条件 / 限制** | 注册账号即可，Free 档明写 No credit card、No commitments；注册环节含手机号验证 |
 | **免费层限制 / 注意事项** | • 官网已全面下线「起步赠送 30 credits / 50 免费 GPU 小时」政策，免费档不再赠送任何初始 credits<br>• 免费 CPU Studio 限制单会话 4 小时，超时需重启<br>• 若需并发运行多个 Studio 或挂载 GPU，必须自行充值购买 credits |
 | **邀请 / 特惠活动** | — |
 | **官方直达** | [定价页（含 Free 档与价目表）](https://lightning.ai/pricing) |
-| **特别说明** | 官网定价页已移除「30 credits / 50 GPU hours」及绑卡赠额说明，新版 Free 档仅支持 1 个 4 小时会话限制的免费 CPU Studio。 |
+| **特别说明** | 不将旧 30 credits 或 GPU 小时数当作新用户普遍免费权益；当前公开价表未确认普遍免费 GPU 或模型 API 额度。 |
 
-### 73. Kernel (托管云浏览器)
+### 74. Kernel (托管云浏览器)
 
 | 字段 | 详情 |
 |------|------|
@@ -1283,19 +1284,19 @@
 | **实时巡检证据** | • 每月 5 美元免费积分<br>• 没有。您无需信用卡即可注册并立即开始，没有任何附加条件。您的前 5 美元使用是免费的。<br>• 5 个并发浏览器 |
 | **官方直达** | [定价页](https://www.kernel.sh/pricing) ｜ [注册入口](https://dashboard.onkernel.com/sign-up) |
 
-### 74. Zilliz Cloud (托管 Milvus 向量库)
+### 75. Zilliz Cloud (托管 Milvus 向量库)
 
 | 字段 | 详情 |
 |------|------|
 | **平台名称** | [Zilliz Cloud (托管 Milvus 向量库)](https://zilliz.com) |
 | **免费模型与额度** | • **无免费模型层**——免费的是托管向量库资源（5GB 存储 + 2.5M vCU/月 + 5 collections） |
-| **注册福利 / 账户赠送** | Serverless Free $0/月：**5GB 存储 + 每月 2.5M vCU** + 最多 5 个 collection |
+| **注册福利 / 账户赠送** | 独立 Free Cluster：5GB 存储、每月 2.5M vCU、最多 5 collections、每组织 1 个。非 Serverless 按量档，非 LLM 模型 API。 |
 | **额度有效期** | 官方写 per month included；未标结束日期 |
-| **前置条件 / 限制** | 注册 cloud.zilliz.com 账号即可 |
+| **前置条件 / 限制** | Google/GitHub 或邮箱注册；工作邮箱合格用户另有 $100/30 日试用金，个人邮箱不享有；Free Cluster 免卡。 |
 | **免费层限制 / 注意事项** | • vCU 是计算单元，向量检索密集时消耗快<br>• 5GB/250 万 vCU 是 Serverless 档口径，Dedicated 档另算 |
 | **邀请 / 特惠活动** | — |
-| **实时巡检证据** | • 开始 30 天免费试用<br>• 非常适合需要即时搜索结果和高并发流量的实时应用程序。 |
 | **官方直达** | [定价页](https://zilliz.com/pricing) ｜ [注册入口](https://cloud.zilliz.com/signup) |
+| **特别说明** | 额外云试用金和 Free Cluster 独立；Serverless/Dedicated 试用结束可能冻结。 |
 
 ---
 
@@ -1305,7 +1306,7 @@
 
 ---
 
-### 75. Qoder (Agentic Coding Platform · 国际版)
+### 76. Qoder (Agentic Coding Platform · 国际版)
 
 | 字段 | 详情 |
 |------|------|
@@ -1320,49 +1321,49 @@
 | **官方直达** | [定价与额度文档（含免费层表）](https://docs.qoder.com/account/pricing) ｜ [每日 100 Credits 活动页](https://docs.qoder.com/events/100credits) ｜ [官网](https://qoder.com/) |
 | **特别说明** | 证据取自**国际版**文档 `docs.qoder.com`（正文明言「Qoder International」）；国内版（原通义灵码系）额度政策可能不同，未复核不予推断 |
 
-### 76. 腾讯云 WorkBuddy Code (原 CodeBuddy)
+### 77. 腾讯云 WorkBuddy Code (原 CodeBuddy)
 
 | 字段 | 详情 |
 |------|------|
 | **平台名称** | [腾讯云 WorkBuddy Code (原 CodeBuddy)](https://www.codebuddy.cn/) |
-| **免费模型与额度** | • Auto 模型调度 —— 体验版限免期间覆盖全部模型<br>• 代码实时补全 —— 国内体验版 5000 次/月、国际版 Free 5,000 次，限免期间无限次<br>• 国际版 Pro $10/月（页面挂 $20 原价，约半价促销）：1,000+1,000 积分、每日活跃奖励 50 积分/天、全部模型、无限补全；另 7 天免费试用含 500 基础积分 |
-| **注册福利 / 账户赠送** | **国内站体验版限时免费（¥0/月）**：每月 **500 积分**、Auto 模型调度**限免覆盖全模型**、代码实时补全 5000 次**限免无限次**、自动任务 3 个**限免 99 个**；**国际版（codebuddy.ai）Free $0/月**：每月 **100 积分** + **每日活跃奖励 30 积分/天（限时免费）**、5,000 次补全（限免无限次）、3 个自动任务（限免 99 个），**新用户注册即领 250 欢迎积分**；WorkBuddy 国际版：**新用户免费赠送试用积分（两周有效）**，**免费用户每日有基础积分重置**（腾讯云官网说明） |
-| **额度有效期** | 国内站体验版积分按月发放；国际版 Free 积分按月 + 每日活跃奖励按日领；WorkBuddy 新用户试用积分两周有效、每日基础积分按日重置 |
-| **前置条件 / 限制** | 国内站 codebuddy.cn 腾讯系账号登录；WorkBuddy 国际版 GitHub OAuth 注册，登录后自动建号并发试用积分 |
-| **免费层限制 / 注意事项** | • 「限免」条目（全模型 / 无限补全 / 99 任务）随时可能恢复原限制，以页面「限免生效中」标注为准<br>• 定价页为前端渲染，静态抓取只能拿到壳页，需浏览器复核 |
+| **免费模型与额度** | • Free 使用指定模型；国内外模型目录独立，限时扩展以订阅页为准。<br>• 代码补全基础 5,000 次/月、定时任务 3 个；临时无限补全和 99 任务不保证长期。 |
+| **注册福利 / 账户赠送** | 国内体验版每月 500 积分，代码补全 5,000 次/月、自动任务 3 个（限时增强以官网为准）。国际版 Free 每月 100 基础积分；客户端手动签到每日 25，月内累计 3/7/14 天分别额外 50/50/100，当月清零。旧每日活跃奖励不再发放，250 新人积分是否仍有待核。 |
+| **额度有效期** | 国内和国际基础积分按月发放；国际手动签到积分当月有效，次月 1 日清零。 |
+| **前置条件 / 限制** | 国内支持微信、手机号及适用邮箱登录；国际版按 WorkBuddy 国际账号登录，地区账号体系分别适用。 |
+| **免费层限制 / 注意事项** | • 旧每日活跃奖励 30 已被新签到替代；需客户端手动操作，不支持自动签到。<br>• 国际 Free 只开放指定模型；工具额度不是模型 API。 |
 | **邀请 / 特惠活动** | 付费档连续包年 5.6 折；标准版 ¥70/月（原 ¥99）、高级版 ¥140（原 ¥199）限免期价格以页面为准 |
 | **官方直达** | [国内站定价页（体验版 0 元）](https://www.codebuddy.cn/pricing/) ｜ [国际版定价页（Free $0 + 250 欢迎积分）](https://www.codebuddy.ai/pricing) ｜ [WorkBuddy 国际版注册下载指引（含积分说明）](https://www.tencentcloud.com/techpedia/144275) ｜ [WorkBuddy 官网](https://workbuddy.com/) |
 | **特别说明** | 国内站 WorkBuddy Code 是 CodeBuddy 升级品牌；体验版限时免费权益以国内订阅页为准，国际版权益需单独查看。 |
 
-### 77. Trae (字节跳动 AI IDE · 中国版为主)
+### 78. Trae (字节跳动 AI IDE · 中国版为主)
 
 | 字段 | 详情 |
 |------|------|
 | **平台名称** | [Trae (字节跳动 AI IDE · 中国版为主)](https://www.trae.cn/) |
 | **免费模型与额度** | • Auto mode —— 仅支持 Auto 模式调度，含有限一次性用量（one-time allowance）及 5,000 次/月代码补全，并发云端任务 2 个 |
-| **注册福利 / 账户赠送** | 国际版 Free 档 $0：**仅支持 Auto 模式（Auto mode only）**，包含**有限的一次性使用额度**（one-time allowance，不按月重置）以及**每月 5,000 次代码补全**（5000 / month Autocompletion），支持 **2 个云端任务并发执行**（Standard 队列）。付费档为 Pro（$20/月，$20 额度/月 + 无限补全）、Pro+（$60/月）、Ultra（$200/月）。中国版仍为每月 500 积分体系 |
+| **注册福利 / 账户赠送** | 国际版 Free 档 $0：**仅支持 Auto 模式（Auto mode only）**，包含**有限的一次性使用额度**（one-time allowance，不按月重置）以及**每月 5,000 次代码补全**（5000 / month Autocompletion），支持 **2 个云端任务并发执行**（Standard 队列）。付费档为 Pro（$20/月，$20 额度/月 + 无限补全）、Pro+（$60/月）、Ultra（$200/月）。中国版免费用户每月登录领 500 积分（当月有效），新账号另有一次性 1,000 积分，31 天有效；每日签到奖励属限时活动。 |
 | **额度有效期** | 国际版 Free 档的基本 AI 用量是一次性额度，用完不按月刷新（doesn't reset monthly）；代码补全额度为 5,000 次/月；付费档额度在每个订阅周期开始时刷新 |
-| **前置条件 / 限制** | 中国版手机号 / 抖音等国内账号注册；企业版选型走火山引擎 |
+| **前置条件 / 限制** | 中国版个人账号并入豆包/飞书账号体系，手机号验证码登录，旧抖音登录方式不再支持；国际账号独立。 |
 | **免费层限制 / 注意事项** | • 国际版 Free 档无法自由选择全部模型（Auto + all models 为 Pro 及以上专属），仅限 Auto mode<br>• Free 用户的 AI 用量额度是一次性的，不会按月刷新重置<br>• Free 档代码补全上限为 5,000 次/月，标准排队优先级（Standard queue） |
 | **邀请 / 特惠活动** | 国际版定价调整为 Pro $20/月、Pro+ $60/月、Ultra $200/月，年付省 17%。 |
 | **官方直达** | [中国版定价页（免费版 500 积分/月）](https://www.trae.cn/pricing) ｜ [国际版定价页（巡检源）](https://www.trae.ai/pricing) ｜ [中国版官网](https://www.trae.cn/) |
 | **特别说明** | 国际版定价页公开索引确认 Free 为一次性用量、每月 5,000 次补全及 2 个云端并发；中国版定价独立，本次官方中文页确认每月 500 积分。 |
 
-### 78. 通义灵码 / Qoder CN (阿里云)
+### 79. 通义灵码 / Qoder CN (阿里云)
 
 | 字段 | 详情 |
 |------|------|
 | **平台名称** | [通义灵码 / Qoder CN (阿里云)](https://lingma.aliyun.com/) |
 | **免费模型与额度** | • 个人体验版 —— 有限体验额度，含 14 天 Pro 试用及 300 Credits<br>• 个人社区版 —— 月度有限补全只对存量用户适用 |
-| **注册福利 / 账户赠送** | **个人体验版（Free）免费**：官方计费文档原文「有限的体验额度，含为期 2 周的试用及 300 Credits」；存量「个人社区版」为免费、每月有限的补全次数及体验资源额度（仅限阿里云主账号） |
+| **注册福利 / 账户赠送** | Qoder CN 个人体验版含有限补全与 14 天试用 300 Credits；试用积分耗尽后仍可使用受日/月限制的免费基础模型。旧社区版存量资格为独立规则。 |
 | **额度有效期** | 新用户 Pro 试用 14 天、300 Credits 一次性提供；旧社区版月度补全是存量权益 |
-| **前置条件 / 限制** | 阿里云主账号登录 |
+| **前置条件 / 限制** | 中国版阿里云主账号及手机号绑定；子账号无个人赠送 Credits。 |
 | **免费层限制 / 注意事项** | • 灵码已并入 Qoder CN 品牌（全家桶 credits 体系）：个人专业版 Pro ¥59/月 2,000 Credits<br>• VSC 插件停止演进；团队版 / Enterprise 覆盖端与个人版不同，以计费文档为准 |
 | **邀请 / 特惠活动** | 公告《Qoder CN（原灵码）计费模式和价格调整》见 developer.aliyun.com/article/1757168 |
 | **官方直达** | [计费说明（个人体验版 Free）](https://help.aliyun.com/zh/lingma/billing-description) ｜ [计费模式调整公告](https://developer.aliyun.com/article/1757168) |
 | **特别说明** | 与已收录的 qoder（国际版 docs.qoder.com）同族但**额度政策各自独立**，本条目只覆盖国内版；国际版情报见 Qoder 条目 |
 
-### 79. 文心快码 Comate (百度智能云)
+### 80. 文心快码 Comate (百度智能云)
 
 | 字段 | 详情 |
 |------|------|
@@ -1377,22 +1378,21 @@
 | **官方直达** | [产品定价文档（个人版免费层）](https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a) ｜ [官网](https://comate.baidu.com/) |
 | **特别说明** | 企业版另有「智能补全 永久有效」档（企业专属版），与个人版条目分开计 |
 
-### 80. GitHub Copilot Free
+### 81. GitHub Copilot Free
 
 | 字段 | 详情 |
 |------|------|
 | **平台名称** | [GitHub Copilot Free](https://github.com/features/copilot) |
-| **免费模型与额度** | • 代码补全 —— 2,000 次/月<br>• Copilot Chat / Agent Mode（Haiku 4.5、GPT-5 mini 等入门级模型） —— 受限聊天与 Agent 用量（Limited chat and agent usage）<br>• Copilot CLI —— 免费层已包含 |
-| **注册福利 / 账户赠送** | **长期免费层**：每月 2,000 次代码补全（2,000 completions per month），受限的聊天与 Agent 用量（Limited chat and agent usage），支持访问 Haiku 4.5、GPT-5 mini 等入门级模型（entry level models）及 Copilot CLI |
+| **免费模型与额度** | • 代码补全 —— 2,000 次/月<br>• Copilot Chat / Agent：仅 Auto 自动选择模型，AI Credits 有限，官方未公布统一数额。<br>• Copilot CLI 与 Copilot app 包含在计划内。 |
+| **注册福利 / 账户赠送** | Copilot Free 每月 2,000 次代码补全，有限 GitHub AI Credits 和 Agent 用量；仅 Auto 自动选模型，实际额度以账户为准。 |
 | **额度有效期** | 按月重置 |
-| **前置条件 / 限制** | GitHub 账号，无需付款方式 |
-| **免费层限制 / 注意事项** | • 免费层可选模型为受限白名单，非全部模型；Autofix 等新能力按套餐区分<br>• 限额数字嵌在定价页 CMS JSON 里，正文匹配需按字符串检索 |
+| **前置条件 / 限制** | GitHub 个人账号；无组织/企业 Copilot 权限才适用免费计划，开通资格以账户为准。 |
+| **免费层限制 / 注意事项** | • 不保证特定可手选模型；工具用量不等于独立 LLM API Key。 |
 | **邀请 / 特惠活动** | **已验证学生可免费使用 Copilot Student；已验证教师及热门开源项目维护者可能有资格免费获得 Copilot Pro**。付费 Pro / Pro+ / Max / Business / Enterprise 档解锁更多额度与模型。 |
-| **实时巡检证据** | • GitHub Copilot 免费用户每月只能完成 2,000 次，并且可以访问入门级模型。如果您使用的是免费套餐，您可以通过 Copilot 服务升级到专业版……<br>• Copilot Free 和 Copilot Student 都有 AI 学分津贴。<br>• GitHub AI 积分是您在 GitHub Copilot 中支付 AI 使用费用的方式。每个计划均包含每月津贴：1 个 AI 积分 = 0.01 美元。 |
 | **官方直达** | [定价页（含 Free 层 FAQ）](https://github.com/features/copilot/plans) ｜ [套餐文档（含学生/教师/OSS 维护者免费资格）](https://docs.github.com/en/copilot/get-started/plans) |
 | **特别说明** | docs.github.com/copilot/get-started/plans 有同源数字表述（“2000 completions per month on Copilot Free”），可互为备份 |
 
-### 81. Kiro (AWS 背景 Agentic IDE)
+### 82. Kiro (AWS 背景 Agentic IDE)
 
 | 字段 | 详情 |
 |------|------|
@@ -1407,7 +1407,7 @@
 | **官方直达** | [定价页（Kiro Free）](https://kiro.dev/pricing) ｜ [官方模型档位表](https://kiro.dev/docs/models/) ｜ [官网](https://kiro.dev/) |
 | **特别说明** | Kiro Free 每月 50 Credits；首次升级权益适用条件以定价页为准。 |
 
-### 82. Zed (编辑器 · AI 托管额度)
+### 83. Zed (编辑器 · AI 托管额度)
 
 | 字段 | 详情 |
 |------|------|
@@ -1422,7 +1422,7 @@
 | **官方直达** | [定价页（Personal 免费档）](https://zed.dev/pricing) ｜ [官网](https://zed.dev/) |
 | **特别说明** | 「Free forever」指标题档定价长期 $0，非全部 AI 功能免费；试用条款里的 GPT-6 Luna 为当前托管模型名 |
 
-### 83. Arcade (Agent 工具调用层)
+### 84. Arcade (Agent 工具调用层)
 
 | 字段 | 详情 |
 |------|------|
@@ -1433,10 +1433,10 @@
 | **前置条件 / 限制** | 注册 app.arcade.dev 账号即可，免绑卡 |
 | **免费层限制 / 注意事项** | • 这是 Agent 工具调用配额，**不是模型 token 额度**，不能当免费对话模型来源 |
 | **邀请 / 特惠活动** | — |
-| **实时巡检证据** | • 为您的代理实际所做的事情付费，而不是按席位付费。免费开始使用。<br>• $0平台费，无需信用卡 |
 | **官方直达** | [定价页](https://www.arcade.dev/pricing) ｜ [注册入口](https://app.arcade.dev/register) |
+| **特别说明** | 2026-12-16 曾暂停新注册，12-19 已恢复；旧托管 OAuth 集成可能需重授权。个人 API Key 将于 2027-03-02 停用，应迁移项目 Key；工具调用额度不等于 LLM 推理。 |
 
-### 84. CrewAI (多 Agent 编排)
+### 85. CrewAI (多 Agent 编排)
 
 | 字段 | 详情 |
 |------|------|
@@ -1449,7 +1449,7 @@
 | **邀请 / 特惠活动** | — |
 | **官方直达** | [定价页](https://crewai.com/pricing) ｜ [控制台](https://app.crewai.com/) |
 
-### 85. Dify (云版 Sandbox)
+### 86. Dify (云版 Sandbox)
 
 | 字段 | 详情 |
 |------|------|
@@ -1463,7 +1463,7 @@
 | **实时巡检证据** | • 5 GB 知识库矢量存储高质量索引存储矢量，以便您的知识库可以按含义查找内容。这个配额衡量的是这些向量使用的空间，而不是... |
 | **官方直达** | [定价页](https://dify.ai/pricing) ｜ [云版控制台](https://cloud.dify.ai/) |
 
-### 86. Nango (第三方集成 / API 连接)
+### 87. Nango (第三方集成 / API 连接)
 
 | 字段 | 详情 |
 |------|------|
@@ -1477,7 +1477,7 @@
 | **实时巡检证据** | • 即用即付包括每月 50 美元的积分。使用量从第一个单位开始计费，没有免费套餐。<br>• 我们为每个计划添加新的 API。索取一份，或直接向我们的开源存储库做出贡献。 |
 | **官方直达** | [定价页](https://nango.dev/pricing) ｜ [注册入口](https://app.nango.dev/signup) |
 
-### 87. Portkey (Prisma AIRS AI Gateway)
+### 88. Portkey (Prisma AIRS AI Gateway)
 
 | 字段 | 详情 |
 |------|------|
@@ -1488,22 +1488,20 @@
 | **前置条件 / 限制** | 官方 FAQ 为当前公开依据；控制台未能核实实际开通权益。 |
 | **免费层限制 / 注意事项** | • 免费请求数属于网关；上游模型由供应商单独计费。 |
 | **邀请 / 特惠活动** | — |
-| **实时巡检证据** | • 在托管版本中，Portkey 提供免费计划，每月有 10k 请求。我们还提供具有更多要求和附加功能的付费计划。<br>• Portkey 构建在可扩展的基础架构上，每分钟可以处理数百万个请求，并发性非常高。目前，我们每天服务超过 25M 请求，成功率为 99.99%…… |
 | **官方直达** | [官方套餐 FAQ](https://portkey.ai/docs/introduction/what-is-portkey) ｜ [控制台](https://app.portkey.ai/) |
-| **特别说明** | Portkey 已更名 Prisma AIRS AI Gateway；旧定价页失效，网关请求并不是模型 API 免费 tokens。 |
+| **特别说明** | 旧公开 FAQ 列 Free 网关每月 10,000 请求；新 Prisma AIRS 接入文档含 Strata Cloud Manager 账户条件，普通新账号是否可开通现行 Free 待核。上游模型额度独立。 |
 
-### 88. v0 by Vercel (生成式前端)
+### 89. v0 by Vercel (生成式前端)
 
 | 字段 | 详情 |
 |------|------|
 | **平台名称** | [v0 by Vercel (生成式前端)](https://v0.app) |
-| **免费模型与额度** | • v0 生成 —— **每天 7 条消息**，按天重置；Plus $30/人/月才含 $30 月度额度 + 每日登录 $2，免费档两者都没有 |
-| **注册福利 / 账户赠送** | Free $0/月：**每天 7 条消息（7 message/day limit，按天重置）**，含 v0 访问、部署到 Vercel、Design Mode、GitHub 同步 |
-| **额度有效期** | 常设免费计划，官方未标试用期或结束日期；额度用尽无当日重置通道，需等次日或升级 |
+| **免费模型与额度** | • v0 生成：按账户 credits 消耗，每日最多 7 条；不可折算为每月保证 210 次。 |
+| **注册福利 / 账户赠送** | 新用户 Free 当前一次性 $5 赠额；存量 Free 保留 $5/月。每日最多 7 条消息只是上限，额度用完即暂停。 |
+| **额度有效期** | 新用户赠额不续期；已有 Free 账户按月 $5，具体到期日看账单。 |
 | **前置条件 / 限制** | 注册 Vercel/v0 账号即可；官方定价页未写需要邀请或企业资质，是否需绑卡官方未说明 |
-| **免费层限制 / 注意事项** | • 「每天 7 条」是档位长期限制，非促销；按 7×30 折算约每月 210 次生成——折算值，官方没写过月度数<br>• 部署产物跑在 Vercel 侧，流量/函数用量按 Vercel 自己的 Hobby 档计，不在这 7 条里 |
+| **免费层限制 / 注意事项** | • 免费账户的每日条数是限制，不保证有足够 credits；付费计划每日 $2 登录赠额不适用于 Free。<br>• 部署产物的流量与函数按 Vercel 独立计费。 |
 | **邀请 / 特惠活动** | — |
-| **实时巡检证据** | • 新用户可获得 5 美元的一次性积分<br>• 每个用户包含 30 美元的每月积分 |
 | **官方直达** | [定价页](https://v0.app/pricing) |
 
 <!-- LLM-INTEL:END -->

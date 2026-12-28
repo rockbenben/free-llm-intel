@@ -2319,14 +2319,14 @@ def _comparison_body(rows: list[dict], view: str, language: str, root_rel: str) 
                   "Compare hosted model inference APIs with documented free access: standing and recurring allowances, trials, limited-time offers and evaluation-only access."),
         "no-card": tr("仅列经官方证据明确不要求绑定付款方式的免费权益；仍可能需要账号、手机号或实名。",
                       "Only documented free access that does not require a payment method. An account, phone number or identity verification may still be required."),
-        "recurring": tr("仅列常设免费层和真正免费的周期额度；不将一次性赠金、限时活动或付费订阅附带额度算作常设免费。",
-                        "Only standing free tiers or genuinely free recurring allowances. Excludes one-time credits, short promotions and paid subscription allowances."),
+        "recurring": tr("仅列常设免费层和真正免费的周期额度；开发评估限制单独标明，不将一次性赠金、限时活动或付费订阅附带额度算作常设免费。",
+                        "Only standing free tiers or genuinely free recurring allowances. Evaluation-only access is explicitly labeled. Excludes one-time credits, short promotions and paid subscription allowances."),
     }
     cells = []
     for row in rows:
         vid, name, date = row["id"], row.get("name") or row["id"], row["reviewed"]
         tiers = [tier for tier in _TIER_LABELS if tier in (row.get("tiers") or ())
-                 and (view != "recurring" or tier in {"permanent", "recurring"})]
+                 and (view != "recurring" or tier in {"permanent", "recurring", "evaluation"})]
         badges = "".join(f'<span class="pill ok">{_esc(_TIER_LABELS[tier][int(en)])}</span>' for tier in tiers)
         payment = (tr("确认免绑卡", "No payment method required") if row.get("no_card") is True else
                    tr("需绑卡 / 付款方式", "Payment method required") if row.get("signup") == "card" else

@@ -21,6 +21,13 @@
 
 | 厂商 | 线索 | 复核结论 |
 |---|---|---|
+| **AMD Token Factory（中国站）** | [官方配额](https://amd-aim.github.io/radeon-cloud-docs/zh-cn/api/usage/) | ⏸️ **暂停收录和巡检（2026-12-28）** — 每日北京时间零点刷新账号 pts；典型账号 20 RPM，仅供开发测试；不是全球站 Token Lab 的一次性积分；[官方 API 概览](https://amd-aim.github.io/radeon-cloud-docs/zh-cn/api/overview/)明确中国站 AMD 域名和服务；[开发者计划](https://developer.amd.com.cn/developer-program-intro)包含账号验证及风控审核，维护者本人多次尝试注册未成功，暂不巡检或列入免费攻略；待实际完成注册并获得可调用 API Key 后再评估。 |
+| **NVIDIA NIM** | [官方账户验证说明](https://forums.developer.nvidia.com/t/account-access-verification-update/360900) | ⚠️ 保留巡检，暂停首选。官方确认验证流程存在问题；[近期 +86 验证失败反馈](https://forums.developer.nvidia.com/t/86-build-nvidia-com/393720) 尚未证实已解决；已开通账号仍可能使用官方免费评估端点。 |
+| **Munito AI** | [官方限速](https://docs.munito.ai/rate-limits) | ✅ **已收录（2026-12-28）** — 手机验证后 Free 档 DeepSeek-V4.1-Flash-1214 每日 1,000,000 tokens，UTC 零点刷新；闲置容量，旧模型别名不重复算。仅普通档案，不推荐：法国 SAS，2026 年秋季 YC 项目，[公司主体](https://legal.munito.ai/notice)、[YC 档案](https://www.ycombinator.com/companies/munito-ai)，服务运营时间短，长期稳定性尚无充分证据。 |
+| **Sakura AI Engine** | [官方开通说明](https://manual.sakura.ad.jp/cloud/ai-engine/02-howto.html) | ⏸️ **不收录/不巡检（2026-12-28）** — 月度免费计划存在，但需日本国内联系条件、电话验证与信用卡，对多数用户不适用。保留候选记录，不进入免费目录。[企业官网](https://www.sakura.ad.jp/corporate/corp/profile/) |
+| AMD Token Lab（全球） | [官方 Token Lab](https://notebooks.amd.com/tokenlab) | ❌ 暂不收录 — 5 积分、30 天；可申请加点及一次延长 15 天，不保证免费自动续期。与中国站 Token Factory 分开。 |
+| Inferaft | [官方定价](https://inferaft.com/pricing) | ⚠️ 候选 — 10M tokens/日活动到 2027-01-08（UTC）；2027-01-09 后复核常态额度、开通资格及算力来源，活动上限不能当长期额度。 |
+| AxForge / Kilo AI Gateway | [AxForge 定价](https://axforge.ai/pricing/) · [Kilo 计费](https://kilo.ai/docs/gateway/usage-and-billing) | ⚠️ 暂缓 — 前者 3M tokens/30d 属可调整上线优惠并需信用卡；后者免费模型有共享限额，但当前无官方数值、来源与长期价值待评估。 |
 | **蚂蚁数科 DTMaaS** | [Issue #12](https://github.com/rockbenben/free-llm-intel/issues/12) | ✅ **已收录（2026-12-26）** — 官方案价页浏览器渲染确认新客限一次 ¥0 / 1,000 Credits，Agent 专用 Key 支持托管文本及多模态模型，共用额度；另一 Prompt 计量免费版的现时新客开通资格、赠额有效期、付款方式及邀请奖励具体条款未核实。官方公告另确认 LingSante-3.1-Flash 限免至 2027-01-04 10:00 北京时间。未采用邀请码。 |
 | **Qoder（国际版）** | 用户点名收录 | ✅ **已收录（Part 4 工具类）** — `docs.qoder.com/account/pricing`：Free 档基础模型受每日及每月消息数限制，符合资格的新用户可试用 Pro 14 天，含 300 Credits。`events/100credits`：自 2026-11-19 起，每日 100 Credits 仅限 Pro 试用与个人付费用户手动领取，每份奖励自领取起 30 天内有效。 |
 | **腾讯云 CodeBuddy / WorkBuddy** | 用户点名收录 | ✅ **已收录（Part 4 工具类）** — `codebuddy.cn/pricing`（浏览器渲染）：体验版 ¥0，每月 500 积分 + Auto 全模型限免 + 补全限免无限次；`tencentcloud.com/techpedia/144275`：国际版新用户赠试用积分（两周）、免费用户每日基础积分重置。⚠️ 定价页 SPA，静态抓取只拿到壳页，靠巡检浏览器兜底 |
@@ -131,6 +138,6 @@
 
 ## 六、晋升条件
 
-按[厂商准入与档案](CONTRIBUTING.md#厂商准入与档案)核实主体和业务，再确认巡检能取得官方正文。只有公开可复核的免费权益才能写入攻略。此清单不参与巡检。
+按[厂商准入与档案](CONTRIBUTING.md#厂商准入与档案)核实主体和业务，再确认巡检能取得官方正文。只有公开可复核的免费权益才能写入攻略。首选须额外验证知名度、成熟生态和运营记录；不能仅凭注册主体、融资、额度数值或大集团研究项目背景晋升。Typhoon 是 [SCB 10X 研究项目](https://www.scb10x.com/r-and-d)，保留原厂档案及可复核免费权益，但不列通用首选。此清单不参与巡检。
 
 首批复核的 8 个第三方额度数字中有 6 个错误或缺乏官方依据，例如 DigitalOcean 的 $5 被写成 $200。查证时别停在首页，InceptionLabs 的说明曾在文档子域，Inference.net 的列表曾在带尾斜杠的定价页。

@@ -424,6 +424,16 @@ class TestSiteBuilderIsolated(unittest.TestCase):
         self.assertEqual([r["id"] for r in site_builder._free_api_rows(quotas, "no-card")], ["alpha", "onetime"])
         self.assertEqual([r["id"] for r in site_builder._free_api_rows(quotas, "recurring")], ["alpha", "unknown-card"])
 
+    def test_recurring_keeps_nonproduction_evaluation_badge(self):
+        row = {"id": "eval", "name": "Development API", "model_api": True,
+               "tiers": ["permanent", "evaluation"], "reviewed": "2026-12-28",
+               "links": [("Official", "https://example.test/free")], "free_quota": "Free development",
+               "recurring_summary": {"zh": "开发免费", "en": "Free for development"}}
+        trial = dict(row, id="trial", tiers=["evaluation", "onetime"])
+        self.assertEqual([x["id"] for x in site_builder._free_api_rows({"vendors": [row, trial]}, "recurring")], ["eval"])
+        for lang, badge in (("zh-CN", "非生产评估"), ("en", "Evaluation only")):
+            self.assertIn(badge, site_builder._comparison_body([row], "recurring", lang, "../../"))
+
     def test_official_links_prefer_descriptive_labels_and_disambiguate_evidence(self):
         row = {
             "links": [("定价页", "https://alpha.test/pricing"), ("文档", "https://alpha.test/docs")],

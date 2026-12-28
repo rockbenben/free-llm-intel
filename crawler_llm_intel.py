@@ -4224,13 +4224,14 @@ def render_guide_section(records: list[tuple[int, VendorIntel, dict]]) -> list[s
     if picks:
         L.append(f"### 0. 懒人首选：不知道选谁，先注册这 {len(picks)} 个")
         L.append("")
-        L.append(f"> 这 {len(picks)} 家都提供**常设免费 API**，权益来自官方免费模型或定期刷新的免费档。"
-                 "按用途挑选，接入前核对免费模型和限额。已核实免绑卡或明确需绑卡的平台会单独标注，其他按官方说明核实。")
+        L.append(f"> 这 {len(picks)} 家都是有成熟行业或开发者生态的知名平台，提供**常设免费 API**，权益来自官方免费模型或定期刷新的免费档。"
+                 "常设不等于永远不变，开发／研究评估不等于生产授权。按用途挑选，接入前核对免费模型、限额与使用条款。已核实绑卡条件会单独标注。")
         L.append("")
         for n, (idx, intel, prof, reason) in enumerate(picks, 1):
             meta = get_guide_meta(intel.vendor_id)
             card_label = "（需绑卡）" if meta.get("signup") == "card" else ("（免绑卡）" if meta.get("no_card") is True else "")
-            L.append(f"{n}. {link(idx, prof)}{card_label} —— {reason}")
+            evaluation_label = "（开发／研究评估）" if "evaluation" in (meta.get("tiers") or []) else ""
+            L.append(f"{n}. {link(idx, prof)}{card_label}{evaluation_label} —— {reason}")
         L.append("")
 
     # 1. 按权益期限和付款方式分组。
@@ -4255,9 +4256,9 @@ def render_guide_section(records: list[tuple[int, VendorIntel, dict]]) -> list[s
          lambda m, _p: m.get("signup") != "card"
                        and "onetime" in (m.get("tiers") or [])
                        and not ({"permanent", "recurring"} & set(m.get("tiers") or []))),
-        ("C. 需绑卡 · 大额云试用金",
-         "需信用卡或身份验证（可能有验证扣款）；额度最大，但**注册后立刻设预算告警**，"
-         "记下到期日并主动关停",
+        ("C. 需绑卡 · 免费额度或试用",
+         "需注册付款方式（可能有验证扣款）；按具体免费计划核对用量、到期日和超额计费，"
+         "设置预算并避免自动扣款",
          lambda m, _p: m.get("signup") == "card" and bool(m.get("tiers"))),
         ("D. 开源权重 / 自托管",
          "没有「额度」概念，自己出算力；也可走 A 类平台免费托管调用",

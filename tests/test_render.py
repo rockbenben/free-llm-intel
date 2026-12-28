@@ -1795,7 +1795,7 @@ class TestGuideRendering(unittest.TestCase):
             expected = {
                 "A. 常设免费权益": (not is_card) and has_standing,
                 "B. 一次性赠额或试用": (not is_card) and ("onetime" in tiers) and (not has_standing),
-                "C. 需绑卡 · 大额云试用金": is_card and bool(tiers),
+                "C. 需绑卡 · 免费额度或试用": is_card and bool(tiers),
                 "D. 开源权重 / 自托管": "selfhost" in tiers,
                 "E. 限时免费 / 公测": "limited" in tiers,
                 "F. 免费评估 / 研究": "evaluation" in tiers,
@@ -1825,7 +1825,7 @@ class TestGuideRendering(unittest.TestCase):
             "zhipu_glm": {"A. 常设免费权益"},
             "moonshot_kimi": {"B. 一次性赠额或试用"},
             "groq": {"A. 常设免费权益"},
-            "cerebras": {"C. 需绑卡 · 大额云试用金"},
+            "cerebras": {"C. 需绑卡 · 免费额度或试用"},
             "gcp_vertex_ai": set(),
             "fireworks_ai": {"E. 限时免费 / 公测"},
             "cohere": {"F. 免费评估 / 研究"},
