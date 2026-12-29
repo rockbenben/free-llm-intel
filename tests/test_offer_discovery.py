@@ -134,6 +134,34 @@ class TestOfferDiscovery(unittest.TestCase):
         self.assertIn(self.claim, first)
 
 
+# Dated MOSS scenarios are fixtures, not assertions about today's mutable overlay.
+# The missing-rate case must remain testable after official pricing is confirmed.
+_MOSS_UNVERIFIED = {
+    "free_quota": "未见账户级注册赠金；当前免费额度未核实。",
+    "validity": "MOSS-MOVA-1.1 限免已结束，模型页仍标 0 积分，新费率待官方明确。",
+    "free_models": ["未核实当前可用的免费模型。"],
+    "promotions": "",
+    "guide_meta": {
+        "tiers": [], "model_api": False, "no_card": False, "signup": "email",
+        "short": "未核实当前免费额度；MOSS-MOVA-1.1 新费率待核实",
+        "tip": "限免已结束，不要按旧 0 积分推断可免费调用。",
+    },
+}
+_MOSS_CONFIRMED_RATE = {
+    **_MOSS_UNVERIFIED,
+    "validity": "MOSS-MOVA-1.1 已明确计费：480p ¥0.50/秒、768p ¥0.90/秒。",
+    "free_models": [
+        "未核实当前可用的免费模型。",
+        "MOSS-MOVA-1.1 已付费：480p ¥0.50/秒、768p ¥0.90/秒。",
+    ],
+    "guide_meta": {
+        **_MOSS_UNVERIFIED["guide_meta"],
+        "short": "未核实当前免费额度；MOSS-MOVA-1.1 已明确计费",
+        "tip": "MOSS-MOVA-1.1 已付费。",
+    },
+}
+
+
 class TestOfferExpiry(unittest.TestCase):
     def test_exact_offset_deadline(self):
         self.assertTrue(deadline_active("2027-01-04T10:00:00+08:00",
@@ -162,10 +190,11 @@ class TestOfferExpiry(unittest.TestCase):
 
     def test_expiry_withdraws_all_current_views_and_keeps_earned_credits(self):
         now = datetime(2026,12,28,7,0,tzinfo=timezone.utc)
-        moss = c.sanitize_profile_view(profiles.get_provider_profile("moss"), now)
-        self.assertNotIn("MOSS-MOVA-1.1", str(moss["free_models"]))
-        self.assertNotIn("限免", profiles.get_guide_meta("moss", now)["short"])
-        self.assertEqual(moss["promotions"], "")
+        with mock.patch.dict(profiles._PROFILE_OVERRIDES, {"moss": _MOSS_UNVERIFIED}):
+            moss = c.sanitize_profile_view(profiles.get_provider_profile("moss"), now)
+            self.assertNotIn("MOSS-MOVA-1.1", str(moss["free_models"]))
+            self.assertNotIn("限免", profiles.get_guide_meta("moss", now)["short"])
+            self.assertEqual(moss["promotions"], "")
         ant_day = datetime(2027,1,4,2,0,tzinfo=timezone.utc)
         ant = c.sanitize_profile_view(profiles.get_provider_profile("ant_dtmaas"), ant_day)
         self.assertNotIn("lingsante-3.1-flash", str(ant["free_models"]).lower())
@@ -188,22 +217,36 @@ class TestOfferExpiry(unittest.TestCase):
         self.assertNotIn("Hy4 preview", str(c.sanitize_profile_view(
             profiles.get_provider_profile("codebuddy_workbuddy"), date(2026,12,28))["free_models"]))
 
-    def test_moss_expired_offer_remains_unverified_without_claiming_paid_rate(self):
+    def test_moss_missing_and_confirmed_paid_rates_both_exclude_free_tiers(self):
         now = datetime(2026, 12, 28, 7, 21, tzinfo=timezone.utc)
-        moss = c.sanitize_profile_view(profiles.get_provider_profile("moss"), now)
-        meta = profiles.get_guide_meta("moss", now)
-        self.assertEqual(meta["tiers"], [])
-        self.assertFalse(meta.get("model_api"))
-        self.assertEqual(moss["promotions"], "")
-        self.assertIn("新费率待官方明确", moss["validity"])
-        self.assertIn("0 积分", moss["validity"])
-        self.assertNotIn("当前 0 积分限时免费", str(moss["free_models"]))
-        vendors, _ = c.parse_yaml(Path(c.__file__).with_name("llm-intel.yaml"))
-        row = next(r for r in c.build_quotas_payload(vendors, {})["vendors"] if r["id"] == "moss")
-        self.assertFalse(row["in_guide"])
-        self.assertFalse(row["model_api"])
-        self.assertEqual(row["tiers"], [])
-        self.assertIn("billing remains unverified", row["summary_en"])
+        scenarios = [
+            (_MOSS_UNVERIFIED, "Current free quota is unverified; MOSS-MOVA-1.1 billing remains unverified.",
+             ("新费率待官方明确", "0 积分")),
+            (_MOSS_CONFIRMED_RATE, "No verified current free allowance; confirmed pricing for MOSS-MOVA-1.1.",
+             ("¥0.50/秒", "¥0.90/秒")),
+        ]
+        vendor = {"id": "moss", "brand": "MOSS", "homepage": "https://platform.moss.cn/"}
+        for overlay, english, expected in scenarios:
+            with self.subTest(summary=overlay["guide_meta"]["short"]), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                (root / "free_api_summaries_en.json").write_text(json.dumps({
+                    "moss": {"source": overlay["guide_meta"]["short"], "en": english},
+                }, ensure_ascii=False), encoding="utf-8")
+                with mock.patch.dict(profiles._PROFILE_OVERRIDES, {"moss": overlay}), \
+                        mock.patch.object(c, "__file__", str(root / "crawler_llm_intel.py")):
+                    moss = c.sanitize_profile_view(profiles.get_provider_profile("moss"), now)
+                    meta = profiles.get_guide_meta("moss", now)
+                    self.assertEqual(meta["tiers"], [])
+                    self.assertFalse(meta.get("model_api"))
+                    self.assertEqual(moss["promotions"], "")
+                    for value in expected:
+                        self.assertIn(value, moss["validity"])
+                    self.assertNotIn("当前 0 积分限时免费", str(moss["free_models"]))
+                    row = c.build_quotas_payload([vendor], {})["vendors"][0]
+                    self.assertFalse(row["in_guide"])
+                    self.assertFalse(row["model_api"])
+                    self.assertEqual(row["tiers"], [])
+                    self.assertEqual(row["summary_en"], english)
 
     def test_paid_and_unverified_entitlements_do_not_become_free_tiers(self):
         for vid in ("ppio", "moonshot_kimi", "morph_labs"):
