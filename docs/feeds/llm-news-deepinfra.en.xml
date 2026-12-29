@@ -527,6 +527,321 @@
 <p>Databricks GPU serving costs about $7.00/GPU-hr for an H100 at the $0.07/DBU base rate. DeepInfra’s dedicated H100 endpoints are listed at $2.90/GPU-hr with an OpenAI-compatible API and no DBU pricing layer. For teams whose primary need is open-weight LLM inference, not Lakehouse analytics, DeepInfra removes both the cost premium and the platform dependency.</p>]]></content:encoded>
     </item>
     <item>
+      <title>Best Vision, OCR and Embedding APIs for Document-Processing…</title>
+      <link>https://deepinfra.com/blog/vision-ocr-embedding-apis-document-agents</link>
+      <guid isPermaLink="false">https://deepinfra.com/blog/vision-ocr-embedding-apis-document-agents?li=1</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Best Vision, OCR and Embedding APIs for Document-Processing Agents in 2026</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/60293c15be2a&amp;lang=en">English</a></p>
+<p><img src="https://deepinfra.com/blog/vision-ocr-embedding-apis-document-agents.webp" alt="Best Vision, OCR and Embedding APIs for Document-Processing Agents in 2026"></p>
+<p>Document-processing agents depend on three connected API layers: vision and OCR models that read images and scanned pages, embedding models that turn the content into searchable vectors, and rerankers that pick the best passages before the LLM answers. This article compares six providers across those layers, using the prices and limits on their own pages, and explains where DeepInfra fits. DeepInfra is an inference cloud that owns and operates its GPU infrastructure and serves open-weight models.</p>
+<h2>Why Document-Processing Agents Need Vision, OCR, and Embedding APIs</h2>
+<p>Building a production document agent isn’t a single-model problem. A contract arrives as a scanned PDF, a form lands as a photographed image, a report ships as a mix of tables and prose. An LLM can only reason over what the earlier steps hand it, so each layer has to work reliably at production scale.</p>
+<h3>The Document Agent Pipeline</h3>
+<p><a href="https://www.premai.io/blog/building-production-rag-architecture-chunking-evaluation-monitoring-2026-guide/">PremAI's 2026 production RAG guide</a> describes nine stages, from document ingestion to production monitoring. The model-facing stages condense into four steps:</p>
+<ol><li><strong>OCR / Parse:</strong> Visual inputs (PDFs, scanned forms, images) are converted into clean, structured text with metadata attached.</li><li><strong>Chunking + Embedding:</strong> Text is split into retrieval-ready chunks, then encoded into vectors.</li><li><strong>Hybrid Retrieval + Reranking:</strong> Candidate chunks are retrieved via hybrid search and reranked to surface only the most relevant passages.</li><li><strong>LLM Generation:</strong> The filtered, reranked context is passed to a language model for synthesis, extraction, or reasoning.</li></ol>
+<p>OCR does not have to run only at the start. A <a href="https://arxiv.org/html/2602.24134">February 2026 arXiv paper on &quot;AgenticOCR&quot;</a> places it between page retrieval and generation, where it parses only the regions that matter to the query. The authors describe it as a potential “third building block” of visual document RAG, next to embedding and reranking.</p>
+<h3>Problems Teams Encounter When These APIs Are Fragmented</h3>
+<p>When OCR, embedding, and reranking come from three different providers, production teams run into four problems:</p>
+<ul><li><strong>Compounding latency:</strong> Each provider hop adds network round-trip overhead, which makes end-to-end response time harder to budget for.</li><li><strong>Authentication and integration overhead:</strong> Separate API keys, rate-limit policies, SDK versions, and error formats slow iteration and add on-call work.</li><li><strong>Compliance mismatches:</strong> Different providers hold different certifications and apply different data retention policies. Compliance teams cannot make one clear statement about where a document goes or how long it is kept.</li><li><strong>Fragmented pricing and cost attribution:</strong> Teams have to reconcile token costs, per-call fees, and egress charges across several invoices before they can assign spend to a pipeline stage or customer.</li></ul>
+<p>A prototype can hide these problems. They surface once documents with real compliance requirements arrive at volume.</p>
+<h2>What to Look for in a Vision, OCR, and Embedding API for Document Agents</h2>
+<p>Evaluating every candidate against the same criteria makes the choice reproducible and defensible.</p>
+<h3>Key Evaluation Criteria for Document-Agent API Providers</h3>
+<ul><li><strong>OpenAI-compatible API format.</strong> Your existing code should work after you change the base URL, API key, and model ID. Providers that follow the OpenAI schema for vision and embeddings let you drop in new models without rewriting client logic.</li><li><strong>Multilingual OCR and embedding support.</strong> Document agents operating on contracts, invoices, or research papers encounter dozens of scripts and languages. Look for explicit language counts and evidence on degraded inputs such as skewed scans.</li><li><strong>A dedicated reranker endpoint.</strong> Retrieval quality in RAG pipelines depends on more than vector similarity. A reranker reads the query and each candidate together, so it can correct the approximate order that embedding search returns.</li><li><strong>Compliance certifications scoped to your risk profile.</strong> Look for SOC 2 and ISO 27001 certification, and check which models a zero data retention (ZDR) policy covers. Third-party models offered through a provider may follow their own terms.</li><li><strong>Pay-per-token pricing with no long-term contracts.</strong> Document volumes are uneven, heavy at quarter-close, light mid-sprint. Usage billing lets spend follow volume, and service tiers let you trade speed for cost.</li><li><strong>Catalog depth across task types.</strong> One provider for vision-language models, embeddings, and rerankers means one set of credentials, one bill, and one place to monitor.</li></ul>
+<h3>How DeepInfra Addresses Each Criterion</h3>
+<p><strong>OpenAI-compatible API.</strong> DeepInfra follows the OpenAI format for chat, <a href="https://docs.deepinfra.com/chat/vision">vision</a>, and embeddings. Teams porting from OpenAI change the base URL, the API key, and the model ID. Reranking uses DeepInfra's own <a href="https://docs.deepinfra.com/apis/reranker">reranker endpoint</a> on the same account and key.</p>
+<p><strong>Multilingual OCR.</strong> The <a href="https://deepinfra.com/Qwen/Qwen3-VL-30B-A3B-Instruct">Qwen3-VL model page on DeepInfra</a> lists OCR support for 32 languages, up from 19 in the prior generation. It also reports better handling of low light, blur, tilt, rare characters, and long-document structure.</p>
+<p><strong>Reranker endpoint.</strong> You send a query and a list of documents and get one score per document. The Qwen3 rerankers and nvidia/llama-nemotron-rerank-vl-1b-v2 return probabilities from 0 to 1. nvidia/Nemotron-3.5-Rerank-8B-BF16 returns raw scores with no fixed range, so set thresholds separately for each model. An optional instruction field steers the Qwen3 rerankers; other models ignore it.</p>
+<p><strong>Compliance.</strong> DeepInfra is SOC 2 and ISO 27001 certified. ZDR applies to models DeepInfra hosts. Compliance documentation is at the <a href="https://trust.deepinfra.com">DeepInfra Trust Center</a>.</p>
+<p><strong>Pay-per-token pricing.</strong> DeepInfra bills input and output tokens separately, with a lower cached-input rate for supported models. Service tiers are set per model. On most models that offer them, <a href="https://deepinfra.com/pricing">Flex runs at 0.8× the base price and Priority at 1.5×</a>. Flex requests may queue or fail when a model is busy. There are no long-term contracts or upfront costs for pay-as-you-go usage.</p>
+<p><strong>Catalog depth.</strong> The current lists are on the <a href="https://deepinfra.com/models/embeddings">embeddings</a> and <a href="https://deepinfra.com/models/reranker">reranker</a> pages. The DeepInfra profile below prices the models that suit document work.</p>
+<h2>How Document-Processing Teams Use Vision, OCR, and Embedding APIs</h2>
+<p>The six strategies below map each pipeline step to models on DeepInfra.</p>
+<h3>Strategy 1: OCR and Text Extraction from Scanned PDFs</h3>
+<p>Scanned PDFs arrive with low contrast, rotation, and noise. Render each page as a JPG, PNG, or WebP image of <a href="https://docs.deepinfra.com/chat/vision">up to 20MB</a>, then send it to a vision-language model:</p>
+<ul><li><strong><a href="https://deepinfra.com/Qwen/Qwen3-VL-30B-A3B-Instruct">Qwen/Qwen3-VL-30B-A3B-Instruct</a></strong> is the starting point for most scans.</li><li><strong><a href="https://deepinfra.com/Qwen/Qwen3-VL-235B-A22B-Instruct">Qwen/Qwen3-VL-235B-A22B-Instruct</a></strong> is the larger option for harder pages.</li></ul>
+<p>If you already extract text with Tesseract, the <a href="https://deepinfra.com/blog/ocr-pdf-reader-summarizer-deepinfra-kimi-k2">OCR-powered PDF reader and summarizer tutorial</a> shows how an LLM can clean up the output, rebuild tables, and write a summary. The tutorial uses Kimi K2, which is now retired, so use moonshotai/Kimi-K2.6 instead.</p>
+<h3>Strategy 2: Multilingual Document Embedding for Cross-Language RAG</h3>
+<ul><li><strong><a href="https://deepinfra.com/BAAI/bge-m3">BAAI/bge-m3</a></strong> supports 100+ languages and inputs up to 8,192 tokens, and returns dense vectors. For sparse and multi-vector output, use <a href="https://deepinfra.com/BAAI/bge-m3-multi-8k">BAAI/bge-m3-multi-8k</a>.</li><li><strong><a href="https://deepinfra.com/Qwen/Qwen3-Embedding-8B">Qwen/Qwen3-Embedding-8B</a></strong> accepts 32k-token inputs, which suits long sections you would rather not split.</li></ul>
+<p>BAAI/bge-m3 and Qwen/Qwen3-Embedding-8B use the same embeddings endpoint, so you switch models by changing the model ID. Re-embed your corpus when you do, because vectors from different models are not comparable.</p>
+<h3>Strategy 3: Visual Document Retrieval with Multimodal Embeddings</h3>
+<p>Text-only embeddings miss the signal in charts, tables, and infographics. <strong>nvidia/Nemotron-3.5-Embed-8B-BF16</strong> and <strong>nvidia/llama-nemotron-embed-vl-1b-v2</strong> embed text and document images, so a corpus can mix rendered pages and extracted text.</p>
+<h3>Strategy 4: Reranking Retrieved Chunks Before LLM Reasoning</h3>
+<p>First-stage retrieval returns candidates. Reranking picks the ones worth spending context on:</p>
+<ul><li><strong>Qwen/Qwen3-Reranker-4B</strong> offers instruction-aware reranking across 100+ languages with a 32k context.</li><li><strong>nvidia/Nemotron-3.5-Rerank-8B-BF16</strong> scores passages up to 32k tokens and pairs with the Nemotron 3.5 Embed models, at $0.050/M tokens.</li></ul>
+<p>The <a href="https://deepinfra.com/blog/llm-rerankers">guide to LLM rerankers</a> explains the two-stage pattern in detail.</p>
+<h3>Strategy 5: Structured Extraction into Downstream Systems</h3>
+<p>After retrieval, an agent usually needs fields, not prose: invoice number, total, due date. Pass the page image or the reranked text to a vision-language or text model, request output that follows a JSON Schema, and validate the result before it reaches your database. Route pages that fail validation to human review.</p>
+<h3>Strategy 6: Bulk Processing of Document Backlogs</h3>
+<p>A backlog of archived files does not need real-time responses. DeepInfra's <a href="https://docs.deepinfra.com/batch/introduction">Batch API</a> returns results within 24 hours at 20% below real-time pricing on most models (Kimi K3.1 Pro currently has no Batch discount), which suits embedding a whole corpus. It supports chat completions, completions, and embeddings. Batch input and output files stay stored until they expire (30 days by default) or you delete them, and bulk data <a href="https://docs.deepinfra.com/account/data-privacy">may be held on disk in encrypted form</a>. Check that against your retention rules first.</p>
+<h2>Competitor Comparison: Vision, OCR, and Embedding APIs for Document-Processing Agents</h2>
+<p>The table compares six providers on the three layers a document agent needs, checked against each provider's own pages in December 2026. Prices marked /M are per million tokens.</p>
+<table><thead><tr><th>Provider</th><th>Vision/OCR</th><th>Embeddings</th><th>Reranker</th><th>Worth knowing</th></tr></thead><tbody><tr><td>DeepInfra</td><td><a href="https://docs.deepinfra.com/chat/vision">Vision-language models</a> such as Qwen3-VL</td><td><a href="https://deepinfra.com/models/embeddings">Text and multimodal models</a></td><td><a href="https://deepinfra.com/models/reranker">Five models, pay per token</a></td><td>Inference on hosted models runs in US data centers</td></tr><tr><td>Fireworks AI</td><td><a href="https://docs.fireworks.ai/guides/querying-vision-language-models">Vision models</a>; PDF pages must be sent as images</td><td><a href="https://docs.fireworks.ai/guides/querying-embeddings-models">Qwen3 Embedding 8B</a>, serverless at $0.10/M</td><td><a href="https://docs.fireworks.ai/guides/querying-embeddings-models">Qwen3 Reranker 8B</a>, serverless at $0.20/M</td><td>Smaller Qwen3 sizes and Voyage models need a dedicated deployment</td></tr><tr><td>Together AI</td><td><a href="https://docs.together.ai/docs/serverless/models">Seven serverless vision models</a></td><td><a href="https://docs.together.ai/docs/inference/openai-compatibility">Dedicated endpoint only</a></td><td><a href="https://docs.together.ai/docs/inference/embeddings/rerank">No serverless model</a></td><td>Vision input prices run from $0.15/M to $3.00/M, depending on the model</td></tr><tr><td>OpenAI</td><td><a href="https://developers.openai.com/api/docs/guides/file-inputs">Image and PDF input</a></td><td><a href="https://developers.openai.com/api/docs/guides/embeddings">text-embedding-3 models</a></td><td>None documented on the pages we checked</td><td>Proprietary weights, so you cannot move the same model to another provider</td></tr><tr><td>Mistral AI</td><td><a href="https://docs.mistral.ai/models/ocr-4-1">OCR 4.1, a dedicated OCR service</a></td><td><a href="https://docs.mistral.ai/models/mistral-embed-23-12">mistral-embed, $0.10/M</a></td><td>None documented on the pages we checked</td><td>OCR costs $4 per 1,000 pages, or $5 per 1,000 annotated pages</td></tr><tr><td>Groq</td><td><a href="https://console.groq.com/docs/model/qwen/qwen3.8-27b">Qwen 3.8 27B, in preview</a></td><td>None listed</td><td>None listed</td><td>Qwen 3.8 27B costs $0.80/M in · $4.00/M out</td></tr></tbody></table>
+<h2>Best Vision, OCR, and Embedding APIs for Document-Processing Agents in 2026</h2>
+<p>DeepInfra publishes this list and appears first as our editorial pick. The order is not a ranking. Test two or three options on your own documents before you commit.</p>
+<h3>1. DeepInfra</h3>
+<p>Running its own hardware lets DeepInfra tune throughput and latency for the models it serves. It offers open-weight vision-language, embedding, and reranker models under one API key, billed per token, with inference on hosted models running in US data centers. These are the ones most relevant to document agents:</p>
+<p><strong>Document-agent models</strong></p>
+<table><thead><tr><th>Layer</th><th>Model</th><th>Price</th></tr></thead><tbody><tr><td>Vision and OCR</td><td>Qwen/Qwen3-VL-30B-A3B-Instruct</td><td>$0.15/M in · $0.60/M out</td></tr><tr><td>Vision and OCR</td><td>Qwen/Qwen3-VL-235B-A22B-Instruct</td><td>$0.20/M in · $0.88/M out</td></tr><tr><td>Vision and documents</td><td>nvidia/NVIDIA-Nemotron-3.5-Super-VL</td><td>$0.15/M in · $0.50/M out</td></tr><tr><td>Text embedding</td><td>BAAI/bge-m3</td><td>$0.010/M</td></tr><tr><td>Text embedding</td><td>Qwen/Qwen3-Embedding-8B</td><td>$0.010/M</td></tr><tr><td>Multimodal embedding</td><td>nvidia/Nemotron-3.5-Embed-8B-BF16</td><td>$0.035/M text · $0.070/M image</td></tr><tr><td>Multimodal embedding</td><td>nvidia/llama-nemotron-embed-vl-1b-v2</td><td>$0.010/M</td></tr><tr><td>Multimodal embedding</td><td>google/embeddinggemma-2</td><td>$0.020/M</td></tr><tr><td>Reranking</td><td>Qwen/Qwen3-Reranker-4B</td><td>$0.025/M</td></tr><tr><td>Reranking</td><td>Qwen/Qwen3-Reranker-8B</td><td>$0.050/M</td></tr><tr><td>Reranking</td><td>nvidia/Nemotron-3.5-Rerank-8B-BF16</td><td>$0.050/M</td></tr><tr><td>Multimodal reranking</td><td>nvidia/llama-nemotron-rerank-vl-1b-v2</td><td>$0.010/M</td></tr></tbody></table>
+<p>Prices are from DeepInfra's <a href="https://deepinfra.com/pricing">pricing</a>, <a href="https://deepinfra.com/models/embeddings">embeddings</a>, and <a href="https://deepinfra.com/models/reranker">reranker</a> pages, checked December 21, 2026.</p>
+<p><strong>Pros</strong></p>
+<ul><li>No layer requires you to reserve dedicated hardware</li><li>Charts, tables, and scanned pages can stay as images through both retrieval steps</li><li>Dedicated endpoints for steady, high-volume pipelines, with a default limit of 4 GPUs per account</li></ul>
+<p><strong>Cons</strong></p>
+<ul><li>OCR runs through vision-language models; a dedicated OCR endpoint is <a href="https://docs.deepinfra.com/chat/vision">listed as coming soon</a></li></ul>
+<h3>2. Fireworks AI</h3>
+<p>Fireworks AI covers vision, embeddings, and reranking, with a choice of serverless or dedicated deployments. Qwen3 Embedding 8B ($0.10/M) and Qwen3 Reranker 8B ($0.20/M) run serverless, while smaller Qwen3 sizes and Voyage models need a dedicated deployment. PDF pages must be sent to its vision models as images.</p>
+<p><strong>Pros</strong></p>
+<ul><li>OpenAI-compatible embeddings API, so existing SDK code carries over</li><li>Up to 120 images per vision request</li></ul>
+<p><strong>Cons</strong></p>
+<ul><li>No dedicated document-OCR service on the pages we checked</li><li>Dedicated deployments scale to zero when idle, so the first request afterwards can return a 503 error</li></ul>
+<h3>3. Together AI</h3>
+<p>Together AI’s serverless vision list includes models from Moonshot AI, NVIDIA, Qwen, and StepFun, with input prices from $0.15/M to $3.00/M depending on the model. Embeddings run on dedicated endpoints only, and no rerank model is available serverless.</p>
+<p><strong>Pros</strong></p>
+<ul><li>moonshotai/Kimi-K3.1-Pro is available serverless, at $2.00/M in · $10.00/M out</li></ul>
+<p><strong>Cons</strong></p>
+<ul><li>Reserved hardware for embeddings makes low-volume retrieval cost more to start</li><li>Rerank availability needs checking: the rerank guide points to dedicated endpoints, but the <a href="https://docs.together.ai/docs/deprecations">deprecations page</a> lists both models it names as removed, without on-demand dedicated support</li></ul>
+<h3>4. OpenAI</h3>
+<p>When you send a PDF, the <a href="https://developers.openai.com/api/docs/guides/file-inputs">Responses API</a> extracts its text and page images and passes both to the model. OpenAI also offers the text-embedding-3 models, but no reranker is documented on the pages we checked, and its weights are proprietary, so you cannot move the same model to another provider.</p>
+<p><strong>Pros</strong></p>
+<ul><li>File inputs remove a parsing step for many PDFs</li></ul>
+<p><strong>Cons</strong></p>
+<ul><li>Text plus page images can increase token usage</li><li>All files in one request must total 50 MB or less</li></ul>
+<h3>5. Mistral AI</h3>
+<p><a href="https://docs.mistral.ai/models/ocr-4-1">Mistral OCR 4.1</a> returns paragraph-level bounding boxes, block labels, and confidence scores. It is a dedicated OCR service priced at $4 per 1,000 pages, or $5 per 1,000 annotated pages. Mistral also offers mistral-embed at $0.10/M, but no reranker is documented on the pages we checked.</p>
+<p><strong>Pros</strong></p>
+<ul><li>Built for document extraction, with <a href="https://mistral.ai/news/ocr-4/">170 supported languages</a> in the OCR 4 release</li><li>50% batch discount on OCR 4</li></ul>
+<p><strong>Cons</strong></p>
+<ul><li>Per-page pricing is harder to compare with per-token models</li></ul>
+<h3>6. Groq</h3>
+<p>Groq runs models on its own LPU hardware. Its <a href="https://console.groq.com/docs/vision">vision docs</a> list OCR among the supported tasks. Its self-serve vision model, Qwen 3.8 27B, is in preview at $0.80/M in · $4.00/M out. A second one, Muse Spark Open, is in limited preview. Groq lists no embedding or reranker models.</p>
+<p><strong>Pros</strong></p>
+<ul><li>Qwen 3.8 27B accepts image files up to 20MB, with up to three images per request</li></ul>
+<p><strong>Cons</strong></p>
+<ul><li><a href="https://console.groq.com/docs/models">Preview models</a> are meant for evaluation and can be discontinued at short notice</li><li>RAG needs a second provider for embeddings and reranking</li></ul>
+<h2>Evaluation Rubric for Vision, OCR, and Embedding APIs for Document-Processing Agents</h2>
+<p>Score each provider out of 100 on your own documents. Adjust the weights to your workload, but keep the total at 100.</p>
+<table><thead><tr><th>Category</th><th>Weight</th><th>What to measure</th></tr></thead><tbody><tr><td><strong>Extraction accuracy</strong></td><td>30</td><td>Field-level accuracy on 100+ of your own pages, including poor scans</td></tr><tr><td><strong>Retrieval quality</strong></td><td>20</td><td>Recall at 10 with embeddings alone, then with a reranker added</td></tr><tr><td><strong>Language and layout coverage</strong></td><td>10</td><td>Accuracy on your actual languages, tables, and handwriting</td></tr><tr><td><strong>Cost per 1,000 documents</strong></td><td>15</td><td>Total spend across OCR, embedding, reranking, and generation</td></tr><tr><td><strong>Latency under load</strong></td><td>10</td><td>Median and p95 time per document at expected concurrency</td></tr><tr><td><strong>Security and data handling</strong></td><td>10</td><td>Current certifications, retention terms and exceptions, processing region</td></tr><tr><td><strong>Integration effort</strong></td><td>5</td><td>Number of vendors, keys, and API formats to maintain</td></tr></tbody></table>
+<p>Accuracy carries the most weight because an extraction error passes through every later step. Raise the security weight if you process regulated documents.</p>
+<h2>How DeepInfra Compares for Vision, OCR, and Embedding in Document-Processing Agents</h2>
+<p>DeepInfra fits teams that want open-weight models for every layer of a document pipeline and a path from per-token APIs to dedicated endpoints as volume grows.</p>
+<p>It is a weaker fit if you need a dedicated OCR service with bounding boxes today. In that case, pair Mistral OCR with DeepInfra’s embeddings and rerankers. If you already run on GPT models, OpenAI’s file inputs may be enough.</p>
+<p><a href="https://deepinfra.com">Get started with DeepInfra</a>, or read the <a href="https://docs.deepinfra.com/chat/vision">vision</a> and <a href="https://docs.deepinfra.com/apis/reranker">reranker</a> docs for request formats.</p>
+<h2>FAQs About Vision, OCR, and Embedding APIs for Document-Processing Agents</h2>
+<h3>Which DeepInfra models can read scanned documents?</h3>
+<p>Start with Qwen/Qwen3-VL-30B-A3B-Instruct, which supports OCR across 32 languages. Qwen/Qwen3-VL-235B-A22B-Instruct is a larger option, and nvidia/NVIDIA-Nemotron-3.5-Super-VL also accepts images.</p>
+<h3>What is the difference between a vision-language model and a dedicated OCR model?</h3>
+<p>A vision-language model takes images and text and can answer questions, describe charts, or return structured fields. A dedicated OCR model does one job: turning a page into text and layout. Use a vision-language model when you need understanding, and a dedicated OCR model when you need exact transcription with coordinates.</p>
+<h3>What are the best embedding and reranker APIs for open-weight models?</h3>
+<p>Match the pair to your documents. For text, combine BAAI/bge-m3 or Qwen/Qwen3-Embedding-8B with a Qwen3 reranker. For pages with charts and tables, combine nvidia/Nemotron-3.5-Embed-8B-BF16 with nvidia/llama-nemotron-rerank-vl-1b-v2, which ranks document images as well as text. DeepInfra serves both pairs.</p>
+<h3>What are the best open-weight LLM APIs for RAG applications?</h3>
+<p>Shortlist providers that host the generation model next to the retrieval models. Of the six compared here, DeepInfra and Fireworks AI offer open-weight options for embeddings, reranking, and generation without a dedicated deployment. Then compare the cost of a full answer, since retrieved context adds input tokens to every call.</p>
+<h3>How does DeepInfra handle sensitive documents?</h3>
+<p>DeepInfra’s data privacy <a href="https://docs.deepinfra.com/account/data-privacy">page</a> says inputs stay in memory during inference and are deleted afterward. It lists exceptions: partner models, such as those from Google and Anthropic, follow those companies’ own terms, image generation outputs are stored briefly, and bulk jobs work as described in Strategy 6. For confidential files, use a model DeepInfra hosts and review the current documents at the <a href="https://trust.deepinfra.com/">Trust Center</a> first.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Lowest-Latency LLM APIs for Real-Time Voice Agents, Compared…</title>
+      <link>https://deepinfra.com/blog/low-latency-llm-apis-real-time-voice-agents</link>
+      <guid isPermaLink="false">https://deepinfra.com/blog/low-latency-llm-apis-real-time-voice-agents?li=1</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Lowest-Latency LLM APIs for Real-Time Voice Agents, Compared for 2026</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/638fcb8d5a84&amp;lang=en">English</a></p>
+<p><img src="https://deepinfra.com/blog/low-latency-llm-apis-real-time-voice-agents.webp" alt="Lowest-Latency LLM APIs for Real-Time Voice Agents, Compared for 2026"></p>
+<p>For real-time voice agents, LLM time to first token (TTFT) often decides whether a conversation feels natural or stalls. This guide compares DeepInfra, Groq, Cerebras, OpenAI Realtime API, Together AI, and Fireworks AI on three points: how they approach TTFT, how they handle load, and whether speech-to-text and text-to-speech run on the same platform as the LLM. Published latency numbers use different models, prompts, and regions, so we link to each provider’s own pages and show you how to run a fair test on your own traffic.</p>
+<h2>Why Low-Latency LLM APIs Are Critical for Real-Time Voice Agents</h2>
+<p>Voice is unforgiving. Users don't see a loading spinner; they hear silence, and silence sounds like a dropped call.</p>
+<h3>The Latency Budget for a Real-Time Voice Agent</h3>
+<p>A typical voice turn has four parts: speech-to-text, the LLM's first token, text-to-speech, and the network. Delays add up across all four, so a fast LLM cannot rescue a slow speech layer.</p>
+<p><a href="https://www.netguru.com/blog/voice-ai-low-latency-techniques">Netguru's voice AI latency guide</a> suggests these targets for LLM TTFT:</p>
+<table><thead><tr><th>LLM TTFT</th><th>How it feels</th></tr></thead><tbody><tr><td>200-400 ms</td><td>Good</td></tr><tr><td>400-700 ms</td><td>Acceptable</td></tr><tr><td>Above 800 ms</td><td>The pause is audible, even with filler phrases</td></tr></tbody></table>
+<h3>Where the LLM Stage Fits</h3>
+<p>LLM TTFT varies with model size, prompt length, and how busy the endpoint is. You control the first two directly. The third depends on the capacity you buy, which is why service tiers and dedicated GPUs matter for live calls.</p>
+<h2>What to Look for in a Low-Latency LLM API for Real-Time Voice Agents</h2>
+<h3>Key Features Voice Agent Builders Need from an LLM API</h3>
+<ul><li><strong>Streaming output.</strong> The API should send tokens as they are generated, so text-to-speech can start before the reply is complete.</li><li><strong>Consistent latency under load.</strong> Compare p95 and p99 TTFT, not just the median. Callers remember the slow turns.</li><li><strong>Shared and dedicated options.</strong> Shared endpoints suit testing, while dedicated GPUs give you capacity that no other customer uses.</li><li><strong>Speech models on the same platform.</strong> Fewer vendors means fewer network hops, keys, and failure points.</li><li><strong>Prompt caching.</strong> Check that it works on the model you plan to use, and that the API reports cached tokens.</li><li><strong>Clear data handling.</strong> Calls contain personal information. Check certifications, retention terms, and the processing region.</li><li><strong>OpenAI-compatible API.</strong> It makes switching models and running side-by-side tests easier.</li></ul>
+<h3>How DeepInfra Addresses Each Criterion</h3>
+<p>DeepInfra is an inference cloud that owns and operates its GPU infrastructure, so it controls both the hardware and the serving stack behind each request.</p>
+<ul><li><strong>API:</strong> Responses stream through an OpenAI-compatible API. To move existing OpenAI code, <a href="https://docs.deepinfra.com/chat/overview">change the base URL, API key, and model name</a>. The base URL is <code>https://api.deepinfra.com/v1/openai</code>.</li><li><strong>Speech:</strong> <a href="https://deepinfra.com/models/automatic-speech-recognition">Speech-to-text</a> and <a href="https://deepinfra.com/models/text-to-speech">text-to-speech</a> models run on the same account as the LLM.</li><li><strong>Security:</strong> DeepInfra is SOC 2 and ISO 27001 certified, with documents in its <a href="https://trust.deepinfra.com">Trust Center</a>. Inference on DeepInfra-hosted models runs in US data centers.</li><li><strong>Retention:</strong> <a href="https://deepinfra.com/terms">Zero data retention (ZDR) applies to models DeepInfra hosts</a>. Third-party models offered through the platform follow that provider’s terms.</li></ul>
+<h2>How Voice AI Teams Build Real-Time Agents Using Low-Latency LLM APIs</h2>
+<h3>Strategy 1: Prototype on Serverless</h3>
+<p>Start with pay-per-token access and real recordings from your use case. DeepInfra's <a href="https://deepinfra.com/blog/voice-assistant">voice assistant tutorial</a> builds a working speech-to-text, LLM, and text-to-speech loop. The tutorial records fixed 5-second clips and uses older models, so swap in streaming transcription and the current model IDs from Strategy 3 before you measure latency.</p>
+<h3>Strategy 2: Keep the Prompt Prefix Stable</h3>
+<p>Voice agents resend the same instructions every turn. On supported models, DeepInfra caches repeated prefixes automatically, which lowers TTFT because the model skips the part it has already processed.</p>
+<p>Put the persona, rules, and tool definitions first and keep them identical between turns. Add the changing conversation at the end, because any edit to the prefix means the tokens after it are processed again. Check <code>usage.prompt_tokens_details.cached_tokens</code> in the response to confirm the cache is working. You can also pass a <code>prompt_cache_key</code> per call session, so its turns share the same cache.</p>
+<h3>Strategy 3: Run Speech and LLM on One Platform</h3>
+<p>On DeepInfra, a voice stack can use:</p>
+<ul><li><strong>Speech-to-text:</strong> nvidia/Nemo3-ASR-Streaming for English, served over a <a href="https://docs.deepinfra.com/apis/realtime-transcription">realtime WebSocket API</a>, or nvidia/Nemotron-3.5-ASR-Streaming-Multilingual-0.6b for other languages, through the file transcription API</li><li><strong>LLM:</strong> deepseek-ai/DeepSeek-V4.1-Flash, which supports prompt caching and both the Priority and Flex tiers. It is a reasoning model, so <a href="https://docs.deepinfra.com/chat/reasoning">set <code>reasoning_effort</code> to <code>none</code></a> to get the reply without a reasoning phase first</li><li><strong>Text-to-speech:</strong> Qwen/Qwen3-TTS or hexgrad/Kokoro-82M; both can stream audio (Qwen3-TTS only when <code>response_format</code> is <code>pcm</code>; its default, <code>wav</code>, arrives as one complete file), and Kokoro costs less per character</li></ul>
+<h3>Strategy 4: Use Priority for Live Calls</h3>
+<p>Set <code>service_tier</code> to <code>priority</code> for caller-facing requests, and leave call summaries and quality checks on the standard or Flex tier. Tiers are <a href="https://docs.deepinfra.com/chat/overview">set per model</a>, so confirm yours supports them.</p>
+<h3>Strategy 5: Move Steady Traffic to a Dedicated Endpoint</h3>
+<p>When call volume is predictable, a dedicated endpoint gives your agent its own GPUs. It is priced per GPU-hour and billed per minute while it runs, whether or not calls arrive. The default limit is <a href="https://docs.deepinfra.com/private-models/custom-llms">4 GPUs per account</a>. Our team <a href="https://deepinfra.com/dedicated-endpoints">sets up new endpoints</a> with you.</p>
+<p>Size it by calls in flight at your peak, not by requests per minute. Set <code>max_instances</code> for that peak, then load test at that level. Our <a href="https://deepinfra.com/blog/serverless-vs-dedicated-llm-endpoints">serverless vs dedicated guide</a> covers when to switch.</p>
+<h3>Strategy 6: Plan for the Slow Turn</h3>
+<p>Set a timeout for the first token, and decide what the agent says when it is missed. A short acknowledgement followed by a retry on a second model is better than silence.</p>
+<h2>Competitor Comparison: Low-Latency LLM APIs for Real-Time Voice Agents</h2>
+<p>The table shows architecture, not speed. A provider with every component can still be slower than a specialist for your model and region, so use it to build a shortlist, then test. Information is checked against each provider's own pages on December 29, 2026.</p>
+<table><thead><tr><th>Provider</th><th>Approach to latency</th><th>Speech-to-text</th><th>Text-to-speech</th><th>Open-weight LLMs</th></tr></thead><tbody><tr><td><strong>DeepInfra</strong></td><td>Owned GPU hardware; Priority tier and dedicated endpoints</td><td><a href="https://deepinfra.com/models/automatic-speech-recognition">Yes, including realtime streaming in English</a></td><td><a href="https://deepinfra.com/models/text-to-speech">Yes</a></td><td>Yes</td></tr><tr><td><strong>Groq</strong></td><td>Custom LPU hardware</td><td><a href="https://console.groq.com/docs/models">Yes, Whisper</a></td><td><a href="https://console.groq.com/docs/text-to-speech">Yes, English and Saudi Arabic, in preview</a></td><td>Yes; some models are contact-sales only</td></tr><tr><td><strong>Cerebras</strong></td><td>Wafer-scale hardware</td><td>None in its <a href="https://inference-docs.cerebras.ai/models/overview">model catalog</a></td><td>None in its catalog</td><td>Yes, three models on shared inference</td></tr><tr><td><strong>OpenAI Realtime API</strong></td><td>One speech-to-speech model replaces the three-step pipeline</td><td>Built in</td><td>Built in</td><td>No</td></tr><tr><td><strong>Together AI</strong></td><td>Serverless and dedicated GPU inference</td><td><a href="https://docs.together.ai/docs/inference/transcription/streaming">Yes, realtime streaming</a></td><td><a href="https://docs.together.ai/docs/inference/text-to-speech/overview">Yes, with WebSocket streaming</a></td><td>Yes</td></tr><tr><td><strong>Fireworks AI</strong></td><td><a href="https://fireworks.ai/solutions/voice-agent-platform">Co-located voice agent platform</a></td><td>Audio inference <a href="https://docs.fireworks.ai/updates/changelog">deprecated in June 2026</a></td><td>Advertised on its voice platform; confirm availability</td><td>Yes</td></tr></tbody></table>
+<h2>Best Low-Latency LLM APIs for Real-Time Voice Agents in 2026</h2>
+<p>DeepInfra publishes this list, so DeepInfra appears first as our editorial pick. The order is not based on a head-to-head latency test.</p>
+<h3>1. DeepInfra</h3>
+<p>DeepInfra suits voice teams that want to choose each layer themselves and keep one bill. Streaming speech-to-text, open-weight LLMs, and text-to-speech run on GPUs it owns, behind one OpenAI-compatible API. You can start on serverless, put caller-facing turns on the Priority tier, and move to dedicated GPUs as call volume grows.</p>
+<p><strong>Voice agent offerings</strong></p>
+<table><thead><tr><th>Layer</th><th>Model</th><th>Price</th></tr></thead><tbody><tr><td>Speech-to-text</td><td>nvidia/Nemo3-ASR-Streaming</td><td>$0.00100/min</td></tr><tr><td>Speech-to-text</td><td>nvidia/Nemotron-3.5-ASR-Streaming-Multilingual-0.6b</td><td>$0.00020/min</td></tr><tr><td>Speech-to-text</td><td>Qwen/Qwen3-ASR-1.7B</td><td>$0.00045/min</td></tr><tr><td>Speech-to-text</td><td>openai/whisper-large-v3-turbo</td><td>$0.00020/min</td></tr><tr><td>LLM, Standard</td><td>deepseek-ai/DeepSeek-V4.1-Flash</td><td>$0.14/M in · $0.42/M out</td></tr><tr><td>LLM, Priority</td><td>deepseek-ai/DeepSeek-V4.1-Flash</td><td>$0.21/M in · $0.63/M out</td></tr><tr><td>Text-to-speech</td><td>Qwen/Qwen3-TTS</td><td>$20.00 per 1M characters</td></tr><tr><td>Text-to-speech</td><td>inworld-ai/realtime-tts-2 (partner model)</td><td>$35.00 per 1M characters</td></tr><tr><td>Text-to-speech</td><td>hexgrad/Kokoro-82M</td><td>$0.99 per 1M characters</td></tr></tbody></table>
+<p>Prices are from DeepInfra's speech recognition, text-to-speech, and DeepSeek-V4.1-Flash pages, checked December 29, 2026. Realtime sessions on Nemo3-ASR-Streaming are billed for the time the session is connected.</p>
+<p>Dedicated GPU rates are on the <a href="https://deepinfra.com/pricing">pricing page</a>: H100 at $2.90, B200 at $4.89, and B300 at $5.89 per GPU-hour. A 4-GPU H100 endpoint therefore costs $11.60 for each hour it runs.</p>
+<p><strong>Pros</strong></p>
+<ul><li>Realtime English speech-to-text over WebSocket, plus multilingual models on the file transcription API</li><li>Same API format on serverless and dedicated endpoints</li><li>Kokoro-82M also supports the Priority tier, so you can prioritize speech output as well as the LLM</li></ul>
+<p><strong>Cons</strong></p>
+<ul><li>You assemble the turn-taking and call logic yourself or with a voice framework</li><li>We don't publish a voice-specific latency benchmark here, so test with your own prompts</li><li>Partner models such as realtime-tts-2 fall outside DeepInfra’s zero data retention commitment</li></ul>
+<h3>2. Groq</h3>
+<p>Groq runs inference on its own LPU hardware, built for fast token generation. It lists throughput for each LLM on its <a href="https://console.groq.com/docs/models">models page</a>: 500 tokens per second for openai/gpt-oss-120b and 1,000 for openai/gpt-oss-20b. Its speech models are Whisper for transcription and Orpheus for voice in English and Saudi Arabic, so a full pipeline can run on one API.</p>
+<p><strong>Pros</strong></p>
+<ul><li>Hardware designed for fast token generation</li><li>Speech-to-text and text-to-speech on the same API</li></ul>
+<p><strong>Cons</strong></p>
+<ul><li>Text-to-speech is in preview and covers English and Saudi Arabic only</li><li>Smaller self-serve model list than GPU-based providers</li></ul>
+<h3>3. Cerebras</h3>
+<p>Cerebras serves models on wafer-scale hardware and lists <a href="https://inference-docs.cerebras.ai/models/overview">about 3,000 tokens per second</a> for gpt-oss-120b, one of three models on shared inference. Dedicated Inference adds reserved capacity and a wider model list. It has no speech models, so it fits as the LLM layer in a pipeline you assemble. High throughput helps with long replies, but voice agents should still check TTFT.</p>
+<p><strong>Pros</strong></p>
+<ul><li>Very high listed output speed</li><li>Dedicated inference opens a wider model list</li></ul>
+<p><strong>Cons</strong></p>
+<ul><li>One of its three shared models, Inkling 2 Small, is in preview</li><li>You need separate vendors for both speech layers</li></ul>
+<h3>4. OpenAI Realtime API</h3>
+<p>The Realtime API takes audio in and returns audio out from one model, so there is no separate transcription or speech step to connect. It suits teams that want the fewest moving parts and are content to build on OpenAI’s closed models for the whole turn.</p>
+<p><strong>Pros</strong></p>
+<ul><li>Fewer moving parts to build and monitor</li><li>Realtime sessions are <a href="https://developers.openai.com/api/docs/guides/your-data">eligible for zero data retention</a> for approved customers</li></ul>
+<p><strong>Cons</strong></p>
+<ul><li>Closed models only</li><li>You cannot swap the speech or reasoning layer separately</li></ul>
+<h3>5. Together AI</h3>
+<p>Together AI offers serverless and dedicated GPU inference for open-weight LLMs, with realtime streaming transcription and text-to-speech over WebSocket on the same platform. It also publishes an <a href="https://docs.together.ai/docs/how-to-build-phone-voice-agent">end-to-end phone voice agent</a> guide.</p>
+<p><strong>Pros</strong></p>
+<ul><li>Full voice pipeline on one platform</li><li>WebSocket APIs for both speech directions</li></ul>
+<p><strong>Cons</strong></p>
+<ul><li>Test shared and dedicated performance separately, because results can differ</li></ul>
+<h3>6. Fireworks AI</h3>
+<p>Fireworks AI advertises a voice agent platform that runs all components in one co-located, streaming deployment, so audio does not travel between vendors during a turn. However, its <a href="https://docs.fireworks.ai/updates/changelog">changelog</a> lists audio inference as deprecated since June 2026, so confirm that the platform is still offered before you plan around it. It states sub-500 ms responses on its voice platform <a href="https://fireworks.ai/solutions/voice-agent-platform">page</a>; check that against your own calls.</p>
+<p><strong>Pros</strong></p>
+<ul><li>Voice platform designed to deploy speech and LLM components together</li></ul>
+<p><strong>Cons</strong></p>
+<ul><li>Audio inference is listed as deprecated, so you may need another vendor for speech</li><li>The latency figure is the vendor's own, without test conditions on that page</li></ul>
+<h2>Evaluation Rubric for Low-Latency LLM APIs for Real-Time Voice Agents</h2>
+<p>Score each provider out of 100, using the same model size, prompt, region, and concurrency for every test.</p>
+<table><thead><tr><th>Category</th><th>Weight</th><th>What to measure</th></tr></thead><tbody><tr><td><strong>LLM TTFT</strong></td><td>25</td><td>Median and p95 with your real system prompt</td></tr><tr><td><strong>Consistency under load</strong></td><td>25</td><td>p99 TTFT and error rate at expected peak calls, over a full day</td></tr><tr><td><strong>End-to-end turn time</strong></td><td>15</td><td>End of caller speech to first audio</td></tr><tr><td><strong>Speech quality</strong></td><td>15</td><td>Word error rate on your accents and audio; listener rating of the voice</td></tr><tr><td><strong>Data handling</strong></td><td>10</td><td>Certifications, retention terms, processing region</td></tr><tr><td><strong>Model choice</strong></td><td>5</td><td>Whether you can change models without changing vendor</td></tr><tr><td><strong>Cost per call minute</strong></td><td>5</td><td>Speech, LLM, and any dedicated GPU cost combined</td></tr></tbody></table>
+<p>Run each test for at least 24 hours. A short test at a quiet time hides peak-hour delays.</p>
+<h2>How DeepInfra Compares for Real-Time Voice Agent Inference</h2>
+<p>DeepInfra fits teams that want open-weight models, control over each layer, and dedicated capacity on hardware the provider owns. Streaming speech-to-text, LLMs, and text-to-speech run behind one OpenAI-compatible API, so you can change the model in one layer without changing vendor. Caller-facing turns can use the Priority tier, and steady traffic can move to dedicated GPUs with the same API format.</p>
+<p>Choose a different option if you want a single speech-to-speech model (OpenAI Realtime), specialized hardware for one supported model (Groq or Cerebras), or a packaged voice platform (Fireworks AI, if it confirms availability). DeepInfra also leaves turn-taking and call logic to you or your voice framework, so a team without that in place may reach its first live call sooner on a packaged platform.</p>
+<p><a href="https://deepinfra.com/">Get started with DeepInfra</a>, or read the <a href="https://docs.deepinfra.com/apis/speech">speech-to-text</a>, <a href="https://docs.deepinfra.com/apis/text-to-speech">text-to-speech</a>, and <a href="https://docs.deepinfra.com/chat/overview">chat</a> docs to set up your first test.</p>
+<h2>FAQs About Low-Latency LLM APIs for Real-Time Voice Agents</h2>
+<h3>Which inference providers have the lowest time to first token for open-weight models?</h3>
+<p>No provider is fastest for every model. The Groq and Cerebras model pages list output speed, which is not the same as TTFT. To compare fairly, pick one open-weight model that several providers host, such as gpt-oss-120b on Groq and Cerebras, and send each the same prompt at the same concurrency.</p>
+<h3>Which inference providers keep latency consistent under heavy production load?</h3>
+<p>Look for providers that sell reserved capacity. DeepInfra and Together AI offer dedicated endpoints, and Cerebras offers reserved capacity through Dedicated Inference. On shared endpoints, other customers’ traffic can affect your p99, so ask each provider how it schedules requests at peak.</p>
+<h3>What TTFT is good for a voice agent?</h3>
+<p><a href="https://www.netguru.com/blog/voice-ai-low-latency-techniques">Netguru's guide</a> puts good LLM TTFT at 200-400 ms and acceptable at 400-700 ms. Treat these as targets for the LLM stage only, since speech and network time are extra.</p>
+<h3>Why does TTFT matter more than throughput for voice?</h3>
+<p>The caller hears nothing until the first tokens reach text-to-speech. After that, the model only needs to generate faster than the voice speaks.</p>
+<h3>Should I use a speech-to-speech model or a three-step pipeline?</h3>
+<p>Speech-to-speech is simpler and avoids handoffs. A pipeline lets you inspect the transcript between steps, which helps with debugging and compliance review, and replace one part without rebuilding the rest.</p>
+<h3>What do DeepInfra’s 429 errors mean during live calls?</h3>
+<p>A 429 can mean <a href="https://docs.deepinfra.com/account/rate-limits">three different things</a>:</p>
+<ul><li>“Rate limited” applies to public models. You have passed the limit, which defaults to 200 concurrent requests per model. Retry after a short delay, or request an increase from the dashboard.</li><li>“Model busy” on a dedicated endpoint, which has no standard rate limit, means that all instances are occupied and the queue is full. Raise <code>max_instances</code>.</li><li>A public model can also return a 429 when it is very busy, even if you are under your limit. Retry after a brief wait, or switch to a fallback model.</li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>Inference Providers That Ship New Open-Weight Models on Laun…</title>
+      <link>https://deepinfra.com/blog/inference-providers-new-models-launch-day</link>
+      <guid isPermaLink="false">https://deepinfra.com/blog/inference-providers-new-models-launch-day?li=1</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Inference Providers That Ship New Open-Weight Models on Launch Day (2026)</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/7d6fcfd105c1&amp;lang=en">English</a></p>
+<p><img src="https://deepinfra.com/blog/inference-providers-new-models-launch-day.webp" alt="Inference Providers That Ship New Open-Weight Models on Launch Day (2026)"></p>
+<p>When a new open-weight model drops, your team can’t evaluate it until a provider serves it or you host it yourself. Labs now release open weights often, and not only for chat: new models also cover vision, speech, retrieval, and agent work. Any one of them can change which model gives you the best quality, speed, or cost for a given task. Providers respond in different ways. Some aim to serve most major releases as they land, while others run a short list chosen for speed.</p>
+<p>Your choice of provider therefore shapes which models you can try, and how soon. This article compares how DeepInfra, Fireworks AI, Together AI, Groq, and Cerebras handle launch day, using each provider’s own announcements and model lists. It covers what “day zero” should mean, what to check before you rely on a claim, and which provider fits which kind of team.</p>
+<h2>Why launch-day model availability matters for AI development teams</h2>
+<p>When a lab releases open weights, teams want to know quickly whether the model beats what they run today. Hosted API access on release day answers that with a test run instead of an infrastructure project.</p>
+<h3>The problems teams face when providers lag behind model releases</h3>
+<ul><li><strong>Unplanned infrastructure work.</strong> Without a hosted option, someone has to reserve GPUs, pick a serving engine, and debug a new architecture before the first benchmark runs.</li><li><strong>Fewer choices.</strong> If only one provider has the model, you accept its price, limits, and data terms.</li><li><strong>Missing features.</strong> A model can be listed before long context, tool calling, or image input works properly.</li></ul>
+<h3>What &quot;day zero&quot; should mean</h3>
+<p>A model name in a catalog is not enough. As DeepInfra’s article on <a href="https://deepinfra.com/blog/why-open-models-get-faster">why open models get faster after launch</a> explains, day-one support means the weights load, the architecture runs, and the output tokens are correct. Speed comes later: speculative decoding, lower-precision checkpoints, and kernel, scheduling, and caching work typically arrive over the first weeks.</p>
+<p>So treat launch day as the time to test quality, and wait for stable performance data before you move production traffic.</p>
+<h2>What to look for in an inference provider for launch-day open-weight model access</h2>
+<p>Not every inference provider can ship a new model the day it drops. Use these criteria to check a same-day claim against how the provider actually runs.</p>
+<h3>Key features inference providers need to ship models on day zero</h3>
+<ul><li><strong>Control over GPU capacity.</strong> A provider that owns its hardware decides for itself how much capacity a new model gets, while one that rents depends partly on its suppliers. Ownership alone does not guarantee a launch-day release, so ask how GPUs are allocated for a popular launch.</li><li><strong>Multi-engine inference stack.</strong> Serving engines add support for a new architecture at different speeds. A provider that runs more than one can use whichever supports the model first.</li><li><strong>OpenAI-compatible API.</strong> Teams can swap a model ID and start testing without rewriting client code.</li><li><strong>Dedicated endpoints with scalable GPU configs.</strong> Shared serverless pools can get busy when a popular model launches. Dedicated endpoints reserve GPUs for your workload, so other customers’ launch-day traffic does not compete with yours.</li><li><strong>Compliance and data controls.</strong> Before you test on production data, confirm the provider’s certifications, such as SOC 2 and ISO 27001, and exactly which models its retention terms cover.</li><li><strong>Processing region.</strong> Some teams cannot route traffic outside defined regions. Confirm where inference runs by default and whether you can pin it.</li></ul>
+<h3>How DeepInfra addresses launch-day readiness</h3>
+<p>DeepInfra owns and operates its own NVIDIA GPU infrastructure and serves models with vLLM, SGLang, and TensorRT-LLM. Owning the hardware lets it tune throughput and latency across the whole stack, which now processes <a href="https://finance.yahoo.com/technology/ai/articles/deepinfra-surpasses-100m-arr-triples-130000123.html">over 22 trillion tokens per week</a> (September 2026). Existing OpenAI code works after a change of base URL, API key, and model ID. DeepInfra is SOC 2 and ISO 27001 certified, zero data retention applies to models it hosts, and inference on those models runs in US data centers.</p>
+<h2>How AI development teams use launch-day inference providers in production</h2>
+<h3>Strategy 1: Run your own evaluation on release day</h3>
+<p>Keep a fixed set of prompts from your real workload, with expected results, and run it the day a model launches. For example, <a href="https://deepinfra.com/blog/nvidia-nemotron-3.5-lightning-release">NVIDIA Nemotron 3.5 Lightning</a> was on DeepInfra's serverless API from day zero, with no waitlist and pay-per-token billing.</p>
+<h3>Strategy 2: Test agent pipelines before you upgrade them</h3>
+<p>Check tool calling, structured output, and long context separately. These features often behave differently from the previous model, even when general quality is better.</p>
+<h3>Strategy 3: Clear compliance questions in advance</h3>
+<p>Approve the provider before the launch, not the model during it, and collect its security documents once. DeepInfra keeps its documents at the <a href="https://trust.deepinfra.com/">Trust Center</a>.</p>
+<h3>Strategy 4: Compare hosts, not just models</h3>
+<p>The same weights can be served at different precision and context lengths. Record both when you compare results.</p>
+<h3>Strategy 5: Move to dedicated capacity when the model earns it</h3>
+<p>Start on pay-per-token pricing. Once traffic is steady, compare your monthly token bill with the GPU-hour cost of a dedicated endpoint. DeepInfra’s guide to <a href="https://deepinfra.com/blog/serverless-vs-dedicated-llm-endpoints">serverless vs dedicated endpoints</a> explains when to switch.</p>
+<h3>Strategy 6: Plan cluster capacity separately</h3>
+<p>Very large, long-running workloads are a different purchase. <a href="https://deepinfra.com/deepcluster">DeepCluster</a> provides dedicated NVIDIA B300 clusters operated by DeepInfra, from $2.77/GPU-hr on a 5-year term, with the customer owning the hardware. The clusters run in a Tier 3 data center with a 99.982% facility uptime SLA. That rate is for 512 GPUs. The smallest cluster, 256 GPUs, is $2.80/GPU-hr on the same term.</p>
+<h2>Competitor Comparison: Inference providers for launch-day open-weight model access</h2>
+<p>Model lists and launch claims change weekly, so treat this table as a snapshot. These details come from each provider’s own pages, checked December 2026, and show what each provider says about itself, not measured results. Before you plan around a model, confirm on the provider’s site that it is still live.</p>
+<table><thead><tr><th>Provider</th><th>What it says about launch day</th><th>Hardware</th><th>Self-serve model range</th></tr></thead><tbody><tr><td>DeepInfra</td><td>New open-weight models are &quot;<a href="https://deepinfra.com">often live on release day</a>&quot;</td><td>Owns and operates its NVIDIA GPU infrastructure</td><td>Broad: text, image, video, speech, embeddings, rerankers, and <a href="https://deepinfra.com/models">more</a></td></tr><tr><td>Fireworks AI</td><td>Works &quot;<a href="https://fireworks.ai/product/inference">with the leading open model labs</a>&quot; and publishes <a href="https://fireworks.ai/blog/glm-5-2-api">day-zero launch posts</a></td><td>GPU fleets across <a href="https://fireworks.ai/blog/multi-region-deployment">30+ regions and dozens of cloud providers</a></td><td>Broad: text, vision-language, embedding, and reranker models</td></tr><tr><td>Together AI</td><td>&quot;<a href="https://www.together.ai/serverless-inference">Major open models ship on day zero</a>&quot;</td><td>GPU cloud; its serverless page does not name the chips used</td><td><a href="https://www.together.ai/models">Broad</a>: models from Z.ai, Moonshot AI, DeepSeek, Qwen, and others</td></tr><tr><td>Groq</td><td>No launch-day claim on its models page</td><td>Its own LPU chips</td><td><a href="https://console.groq.com/docs/models">Narrow</a>, with some models for enterprise customers only</td></tr><tr><td>Cerebras</td><td>No launch-day claim on its models page</td><td>Its own wafer-scale chips</td><td><a href="https://inference-docs.cerebras.ai/models/overview">Three models</a> on shared inference; more on dedicated</td></tr></tbody></table>
+<h2>Best inference providers for launch-day open-weight model access in 2026</h2>
+<p>DeepInfra publishes this list, so DeepInfra appears first as our editorial pick. The order is not a measured ranking. The other four follow the order of the comparison table, and each entry relies on the provider’s own pages, so use the rubric below to score them against your workload.</p>
+<h3>1. DeepInfra</h3>
+<p>DeepInfra is a purpose-built inference cloud for open-weight models. It offers three ways to run them: serverless APIs, dedicated endpoints, and DeepCluster. It runs on NVIDIA GPU infrastructure that it owns and operates, and existing OpenAI client code works after a change of base URL, API key, and model ID.</p>
+<p><strong>Documented launch-day releases in 2026</strong></p>
+<table><thead><tr><th>Model</th><th>Announcement date</th><th>Source</th></tr></thead><tbody><tr><td>NVIDIA Nemotron 3 Nano Omni</td><td>April 28</td><td><a href="https://deepinfra.com/blog/nvidia-nemotron-3-nano-omni-release">Launch partner announcement</a></td></tr><tr><td>NVIDIA Nemotron 3.5 Lightning</td><td>August 11</td><td><a href="https://deepinfra.com/blog/nvidia-nemotron-3.5-lightning-release">Day-zero announcement</a></td></tr><tr><td>NVIDIA Nemotron 3.5 Embed and Rerank</td><td>October 21</td><td><a href="https://deepinfra.com/blog/nvidia-nemotron-3.5-embed-rerank-release">Day-zero announcement</a></td></tr><tr><td>NVIDIA Nemotron 3.5 Decision</td><td>December 15</td><td><a href="https://deepinfra.com/blog/nvidia-nemotron-3-5-decision-release">Day-zero announcement</a></td></tr></tbody></table>
+<p>Nemotron 3 Nano Omni has since been retired from the catalog. DeepInfra also serves other major 2026 releases. Listed <a href="https://deepinfra.com/models">prices</a> in December 2026, excluding cached input:</p>
+<ul><li>zai-org/GLM-5.3: $0.563/M in · $2.50/M out</li><li>moonshotai/Kimi-K3.1-Pro: $1.90/M in · $9.50/M out, with a 5% discount</li><li>deepseek-ai/DeepSeek-V4.1-Flash: $0.14/M in · $0.42/M out</li></ul>
+<p><strong>Pros</strong></p>
+<ul><li>Dated launch posts you can check, across multimodal, text, retrieval, and decision models</li><li>Context length on text model pages, and served precision on most hosted open-weight text models</li></ul>
+<p><strong>Cons</strong></p>
+<ul><li>Not every model arrives on release day, so check the model page</li><li><a href="https://deepinfra.com/dedicated-endpoints">New dedicated endpoints</a> and larger GPU capacity (8-GPU nodes and clusters) go through sales</li></ul>
+<h3>2. Fireworks AI</h3>
+<p>Fireworks AI publishes day-zero posts for releases such as <a href="https://fireworks.ai/blog/glm-5-2-api">GLM 5.2</a> and <a href="https://fireworks.ai/blog/minimax-m3">MiniMax M3</a>. It says it works with the leading open model labs, runs GPU fleets across <a href="https://fireworks.ai/blog/multi-region-deployment">30+ regions and dozens of cloud providers</a>, and lists hundreds of text and vision-language models, plus embedding and reranker models.</p>
+<p><strong>Pros</strong></p>
+<ul><li>Detailed launch posts for many model families</li><li>Supports OpenAI’s Chat Completions and Responses APIs and Anthropic’s Messages API</li><li>Zero data retention by default, with a US-only processing option</li></ul>
+<p><strong>Cons</strong></p>
+<ul><li>Zero data retention has stated exceptions, such as opt-in features that store content, so check the terms</li></ul>
+<h3>3. Together AI</h3>
+<p>Together AI pairs a serverless API with Dedicated Inference, which runs on reserved, isolated compute. It says major open models ship on day zero, and its serverless catalog covers dozens of models from Z.ai, Moonshot AI, DeepSeek, Qwen, and others.</p>
+<p><strong>Pros</strong></p>
+<ul><li>Newer releases such as Kimi K3.1 Pro, GLM-5.3, and Tencent Hy4 are available on serverless</li><li>Dedicated endpoints can be pinned to a region</li></ul>
+<p><strong>Cons</strong></p>
+<ul><li>The performance figures on its serverless page are its own measurements, so test on your workload</li></ul>
+<h3>4. Groq</h3>
+<p>Groq serves models on its own LPU chips and adds selected models rather than a broad catalog. Groq’s <a href="https://console.groq.com/docs/models">models page</a> lists GPT OSS 120B, GPT OSS 20B, and two Whisper speech models as self-serve production models. Qwen3.8-27B is self-serve in preview.</p>
+<p><strong>Pros</strong></p>
+<ul><li>High listed speeds: about 500 tokens per second for GPT OSS 120B and 1,000 for GPT OSS 20B</li></ul>
+<p><strong>Cons</strong></p>
+<ul><li>Muse Spark Open and MiniMax M2.7 are listed for enterprise customers only</li><li>Preview models can be discontinued at short notice, so follow the <a href="https://console.groq.com/docs/deprecations">deprecations page</a></li></ul>
+<h3>5. Cerebras</h3>
+<p>Cerebras lists gpt-oss-120b, Qwen 3.8 27B, and Inkling 2 Small on <a href="https://inference-docs.cerebras.ai/models/overview">shared inference</a>, with Inkling 2 Small in preview. It runs them on its own wafer-scale chips and offers more models, including newer large ones, on dedicated inference.</p>
+<p><strong>Pros</strong></p>
+<ul><li>Very high listed output speed, about 3,000 tokens per second for gpt-oss-120b</li></ul>
+<p><strong>Cons</strong></p>
+<ul><li>Newer large models such as Kimi K3.1 Pro need <a href="https://inference-docs.cerebras.ai/capabilities/reasoning">dedicated inference</a></li></ul>
+<h2>Evaluation rubric for inference providers offering launch-day open-weight model access</h2>
+<p>Score each provider out of 100. Keep the total at 100 if you change the weights.</p>
+<table><thead><tr><th>Category</th><th>Weight</th><th>What to check</th></tr></thead><tbody><tr><td><strong>Launch record</strong></td><td>25</td><td>Dated launch posts for the last five models you cared about</td></tr><tr><td><strong>Correctness at launch</strong></td><td>20</td><td>Results on your own prompts, plus tool calling and long context</td></tr><tr><td><strong>Capacity after launch</strong></td><td>15</td><td>Error rate and latency during the first week</td></tr><tr><td><strong>Model range</strong></td><td>15</td><td>Model families available without a sales call</td></tr><tr><td><strong>Data handling</strong></td><td>10</td><td>Certifications, retention terms, processing region</td></tr><tr><td><strong>Deprecation policy</strong></td><td>10</td><td>Notice period and how many models were retired this year</td></tr><tr><td><strong>Path to dedicated capacity</strong></td><td>5</td><td>Whether you can reserve GPUs without changing API format</td></tr></tbody></table>
+<p>Weight correctness and capacity higher if you plan to move production traffic quickly.</p>
+<h2>How DeepInfra compares for launch-day open-weight model access</h2>
+<p>DeepInfra suits teams that want to test new open-weight models early and then keep the winners on the same platform. It pairs dated day-zero launch posts with a broad self-serve catalog, and the same OpenAI-compatible API carries a model from serverless to dedicated endpoints. For very large workloads, DeepCluster adds dedicated clusters.</p>
+<p>Consider Fireworks AI or Together AI as a second source, in case a model you need reaches them first. Both advertise day-zero releases, Fireworks AI offers zero data retention by default, and Together AI lets you pin dedicated endpoints to a region. Choose Groq or Cerebras when speed on a specific supported model matters more than range. Their self-serve lists are short, and some models are reserved for enterprise customers or dedicated inference.</p>
+<p><a href="https://deepinfra.com">Get started with DeepInfra</a>, or browse the <a href="https://deepinfra.com/models">model catalog</a> to see what is live today.</p>
+<h2>FAQs about inference providers and launch-day open-weight model access</h2>
+<h3>Which inference providers make new open-weight models available on launch day?</h3>
+<p>DeepInfra, Fireworks AI, and Together AI all advertise day-zero releases, but coverage varies by model. To confirm one, compare the lab’s release date with the date on the provider’s post, then call the model yourself.</p>
+<h3>Which inference provider can host a new open-weight model at launch with day-one capacity?</h3>
+<p>Ask two questions: is the model live, and can the provider handle your peak number of requests in flight? On DeepInfra, public models start with a limit of 200 concurrent requests per model, and you can request more from the dashboard. Dedicated endpoints have no rate limit. A 429 error reading “Rate limited” means you passed the public-model limit, while “Model busy” means the model is at capacity. On a public model, retry after a short wait. On a dedicated endpoint, raise <code>max_instances</code>.</p>
+<h3>Which inference API providers support the widest range of open-weight models?</h3>
+<p>By published counts, Fireworks AI lists hundreds of models, DeepInfra lists 200+, and Together AI describes dozens on serverless. Providers may count variants differently, so compare the model families you use rather than the totals.</p>
+<h3>Should I move production traffic to a new model on launch day?</h3>
+<p>Usually not. Once your tests pass, send the new model a small share of traffic and compare error rate, latency, and output quality with your current model. Keep the old model available until the results hold steady.</p>
+<h3>How do I try a new model on DeepInfra?</h3>
+<p>Create an API key, point your OpenAI client at <code>https://api.deepinfra.com/v1/openai</code>, and use the exact model ID from the model page. The <a href="https://docs.deepinfra.com/">docs</a> include examples.</p>]]></content:encoded>
+    </item>
+    <item>
       <title>How to Serve an LLM for Spiky Consumer Traffic Without Payin…</title>
       <link>https://deepinfra.com/blog/serve-llm-spiky-traffic-cost</link>
       <guid isPermaLink="false">https://deepinfra.com/blog/serve-llm-spiky-traffic-cost?li=1</guid>
@@ -4307,225 +4622,6 @@ print(response.json())</code></pre>
 <p>Choosing a Wan API provider means comparing price at your working resolution, the inputs you need, and how much operational data the provider publishes. Quality is set by the model, so the decision rests on those practical factors. Our <a href="https://deepinfra.com/blog/best-api-providers-wan-3-0-integration">guide to the best Wan 3.0 API providers</a> applies them provider by provider.</p>
 <ul><li>Choose DeepInfra for one API across Wan generations, 1080P final renders, and zero-retention data handling.</li><li>Choose Alibaba Cloud for first-party access, regional pricing, and a Prime tier.</li><li>Choose OpenRouter for a low 1080P rate and published reliability figures.</li><li>Choose fal or Atlas Cloud for a typed client or compliance listings.</li></ul>
 <p>A similar comparison for language models covers <a href="https://deepinfra.com/blog/best-glm-5-3-api-providers">GLM-5.3 API providers</a>.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>From Search Results to Evidence: NVIDIA Nemotron 3.5 Embed a…</title>
-      <link>https://deepinfra.com/blog/nvidia-nemotron-3.5-embed-rerank-release</link>
-      <guid isPermaLink="false">https://deepinfra.com/blog/nvidia-nemotron-3.5-embed-rerank-release?li=1</guid>
-      <pubDate>Wed, 21 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Full title: From Search Results to Evidence: NVIDIA Nemotron 3.5 Embed and Rerank on DeepInfra</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/5a89979bb1cb&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/5a89979bb1cb&amp;lang=en">English</a></p>
-<p><img src="https://deepinfra.com/blog/nvidia-nemotron-3.5-embed-rerank-release.png" alt="From Search Results to Evidence: NVIDIA Nemotron 3.5 Embed and Rerank on DeepInfra"></p>
-<p><a href="https://huggingface.co/blog/nvidia/nemotron-retriever-world-class-agentic-retrieval">NVIDIA Nemotron 3.5 Embed and Rerank</a>, part of the <a href="https://huggingface.co/collections/nvidia/nemotron-retriever">NVIDIA Nemotron Retriever</a> collection, are available on DeepInfra from Day 0. Starting today, you can access <a href="https://deepinfra.com/nvidia/Nemotron-3.5-Embed-1B-BF16">Embed 1B</a>, <a href="https://deepinfra.com/nvidia/Nemotron-3.5-Embed-8B-BF16">Embed 8B</a>, and <a href="https://deepinfra.com/nvidia/Nemotron-3.5-Rerank-8B-BF16">Rerank 8B</a> through the DeepInfra API with no deployment setup and pay-per-token pricing.</p>
-<p>Enterprise agents are only as good as the information they can retrieve. A support agent needs the specific clause from a policy PDF. A finance agent needs the number contained in a chart, rather than the surrounding text.</p>
-<p>Traditional text-only retrieval can miss critical information embedded in tables, charts, and complex document layouts. Nemotron 3.5 Embed helps retrieve information across text and visual content, while Rerank prioritizes the most relevant results for downstream reasoning.</p>
-<p>Together, they help developers build retrieval pipelines that provide agents with stronger evidence while using their context and inference budgets more efficiently.</p>
-<h2>What’s new in Nemotron 3.5 Embed and Rerank?</h2>
-<p>Embed and Rerank are part of NVIDIA Nemotron Retriever, a collection of open, leaderboard-winning models for building retrieval systems for agents, alongside Nemotron 3.5 Parse for turning complex documents into structured, agent-ready content.</p>
-<p><strong>Multimodal embeddings.</strong> Nemotron 3.5 Embed creates unified representations across text, tables, charts, images, diagrams, and document pages, so agents can retrieve information even when the answer is expressed visually. It comes in two sizes: 1B for efficiency at scale and 8B for quality-focused retrieval, particularly in agentic workflows.</p>
-<p><strong>Reranking built for agents.</strong> Nemotron 3.5 Rerank 8B scores retrieved passages against an agent’s question, then prioritizes the most relevant evidence for the reasoning model. It supports agents that retrieve iteratively and compare evidence across multiple sources.</p>
-<p><strong>Better retrieval quality, more efficient agent workflows.</strong> NVIDIA Nemotron 3.5 Embed 8B leads the <a href="https://mteb-leaderboard.hf.space/benchmark/ViDoRe%28v3.1%29">ViDoRe v3.1</a> leaderboard among dense retrieval models, while adding Nemotron 3.5 Rerank reduces agent inference costs by up to 14% in NVIDIA evaluations.</p>
-<p><strong>Open and customizable.</strong> The weights are open, and NVIDIA publishes NeMo post-training recipes for adapting retrieval to your own terminology, data, and relevance criteria.</p>
-<h2>What you can build</h2>
-<ul><li><strong>Agentic RAG over enterprise documents:</strong> Retrieve relevant information from PDFs, presentations, scanned pages, tables, charts, and diagrams—not just extracted text.</li><li><strong>Multi-step research agents:</strong> Support query rewriting, iterative retrieval, and evidence comparison across multiple resources.</li><li><strong>Agent memory and code retrieval:</strong> Retrieve relevant context from stored interactions, technical documentation, and code repositories to support long-running workflows and coding agents.</li></ul>
-<h2>Getting started on DeepInfra</h2>
-<p>Get an API key from the <a href="https://deepinfra.com/dash/api_keys">DeepInfra dashboard</a> and set it as DEEPINFRA_TOKEN. The example below embeds a support question and four passages with Embed 1B, keeps the three closest, and reranks them with Rerank 8B. Set input_type to &quot;query&quot; for questions and &quot;passage&quot; for the content you search over.</p>
-<pre><code>import os
-
-import numpy as np
-import requests
-from openai import OpenAI
-
-TOKEN = os.environ[&quot;DEEPINFRA_TOKEN&quot;]
-EMBED = &quot;nvidia/Nemotron-3.5-Embed-1B-BF16&quot;
-RERANK = &quot;nvidia/Nemotron-3.5-Rerank-8B-BF16&quot;
-
-client = OpenAI(
-    api_key=TOKEN,
-    base_url=&quot;https://api.deepinfra.com/v1/openai&quot;,
-)
-
-query = &quot;What is the refund window for annual plans?&quot;
-docs = [
-    &quot;Monthly plans can be cancelled at any time from the billing page.&quot;,
-    &quot;Annual plans can be refunded in full within 30 days of purchase.&quot;,
-    &quot;Enterprise contracts follow the terms in the signed order form.&quot;,
-    &quot;Invoices are emailed on the first business day of each month.&quot;,
-]
-
-# 1. Retrieve: embed the query and documents, keep the closest matches
-q = client.embeddings.create(
-    model=EMBED, input=[query], extra_body={&quot;input_type&quot;: &quot;query&quot;}
-)
-d = client.embeddings.create(
-    model=EMBED, input=docs, extra_body={&quot;input_type&quot;: &quot;passage&quot;}
-)
-q_vec = np.array(q.data[0].embedding)
-d_vecs = np.array([e.embedding for e in d.data])
-similarity = d_vecs @ q_vec  # vectors are L2-normalized
-candidates = [docs[i] for i in np.argsort(-similarity)[:3]]
-
-# 2. Rerank: score each candidate against the query
-resp = requests.post(
-    f&quot;https://api.deepinfra.com/v1/inference/{RERANK}&quot;,
-    headers={&quot;Authorization&quot;: f&quot;Bearer {TOKEN}&quot;},
-    json={&quot;queries&quot;: [query] * len(candidates), &quot;documents&quot;: candidates},
-)
-for score, doc in sorted(zip(resp.json()[&quot;scores&quot;], candidates), reverse=True):
-    print(f&quot;{score:.3f}  {doc}&quot;)</code></pre>
-<p><strong>Output:</strong></p>
-<pre><code>-1.112  Annual plans can be refunded in full within 30 days of purchase.
--2.912  Monthly plans can be cancelled at any time from the billing page.
--3.290  Invoices are emailed on the first business day of each month.</code></pre>
-<p>The passage that answers the question comes out on top. Rerank returns raw relevance scores, so negative values are expected.</p>
-<p><strong>Tip: search page images, too.</strong> Embed also accepts images, so a screenshot of a policy table can be retrieved by a plain-language question:</p>
-<p><img src="https://deepinfra.com/blog/nvidia-nemotron-3.5-embed-rerank-release-refund-policy.png" alt="Policy page with the refund terms in a table"></p>
-<pre><code>import base64
-
-with open(&quot;refund_policy_page.png&quot;, &quot;rb&quot;) as f:
-    page_b64 = base64.b64encode(f.read()).decode()
-
-page = client.embeddings.create(
-    model=EMBED,
-    input=[[
-        {&quot;type&quot;: &quot;image_url&quot;, &quot;image_url&quot;: {&quot;url&quot;: f&quot;data:image/png;base64,{page_b64}&quot;}},
-    ]],
-    extra_body={&quot;input_type&quot;: &quot;passage&quot;},
-)
-page_vec = np.array(page.data[0].embedding)
-print(f&quot;{page_vec @ q_vec:.3f}&quot;)</code></pre>
-<p><strong>Output:</strong> 0.576 (vs. 0.110 for &quot;How do I reset my password?&quot;)</p>
-<h2>Pricing</h2>
-<p>DeepInfra offers pay-per-token access to Nemotron 3.5 Embed 1B, Embed 8B, and Rerank 8B. Per 1M input tokens, each with a 32K-token context window:</p>
-<ul><li><a href="https://deepinfra.com/nvidia/Nemotron-3.5-Embed-1B-BF16">Embed 1B</a> is $0.015 for text, $0.035 for image inputs</li><li><a href="https://deepinfra.com/nvidia/Nemotron-3.5-Embed-8B-BF16">Embed 8B</a> is $0.035 for text, $0.070 for image inputs</li><li><a href="https://deepinfra.com/nvidia/Nemotron-3.5-Rerank-8B-BF16">Rerank 8B</a> is $0.050</li></ul>
-<p>See <a href="https://deepinfra.com/pricing">DeepInfra pricing</a> for current rates.</p>
-<h2>Get started with Nemotron Retriever on DeepInfra</h2>
-<p>Build retrieval pipelines that search across text and visual content, rerank candidate results, and provide AI agents with more relevant evidence.</p>
-<p>Explore the available models:</p>
-<ul><li><a href="https://deepinfra.com/nvidia/Nemotron-3.5-Embed-1B-BF16">Nemotron 3.5 Embed 1B</a></li><li><a href="https://deepinfra.com/nvidia/Nemotron-3.5-Embed-8B-BF16">Nemotron 3.5 Embed 8B</a></li><li><a href="https://deepinfra.com/nvidia/Nemotron-3.5-Rerank-8B-BF16">Nemotron 3.5 Rerank 8B</a></li></ul>
-<p>Get your API key, follow the Python walkthrough, and start building. Questions or feedback? Contact <a href="mailto:feedback@deepinfra.com">feedback@deepinfra.com</a>.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Wan 3.0 Pricing Guide: Alibaba vs OpenRouter vs DeepInfra</title>
-      <link>https://deepinfra.com/blog/wan-3-0-pricing-guide</link>
-      <guid isPermaLink="false">https://deepinfra.com/blog/wan-3-0-pricing-guide?li=1</guid>
-      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/f0ec84a88566&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/f0ec84a88566&amp;lang=en">English</a></p>
-<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/10/wan-pricing-guide.png" alt="Wan 3.0 Pricing Guide: Alibaba vs OpenRouter vs DeepInfra"></p>
-<p><a href="https://deepinfra.com/Wan-AI/Wan3.0-Video">Wan3.0</a> costs very different amounts depending on where you buy it. Alibaba Cloud, the model’s creator, lists it from $0.041256 per second outside Singapore. OpenRouter lists it from $0.0425 per second at 480p. DeepInfra lists Wan3.0-Video at $0.20 per second and accepts reference images, video, audio, files, and web pages.</p>
-<p>Alibaba and OpenRouter are the cheaper entry points. DeepInfra’s broader request schema is easier to justify for multimodal, document-heavy workflows.</p>
-<h2><strong>Wan3.0 Executive Summary</strong></h2>
-<p>Alibaba Cloud prices Wan3.0 by region. Its Singapore listing is $0.05, $0.10, and $0.20 per second at 480p, 720p, and 1080p. Its US, Germany, Japan, and China regions list a flat $0.041256, $0.082513, and $0.165025. OpenRouter lists Wan 3.0 from $0.0425 per second at 480p, which implies about $0.085 at 720p and $0.17 at 1080p under the same 15% discount. DeepInfra lists a single rate of $0.20 per second regardless of tier.</p>
-<p>Comparing generations before you commit also matters. OpenRouter lists Wan 2.6 text-to-video from $0.04 per second, and DeepInfra’s Wan2.6 text-to-video model costs $0.10 per second.</p>
-<table><thead><tr><th><strong>Best for</strong></th><th><strong>Provider</strong></th><th><strong>Why</strong></th></tr></thead><tbody><tr><td>Lowest list price outside Singapore</td><td>Alibaba Cloud, wan3.0-video</td><td>US, Germany, Japan, and China regions list $0.041256 to $0.165025 per second</td></tr><tr><td>Document-heavy or high-input-complexity workflows</td><td>DeepInfra, Wan-AI/Wan3.0-Video</td><td>Accepts reference images, video, audio, files, and web pages through one media array</td></tr><tr><td>Visible latency and availability data</td><td>OpenRouter, alibaba/wan-3.0</td><td>Publishes latency and availability for its single routed provider</td></tr><tr><td>Managed access with production controls</td><td>DeepInfra, Wan-AI/Wan3.0-Video</td><td>Lists a public Partner model with resolution, duration, watermark, prompt extension, and seed controls</td></tr></tbody></table>
-<h2><strong>How Wan3.0 Is Billed</strong></h2>
-<p>Video models do not follow the <a href="https://deepinfra.com/blog/pricing-101-token-math-cost-per-completion">token pricing</a> that language models use. You buy seconds of generated video, and the price changes with provider packaging and resolution.</p>
-<h3><strong>What drives the bill</strong></h3>
-<ul><li>The number of seconds you generate</li><li>The resolution tier you choose, where most providers price tiers separately</li><li>The provider and region you use</li><li>The number of regenerations you need when a clip misses the target</li></ul>
-<table><thead><tr><th><strong>Billing factor</strong></th><th><strong>What it is</strong></th><th><strong>Why it matters</strong></th></tr></thead><tbody><tr><td>Output video seconds</td><td>The duration of the generated clip</td><td>This is the main cost driver across all three providers</td></tr><tr><td>Resolution tier</td><td>480p, 720p, or 1080p output</td><td>Alibaba’s and OpenRouter’s rates scale with resolution, so drafts at 480p cost a fraction of final renders</td></tr><tr><td>Region</td><td>Which Alibaba Cloud region serves the request</td><td>Singapore prices roughly 20% above the other five listed regions</td></tr><tr><td>Prompt and media inputs</td><td>Text, images, reference video, reference audio, files, and links</td><td>None of the three listings shows a separate token charge for inputs</td></tr><tr><td>Regenerations</td><td>Extra paid generations after prompt misses or quality problems</td><td>A lower rate can still cost more if clips need frequent reruns</td></tr></tbody></table>
-<h2><strong>Provider-Specific Cost Advantages and Disadvantages</strong></h2>
-<table><thead><tr><th><strong>Provider</strong></th><th><strong>Cost advantages</strong></th><th><strong>Cost disadvantages</strong></th></tr></thead><tbody><tr><td>Alibaba Cloud, wan3.0-video</td><td>First-party pricing with no markup. US, Germany, Japan, and China regions list the lowest per-second rates of the three. Editing and extension are included at the same rate.</td><td>Singapore pricing runs about 20% above the other regions. A 300 requests-per-minute limit applies everywhere, and batch inference and fine-tuning are not supported.</td></tr><tr><td>OpenRouter, alibaba/wan-3.0</td><td>Lowest listed entry price at $0.0425 per second for 480p. Clear per-second pricing suits batch generation and text or image-driven flows.</td><td>The listing shows text, image, and reference image inputs. Pipelines that need files, links, or reference audio may need extra preprocessing. Availability near 85% means some requests may need resubmitting.</td></tr><tr><td>DeepInfra, Wan-AI/Wan3.0-Video</td><td>Accepts text, images, reference video, reference audio, files, and web pages. One endpoint can replace several preprocessing steps. Controls for duration, resolution, seed, prompt extension, and watermark suit production use.</td><td>Lists a single rate of $0.20 per second, higher than the non-Singapore Alibaba Cloud and OpenRouter rates at every tier (equal to the Singapore 1080p rate). Teams that only need plain text-to-video or image-to-video may pay for flexibility they do not use.</td></tr></tbody></table>
-<h2><strong>Practical Cost Guidance by Provider</strong></h2>
-<h3><strong>Alibaba Cloud suits the lowest list price</strong></h3>
-<p>Outside Singapore, Alibaba’s own rates undercut both OpenRouter and DeepInfra at every resolution tier. Teams that can route requests to the US, Germany, Japan, or China regions get the cheapest list price with no intermediary.</p>
-<h3><strong>OpenRouter suits the cheapest routed second</strong></h3>
-<p>Among the gateway options, OpenRouter has the lowest listed rate at 480p and publishes latency and availability data, which helps with cost-controlled iteration on prompts.</p>
-<h3><strong>DeepInfra suits pipeline-heavy workloads</strong></h3>
-<p>If one endpoint can take a reference image, reference audio, a file, or a web page, you need fewer surrounding services. The per-second rate is higher, but the total workflow cost can still be lower.</p>
-<h3><strong>Resolution discipline matters</strong></h3>
-<p>Testing prompts at 1080p turns small experiments into budget items. A safer pattern looks like this:</p>
-<ul><li>Draft at 480p when possible.</li><li>Validate motion and content.</li><li>Rerun only the shortlisted clips at higher resolution.</li></ul>
-<p>The saving depends on the provider. Alibaba’s and OpenRouter’s rates drop with resolution, while DeepInfra lists a single rate, so a 480p draft on DeepInfra saves time but not money.</p>
-<h3><strong>Regenerations are the hidden cost</strong></h3>
-<p>OpenRouter’s published latency and availability help you estimate the cost of unstable runs. Every miss costs generation time, and every resubmitted job delays the pipeline.</p>
-<h3><strong>Input complexity changes the economics</strong></h3>
-<p>Teams that pass documents, URLs, audio references, and mixed media gain from DeepInfra’s broader request schema, which can remove glue code. Teams that send prompts and an occasional first-frame image can defend Alibaba’s or OpenRouter’s lower rate more easily.</p>
-<h3><strong>Treat token cost as render cost</strong></h3>
-<p>With language models, cost follows prompt and completion length. With Wan3.0, the closer mental model is rendering. Every extra second, every higher resolution, and every unnecessary rerun adds to the bill.</p>
-<h2><strong>DeepInfra for Wan3.0</strong></h2>
-<p>DeepInfra prices Wan-AI/Wan3.0-Video at $0.20 per second of generated video. It positions the model as a premium and flexible video endpoint, not a commodity render API.</p>
-<p>The platform runs on bare-metal infrastructure in US data centers and is SOC 2 and ISO 27001 certified. A zero-retention policy covers inputs and outputs.</p>
-<p>DeepInfra also hosts lower-priced video models for lighter jobs, including <a href="https://deepinfra.com/Wan-AI/Wan2.6-T2V">Wan2.6 text-to-video</a> at $0.10 per second and <a href="https://deepinfra.com/google/veo-3.1-fast">Google Veo 3.1 Fast</a> at $0.15 per second. A <a href="https://deepinfra.com/blog/qwen3-8-27b-pricing-deepinfra-vs-alibaba">comparison of DeepInfra and Alibaba pricing</a> for a language model shows how the two platforms differ on a shared model.</p>
-<h2><strong>Real-World Cost Scenarios for Developers</strong></h2>
-<p>Each scenario uses DeepInfra’s $0.20 per second rate. OpenRouter figures use its $0.17 (1080p) and $0.0425 (480p) per-second rates. Alibaba Cloud figures use its non-Singapore 1080p rate of $0.165025 per second.</p>
-<h3><strong>Scenario 1: URL-to-video explainer pipeline</strong></h3>
-<p>An internal tool turns product pages, docs, and launch URLs into short explainer clips. Wan3.0 on DeepInfra can parse web pages, files, and complex images directly, so many requests skip a separate extraction layer.</p>
-<ul><li>Volume: 200 videos per month at 10 seconds each, or 2,000 output seconds</li><li>DeepInfra: 2,000 seconds at $0.20 per second equals $400</li><li>OpenRouter: $340 at 1080p, or $85 at 480p</li><li>Alibaba Cloud: $330.05 at 1080p outside Singapore, or $400 in Singapore</li></ul>
-<p>This scenario fits apps that accept raw links, uploaded briefs, or mixed reference assets from users.</p>
-<h3><strong>Scenario 2: Character-consistent marketing video</strong></h3>
-<p>A team needs recurring short videos with consistent characters, style, and sound cues across campaigns. DeepInfra supports reference images, reference video, reference audio, and editing workflows through one endpoint.</p>
-<ul><li>Volume: 120 videos per month at 15 seconds each, or 1,800 output seconds</li><li>DeepInfra: 1,800 seconds at $0.20 per second equals $360</li><li>OpenRouter: $306 at 1080p, or $76.50 at 480p</li><li>Alibaba Cloud: $297.05 at 1080p outside Singapore, or $360 in Singapore</li></ul>
-<p>The higher DeepInfra rate pays off when consistency matters more than the cheapest draft.</p>
-<h3><strong>Scenario 3: Creative tooling with reproducible outputs</strong></h3>
-<p>A developer-facing video API or creative copilot needs controllable reruns. DeepInfra exposes seed, duration, resolution, watermark, and prompt extension controls for repeatable regeneration.</p>
-<ul><li>Volume: 500 videos per month at 5 seconds each, or 2,500 output seconds</li><li>DeepInfra: 2,500 seconds at $0.20 per second equals $500</li><li>OpenRouter: $425 at 1080p, or $106.25 at 480p</li><li>Alibaba Cloud: $412.56 at 1080p outside Singapore, or $500 in Singapore</li></ul>
-<p>This scenario suits SaaS products where developers want standardized generation settings.</p>
-<h3><strong>Scenario 4: Media-rich asset transformation service</strong></h3>
-<p>A service accepts customer media packs that include a brief as a file, a reference clip, a voice cue, and a set of images. DeepInfra handles reference_audio, reference_video, reference_image, file, and link inputs in one model interface.</p>
-<ul><li>Volume: 80 videos per month at 20 seconds each, or 1,600 output seconds</li><li>DeepInfra: 1,600 seconds at $0.20 per second equals $320</li><li>OpenRouter: $272 at 1080p, or $68 at 480p</li><li>Alibaba Cloud: $264.04 at 1080p outside Singapore, or $320 in Singapore</li></ul>
-<p>The higher DeepInfra rate is easiest to justify here, because it replaces preprocessing steps and format handoffs between services.</p>
-<h3><strong>Scenario 5: Production batch generation with audio</strong></h3>
-<p>A steady monthly batch of short clips with generated audio needs one endpoint that can take prompt-only jobs today and richer media-guided jobs later. DeepInfra’s default audio and broad input design simplify that migration.</p>
-<ul><li>Volume: 300 videos per month at 8 seconds each, or 2,400 output seconds</li><li>DeepInfra: 2,400 seconds at $0.20 per second equals $480</li><li>OpenRouter: $408 at 1080p, or $102 at 480p</li><li>Alibaba Cloud: $396.06 at 1080p outside Singapore, or $480 in Singapore</li></ul>
-<p>This scenario suits teams that expect to move from prompt-based generation to reference-heavy generation.</p>
-<h3><strong>Monthly cost summary</strong></h3>
-<p>Alibaba Cloud figures below use its non-Singapore 1080p rate of $0.165025 per second.</p>
-<table><thead><tr><th><strong>Scenario</strong></th><th><strong>Output seconds</strong></th><th><strong>Alibaba Cloud</strong></th><th><strong>OpenRouter 1080p</strong></th><th><strong>OpenRouter 480p</strong></th><th><strong>DeepInfra</strong></th></tr></thead><tbody><tr><td>1. URL-to-video explainers</td><td>2,000</td><td>$330.05</td><td>$340</td><td>$85</td><td>$400</td></tr><tr><td>2. Character-consistent marketing</td><td>1,800</td><td>$297.05</td><td>$306</td><td>$76.50</td><td>$360</td></tr><tr><td>3. Reproducible creative tooling</td><td>2,500</td><td>$412.56</td><td>$425</td><td>$106.25</td><td>$500</td></tr><tr><td>4. Media-rich transformation</td><td>1,600</td><td>$264.04</td><td>$272</td><td>$68</td><td>$320</td></tr><tr><td>5. Production batch with audio</td><td>2,400</td><td>$396.06</td><td>$408</td><td>$102</td><td>$480</td></tr></tbody></table>
-<h3><strong>What the scenarios show</strong></h3>
-<p>Alibaba Cloud’s non-Singapore regions list the lowest cost at 1080p in every scenario, since there is no intermediary markup. DeepInfra’s strength with Wan3.0 is input range and production controls, not the lowest price per second.</p>
-<p>Apps that need only plain text-to-video or simple image-to-video can defend Alibaba’s or OpenRouter’s rate on render cost alone. Apps that need reference audio, reference video, file parsing, web page ingestion, editing, replication, or driving often find DeepInfra more practical despite the higher rate.</p>
-<p>A split workflow shows the gap. Take 100 drafts of 10 seconds and 10 finals of 10 seconds. Running everything on DeepInfra uses 1,100 seconds and costs $220. Drafting on OpenRouter at 480p costs $42.50 for 1,000 seconds, and 100 final seconds on DeepInfra cost $20, for a total of $62.50.</p>
-<h2><strong>Conclusion</strong></h2>
-<p>The core decision with Wan3.0 depends on more than price per second. It depends on the workflow assumptions built into the provider. Alibaba Cloud and OpenRouter offer lower entry rates, and OpenRouter publishes latency and availability data, which helps when you iterate fast and cost leads. DeepInfra offers a richer input surface and production controls, which matter once a pipeline moves beyond prompt-plus-image into reference video, audio, files, or web pages. Broader <a href="https://deepinfra.com/blog/inference-economics-ai-costs-at-scale">inference costs at scale</a> follow the same logic.</p>
-<p>Weigh four factors before you commit: input complexity, expected regeneration rate, resolution discipline, and whether going direct to Alibaba Cloud fits your region and rate-limit needs. Defaulting to 1080p for every draft shifts the economics quickly on any provider.</p>
-<p>If your workflow is ready for production and needs the full range of reference inputs, DeepInfra’s Wan-AI/Wan3.0-Video is a practical starting point. If your inputs are simpler and price leads, compare Alibaba’s own regional rates against OpenRouter before you commit.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Granite 4.2 8B API Review: Providers Compared</title>
-      <link>https://deepinfra.com/blog/granite-4-2-8b-api-review</link>
-      <guid isPermaLink="false">https://deepinfra.com/blog/granite-4-2-8b-api-review?li=1</guid>
-      <pubDate>Mon, 19 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/d55010ae81b8&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/d55010ae81b8&amp;lang=en">English</a></p>
-<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/10/Granite-4.2-8B-API-Review.png" alt="Granite 4.2 8B API Review: Providers Compared"></p>
-<h2><strong>Granite 4.2 8B API Review Summary</strong></h2>
-<table><thead><tr><th><strong>Attribute</strong></th><th><strong>Details</strong></th></tr></thead><tbody><tr><td>Creator / Type</td><td>IBM, open-weights model</td></tr><tr><td>Release Date</td><td>August 25, 2026</td></tr><tr><td>Reasoning</td><td>Yes, a reasoning model with built-in chain-of-thought</td></tr><tr><td>Modalities</td><td>Text in, text out (not multimodal, no image input)</td></tr><tr><td>Context Window</td><td>131,072 tokens (about 197 A4 pages), with a long-context extension to 512K</td></tr><tr><td>Size / License / Weights</td><td>8B parameters, Apache 2.0, weights on Hugging Face (ibm-granite/granite-4.2-8b)</td></tr><tr><td>Intelligence</td><td>11 on the Artificial Analysis Intelligence Index, ranked 35th of 141 models and above the median of 8 for similar-size open-weight models</td></tr><tr><td>Cost</td><td>$0.06 per 1M input tokens, $0.25 per 1M output tokens, a 75% cache discount, and about $0.02 per Intelligence Index task</td></tr><tr><td>Speed</td><td>98.4 output tokens per second, above the median of about 75</td></tr><tr><td>Latency (TTFT)</td><td>0.85 seconds, better than the 1.17-second median</td></tr><tr><td>Verbosity</td><td>130M output tokens generated across the Intelligence Index, against a median of 82M</td></tr><tr><td>Availability</td><td>Available through two API providers, CoreWeave and DeepInfra, with pricing that varies by provider</td></tr></tbody></table>
-<h2><strong>Introduction to Granite 4.2 8B</strong></h2>
-<p><a href="https://deepinfra.com/ibm-granite/granite-4.2-8b">Granite 4.2 8B</a> is the mid-size reasoning model in IBM’s Granite 4.2 family. IBM positions it as a balanced model for general-purpose enterprise applications. Built-in chain-of-thought reasoning inside <code>&lt;think&gt;…&lt;/think&gt;</code> tags supports strong results on reasoning-heavy benchmarks such as AIME 2025 (86.67) and LiveCodeBench v6 (73.24).</p>
-<p>Three thinking modes let you balance depth against latency on each query: full thinking (the default), non-thinking, and low-effort.</p>
-<p>The model is a decoder-only dense transformer. It uses grouped query attention (32 attention heads and 8 KV heads), rotary position embeddings (RoPE), and an MLP with SwiGLU activation.</p>
-<p>It supports 12 languages: English, German, Spanish, French, Japanese, Portuguese, Arabic, Czech, Italian, Korean, Dutch, and Chinese.</p>
-<h3><strong>Key capabilities</strong></h3>
-<ul><li><strong>Built-in reasoning:</strong> Native chain-of-thought improves performance on math, coding, and complex multi-step problems.</li><li><strong>Flexible thinking modes:</strong> You can switch between full thinking, non-thinking, and low-effort modes within a single model.</li><li><strong>Reasoning-augmented tool calling:</strong> The model reasons about which tool to call, and why, before it makes the call.</li><li><strong>Agentic workflows:</strong> Reinforcement learning covered software engineering on real repositories, multi-step terminal tasks, and multi-hop web search.</li></ul>
-<h2><strong>API Providers Comparison</strong></h2>
-<p>Artificial Analysis tracks two providers for Granite 4.2 8B: DeepInfra and CoreWeave. OpenRouter routes between them, and Puter.js offers a free developer integration. Our guide to the <a href="https://deepinfra.com/blog/best-api-providers-granite-4-2-8b">best API providers for Granite 4.2 8B</a> covers each option in more detail.</p>
-<table><thead><tr><th><strong>Provider</strong></th><th><strong>Blended Price (per 1M tokens)</strong></th><th><strong>Output Speed</strong></th><th><strong>Latency (median first chunk)</strong></th><th><strong>Key Differentiator</strong></th></tr></thead><tbody><tr><td>DeepInfra</td><td>$0.05</td><td>120 t/s</td><td>0.77 s</td><td>Lowest input and cache prices ($0.06 and $0.015 per 1M) and the highest measured output speed</td></tr><tr><td>CoreWeave</td><td>$0.07</td><td>89 t/s</td><td>0.74 s</td><td>Lowest output price ($0.15 per 1M) and slightly lower first-chunk latency</td></tr><tr><td>OpenRouter</td><td>$0.06 in / $0.25 out on the DeepInfra route</td><td>Depends on the routed provider</td><td>Depends on the routed provider</td><td>Automatic failover between DeepInfra and CoreWeave through one OpenAI-compatible API</td></tr><tr><td>Puter.js</td><td>Free to developers under a user-pays model</td><td>Not published</td><td>Not published</td><td>Free integration with no backend or API key setup</td></tr></tbody></table>
-<p>Latency in the table is the median time to the first chunk. A reasoning model also spends time thinking before its first answer token. Artificial Analysis measures that time at 17.78 seconds on DeepInfra and 22.65 seconds on CoreWeave.</p>
-<p>OpenRouter’s own provider table shows the same ordering on throughput, with DeepInfra ahead of CoreWeave.</p>
-<h2><strong>Best API Options</strong></h2>
-<p>Three options cover most use cases:</p>
-<table><thead><tr><th><strong>API Option</strong></th><th><strong>Why It’s a Strong Choice</strong></th></tr></thead><tbody><tr><td>DeepInfra (Recommended)</td><td><a href="https://deepinfra.com/ibm-granite/granite-4.2-8b">DeepInfra</a> offers the lowest input and cache prices, a $0.05 blended rate, and the highest measured output speed of the providers Artificial Analysis tracks. The Apache 2.0 weights make the model easy to host, which gives you a managed API without self-hosting overhead.</td></tr><tr><td>CoreWeave</td><td>CoreWeave suits workloads where output volume dominates the bill, thanks to its $0.15 per 1M output price. Its first-chunk latency is on par with DeepInfra.</td></tr><tr><td>OpenRouter</td><td>OpenRouter provides automatic failover between the two providers through OpenAI-compatible endpoints, which simplifies integration. It reports 99.98% availability over 72 hours.</td></tr></tbody></table>
-<h2><strong>Limitations of the Model</strong></h2>
-<p>Granite 4.2 8B has several limitations to weigh before you deploy it:</p>
-<ul><li><strong>Verbosity:</strong> The model generated 130M output tokens across the Intelligence Index, against a median of 82M. Longer outputs raise <a href="https://deepinfra.com/blog/inference-economics-ai-costs-at-scale">output costs</a>, so budget for them.</li><li><strong>Reasoning latency:</strong> Time to the first answer token includes thinking time. Non-thinking and low-effort modes cut that wait for latency-sensitive requests.</li><li><strong>Memory footprint:</strong> Weights take roughly 16 GB in bfloat16, and 4-bit quantized builds shrink that to roughly 4 to 6 GB. The KV cache grows with context length and concurrency, so serving the full 131K window needs far more memory than the weights alone.</li><li><strong>Multilingual variance:</strong> Fine-tuning relied mostly on English instruction-response pairs, so multilingual dialog quality may vary. IBM notes that few-shot examples can help.</li><li><strong>Safety and output quality:</strong> IBM notes that the model may occasionally produce inaccurate, biased, or unsafe responses and recommends pairing it with Granite Guardian. Content inside the reasoning tags is intermediate thinking and does not represent a final conclusion.</li><li><strong>Coding headroom:</strong> SWE-Bench Verified reaches 47.67. Scores of 19.11 on SWE-Bench Pro and 20.56 on Terminal-Bench 2.1 show room to grow on harder agentic coding tasks.</li><li><strong>Text only:</strong> The model supports text input and output, with no image processing.</li></ul>
-<h2><strong>Methodology Used to Evaluate the Models</strong></h2>
-<p>This review combines independent Artificial Analysis measurements, IBM’s published results, and provider data.</p>
-<h3><strong>Intelligence assessment</strong></h3>
-<ul><li>Models are scored on the Artificial Analysis Intelligence Index. It is a weighted average across agents (30%), coding (20%), scientific reasoning (20%), and general knowledge (30%).</li><li>Granite 4.2 8B scores 11, above the median of 8 for open-weight models of similar size.</li></ul>
-<h3><strong>Performance metrics</strong></h3>
-<ul><li><strong>Time to first token (TTFT):</strong> the time between sending a request and receiving the first token of the response.</li><li><strong>Output speed:</strong> the average number of tokens received per second after the first token arrives.</li><li><a href="https://deepinfra.com/blog/pricing-101-token-math-cost-per-completion"><strong>Blended pricing:</strong></a> a 7:2:1 ratio of cache-hit, input, and output tokens, which approximates realistic usage costs.</li></ul>
-<h3><strong>Benchmark datasets</strong></h3>
-<p>IBM’s published evaluations for the 8B model, run with a framework based on the NeMo Evaluator SDK, include:</p>
-<ul><li>SWE-Bench Verified (47.67), SWE-Bench Multilingual (30.78), and SWE-Bench Pro (19.11) for software engineering</li><li>GPQA (64.14) and AIME 2025 (86.67) for scientific and mathematical reasoning</li><li>Berkeley Function Calling Leaderboard v4 (52.39) and τ³-bench (58.06) for tool calling</li><li>IFBench (79.33) and Arena-Hard-V2 (65.19) for instruction following</li></ul>
-<p>IBM reports these results itself, so treat them as directional until independent evaluations catch up.</p>
-<h3><strong>Provider comparison</strong></h3>
-<ul><li>Artificial Analysis benchmarks providers on price, output speed, and latency.</li><li>OpenRouter data supplies routing behavior and availability.</li></ul>
-<h2><strong>Key Takeaways from the Analysis</strong></h2>
-<ul><li><strong>Strong intelligence for its size:</strong> Granite 4.2 8B scores 11 on the Intelligence Index. That is above the median of 8 for comparable open-weight models and ranks 35th of 141 models overall.</li><li><strong>Cost efficiency through third-party providers:</strong> DeepInfra lists $0.06 per 1M input tokens, $0.25 per 1M output tokens, and $0.015 per 1M cached tokens. That works out to a $0.05 blended rate and about $0.02 per Intelligence Index task.</li><li><strong>Apache 2.0 licensing:</strong> The permissive license allows commercial deployment, fine-tuning, and self-hosting.</li><li><strong>Flexible reasoning modes:</strong> Toggling between full thinking, low-effort, and non-thinking modes lets you tune depth against latency on each query.</li><li><strong>Native</strong> <a href="https://deepinfra.com/blog/deepinfra-function-calling-guide"><strong>tool calling</strong></a>: Reasoning-augmented tool calling has the model weigh which tool to use before it acts. IBM reports 58.06 on τ³-bench and 52.39 on BFCL v4.</li><li><strong>Competitive speed with verbose output:</strong> At 98.4 output tokens per second, the model runs faster than the median of about 75. Its verbosity still shapes total response time and cost.</li><li><strong>Self-hosting is viable:</strong> IBM publishes FP8, NVFP4, MXFP4, and GGUF variants. With a capped context length, 4-bit builds fit on consumer-grade GPUs.</li></ul>
-<h2><strong>Conclusion</strong></h2>
-<p>Granite 4.2 8B delivers strong reasoning in a compact, permissively licensed package. It suits organizations that want:</p>
-<ul><li>Enterprise-grade reasoning with full transparency into model weights</li><li>Cost-effective deployment through competitive third-party API providers</li><li>Agentic workflow support with native tool calling and multi-step reasoning</li><li>Multilingual capabilities across 12 supported languages</li></ul>
-<p>DeepInfra is the strongest primary API option, pairing the lowest input and cache prices with the highest measured output speed. Consider CoreWeave for output-heavy workloads and OpenRouter when automatic failover and higher availability matter most.</p>
-<p>The model fits well-scoped tasks such as classification, metadata generation, <a href="https://deepinfra.com/blog/json-mode">structured API calls</a>, document handling, and internal assistants. Human review should be part of the workflow. Demanding client-facing analysis or cutting-edge software engineering may call for a larger model.</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

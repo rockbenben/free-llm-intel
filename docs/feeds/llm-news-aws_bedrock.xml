@@ -7,7 +7,21 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-aws_bedrock.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>重用层：当人工智能工程师离开房间时会发生什么复合</title>
+      <link>https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/</link>
+      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Reuse Layer: What compounds when AI engineers leave the room</description>
+    </item>
+    <item>
+      <title>无需人工、无需浏览器、没有问题：使用 Amazon Bedrock AgentCore 进行受控模型访问</title>
+      <link>https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/</link>
+      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore</description>
+    </item>
     <item>
       <title>WEX 如何借助 Amazon Bedrock AgentCore 构建适用于人员和 agent 的共享身份感知 MCP…</title>
       <link>https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/</link>
@@ -5539,197 +5553,6 @@ annualEntitlement is equal to hoursPerPeriod * payPeriodsPerYear</code></pre>
 <p>感谢薪酬团队的成员 Dave Warner、Kapil Tiwari、Shweta Gupta、Bhanodai Kollipara、Rohan Sadhukhan、Harshini Aileni、Srushti Parbat、Rohit Kumar、Surya Kuppannagari、Falak Chhaya 和 Yogesh Sharma，为这套面向薪酬的 Policy-as-Code（PoCo）方案所做的贡献。我们还要感谢 ARc 团队的 Stefano Buliani、Duncan Clough、Aditya Gokhale、Akshita Gupta、Victor Heorhiadi、Benjamin Kiesl-Reiter、Mahati Madhira、Aaron Wong 和 Yunwen Wu，感谢他们支持薪酬团队完成 ARc 的接入。</p>
 <h2>关于作者</h2>
 <ul><li>Kavya Kosaraju</li><li>Dimitra Giannakopoulou</li><li>Jason Harris</li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>Amazon Bedrock 推出 Trusted Access API，支持 Claude 模型的 Enterpris…</title>
-      <link>https://aws.amazon.com/blogs/machine-learning/introducing-the-amazon-bedrock-trusted-access-api-with-anthropics-enterprise-frontier-safeguards-and-enterprise-data-controls/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/introducing-the-amazon-bedrock-trusted-access-api-with-anthropics-enterprise-frontier-safeguards-and-enterprise-data-controls/</guid>
-      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
-      <description>完整标题：Amazon Bedrock 推出 Trusted Access API，支持 Claude 模型的 Enterprise Frontier Safeguards 和 Enterprise Data Controls | 原文标题：Introducing the Amazon Bedrock Trusted Access API, with Enterprise Frontier Safeguards and Enterprise Data Controls for Claude models</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/b24333cc89f9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/b24333cc89f9&amp;lang=en">English</a></p>
-<h1>Amazon Bedrock 推出 Trusted Access API，支持 Claude 模型的 Enterprise Frontier Safeguards 和 Enterprise Data Controls</h1>
-<p>今天，我们宣布可信访问计划 API 在 <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 正式推出。你可以通过这一入口查找模型提供商的可信访问计划、申请资格并加入。我们也宣布首批两项服务开放公开预览，面向 Claude 模型，分别是 <a href="https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards">Enterprise Frontier Safeguards</a>（EFS）和 Enterprise Data Controls（EDC）。两项服务均可在 Amazon Bedrock 上使用，覆盖 Claude Fable、Claude Mythos，以及通过 <a href="https://support.claude.com/en/articles/14604842-cyber-verification-program">Cyber Verification Program</a>（CVP）使用的 Claude Opus 5.5 和 Sonnet 5.5。</p>
-<p>前沿 AI 实验室会针对能力最强的模型制定更严格的安全监控策略。这些策略在 Amazon Bedrock 上也适用。对于符合资格的客户，模型提供商还会让客户自行控制更多策略执行细节，例如保留数据的存放位置和审查方式。各服务有各自的条款、审批流程和设置。</p>
-<p>Amazon Bedrock 的可信访问计划 API 为不同提供商的服务提供统一的使用方式。无论提供商是谁，你的团队都可以按相同流程查找服务、检查资格并加入。管理员可以利用现有的 IAM 策略和服务控制策略决定哪些人可以加入。更多模型提供商上线服务后，也会出现在同一入口。</p>
-<p>EFS 和 EDC 由 AWS 与 Anthropic 合作开发，让你在安全使用模型和保护客户数据的前提下访问 Anthropic 能力最强的模型。对 EFS 和 EDC 来说，自动化安全监控一旦发现风险，就会创建一条 Safety Case 记录供你的团队审查。使用 EFS 时，客户把数据保存在自己的 AWS 账户中，Anthropic 和 Amazon Bedrock 均不保留提示词和补全结果。使用 EDC 时，保留的数据存放在 Amazon 托管的存储中，Anthropic 不保留提示词和补全结果。提交一份申请即可获得两项服务的使用资格。</p>
-<p>本文先介绍可信访问计划 API 的工作方式，再说明 EFS 和 EDC 的存储选项及设置流程。</p>
-<h2>可信访问计划如何运作</h2>
-<p>可信访问计划是由模型提供商设立并命名的计划。客户接受计划条款后，即可获得相应的模型能力，并对安全审查拥有更多控制权。现在，你可以通过 Amazon Bedrock 的可信访问计划 API，集中查找对你的账户开放的模型与用例计划。EFS 和 EDC 是今天上线的首批服务。提供商之后新增的服务也会在同一入口显示，使用流程相同。</p>
-<p>有权访问可信访问计划 API 的用户，可以列出服务，并查看账户、AWS Organizations 中的组织或 Amazon Bedrock 项目的资格状态。状态会提示下一步操作。<code>eligible</code> 表示已有资格，可以加入。<code>requestable</code> 表示要先申请资格，响应中的 <code>statusReason</code> 字段会说明如何申请。资格由模型提供商审批，也可由提供商授权 AWS 审批。</p>
-<p>加入是单独的一步，你需要接受提供商规定的服务条款。你可以在获批的范围内加入，范围可以是单个账户、由管理账户代表组织内的所有账户加入，或单个项目。你可以随时退出。每一步都会调用可信访问计划 API，因此可以使用 AWS Identity and Access Management（IAM）策略和服务控制策略（SCP）控制谁可以加入。详情见<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/trusted-access-programs.html">可信访问计划文档</a>。</p>
-<h2>Enterprise Frontier Safeguards</h2>
-<p>借助 Enterprise Frontier Safeguards（EFS），你可以将数据保留在自己的 AWS 环境中，并完全掌控它。EFS 在设计过程中与 100 多家客户合作，其中包括四分之一的 Fortune 100 企业，以及医疗、金融服务、法律等对数据可见性有严格规定的行业中的许多公司。</p>
-<p>自动化安全监控会查找只有结合多条请求才会显现的模式。其中包括可能造成严重危害的故意滥用，例如进攻性网络行动，也包括 agent 超出用户要求采取的行动，例如利用软件漏洞访问内部系统。</p>
-<p>在 Amazon Bedrock 上，EFS 由 AWS 运营，客户的输入和输出始终留在客户自己的 AWS 账户中。只有在 AWS 内运行的自动化安全监控可以读取保留的输入和输出。AWS 审查人员不为 EFS 审查内容，审查由你的团队负责。AWS 和 Anthropic 的人员均不访问保留的输入或输出。输入和输出也绝不会用于训练。</p>
-<h3>工作方式</h3>
-<p>Amazon Bedrock 以单一 AWS 服务主体的身份访问你的 <a href="https://aws.amazon.com/kms/">AWS Key Management Service</a>（AWS KMS）密钥和 <a href="https://aws.amazon.com/s3/">Amazon Simple Storage Service</a>（Amazon S3）存储桶，访问完全受你编写的密钥策略和存储桶策略约束。你可以随时撤销访问权限。Amazon Bedrock 在失去对密钥或存储桶的访问权限 24 小时后，会停止提供适用的模型。</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/24/ecf6fcd5b73dc5eb-efs-figure1-v10b.png" alt=""></p>
-<p>调用适用模型时，包括 Claude Fable、Claude Mythos，以及通过 Cyber Verification Program（CVP）使用的 Claude Opus 5.5 和 Sonnet 5.5，流程如下。</p>
-<ol><li>应用调用模型。推理方式与其他 Amazon Bedrock 模型相同。</li><li>Amazon Bedrock 将提示词和响应写入其数据保留和密钥服务。</li><li>这些服务使用你的 AWS KMS 密钥加密数据。</li><li>Amazon Bedrock 使用你的密钥加密提示词和响应（统称“Sealed Safety Data”，密封的安全数据），并将其写入你的存储桶。写入存储桶通常在几分钟内完成；遇到某些密钥或存储桶故障时，最多可重试 72 小时。</li><li>自动化安全监控在 AWS 拥有并运营的账户内运行，扫描数据并查找跨请求的滥用行为。</li><li>如果自动化安全监控发现潜在风险，就会在你的存储桶中创建一条案例记录供审查。 详情参见 <a href="https://trust.anthropic.com/resources?s=a7lwkeieqk3ggz29k954j&amp;name=enterprise-frontier-safeguards:-technical-overview">Enterprise Frontier Safeguards 技术概览</a>。</li></ol>
-<h3>团队如何处理案例</h3>
-<p>Case 会概述自动化安全监控发现的问题，并引用相关的对话记录。保留的数据记录写入存储桶的 <code>transcripts/</code> 前缀，案例文件写入 <code>review-cases/</code> 前缀。你的团队审查每条 Case，并将响应文件写入 <code>review-responses/</code>，说明是否发现违规（<code>violation</code> 或 <code>no_violation</code>），有违规时还要注明适用的策略类别。</p>
-<h2>Enterprise Data Controls</h2>
-<p>EDC 提供与 EFS 相同的自动化安全监控。被标记活动的人工审查也由你的团队负责。EDC 将保留的数据存放在 Amazon 托管的存储中，并使用 AWS 托管的密钥加密，因此无需自行设置存储桶或密钥。符合资格的客户只需提交一份加入申请，即可访问 EFS 和 EDC。如果你的策略允许将保留的数据放在 Amazon 托管的存储中并使用 AWS 托管的密钥加密，可以加入 EDC。如果你的策略要求以自己的 AWS KMS 密钥加密保留数据，并将其留在自己的 S3 存储桶中，可以加入 EFS。采用任一方案，你的团队都可以审查被标记的活动。</p>
-<p>除 EFS 和 EDC 外，目前还有两种方式在 Amazon Bedrock 上使用 Claude Fable 模型。</p>
-<ul><li>在 <code>aws_review</code> 数据保留模式下，Amazon Bedrock 最多保留输入和输出 30 天，保留期间可在 AWS 边界内进行审查。</li><li>符合资格的客户至少在 2027 年 6 月 30 日之前，可以采用零数据保留（ZDR）方式在内部使用当前的 Fable 模型。在临时 ZDR 例外到期后，EFS 是确保 AWS 与 Anthropic 均不保留提示词和补全结果的长期方案。</li></ul>
-<h2>选择保留数据的存放位置</h2>
-<p>使用 EFS 时，保留的数据仅存放在你自己的 S3 存储桶中，由你的 KMS 密钥加密。Anthropic 和 AWS 均不会在自己的存储中保留这些数据。下表比较了 EFS 和其他方案。</p>
-<table><thead><tr><th></th><th><strong>不具备 ZDR、EFS 或 EDC 资格</strong></th><th><strong>ZDR 例外（过渡期）</strong></th><th><strong>EFS，使用自己的 Amazon S3 存储桶（公开预览）</strong></th><th><strong>EDC，使用 Amazon 托管的存储（公开预览）</strong></th></tr></thead><tbody><tr><td><strong>数据保留</strong></td><td>最多 30 天</td><td>不保留，至少持续至 2027 年 6 月 30 日，适用于当前 Fable 模型和现有 Cyber Verification Program 模型的内部使用</td><td>Amazon Bedrock 不保留副本。由你的生命周期规则决定，至少保留 30 天。</td><td>最多 30 天，之后由 Amazon Bedrock 删除</td></tr><tr><td><strong>保留数据的存放位置</strong></td><td>AWS 托管的存储</td><td>不保留</td><td>你的 Amazon S3 存储桶</td><td>Amazon 托管的存储</td></tr><tr><td><strong>加密密钥</strong></td><td>AWS 托管</td><td>不适用</td><td>你的 AWS Key Management Service（AWS KMS）密钥</td><td>AWS 托管</td></tr><tr><td><strong>安全监控</strong></td><td>可在 AWS 边界内审查</td><td>无</td><td>自动化监控。案例写入你的存储桶，由你的团队审查。</td><td>自动化监控。你的团队审查被标记的 Case。公开预览期间不交付 Case。</td></tr><tr><td><strong><a href="https://aws.amazon.com/cloudtrail/">AWS CloudTrail</a> 显示的信息</strong></td><td>你的 Amazon Bedrock API 调用</td><td>你的 Amazon Bedrock API 调用</td><td>你的 Amazon Bedrock API 调用，以及 Amazon Bedrock 对你的密钥和存储桶的使用情况</td><td>你的 Amazon Bedrock API 调用</td></tr><tr><td><strong>存储成本</strong></td><td>不适用</td><td>不适用</td><td>正常的 Amazon S3 和 AWS KMS 费用</td><td>不适用</td></tr></tbody></table>
-<p><em>表 1　Amazon Bedrock 上使用 Claude Fable 模型的方案。</em></p>
-<p>存储配置按区域生效。未配置的区域使用 Amazon 托管的存储。请在调用适用模型的每个区域分别保存配置。</p>
-<h2>开始使用</h2>
-<p>先用可信访问计划 API 检查你的 EFS 资格状态。</p>
-<pre><code>aws bedrock list-trusted-access-programs --region us-east-1</code></pre>
-<p>状态为 <code>eligible</code> 表示你的账户已获批。若状态为 <code>requestable</code>，请按照 <code>statusReason</code> 字段中的步骤申请访问权限。加入预览后，你所添加的账户将不再适用临时 ZDR 例外。</p>
-<p>获批后，在调用适用模型的每个区域中设置 EFS。</p>
-<ol><li><strong>在同一区域创建 AWS KMS 密钥和 Amazon S3 存储桶。</strong> 密钥和存储桶策略只允许 Amazon Bedrock 通过其服务主体访问，且只允许访问你的账户数据。</li><li><strong>为你的角色授予权限</strong>，以便保存存储配置。</li><li><strong>保存存储配置。</strong> Amazon Bedrock 会在保存前检查密钥和存储桶设置，出错时会指出哪项检查未通过。</li><li><strong>将数据保留模式设置为</strong> <code>aws_review</code>。</li><li><strong>调用 Claude Fable 模型</strong>，然后通过 AWS CloudTrail 确认 Amazon Bedrock 使用了你的密钥。保留的记录通常会在几分钟内出现在存储桶中。如果 Amazon Bedrock 需要重试，最多可能需要 72 小时。</li></ol>
-<p><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/anthropic-efs-enterprise-data-controls.html">EFS 文档</a>列出了完整的密钥策略、存储桶策略和 IAM 策略，以及每一步的 API 调用。文档也涵盖组织和项目级配置及故障排查。如果选择 Enterprise Data Controls，跳过第 1 和第 2 步，在第 3 步选择 Amazon 托管的存储。</p>
-<h2>结语</h2>
-<p>可信访问计划 API 已正式推出。你可以在同一入口查找 Amazon Bedrock 上的模型提供商服务、查询状态并加入。哪些人可以加入，由 IAM 策略和 SCP 控制。EFS 和 EDC 是首批开放公开预览的服务，让你在使用 Claude Fable 和 Cyber Verification Program 模型时掌控自己的数据。使用你自己的 Amazon S3 存储桶时，Amazon Bedrock 不保留任何副本。数据由你的 AWS KMS 密钥加密，每次访问都会出现在你自己的 AWS CloudTrail 日志中。</p>
-<p>要开始使用，请通过 <code>aws bedrock list-trusted-access-programs</code> 查询你的 EFS 资格状态，并加入 EFS 预览。更多信息参见<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/trusted-access-programs.html">可信访问计划文档</a>和 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/anthropic-efs-enterprise-data-controls.html">EFS/EDC 文档</a>。</p>
-<p>要加入 EFS 和 EDC 的公开预览，请联系你的 AWS 客户团队提交申请。请准备好 AWS 账户 ID。如果申请范围是项目，则准备 Amazon Bedrock runtime 项目 ARN。预览面向已加入 EFS ZDR 的客户。</p>
-<h2>关于作者</h2>
-<ul><li>Dani Mitchell</li><li>Munir Nanjee</li><li>Rey Wang</li><li>Yiwen Zhang</li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>将 Kimi Code CLI 与 Amazon Bedrock 上的模型结合使用</title>
-      <link>https://aws.amazon.com/blogs/machine-learning/use-kimi-code-cli-with-models-on-amazon-bedrock/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/use-kimi-code-cli-with-models-on-amazon-bedrock/</guid>
-      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Use Kimi Code CLI with models on Amazon Bedrock</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/1d80e465e65b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/1d80e465e65b&amp;lang=en">English</a></p>
-<h1>将 Kimi Code CLI 与 Amazon Bedrock 上的模型结合使用</h1>
-<p><a href="https://github.com/moonshotai/kimi-code">Kimi Code CLI</a> 是 Moonshot AI 开源的编码 agent，而 Moonshot AI 正是 Kimi 系列开放权重基础模型的作者。此前，要让 Kimi Code 用上 <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 上的模型，得用一个 Amazon Bedrock API key 去配一个通用的连接“provider”。对很多 AWS 客户来说，这意味着凭空多出一份要获取、要保管的凭证。</p>
-<p>在 v2.7.0 中，Moonshot AI 为 CLI 加入了原生 bedrock provider。现在你可以让 agent 走标准的 AWS 凭证链，包括具名 profile 和单点登录（SSO），不必再单独创建和管理一份 API key。</p>
-<p>本文演示如何用现有的 AWS 凭证把 Kimi Code CLI 接到 Amazon Bedrock 上的模型。我们以 <a href="https://aws.amazon.com/blogs/machine-learning/introducing-kimi-k3-1-pro-on-amazon-bedrock/">Kimi K3.1 Pro Highspeed</a> 为例，它支持流式输出、可配置推理、图像输入和客户端工具调用。</p>
-<h2>新增内容</h2>
-<p>Amazon Bedrock 通过<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/apis.html">标准 API</a>，为来自领先厂商的一系列开放与专有模型提供按 token 计费的推理服务。处理过程始终留在 AWS 数据边界之内，具体见用户指南的<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html">数据保护</a>一节。<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html">模型卡</a>则详细列出每个模型支持哪些 API 和功能。</p>
-<p>在旧版 Kimi Code CLI 中，你可以通过 <code>type = &quot;openai&quot;</code> 或 <code>type = &quot;openai_responses&quot;</code> 的 provider 连接 Amazon Bedrock。两者分别使用 OpenAI 兼容的 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/inference-chat-completions.html">Chat Completions</a> 或 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/inference-responses-api.html">Responses</a> API。这种做法要求你设置区域性的 <code>base_url</code>，并提供一份 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.html">Amazon Bedrock API key</a>。key 可以是短期或长期的，但终归是一份要你自己去获取、自己管理的独立凭证。</p>
-<p>原生 provider 把这套配置彻底改了：</p>
-<ul><li><strong>沿用你现有的 AWS 认证流程。</strong> <code>bedrock</code> provider 可以通过标准 <a href="https://aws.amazon.com/cli/">AWS Command Line Interface（AWS CLI）</a> 凭证链解析临时凭证。你可以用默认链，也可以选定一个具名 profile，包括由 SSO 支撑的 profile。</li><li><strong>需要时为每个模型覆盖协议。</strong> provider 会从模型 ID 推断 API 格式和区域 endpoint，你也可以按本文“覆盖 endpoint URL 与协议”一节所述自行修改。</li></ul>
-<p>AWS 建议使用短期凭证而非长期凭证。这条新路径减少了对人工管理 API key 的依赖，但你保护 AWS 凭证、合理限定权限的责任并没有改变。</p>
-<h2>工作原理</h2>
-<p>原生 provider 分四步完成认证和请求路由：</p>
-<ol><li><strong>解析 AWS 凭证。</strong> 除非你配置了 Amazon Bedrock API key，否则 bedrock provider 会使用你环境中的标准 AWS 凭证链。你可以设置 <code>AWS_PROFILE</code> 来选定某个<a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html#cli-configure-files-using-profiles">具名 profile</a>。</li><li><strong>生成短期 bearer token。</strong> provider 借助 <a href="https://www.npmjs.com/package/@aws/bedrock-token-generator">@aws/bedrock-token-generator</a> 创建一个短期 Amazon Bedrock API key，并在需要时续期。你无需把任何 AWS access key 或手工生成的 Amazon Bedrock key 写进 Kimi Code 的 <code>config.toml</code>。不过，如果你通过 <code>api_key</code> 或 <code>api_key_env</code> 显式给了 key，则该 key 优先。</li><li><strong>构建区域 endpoint。</strong> provider 解析 <code>AWS_REGION</code> 或 <code>AWS_DEFAULT_REGION</code>，并按模型推断出的 API 构造相应的 <code>bedrock-runtime</code> endpoint。对 Kimi 模型而言，解析结果是推荐的 OpenAI 兼容 Chat Completions 路径。</li><li><strong>调用选定的 inference profile。</strong> 模型别名会映射到 Amazon Bedrock 模型或 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles.html">inference profile</a> ID。本例使用全局 inference profile <code>global.moonshotai.kimi-k3.1</code>。<code>global.</code> 前缀用于选择 profile，而 <code>AWS_REGION</code> 决定哪个区域 endpoint 接收你的请求。</li></ol>
-<p>随后 CLI 以流式返回模型响应，并能在编码任务中利用模型的客户端工具调用能力。认证、授权、模型访问和网络连通性必须全部通过，一个请求才能完成。provider 生成的临时 API key 有效期最长 12 小时，或等于你的 AWS 会话时长，取两者中较短的一个。</p>
-<h2>前提条件</h2>
-<p>本演练以 Kimi K3.1 Pro Highspeed 作为示例模型，通过<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/global-cross-region-inference.html">全局跨区域推理</a>访问，以获得最广的可用性和最低的成本。使用该模型前，请先查看 <a href="https://aws.amazon.com/bedrock/pricing/">Amazon Bedrock 定价</a> 了解预期费用。</p>
-<p>要跟着做，你需要：</p>
-<ul><li>一个 AWS 账户，且在受支持的源 AWS 区域中能够访问目标模型和 inference profile。请查看 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-1-highspeed.html">Kimi K3.1 Pro Highspeed 模型卡</a> 了解当前支持的区域和 inference profile。</li><li>Kimi Code CLI v2.7.0 或更高版本。请按 <a href="https://github.com/MoonshotAI/kimi-code/blob/main/docs/en/guides/getting-started.md">Kimi Code CLI 安装指南</a> 操作，并运行 <code>kimi --version</code> 检查安装情况。</li><li><a href="https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html">AWS CLI</a>，用于执行本文中的 profile 和身份检查命令。可选的 <code>aws login</code> 流程要求 AWS CLI v2.32.0 或更高版本。</li><li>一个 <a href="https://aws.amazon.com/iam/">AWS Identity and Access Management（IAM）</a> 身份（用户或代入角色），在你选定的 AWS 区域中拥有调用目标模型和 inference profile 的权限。</li></ul>
-<p>下面的 IAM <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html">policy</a> 示例只授予本演练所需的权限，且仅限 Kimi K3.1 Pro Highspeed 模型和全局 inference profile。请把 <code>${AWS_REGION}</code> 换成你的源区域（例如美国西部俄勒冈用 <code>us-west-2</code>），把 <code>${AWS_ACCOUNT_ID}</code> 换成你的 12 位 AWS 账户 ID：</p>
-<pre><code>{
-  &quot;Version&quot;: &quot;2012-10-17&quot;,
-  &quot;Statement&quot;: [
-    {
-      &quot;Sid&quot;: &quot;BedrockShortTermBearerToken&quot;,
-      &quot;Effect&quot;: &quot;Allow&quot;,
-      &quot;Action&quot;: &quot;bedrock:CallWithBearerToken&quot;,
-      &quot;Resource&quot;: &quot;*&quot;,
-      &quot;Condition&quot;: {
-        &quot;StringEquals&quot;: {
-          &quot;bedrock:bearerTokenType&quot;: &quot;SHORT_TERM&quot;
-        }
-      }
-    },
-    {
-      &quot;Sid&quot;: &quot;BedrockReadKimiK31InferenceProfile&quot;,
-      &quot;Effect&quot;: &quot;Allow&quot;,
-      &quot;Action&quot;: &quot;bedrock:GetInferenceProfile&quot;,
-      &quot;Resource&quot;: &quot;arn:aws:bedrock:${AWS_REGION}:${AWS_ACCOUNT_ID}:inference-profile/global.moonshotai.kimi-k3.1&quot;
-    },
-    {
-      &quot;Sid&quot;: &quot;BedrockInvokeKimiK31GlobalProfile&quot;,
-      &quot;Effect&quot;: &quot;Allow&quot;,
-      &quot;Action&quot;: [
-        &quot;bedrock:InvokeModel&quot;,
-        &quot;bedrock:InvokeModelWithResponseStream&quot;
-      ],
-      &quot;Resource&quot;: &quot;arn:aws:bedrock:${AWS_REGION}:${AWS_ACCOUNT_ID}:inference-profile/global.moonshotai.kimi-k3.1&quot;
-    },
-    {
-      &quot;Sid&quot;: &quot;BedrockInvokeKimiK31ModelsThroughGlobalProfile&quot;,
-      &quot;Effect&quot;: &quot;Allow&quot;,
-      &quot;Action&quot;: [
-        &quot;bedrock:InvokeModel&quot;,
-        &quot;bedrock:InvokeModelWithResponseStream&quot;
-      ],
-      &quot;Resource&quot;: [
-        &quot;arn:aws:bedrock:${AWS_REGION}::foundation-model/moonshotai.kimi-k3.1&quot;,
-        &quot;arn:aws:bedrock:::foundation-model/moonshotai.kimi-k3.1&quot;
-      ],
-      &quot;Condition&quot;: {
-        &quot;StringEquals&quot;: {
-          &quot;bedrock:InferenceProfileArn&quot;: &quot;arn:aws:bedrock:${AWS_REGION}:${AWS_ACCOUNT_ID}:inference-profile/global.moonshotai.kimi-k3.1&quot;
-        }
-      }
-    },
-    {
-      &quot;Sid&quot;: &quot;BedrockInvokeKimiK31DefaultProject&quot;,
-      &quot;Effect&quot;: &quot;Allow&quot;,
-      &quot;Action&quot;: [
-        &quot;bedrock:InvokeModel&quot;
-      ],
-      &quot;Resource&quot;: &quot;arn:aws:bedrock:${AWS_REGION}:${AWS_ACCOUNT_ID}:project/default&quot;,
-      &quot;Condition&quot;: {
-        &quot;StringEquals&quot;: {
-          &quot;bedrock:ModelArn&quot;: &quot;arn:aws:bedrock:${AWS_REGION}:${AWS_ACCOUNT_ID}:inference-profile/global.moonshotai.kimi-k3.1&quot;
-        }
-      }
-    }
-  ]
-}</code></pre>
-<p>不带区域和账户 ID 的 foundation-model ARN 是有意为之，也是全局跨区域路由所必需的。<code>BedrockInvokeKimiK31DefaultProject</code> 语句只在用 <code>openai_responses</code> 协议时才需要，默认的 <code>openai</code>（Chat Completions）用不到。</p>
-<p>AWS 环境的安全属于<a href="https://aws.amazon.com/compliance/shared-responsibility-model/">共同责任</a>。请按<a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/getting-started-reduce-permissions.html">最小权限原则</a>审核并授予 IAM 权限，生产环境尤其如此。可以考虑为 Kimi Code CLI 单独配一个 IAM <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html">角色</a>，与日常 AWS 操作分开。</p>
-<h2>开始使用 <code>bedrock</code> provider</h2>
-<p>前提条件就绪后，按以下步骤配置 AWS 认证、添加 provider 和模型，然后发一个测试请求。</p>
-<h3>第 1 步：配置 AWS 凭证</h3>
-<p><a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-authentication.html">用 AWS CLI 做身份认证有几种不同方式</a>，取决于你所在组织的设置。借助<a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html">具名 profile</a>，你可以配置多套 AWS 上下文并在其间切换。</p>
-<p>例如：</p>
-<ul><li>如果你通过 <a href="https://aws.amazon.com/iam/identity-center/">AWS IAM Identity Center</a> 使用 SSO，运行 <code>aws configure sso --profile YOUR_PROFILE_NAME</code> 建立 profile，再运行 <code>aws sso login --profile YOUR_PROFILE_NAME</code> 完成认证。</li><li>要用 AWS Management Console 凭证搭配 AWS CLI v2.32.0 或更高版本，运行 <code>aws login --profile YOUR_PROFILE_NAME</code>。<a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.html">控制台凭证登录指南</a>还说明了 <code>credential_process</code> 配置，适用于不直接支持缓存登录会话的工具。</li><li>去掉 <code>--profile</code> 参数，就使用默认 AWS profile 而不是具名 profile。</li></ul>
-<p>无论选哪种方式，你的会话都会解析成一个 IAM 身份（用户或角色），它需要具备前提条件里那些 Amazon Bedrock 权限。在 AWS CLI profile 里配置的区域只对 AWS CLI 命令生效；对 Kimi Code，你仍必须在第 2 步显式设置区域。</p>
-<p>确认 AWS CLI 解析出的是你想要的那个身份。如果你用默认 profile，就去掉 <code>--profile YOUR_PROFILE_NAME</code>：</p>
-<pre><code>aws sts get-caller-identity --profile YOUR_PROFILE_NAME</code></pre>
-<h3>第 2 步：添加 provider 和模型</h3>
-<ol><li>用文本编辑器打开或新建 <code>~/.kimi-code/config.toml</code>。如果你设置了 <code>KIMI_CODE_HOME</code>，则改用 <code>$KIMI_CODE_HOME/config.toml</code>。如果文件已存在，先备份，再把这些条目合并进现有设置，不要直接覆盖掉无关的 provider 或模型。</li><li>把 <code>YOUR_SOURCE_REGION</code> 换成你受支持的源区域（例如 <code>us-west-2</code>）。要用具名 profile，就把 <code>YOUR_PROFILE_NAME</code> 换掉并取消 <code>AWS_PROFILE</code> 那一行的注释：  <code>default_model = &quot;bedrock-kimi-k3-1&quot; [providers.bedrock] type = &quot;bedrock&quot; [providers.bedrock.env] AWS_REGION = &quot;YOUR_SOURCE_REGION&quot; # AWS_PROFILE = &quot;YOUR_PROFILE_NAME&quot; [models.bedrock-kimi-k3-1] provider = &quot;bedrock&quot; model = &quot;global.moonshotai.kimi-k3.1&quot; max_context_size = 1000000 capabilities = [&quot;always_thinking&quot;, &quot;thinking&quot;, &quot;image_in&quot;, &quot;tool_use&quot;]</code>  模型别名 <code>bedrock-kimi-k3-1</code> 是 Kimi Code CLI 使用的本地名称。模型值是 Amazon Bedrock 全局 inference profile ID。该示例声明了 100 万 token 的上下文窗口，以及推理、图像输入和工具调用这几项显式能力。它省略了 <code>api_key</code>、<code>api_key_env</code> 和 <code>AWS_BEARER_TOKEN_BEDROCK</code>，因此 provider 会使用环境中的 AWS 凭证。若另外配置了 Amazon Bedrock key，则该 key 优先。</li><li>保存文件。<code>[providers.bedrock.env]</code> 表只把配置交给 provider，并不会把变量导出到你的 shell。</li></ol>
-<h3>第 3 步：发一个请求，开始编码会话</h3>
-<ol><li>运行一个小型的非交互式编码请求：  <code>kimi --model bedrock-kimi-k3-1 --prompt &quot;Write a Python function that checks whether a string is a palindrome. Include a short usage example.&quot;</code></li><li>确认 CLI 以流式返回响应，且没有认证、授权、区域、模型访问或网络方面的错误。相比 provider 的状态指示灯，这个请求是更有意义的连通性检查。</li><li>在项目目录里启动交互式会话：  <code>cd /path/to/your/project kimi</code>  由于你设置了 <code>default_model</code>，会话会自动选中 <code>bedrock-kimi-k3-1</code>。让 agent 讲讲这个仓库，或者提一个小改动。在批准它提出的文件修改和 shell 命令之前，先逐一过目。</li></ol>
-<h2>配置最佳实践</h2>
-<p>截至本文写作时，原生 bedrock provider 有几处配置需要留意。遵循这些做法，可以避免状态信息含糊、设置前后不一致。</p>
-<h3>用配置文件来配置 provider</h3>
-<p>截至本文写作时，Kimi Code 的桌面端与 Web 端 provider 创建界面并未暴露这套凭证链配置会用到的全部 provider 环境字段。请直接编辑 <code>config.toml</code> 来配置 Amazon Bedrock provider。更多细节参见 Kimi Code 文档中的<a href="https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/providers.html">模型 provider</a>。</p>
-<h3>显式声明模型能力</h3>
-<p>Kimi Code 不会自动探测 Amazon Bedrock 上大多数模型的能力，Kimi 系列模型也一样。请查看每个目标模型的 Amazon Bedrock 模型卡，并显式声明其能力，Kimi Code 才能用上它们。</p>
-<p>例如，<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-1-highspeed.html">Kimi K3.1 Pro Highspeed</a> 支持 <code>always_thinking</code>、<code>thinking</code>、<code>image_in</code> 和 <code>tool_use</code>，但不支持 <code>audio_in</code> 或 <code>video_in</code>，前面的 <code>config.toml</code> 示例正是这么写的。</p>
-<p>这些声明描述的是客户端行为。你只应写入每个目标模型和 Amazon Bedrock API endpoint 实际支持的能力。工具与图像相关工作流要在你自己的应用里验证，不要只看能力标签。</p>
-<h3>保持区域设置一致，尽量优先使用跨区域推理</h3>
-<p>bedrock provider 要求在 Kimi Code 的 <code>config.toml</code> 或 shell 环境中显式给出 <code>AWS_REGION</code> 或 <code>AWS_DEFAULT_REGION</code>。它无法推断只写在 <code>~/.aws/config</code> 里、或通过 <code>aws configure</code> 配置的区域。</p>
-<p>使用跨区域 inference profile 时（前缀如 <code>global.</code>、<code>us.</code> 或 <code>in.</code>），Kimi Code 里配置的区域决定哪个源区域接收你的请求。更多信息参见 Amazon Bedrock 用户指南中的<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html">跨区域推理</a>。</p>
-<p>对于没有数据驻留要求的工作负载，建议从全局 inference profile 起步。和许多其他模型一样，这个模型走全局推理的定价比走地理 profile 低 10%。当前费率和其他地理选项请查看 <a href="https://aws.amazon.com/bedrock/pricing/">Amazon Bedrock 定价</a>。</p>
-<h3>按需覆盖 endpoint URL 与协议</h3>
-<p>有些情况下，provider 的自动探测可能把你对某个模型想用的 API 协议或目标 URL 认错。例如，要通过 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html">VPC endpoint</a> 或 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/endpoints.html">Mantle endpoint</a> 使用 Amazon Bedrock，你就需要另设 URL。</p>
-<p>在 Kimi Code 的 <code>config.toml</code> 里，你可以：</p>
-<ul><li>把 <code>protocol</code> 字段设为 <code>openai</code>（Chat Completions）、<code>openai_responses</code> 或 <code>anthropic</code>（Messages），让模型使用某种受支持的线路协议。哪些模型支持哪些 API，见<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html">模型卡</a>。</li><li>设置 <code>base_url</code> 字段以更换目标 URL，其中必须带上附随的 API 路径，例如 <code>/openai/v1</code> 或 <code>/anthropic</code>。</li></ul>
-<p>下面的示例展示了连接同一个模型、但通过你搭好的 Amazon Bedrock <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html">VPC endpoint</a> 走 OpenAI Responses API 的配置：</p>
-<pre><code>[models.bedrock-kimi-k3-1]
-provider = &quot;bedrock&quot;
-model = &quot;global.moonshotai.kimi-k3.1&quot;
-max_context_size = 1000000
-capabilities = [&quot;always_thinking&quot;, &quot;thinking&quot;, &quot;image_in&quot;, &quot;tool_use&quot;]
-protocol = &quot;openai_responses&quot;
-base_url = &quot;https://vpce-EXAMPLE-VPCEID.bedrock-runtime.us-west-2.vpce.amazonaws.com/openai/v1&quot;</code></pre>
-<h3>把连接状态当作配置指示灯</h3>
-<p>在 Kimi Code 桌面端和 Web 应用中，provider 列表可能给某个 bedrock provider 显示 <code>connected</code>。这个状态并不校验已配置的 AWS 凭证、IAM 权限、区域、模型访问或网络路径。不要把它当成模型请求成功的证据。请用非交互式 prompt 测一遍完整链路，失败时再诊断实际响应。</p>
-<h2>清理</h2>
-<p>如果你为了试用 Amazon Bedrock 上的 Kimi K3.1 Pro 而新建了 AWS IAM 身份或分配了新权限，测试结束后记得删掉。</p>
-<p>你可能还想还原本地为 Kimi Code CLI 做的 provider 配置，或为 AWS CLI 建的 profile。如果这些 CLI 不再需要，甚至可以整个卸载。细节见 <a href="https://www.kimi.com/code/docs/en/kimi-code-cli/guides/getting-started.html#upgrade-and-uninstall">Kimi Code</a> 和 <a href="https://docs.aws.amazon.com/cli/latest/userguide/uninstall.html">AWS CLI</a> 的卸载指南。注意，删除本地 AWS 配置或 CLI 本身，并不会撤销 IAM 权限，也不会结束一个仍然有效的 AWS 会话。</p>
-<p>我们演示的这些模型在 Amazon Bedrock 上按 token 计费，因此没有常驻的云基础设施部署需要清理。</p>
-<h2>结语</h2>
-<p>我们演示了 Kimi Code CLI v2.7.0 中 Moonshot AI 的原生 bedrock provider 如何通过标准 AWS 凭证链，连接到 Amazon Bedrock 上的 Kimi K3.1 Pro Highspeed。你不再需要单独管理一份 Amazon Bedrock API key。</p>
-<p>Amazon Bedrock 通过标准 API，让你用上来自领先厂商的开放与专有 AI 模型。它的治理控制和<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/compliance-validation.html">合规验证</a>项目，连监管严格的工作负载也能支撑。</p>
-<p>如果你已经在用 Kimi Code CLI，并想在 AWS 上跑推理，现在就可以升级，试试这套精简后的认证方式。</p>
-<p>关于 Amazon Bedrock 上的 Kimi K3.1 Pro 的更多信息，见我们的<a href="https://aws.amazon.com/blogs/machine-learning/introducing-kimi-k3-1-pro-on-amazon-bedrock/">发布博客文章</a>和 <a href="https://github.com/aws-samples/sample-moonshotai-on-aws">Moonshot AI on AWS 示例仓库</a>。想按模型了解支持的 API 和功能，见 Amazon Bedrock 用户指南里的<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html">模型卡</a>。想和 Amazon Bedrock 团队讨论你的用例，<a href="https://pages.awscloud.com/Amazon-Bedrock-Contact-Us.html">联系我们</a>。</p>
-<h2>关于作者</h2>
-<ul><li>Alex Thewsey</li><li>Saurabh Trikande</li><li>Aris Tsakpinis</li></ul>]]></content:encoded>
     </item>
   </channel>
 </rss>

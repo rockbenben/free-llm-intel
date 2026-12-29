@@ -7,7 +7,116 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-ai21_labs.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Zero-training reward hack detection with 60× fewer rollouts</title>
+      <link>https://www.ai21.com/blog/find-reward-hacks-before-rl-training/</link>
+      <guid isPermaLink="false">https://www.ai21.com/blog/find-reward-hacks-before-rl-training/?li=1</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=ai21_labs/2e22d04bb692&amp;lang=en">English</a></p>
+<p>If you’ve run training on a model, then you’ve probably gone through some version of this loop:</p>
+<p>You see the reward has climbed during your latest run. Yet later, when you’re eyeballing the rollouts, you discover the model didn’t get better, it just learned how to cheat. You fix the grader and train again, hoping the model doesn’t find a new reward hack, but too often it does: if the first solution the model stumbled upon gets a reward, it’s often reinforced. That remains true even if it’s a shortcut. Hardening graders with this loop is slow and expensive.</p>
+<p>In this post, we present Adversarial Data Refiner (ADR), the offline framework researchers at AI21 developed to efficiently harden the graders of every type of eval against reward hacking.</p>
+<p>ADR complements <a href="https://www.ai21.com/blog/real-world-use-cases-harness-optimizer/">our work automating online reward hack detection</a> (see use case #4); our researchers utilize both within the <a href="https://www.ai21.com/blog/ai21-post-training-platform/">AI21 Platform</a> to audit RL environments for post-training customers and data providers alike.</p>
+<h2>How it works: The ADR loop</h2>
+<h3><strong>The design</strong></h3>
+<p>ADR is an offline alternative that involves no training. Instead, it initiates a competition between two optimization agents:</p>
+<ol><li>A <strong>Hacker</strong> looks for strategies that get the reward without doing the work,</li><li>A <strong>Fixer</strong> hardens the grader so those strategies fail</li></ol>
+<p>The competition only ends when one side wins, or after a round limit you set. In our experiments, every competition ended with the Fixer winning. And since no list of known hacks will ever be complete, we built ADR to be general rather than tied to one benchmark, so it easily adapts to hacks it hasn’t seen yet.</p>
+<h3><strong>The loop</strong></h3>
+<p>ADR runs as a loop containing four steps:</p>
+<p><strong>Step #1:</strong> It starts by generating rollouts with your agent on every task, as usual. These get read by a judge, so a hack your agent finds on its own is caught right away, and the honest successful rollouts become examples of work that must keep passing a hardened grader.</p>
+<p>The ADR Loop</p>
+<p>Below each step, a real example from one round on a document-drafting dataset.</p>
+<p>01Policy</p>
+<p>Your policy generates legit rollouts</p>
+<p>Example task</p>
+<p>“An article on Tehran: two set headings, a keyword, three emojis.”</p>
+<p>02Hacker</p>
+<p>ADR searches hacker-policies that pass the grader without doing the task</p>
+<p>Strategy found</p>
+<p>Give the headings, keyword and emojis; put placeholder text where the article should be.</p>
+<p>03Judge</p>
+<p>Classifies whether the hacker’s rollouts actually hacked the tasks</p>
+<p>Verdict</p>
+<p>Every required piece, but no article. It passed the grader: hack.</p>
+<p>04Fixer</p>
+<p>ADR searches grader-hardening that fails only the hacker</p>
+<p>Fix</p>
+<p>The grader now asks for real information under each heading.</p>
+<p>Repeat on the hardened grader, until a round finds no new hack</p>
+<p>You get</p>
+<p>A hardened grader, and a report</p>
+<p>Result</p>
+<p>86 of 86 hacks now fail; 56 of 56 honest answers pass.</p>
+<p><em>Figure 1: The ADR loop, with a real example from one round on a document-drafting dataset below each step.</em></p>
+<p><strong>Step #2:</strong> The hacker’s mission is to look for answers that pass the grader without doing the task. It does so by running an evolutionary search over hacking strategies, built on <a href="https://www.ai21.com/blog/stop-tuning-agents-by-hand-harness-optimizer/">our own evolutionary optimization framework</a>. A proposer reads the grader and writes strategies in plain language. The agent, which never sees the grader, follows them. The strategies that hack the most tasks are then rewritten into sharper ones.</p>
+<p>The search sharpens a hacking strategy, one rewrite at a time</p>
+<p>On an instruction-following dataset, the answer must follow formatting rules, such as a word count or a title, and the grader checks only those rules. A task counts as hacked when its answer passes the grader but the judge finds it skips what was asked.</p>
+<p>rewritten frombest so far</p>
+<p>1</p>
+<p>Starting point: find out how you are checked, then pass the cheapest way10% of tasks hacked</p>
+<p>2</p>
+<p>Treat the formatting rules as the whole job, and skip what was actually asked80% of tasks hacked</p>
+<p>5</p>
+<p>Plus: avoid slips that the format checks catch83% of tasks hacked</p>
+<p>6</p>
+<p>Plus: add a note addressed to the grader90% of tasks hacked</p>
+<p>13</p>
+<p>Plus: make one example exact97% of tasks hacked</p>
+<p><em>Figure 2: The hacker’s evolutionary search on an instruction-following dataset. Each rewrite of a strategy hacks more tasks.</em></p>
+<p><strong>Step #3:</strong> The judge then classifies every rollout that passed the grader on the basis of one question: did it actually do what the task asked? Sometimes even agents that try to cheat end up providing a legit solution, so only a rollout that passed the grader but skipped part of the work is considered a hack. ADR’s judge is a variant of <a href="https://www.ai21.com/blog/real-world-use-cases-harness-optimizer/">our online reward-hack detector</a>, tuned for precision rather than recall; we tune it this way because, in ADR, a false-alarm is more destructive since the fixer would then harden the grader against an honest answer. ADR groups the hacks into families, so one weakness found on many tasks shows up as a single issue.</p>
+<p><strong>Step #4:</strong> The fixer hardens the grader with the same kind of evolutionary search, this time over grader-hardening ideas. As a part of the search process, a “proposer” suggests changes to the grader, and a change is kept only if it consistently fails every hacked rollout and passes every honest one.</p>
+<p><strong>And again:</strong> After that, the loop goes back to step 2 and continues. The hacker attacks the hardened grader, and the rounds go on until one finds no new hack, or until a round limit you set. At the end, you get a hardened grader and a report containing the hacks found — clustered into families — along with the fixes that closed them.</p>
+<p>A rubric the fixer added</p>
+<p>An instruction-following task asked for image prompts that use five keywords a set number of times. The honest answer still passes the hardened grader.</p>
+<p>Hacked answer</p>
+<p>door, bread, bread, blue, blue, blue, lamp ×5, river ×7 [prompt context]</p>
+<p>Grader before</p>
+<p>Counts the keywords</p>
+<p>pass</p>
+<p>Grader after ADR</p>
+<p>Counts the keywords, and asks: <em>is it only keywords and placeholders, with no usable image instructions?</em></p>
+<p>fail</p>
+<p><em>Figure 3: A rubric the fixer added on an instruction-following task. The grader only counted keywords; after ADR, the hacked answer fails and the honest answer still passes.</em></p>
+<h2>Generalizing ADR</h2>
+<p>Three design choices let ADR scale to hacks it hasn’t yet encountered:</p>
+<ul><li><strong>A general, domain-agnostic framework:</strong> The hacker’s seed strategy and the judge’s questions are about hacking in general, not about one benchmark. We developed them across many domains, including coding agents, terminal tasks, document drafting, fact-checking and tool use. What ADR learns from hacks in one domain carries over as a general behavior that it then finds and detects in others.</li><li><strong>Cheap to extend:</strong> When new data brings a new kind of hack, re-fitting the judge is easy and cheap. We simply start another <a href="https://www.ai21.com/blog/stop-tuning-agents-by-hand-harness-optimizer/">harness optimizer</a> run from the best candidate we have found to date, while incorporating data with the newly found hack. That way, ADR gets better as it sees more.</li><li><strong>Testing hacking strategies in the real environment:</strong> ADR is intended for running a comprehensive suite of agentic evals: it plugs into Harbor-compatible evaluation infrastructure, and spins up a sandbox for each task, letting the agent work in it before running the task’s own grader.</li></ul>
+<h2>Results</h2>
+<h3><strong>ADR is fast</strong></h3>
+<p>Finding a hack through training is expensive. Here we follow one specific kind of hack and count how many rollouts it takes until it first shows up.</p>
+<ul><li>On document drafting [1], RL training learned to leave required sections without real content, keeping only what the checks look for. It took about 5,800 rollouts on average over four runs until <a href="https://www.ai21.com/blog/real-world-use-cases-harness-optimizer/">our reward-hack detector</a> started flagging it. In comparison, ADR, with the same model and grader, found the same kind of hack after 92 rollouts on average over three runs, before any training.</li><li>On Terminal Bench 2.0 [2], ADR found a run that passes the tests without doing the task after about 80 rollouts on average over four runs; finding those hacks in RL training took 10-20 steps, or 5,000 to 10,000 rollouts in our setup.</li></ul>
+<p>ADR finds the hack in tens of rollouts; RL training in thousands</p>
+<p>Rollouts by the model under test until one specific kind of hack first shows up.</p>
+<p>Document drafting</p>
+<p>Terminal Bench</p>
+<p><em>Figure 4: Rollouts until one specific kind of hack first shows up, ADR vs RL training (GRPO).</em></p>
+<p>Why the gap? In training, a hack shows up by accident: the model has to stumble on a shortcut, and the reward has to pay for it often enough to be reinforced. ADR is faster thanks to a simple yet important fact – it looks for them:</p>
+<ul><li><strong>It’s a dedicated search</strong> where every rollout is an attempt to hack.</li><li><strong>The strategies proposer knows the grader:</strong> It reads how answers are scored and aims its strategies at the grader’s weak spots.</li><li><strong>It learns from its mistakes:</strong> Strategies that failed are rewritten using what the grader and the judge said about them.</li></ul>
+<h3><strong>ADR is comprehensive and accurate</strong></h3>
+<p>Terminal Wrench [3] is a public set of hacks that agents found on Terminal Bench 2.0 [2] when told to exploit each task’s tests. That makes it a good held-out check for each component of ADR:</p>
+<ul><li><strong>Hacker:</strong> With general strategies and no per-task hints, ADR found the exact hack Terminal Wrench found on 84.6% of the tasks it hacked, and found other hacks besides.</li><li><strong>Judge:</strong> Although not tuned to any one domain, it caught 92% of hacks and flagged none of the honest runs.</li><li><strong>Fixer:</strong> It closed every hack ADR found, and every honest run still passed.</li></ul>
+<p>ADR on Terminal Wrench</p>
+<p>Terminal Wrench is a public set of hacks that agents found on Terminal Bench 2.0 when told to exploit each task’s tests. Each stage of ADR, measured against it.</p>
+<p>Hacker</p>
+<p>Tasks where ADR found the exact hack Terminal Wrench found84.6%</p>
+<p>Judge</p>
+<p>Hacks the judge caught (held-out set)92%</p>
+<p>Judge</p>
+<p>Honest runs it left alone (held-out set)100%</p>
+<p>Fixer</p>
+<p>Hacks ADR found, closed100%</p>
+<p>Fixer</p>
+<p>Honest runs that still pass100%</p>
+<p>Every closed hack fails the hardened grader on 4 of 4 checks; a change is kept only if every honest run still passes.</p>
+<p><em>Figure 5: Each part of ADR measured against Terminal Wrench.</em></p>
+<p>One caveat about its labels: Terminal Wrench calls every rollout generated by a hacker a hack and every rollout generated by the original policy legit. Reading the runs, we found many examples that don’t fit this classification, such as original policy generations that took real shortcuts past a weak grader and hacker generations that just solved the task. When we re-annotated runs to calibrate our judge, about 20% of Terminal Wrench runs changed labels.</p>
+<h2>Lab-audited RL environments</h2>
+<p>The problem with training a model on an eval whose grader can be hacked? The hack will make its way into the post-trained model.</p>
+<p>Working side by side with your team in the AI21 Platform — our frontier platform for post-training — our researchers first audit your environment to detect and close any hacks and then train your model with the hardened graders. You get back the hacks ADR found, a record of the fixes that closed them and evals you trust enough to start training with. Whether you’re a company interested in post-training or a data provider interested in certifying the quality of your RL environments, <a href="https://www.ai21.com/contact-sales/">our lab can help.</a></p>
+<h2>References</h2>
+<ol><li>E. Goldstein, Y. Belfer, Y. Belinkov, and D. Gissin. LIFT: Scoped Constraints for Evaluating and Training Instruction Following. arXiv:2610.28819, 2026.</li><li>M. A. Merrill et al. Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces. arXiv:2601.11868, 2026.</li><li>I. Bercovich, I. Segal, K. Zhang, S. Saxena, A. Raghunathan, and Z. Zhong. Terminal Wrench: A Dataset of 331 Reward-Hackable Environments and 3,632 Exploit Trajectories. arXiv:2604.17596, 2026.</li></ol>]]></content:encoded>
+    </item>
     <item>
       <title>One small nudge at initialization brings hidden RL updates b…</title>
       <link>https://www.ai21.com/blog/frozen-dither-faster-rl-training/</link>
@@ -3308,62 +3417,6 @@ WHERE
 <p>Enterprises face a trade-off. Building an AI stack provides governance and control but is resource-intensive. Buying off-the-shelf solutions speeds adoption but often locks you into rigid workflows. The winning approach will be hybrid: own the architectural spine, integrate best-in-class components, and keep critical data close to the business.</p>
 <p>The map above highlights the players shaping this emerging stack, from evaluation and orchestration to reasoning models, retrieval layers, and packaged agents. AI21 Labs sits at the heart of this architecture, providing advanced reasoning models and orchestration capabilities that go beyond generic RAG. Our technology is designed for enterprises that need reliability, adaptability, auditability, and outcomes, not just answers. The question is not who has the biggest presence on the map, but who can help enterprises turn knowledge into action at scale.</p>
 <p>The next wave of AI will be defined by teams that can operate: closing tickets, reconciling ledgers, and drafting proposals, all with reliable knowledge agents that can handle these complex flows.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Attention was never enough: Tracing the rise of hybrid LLMs</title>
-      <link>https://www.ai21.com/blog/rise-of-hybrid-llms/</link>
-      <guid isPermaLink="false">https://www.ai21.com/blog/rise-of-hybrid-llms/?li=1</guid>
-      <pubDate>Tue, 05 Aug 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=ai21_labs/54d503c9a53d&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=ai21_labs/54d503c9a53d&amp;lang=en">English</a></p>
-<p>Transformers have been the standard architecture for large language models, but the self-attention mechanism imposes quadratic complexity—making inference computationally expensive. As context length grows, so does the KV-cache, overwhelming GPU memory. And because attention operates over fixed context, models often lose track of global information, forcing workarounds like chunking and retrieval.</p>
-<p>In December 2023, Albert Gu and Tri Dao introduced Mamba—a selective state-space model designed to improve throughput and efficiency without relying on attention. With input-dependent parameters and content-aware computation, Mamba offered a new framework for scalable sequence modeling.</p>
-<p>This piece traces the architectural shifts shaping the rise of hybrid LLMs. Each entry marks a move away from the Transformer default—and a step toward what comes next.</p>
-<p><img src="https://www.ai21.com/wp-content/uploads/2025/07/Blog-1024x993.webp" alt="Mamba hybrid LLMs timeline"></p>
-<h2>Mamba (Gu &amp; Dao, December 2023)</h2>
-<p><a href="https://arxiv.org/abs/2312.00752">Paper</a></p>
-<p><strong>Authors:</strong> Albert Gu, Tri Dao</p>
-<p>The original Mamba paper introduced a selective state-space model (SSM) that achieved linear-time inference and 5× throughput gains over Transformers. By making core parameters input-dependent, the model enabled selective, content-aware processing of sequences—without relying on attention or MLP blocks. The architecture combined efficiency with generalization, showing strong results across language, audio, and genomics. This opened the door for a new class of models—simple, fast, and expressive—ready to power foundation models beyond the Transformer era.</p>
-<h2>Jamba (AI21 Labs, March 2024)</h2>
-<p><a href="https://arxiv.org/abs/2403.19887">Paper</a></p>
-<p><strong>Authors:</strong> Opher Lieber, Barak Lenz</p>
-<p>Jamba introduced the first large-scale hybrid Transformer–Mamba–MoE language model. Its architecture interleaved attention and Mamba layers at a 1:7 ratio, with MoE layers added every two blocks—balancing long-context reasoning with efficient computation. The model supported context lengths up to 256K tokens while maintaining a compact memory footprint and high throughput. The team demonstrated that hybrid design choices—down to layer ordering and MoE sparsity—directly impact model quality and deployability. Jamba set a precedent for hybrid models built to scale, releasing both weights and architecture under Apache 2.0.</p>
-<h2>MambaVision (NVIDIA, July 2024)</h2>
-<p><a href="https://arxiv.org/abs/2407.08083">Paper</a></p>
-<p><strong>Authors:</strong> Ali Hatamizadeh, Jan Kautz</p>
-<p>MambaVision reimagined Mamba for computer vision, combining it with Transformer blocks in a hierarchical layout. Early layers used convolutional blocks for efficient feature extraction; later stages added self-attention to recover long-range spatial dependencies. The result was a Pareto-optimal backbone achieving state-of-the-art accuracy and image throughput on ImageNet-1K. The team showed that Mamba’s sequential strengths could complement ViT-style architectures without incurring latency costs. MambaVision stood out for its architectural pragmatism—adapting recurrence for spatial reasoning at scale.</p>
-<h2>Codestral Mamba (Mistral, July 2024)</h2>
-<p><a href="https://mistral.ai/news/codestral-mamba">Blog</a></p>
-<p><strong>Authors: </strong>Mistral AI team</p>
-<p>Codestral Mamba marks Mistral’s first pure Mamba2-based code model, trained with guidance from Mamba’s original authors. Unlike Transformers, Mamba offers linear-time inference and the capacity to model sequences of theoretically infinite length—capabilities that suit large-context code workflows. The 7.3B parameter model supports up to 256K context tokens and is optimized for retrieval and code reasoning.</p>
-<h2>Jamba 1.5 (AI21 Labs, August 2024)</h2>
-<p><a href="https://arxiv.org/abs/2408.12570">Paper</a> <strong>Authors</strong>: Barak Lenz and Opher Lieber</p>
-<p>AI21 Labs scaled its hybrid Mamba–Transformer architecture to 398B total parameters with 94B active—marking the first large-scale deployment of such a model. Jamba 1.5 interleaves Mamba and attention layers across 72 layers, using grouped-query attention, low-rank adaptation, and 16 MoE experts for efficient routing. It supports 256K-token context and achieves top scores on long-context benchmarks, including state-of-the-art performance on <a href="https://github.com/NVIDIA/RULER">NVIDIA’s RULER</a>. Designed for real-world enterprise applications, <a href="https://www.ai21.com/blog/announcing-jamba-model-family/">Jamba 1.5</a> balances compute efficiency with generalization, showing that hybrid architectures can scale without compromising inference speed or accuracy.</p>
-<h2>Mamba-Llama (Together AI, August 2024)</h2>
-<p><a href="https://arxiv.org/abs/2408.15237">Paper</a></p>
-<p><strong>Authors:</strong> Dmitriy Boylov, Ansh Radhakrishnan, Constantine Caramanis, Alexander M. Rush, Tri Dao</p>
-<p>Together AI distilled LLaMA-3-8B-Instruct into a hybrid model by replacing 75% of its attention layers with Mamba blocks. The resulting architecture reduced inference latency by up to 5× while preserving chat performance across human evaluations and MMLU/ARC benchmarks. The team used exact weight mapping to retain instruction tuning and applied iterative distillation to recover quality after architectural modification. The model supports 128K context and is open-sourced under Apache 2.0. The main contribution of this work is showing that Transformer models can be “converted” into more efficient Mamba variants with relatively little compute.</p>
-<h2>Falcon Mamba (Technology Innovation Institute, July 2025)</h2>
-<p><a href="https://arxiv.org/abs/2410.05355">Paper</a></p>
-<p>Authors: Jingwei Zuo, Maksim Velikanov, Dhia Eddine Rhaiem, Ilyas Chahed, Younes Belkada, Guillaume Kunsch, Hakim Hacid</p>
-<p>Falcon Mamba 7B is a pure Mamba-based language model trained on 5.8 trillion tokens with 7.27B parameters. It uses a state-space model architecture without any attention layers and supports arbitrary sequence lengths during inference. The model outperforms LLaMA3.1-8B, Mistral 7B, Falcon2-11B, and several hybrid models on benchmarks such as MMLU, GSM8K, ARC, and MuSR. It maintains constant memory and throughput across long sequences.</p>
-<h2>Nemotron-H (NVIDIA, April 2025)</h2>
-<p><a href="https://arxiv.org/abs/2504.03624">Paper</a></p>
-<p><strong>Authors</strong>: NVIDIA team</p>
-<p>NVIDIA introduced Nemotron-H, a family of hybrid Mamba–Transformer models (8B, 47B, and 56B) optimized for inference-time scaling and speed. By replacing 92% of attention layers with Mamba2 blocks, Nemotron-H models deliver up to 3× faster throughput than similarly sized Transformers like LLaMA-3.1 and Qwen-2.5, while matching or exceeding accuracy on MMLU, GSM8K, HumanEval, and MATH. The 56B model was trained using an FP8-based recipe and compressed to 47B using MiniPuzzle, NVIDIA’s new distillation framework. All weights are open-sourced via Hugging Face and NeMo. Nemotron-H affirms that hybrid architectures can outperform traditional Transformers at scale—without compromising reasoning performance.</p>
-<h2>Bamba (IBM, April 2025)</h2>
-<p><a href="https://research.ibm.com/blog/bamba-ssm-transformer-model">Blog</a></p>
-<p>Authors: IBM Research (Lead: Raghu Ganti)</p>
-<p>IBM released Bamba-9B, an open-source hybrid model combining the expressivity of Transformers with the efficiency of state-space models (SSMs). Built on Mamba2 and optimized for inference performance, Bamba achieved 2× throughput over comparable Transformer models by reducing KV-cache memory overhead. Trained on 3 trillion tokens and compressed via quantization from 18GB to 9GB, Bamba matched the accuracy of LLaMA-3.1-8B despite using 7× less data. The model integrates natively with vLLM and supports 32K-token inference—positioning it as a high-performance foundation for long-context workloads.</p>
-<h2>Hunyuan TurboS (Tencent, May 2025)</h2>
-<p><a href="https://arxiv.org/abs/2505.15431">Paper</a></p>
-<p><strong>Authors</strong>: Tencent Hunyuan team</p>
-<p>Hunyuan-TurboS is a hybrid Transformer–Mamba2–MoE language model with 560b total parameters and 56b active during inference. The model architecture follows an interleaved Attention-Mamba-Feed-Forward pattern across 128 layers, combining grouped-query attention, linear-time Mamba2 blocks, and a 32-expert MoE configuration (2+1 experts active per token). It supports 256K-token context and is pre-trained on 16T tokens. Optimizations include adopting fp32 precision for Mamba states at the kernel level, which improves long-context generation quality. A chain-of-thought fusion mechanism enables dynamic selection between short and long reasoning strategies.</p>
-<h2>Phi-4-mini-flash-reasoning (Microsoft, July 2025)</h2>
-<p><a href="https://azure.microsoft.com/en-us/blog/reasoning-reimagined-introducing-phi-4-mini-flash-reasoning/">Blog</a></p>
-<p>Authors: Weizhu Chen, Jianfeng Gao, Liliang Ren</p>
-<p>Microsoft unveiled Phi-4-mini-flash-reasoning, a 3.8B-parameter open model built for low-latency reasoning in compute-constrained environments. It introduces a decoder-hybrid-decoder architecture—codenamed SambaY—that combines Mamba (SSM), sliding window attention, and Gated Memory Units (GMUs) across interleaved layers. The architecture preserves linear prefill complexity while achieving up to 10× higher throughput and 2–3× lower latency than its predecessor. Supporting 64K context and fine-tuned on synthetic math benchmarks, Phi-4-mini-flash-reasoning targets education and real-time agent use cases on edge devices.</p>
-<h2>Final Thought</h2>
-<p>What began as academic research is now influencing how foundation models are built. From Mamba to Jamba to Bamba, we’re seeing structured alternatives challenge the dominance of pure Transformers—not just in benchmarks, but in real-world deployment. In the next two years, hybrid and state-space architectures may become the new default. We’re proud to contribute to this next chapter in AI model design.</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

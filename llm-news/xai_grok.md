@@ -1,6 +1,6 @@
 # xAI Grok 文章归档
 
-> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-29**（标题自动汉化、附发布日期与原文链接）。
+> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-30**（标题自动汉化、附发布日期与原文链接）。
 > 厂商：xAI Grok（`xai_grok`） ｜ [返回订阅源总览](../llm-news-feeds.md)
 
 ## 订阅入口
@@ -121,7 +121,7 @@
 109. [推出 Grok Code Fast 1](https://spacexsi.com/news/grok-code-fast-1)（2025-08-28） <!--orig:Grok Code Fast 1--> <!--url:https://x.ai/news/grok-code-fast-1-->
 110. [宣布为政府提供 xAI](https://x.ai/news#d-2025-08-28-69)（2025-08-28）
 111. [宣布 xAI for Government](https://spacexsi.com/news/government)（2025-07-14） <!--orig:Announcing xAI for Government--> <!--url:https://x.ai/news/government-->
-112. [Grok 4](https://spacexsi.com/news/grok-4)（2025-07-09）
+112. [Grok 4](https://spacexsi.com/news/grok-4)（2025-07-09） <!--orig:Grok 4-->
 113. [Grok 3 Beta——推理智能体的时代](https://x.ai/news#d-2025-07-09-70)（2025-07-09）
 114. [Grok 3 Beta — 推理智能体时代](https://spacexsi.com/news/grok-3)（2025-02-19） <!--orig:Grok 3 Beta — The Age of Reasoning Agents--> <!--url:https://x.ai/news/grok-3-->
 115. [xAI 完成 60 亿美元 C 轮融资](https://spacexsi.com/news/series-c)（2024-12-23） <!--orig:xAI raises $6B Series C--> <!--url:https://x.ai/news/series-c-->

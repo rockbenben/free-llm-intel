@@ -196,9 +196,9 @@
 <!-- LLM-INTEL:BEGIN  本章节由 crawler_llm_intel.py 自动生成，请勿手工修改 -->
 
 > 实时追踪国内外大语言模型（LLM）厂商官方公开的**免费 API 额度**、**永久免费模型**与**限时活动调用**情报。
-> 本区块由 `crawler_llm_intel.py` 在**每次运行时**实时巡检官方页面生成（非人工编辑、非服务端持续监控），最近一次巡检：**2026-12-29 06:15:20**；本地手动运行与 GitHub Actions 定时刷新的方法见文首「快速开始 / 更新机制」。
+> 本区块由 `crawler_llm_intel.py` 在**每次运行时**实时巡检官方页面生成（非人工编辑、非服务端持续监控），最近一次巡检：**2026-12-30 06:16:54**；本地手动运行与 GitHub Actions 定时刷新的方法见文首「快速开始 / 更新机制」。
 >
-> 💡 **核心特性**：覆盖 **89 家厂商**（深度抓取 **213 个情报页 + 53 个动态页**）；海外一手情报自动汉化（品牌与型号名保留原文）；自动过滤页面抓取状态噪点，直接展示具体额度（Tokens/代金券/免费层）、可用模型、有效期与限制条件。
+> 💡 **核心特性**：覆盖 **89 家厂商**（深度抓取 **215 个情报页 + 53 个动态页**）；海外一手情报自动汉化（品牌与型号名保留原文）；自动过滤页面抓取状态噪点，直接展示具体额度（Tokens/代金券/免费层）、可用模型、有效期与限制条件。
 > 📡 **博客动态订阅**：各厂商官方技术博客与更新日志单独维护至 [`llm-news-feeds.md`](llm-news-feeds.md)（共 36 个厂商），可导入 [`llm-news-feeds.opml`](llm-news-feeds.opml) 至 RSS 阅读器跟踪官方动态。
 > 📡 **自建 RSS**（官方没有原生订阅源的厂商也能订）：[网页浏览 / 一键订阅](https://free-llm-intel.aishort.top/) ｜ [全厂商精选资讯（中文）](https://free-llm-intel.aishort.top/feeds/llm-news-all.xml) ｜ [全厂商精选资讯（英文）](https://free-llm-intel.aishort.top/feeds/llm-news-all.en.xml) ｜ 单厂商源 `https://free-llm-intel.aishort.top/feeds/llm-news-{vendor_id}.xml`（英文加 `.en.xml`）。精选资讯排除常规服务公告与企业动态；精选资讯与单厂商完整动态都带 `<content:encoded>` 全文（正文来自 `docs/articles/`），阅读器里就地读完；feed 正文顶部也带在线阅读（中 / EN）链接；浏览页每条都有独立的中 / EN 深链（单语条目只给存在的一版，`?read=` 可分享），点开即就地读对应语言正文；中英两版按语言偏好**二选一**订阅（同订会看到重复条目，`guid` 已用 `?li=1` 区分）。
 > 🛰 **额度变化订阅**（新活动 / 额度调整，前值 → 后值）：[llm-intel-changes.xml](https://free-llm-intel.aishort.top/feeds/llm-intel-changes.xml)
@@ -271,6 +271,7 @@
 | **免费层限制 / 注意事项** | • 送的是 **15 元代金券而非免费模型**，且需**完成首次充值后领取**（不再是完成实名认证即送）<br>• 代金券可抵扣 `kimi-k3.1-pro` 与 `kimi-k3`，但**不可用于高速版 Kimi K3.1 Pro Highspeed**<br>• K2 系列模型将于 2026 年 10 月 31 日起停止向新注册用户开放，并计划于 12 月底下线<br>• 代金券自发放日起 3 个月有效，余额用完后从充值现金余额扣费 |
 | **邀请 / 特惠活动** | 首充福利：官方问答明确：**国内用户完成首次充值后领取的 15 元代金券可用于 Kimi K3.1 Pro 和 Kimi K3，不可用于高速版 Kimi K3.1 Pro Highspeed**。 |
 | **邀请 / 拉新奖励** | **邀请活动官方页不存在**：第三方情报库所指 `platform.kimi.com/docs/guide/invite-rewards` 已 308 重定向到 `/docs/get-api-key`；所称「邀请双方各得 240 元」不予采信。 |
+| **实时巡检证据** | • 查看 Kimi 开放平台的充值、余额、赠送金、发票、账单和企业实名认证等账号与财务问题。<br>• 了解 Kimi 模型推理的 token 计费单位、输入输出计费方式、缓存优惠和各模型价格入口。<br>• Kimi API 开放平台提供的模型推理服务是「按量计费」模式，不提供订阅制方案，请注意与 Kimi 会员、Kimi Code 等产品区分，查看产品差异。 |
 | **官方直达** | [免费测试权益（首充券规则）](https://www.kimi.com/help/kimi-api/api-free-trial) ｜ [API Key 管理直达](https://platform.kimi.com/console/api-keys) ｜ [API Key 获取指南](https://platform.kimi.com/docs/get-api-key) ｜ [账号与支付（15 元代金券说明）](https://platform.kimi.com/docs/guide/account-and-payments) ｜ [模型列表](https://platform.kimi.com/docs/models) ｜ [K3 定价](https://platform.kimi.com/docs/pricing/chat) |
 | **特别说明** | 开放平台已统一至新域名 platform.kimi.com（moonshot.cn 入口均跳转至此）。 |
 
@@ -301,6 +302,7 @@
 | **邀请 / 特惠活动** | Agent Plan Small/Medium 付费邀请活动（截止 2026-12-31）：实名邀请者获好友首单实付金额 5% 的套餐券，受邀新客首单 9.5 折，不计入免费推理额度。Small/Medium 前两个月 2.5 折普惠活动（截止 2027-03-31）：Small ¥9.9/月、Medium ¥49.9/月，每账号最多两个月且名额有限。连续包季 9.7 折、包年 9.5 折自动续费首个订阅周期活动（截止 2028-05-19），续费按届时规则。Agent/Coding Plan 指定模型抵扣系数优惠为付费套餐内抵扣，逐模型期限见官方活动公告。协作奖励计划的公开文档仍列授权入口与资源包机制，但旧合作期条款与现行入口并存，当前实际资格及合作期限待核。需实名、开通模型服务、关闭安心模式并明确授权推理数据用于模型优化，不作为普遍可领取免费额度。 |
 | **邀请 / 拉新奖励** | Agent Plan Small/Medium：活动截止 2026-12-31，实名邀请者可在好友首次有效支付后获首单实付金额 5% 的套餐抵扣券，新客首单 9.5 折（仅抵扣这两个套餐，不是免费 API 额度）。 |
 | **学生 / 高校扶持** | 未核实当前高校师生专属 API 免费额度。 |
+| **实时巡检证据** | • | Medium | 200元 | 49.9元 | ^^ |<br>• | |2. 模型停止对新用户提供服务：2026-12-23 10:00:00（UTC+8） | | \<br>• # Agent Plan Small & Medium 套餐限时邀请活动 |
 | **官方直达** | [Agent Plan 活动及公告](https://docs.volcengine.com/docs/ark/agent-plan-personal-announcements?lang=zh) ｜ [Agent Plan Small/Medium 邀请规则](https://docs.volcengine.com/docs/ark/agent-plan-personal-small-medium-invitation?lang=zh) ｜ [Small/Medium 普惠活动](https://docs.volcengine.com/docs/ark/agent-plan-personal-universal-promotion?lang=zh) ｜ [指定模型抵扣系数折扣](https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh) ｜ [连续包季/包年活动](https://docs.volcengine.com/docs/ark/agent-plan-personal-annual-quarterly?lang=zh) ｜ [火山方舟产品页](https://www.volcengine.com/product/ark) ｜ [火山方舟控制台直达](https://console.volcengine.com/ark/region:cn-beijing/overview) ｜ [新用户免费推理试用](https://docs.volcengine.com/docs/ark/free-inference-quota?lang=zh) ｜ [模型服务价格](https://docs.volcengine.com/docs/ark/model-pricing?lang=zh) ｜ [安心体验模式](https://docs.volcengine.com/docs/ark/free-tokens-only-mode?lang=zh) ｜ [协作奖励计划（有数据授权条件）](https://ark.volcengine.com/region:cn-beijing/docs/collaboration-reward-program) |
 | **特别说明** | 方舟（Ark）为模型接入平台，豆包为自研模型系列；支持安心体验模式防止超额扣费。已发放的 Agent Plan Small/Medium 邀请券有效至 2027-03-31。 |
 
@@ -361,7 +363,7 @@
 | **前置条件 / 限制** | 注册并完成手机号验证，控制台创建 API Key（`sk-` 开头） |
 | **免费层限制 / 注意事项** | • 免费仅限 **Token Plan 公测期**：通用池 5 小时 120,000 / 周 1,200,000 积分，官方明确「当前额度和活动规则属于公测期权益」，后续调整会提前通知——**公测结束后可能取消或改价**<br>• 按积分而非 token 计量，不同模型积分单价不同；5 小时 + 周双层窗口，余额/扣减记录在 TokenPlan 账户页查看<br>• 单账号最多 20 个 API Key；需完成手机号验证<br>• **第三方模型实测容易 429**：官方把 429 定义为 `quota_exceeded_error`（速率 / 额度超限，建议指数退避重试），但未公布各模型 RPM；实际使用中非 `sensenova-6.8-flash` 的模型（DeepSeek / GLM / Kimi）更容易触发——批量与高并发优先用自研模型，并自建退避重试 |
 | **邀请 / 特惠活动** | 公测阶段 Token Plan 免费；正式商用定价以官方后续公告为准。 |
-| **实时巡检证据** | • 公测期完全免费开放，付费档位即将上线 |
+| **实时巡检证据** | • 免费套餐可以使用哪些模型？−<br>• 待补充：升级规则、生效时点、自动续费、取消订阅、退款以及权益到期的处理方式。<br>• 不同订阅套餐支持哪些模型？+ |
 | **官方直达** | [Token Plan 官方页](https://www.sensenova.cn/token-plan) ｜ [API 文档（积分规则 / 模型总览）](https://platform.sensenova.cn/docs) ｜ [官方主页](https://www.sensenova.cn/) ｜ [大装置控制台](https://console.sensecore.cn/) |
 | **特别说明** | 按积分而非直接 token 计费，不同模型积分单价不同；不同模型从同一个通用积分池扣减。 |
 
@@ -423,6 +425,7 @@
 | **免费层限制 / 注意事项** | • **0 元只覆盖指定对话/翻译、向量/重排、画图/OCR/语音模型**（PaddleOCR-VL、Hunyuan-MT、bge 系列、Kolors、SenseVoiceSmall 等）；Xing4.1-Preview 与 XingChenASR 系列多款已标价，DeepSeek-V4、GLM-5.x、Kimi-K2.7 等旗舰按量计费，可用赠券抵扣。<br>• 免费模型清单随定价调整，接入前核对当前价目表和生命周期公告。官方公告明示 `XingChenAGI/Xing4.0-29B` 于 2026-12-04 下线，`XingChenAGI/XingChenGSR-V1.0` 于 2026-12-25 下线；旧 FAQ 免费示例不能证明当前可调用。各模型实际限流以平台模型详情为准。<br>• 已开启动态限流的模型不再沿用 L0–L5 固定权益，未接入模型保持按等级限流；2027-01-08 计划下线 DeepSeek-R1、DeepSeek-V3、DeepSeek-V3.1-Terminus（含 Pro 版本）。<br>• 2027-01-08 起不再保留 Pro/ 版：Pro/moonshotai/Kimi-K2.6、Pro/deepseek-ai/DeepSeek-V3.2、Pro/BAAI/bge-m3、Pro/BAAI/bge-reranker-v2-m3、Pro/Qwen/Qwen2.5-7B-Instruct 旧请求自动指向相应非 Pro 版并按对应模型计费；Pro/moonshotai/Kimi-K2.5 名称彻底失效，需改用标准版名称。当前免费清单未因该公告改变，届时仍应核对价目表。 |
 | **邀请 / 特惠活动** | 推荐官计划截止 2026-12-31，符合邀请条件的双方各获 16 元通用券，可用于 API、批量推理、微调及 Pro 模型。 |
 | **邀请 / 拉新奖励** | 邀请人先取得推荐官资格，新用户通过邀请注册并实名后双方各获 16 元券、邀请人数不限（截止 2026-12-31），重复认证不重复发券。 |
+| **实时巡检证据** | • 2.1 免费模型Rate Limits<br>• 2025 年 11 月 30 日前已使用的赠送余额，统一转化为一张已用尽代金券：<br>• 【模型服务调整】DeepSeek-R1、DeepSeek-V3、DeepSeek-V3.1-Terminus 系列模型将下线 |
 | **官方直达** | [官方主页](https://www.siliconflow.cn/) ｜ [定价 / 免费模型清单](https://www.siliconflow.cn/pricing) ｜ [API Key 申请直达](https://cloud.siliconflow.cn/account/ak) ｜ [国内站财务说明](https://docs.siliconflow.cn/docs/userguide/faqs/misc_finance) ｜ [国内站限流规则](https://docs.siliconflow.cn/docs/userguide/faqs/rate-limit-and-upgradation) ｜ [推荐官活动官方公告](https://www.siliconflow.cn/developer-talk/od7wj9rr23p95uhihmhrombp) |
 | **特别说明** | 免费模型清单随平台调整，以定价页「免费」标签为准；旗舰模型按 token 计费，可用代金券抵扣。 国内 siliconflow.cn 站：2026-12-09 20:00 前创建的旧版 API Key 需在 2027-01-01 前完成轮转，未轮转旧 Key 将失效；国际站及 tokenplus.cn 不受本次公告影响。 |
 
@@ -497,6 +500,7 @@
 | **前置条件 / 限制** | 注册 MOSS 开放平台账号并创建 API Key（`sk-` 开头），控制台获取；调用带 `Authorization: Bearer <key>` |
 | **免费层限制 / 注意事项** | • MOSS-MOVA-1.1 使用视频生成协议，不适用 Chat Completions；VL 与 Live 使用各自 Responses/实时协议。<br>• Nex-N2.6 是付费推理模型，需留足输出 token 预算。<br>• MOSS-MOVA-1.1 已开始计费，模型页明确列出 480p ¥0.50/秒（10 积分/秒）、768p ¥0.90/秒（18 积分/秒）；不再视为免费。<br>• MOSS-VL-Realtime-1.0 计划于 2027-01-04 下线；官方未公布具体时刻或时区，提前安排迁移。 |
 | **邀请 / 特惠活动** |  |
+| **实时巡检证据** | • ¥0.23 / 百万 Tokens4.60 积分 / 百万 Tokens输出<br>• RPM 70 次、RPD 30,000 次；同一用户调用除 MOSS-Live-1.0 和 Nex-N2.6 外的所有模型接口时共享。 |
 | **官方直达** | [模型列表（官方全文，含计费标准）](https://platform.moss.cn/docs/models) ｜ [Nex-N2.6 计费公告与价格](https://platform.moss.cn/docs/models/nex-n2.6) ｜ [MOSS-MOVA-1.1 模型详情](https://platform.moss.cn/docs/models/moss-mova-1.1) ｜ [官方价目表](https://platform.moss.cn/pricing) ｜ [MOSS 开放平台](https://platform.moss.cn/) ｜ [快速开始（API Key 与接入示例）](https://platform.moss.cn/docs/getting-started/quickstart) ｜ [请求限制](https://platform.moss.cn/docs/errors-and-limits/limits) |
 | **特别说明** | 控制台为 platform.moss.cn；HTTP API origin 已迁移至 https://api.moss.cn，OpenAI 兼容 base_url 为 https://api.moss.cn/v1，旧地址在兼容期内仍可使用，建议尽早切换。 |
 
@@ -619,6 +623,7 @@
 | **前置条件 / 限制** | 网页端注册账号即可；API 需绑定付款方式；**免费版不含 Claude Code**（官方原文 “Claude Code is included in all paid plans”） |
 | **免费层限制 / 注意事项** | • API 没有自助免费试用；Claude 网页 Free 与付费订阅 API credits 分开。 |
 | **邀请 / 特惠活动** | Pro 订阅 $20/月（年付 $17/月）含 Claude Code；Max 为 $100/月（含每月 $100 API 额度，5x Pro 额度）；新增 Ultra 计划 $200/月（含每月 $200 API 额度，10x Pro 周额度，认证账号无 5 小时限制）；Team 计划含最高 $500/月池化 API 额度；Batch 5 折、提示缓存读低至 0.1x。教育计划（Education plan）面向高校机构整体采购，向学生、教职员工提供折扣访问与专用 API credits；额度金额、获取条款未公开。 |
+| **实时巡检证据** | • 专业版计划为您提供免费计划中的所有内容，并且具有更多用途和 Claude 的更多功能。其中包括 Claude Code，以及用于组织聊天和文档的项目……<br>• 供学生学习的专用 API 学分和教育功能<br>• 是的，我们的销售团队可以通过批量折扣和承诺支出折扣为您的组织定制 Claude Enterprise 和 Claude API 定价。我们不发布折扣... |
 | **官方直达** | [官方主页](https://claude.com/) ｜ [定价中心](https://claude.com/pricing) ｜ [模型文档](https://platform.claude.com/docs/en/models/overview) ｜ [API 定价 FAQ](https://platform.claude.com/docs/en/about-claude/pricing) |
 | **特别说明** | 官方当前列出 Fable 5.2 ($8/$40)、Opus 5.6 ($4/$20)、Sonnet 5.6 ($2/$10) 每百万 token 输入/输出；Haiku 5.5 按上下文分段定价。US-only 推理输入/输出加价 1.1 倍。 |
 
@@ -632,7 +637,7 @@
 | **额度有效期** | 免费测试请求为注册后一次性体验；额度政策以官方定价页为准 |
 | **前置条件 / 限制** | 注册 OpenAI 账号并绑定海外付款方式；按组织层级划分 RPM / TPM 配额 |
 | **邀请 / 特惠活动** | 符合条件的 ChatGPT Pro 和 Business 付费订阅可关联 API 组织领取当期赠额，随续订发放，有效期至本账期结束。Batch、提示缓存等按 API 定价规则。 |
-| **实时巡检证据** | • - **No API payment method required:** You can use the API with active free credits.<br>• - Have an active, paid ChatGPT Pro or Business subscription that is at least seven days old. Free trials and compliment…<br>• 1. Sign in to [**ChatGPT**](https://chatgpt.com/) with the account that owns the eligible subscription. |
+| **实时巡检证据** | • - **无需 API 付款方式：** 您可以通过有效的免费积分使用 API。<br>• - 拥有至少 7 天有效的付费 ChatGPT Pro 或 Business 订阅。免费试用和免费订阅不符合条件。<br>• 1. 使用拥有合格订阅的帐户登录 [**ChatGPT**](https://chatgpt.com/)。 |
 | **官方直达** | [官方主页](https://openai.com/) ｜ [API 定价](https://developers.openai.com/api/docs/pricing) ｜ [模型列表](https://developers.openai.com/api/docs/models) ｜ [快速开始](https://developers.openai.com/api/docs/quickstart) ｜ [ChatGPT 订阅附送 API 额度](https://developers.openai.com/api/docs/guides/chatgpt-api-credits) |
 | **特别说明** | 旧“$5 测试积分”说法在现行官方文档中已不再出现；“数据共享折扣”亦未见公开表述。 |
 
@@ -647,6 +652,7 @@
 | **前置条件 / 限制** | Google 账号即可申请 API Key，免费层免绑卡；部分免费项目或账号需手机扫码验证，免费层数据可能用于产品改进。 |
 | **免费层限制 / 注意事项** | • **不是所有模型都有免费层**：Flash 级部分模型 / Gemma 4 / Embedding 系列可用，但官方不再逐一公示；`Gemini 4 Carbon/Argon/Neon`、`Genie 4`、`Gemini 3.1 Pro Preview`、`Gemini Omni Flash`、Nano Banana 图像系列**无免费层**，调错模型会直接付费或报错<br>• **隐私代价**：免费层输入/输出数据可能被用于改进 Google 产品；敏感数据不要走免费层<br>• 免费层限速官方已不再公开固定数值，以 AI Studio 内 Rate Limit 页为准；RPD 按太平洋时间午夜重置<br>• $300 Google Cloud 试用金**不能**用于 Gemini API / AI Studio（2026 年 3 月起）；付费层需关联结算账户 |
 | **邀请 / 特惠活动** | 付费层 Prepay 标准最低充值通常 $5（或本币等值金额），首次可能更高；与 Google Gemini Enterprise Agent Platform（原 Vertex AI）深度集成。Contributor Tier 仅邀请制：参与模型的 Standard token 费率优惠 50%，换取 Google 可使用提示和回复改进产品；不是免费额度。 |
+| **实时巡检证据** | • 会话并停止计费。 Genie 4 不支持免费套餐、批量 API、<br>• 您将获得 300 美元的[欢迎积分](https://docs.cloud.google.com/billing/docs/in-product-billing-setup#welcome-credits)。<br>• 方法来计算令牌的数量。请参阅[令牌指南](https://aistudio.google.com/docs/tokens) 了解有关令牌的更多信息。 |
 | **官方直达** | [API Key 申请直达 (AI Studio)](https://aistudio.google.com/apikey) ｜ [OpenAI 兼容端点快速入门](https://aistudio.google.com/docs/openai) ｜ [AI Studio 官网](https://aistudio.google.com/welcome) ｜ [API 定价文档](https://aistudio.google.com/docs/pricing) ｜ [计费与免费层说明](https://aistudio.google.com/docs/billing) ｜ [速率限制说明](https://aistudio.google.com/docs/rate-limits) ｜ [Gemini 2.5 Flash 迁移](https://aistudio.google.com/docs/whats-new-gemini-3.6#migrate-to-gemini-3-5-flash-lite) |
 | **特别说明** | 自 2026 年 12 月 1 日起，发往 `gemini-2.5-flash` 的 API 请求自动转到 `gemini-3.5-flash-lite`，并适用后者的费率。**2026 年 3 月起，$300 Google Cloud 试用金不能用于支付 Gemini API / AI Studio 费用**。旧“Gemini 1.5 Flash/Pro、Gemma 2、15 RPM/1500 RPD”等型号与数字均已换代或下架。 新账号或项目实际免费资格以控制台为准；额外项目或账户异常可能要求设备验证，无法完成时不能将免费定价等同实际可用。 |
 
@@ -897,7 +903,7 @@
 | **前置条件 / 限制** | 通过 jina.ai/api-key 亲自创建 Key；仅人工创建且当日免费 Key 名额未用尽时含赠额，dashboard、机器人和脚本/AI agent 创建的 Key 不赠额；Reader 的免 Key 入口独立。 |
 | **免费层限制 / 注意事项** | • Embeddings / Reranker 使用新用户一次性赠额；各端点请求和 token 速率上限见官方文档<br>• 免费赠额仅限非商用；用尽后可购买 token 包。Reader 可免 Key 使用，限 20 RPM |
 | **邀请 / 特惠活动** | Reader 加 r.jina.ai 前缀即可提取任意网页清洁文本/Markdown。 |
-| **实时巡检证据** | • 带有 10M 代币的免费 API 密钥<br>• One API key covers all Jina search foundation products. A free key comes with **10M free tokens**.<br>• 有关我们的培训流程、数据源和评估的详细信息，请参阅 arXiv 上的技术报告。 jina-embeddings-v5 文本模型经过两种训练…… |
+| **实时巡检证据** | • 带有 10M 代币的免费 API 密钥<br>• 一个 API 密钥涵盖所有 Jina 搜索基础产品。免费密钥附带 **10M 免费代币**。<br>• 有关我们的培训流程、数据源和评估的详细信息，请参阅 arXiv 上的技术报告。 jina-embeddings-v5 文本模型经过两种训练…… |
 | **官方直达** | [API 定价](https://jina.ai/api-dashboard/pricing/) ｜ [Reader](https://jina.ai/reader/) ｜ [Embeddings](https://jina.ai/embeddings/) ｜ [Reranker](https://jina.ai/reranker/) |
 | **特别说明** | 旧“100 万 tokens”说法已过时（现为 10M）；v3/v2 模型已被 v5/v3.5 取代。 |
 
@@ -985,7 +991,7 @@
 | **前置条件 / 限制** | 注册并验证手机号；无需充值即可使用 Free 档，实际注册地区及可用容量以官方为准。 |
 | **免费层限制 / 注意事项** | • 专属免费用量是组织级、按模型计量；Free 档以低优先级闲置容量提供服务，限流或过载可返回 429 / 503。<br>• 指定模型没有免费档；余额为零仍可继续 Free 档。<br>• 手机号验证支持的地区和账号开通以控制台为准；不可将文档标价或弃用模型按独立免费额度合计。 |
 | **邀请 / 特惠活动** | — |
-| **实时巡检证据** | • DeepSeek-V4.1-Flash-1017 Abliterated has no free tier. On the Free tier, a request for it gets 403 with the code paid_t…<br>• API rate limits, 429 and 503 · Munito AI |
+| **实时巡检证据** | • DeepSeek-V4.1-Flash-1017 Abliterated 没有免费套餐。在免费套餐中，请求会收到 403 错误码，代码为paid_tier_required。<br>• API 速率限制，429 和 503 · Munito AI |
 | **官方直达** | [定价与 Free 档](https://docs.munito.ai/pricing) ｜ [免费限额](https://docs.munito.ai/rate-limits) ｜ [更新与替换公告](https://docs.munito.ai/changelog) ｜ [公司主体](https://legal.munito.ai/notice) |
 | **特别说明** | 充值与自动补款另行计费；仅打算使用免费档时勿开启自动充值。 |
 
@@ -1015,6 +1021,7 @@
 | **前置条件 / 限制** | 注册账号，只有出现 Credits banner 且团队符合资格才可领手机号验证赠额；其他账户须充值或订阅。 |
 | **免费层限制 / 注意事项** | • 用户资格与手机验证码实际可用性以控制台为准；余额为零且无其他可用额度时返回 402。 |
 | **邀请 / 特惠活动** | 首次符合资格的付款赠 $5；Inference Pass Starter $20/月、Pro $100/月、Fleet $200/月，均为付费订阅。 |
+| **实时巡检证据** | • 跨 24 个托管模型和前沿模型的每月推理订阅。专为 Claude Code、OpenCode、Codex 和 Cursor 构建。 |
 | **官方直达** | [官方定价](https://inference.net/subscription/) ｜ [API 快速开始](https://inference.net/docs/api/quickstart/) ｜ [数据保留政策](https://inference.net/docs/data-retention/) ｜ [官方主页](https://inference.net/) |
 | **特别说明** | 平台已从早期的 Gateway 观测平台转型为托管 Serverless LLM API 平台。提供 OpenAI 兼容端点（`/v1/chat/completions`、`/v1/responses`）以及 Anthropic 原生端点（`/v1/messages`），支持 Prompt Caching，默认开启零数据留存（ZDR）。 广告支持模型涉及向广告合作伙伴分享请求与响应，不等同免费推理。 GLM-5.3 按量价目（每百万 token）为 $0.336 输入 / $0.089 缓存 / $1.96 输出。 |
 
@@ -1069,7 +1076,7 @@
 | **前置条件 / 限制** | 注册账号并创建 API Key；以模型目录和账户计费条件为准 |
 | **免费层限制 / 注意事项** | • Apodex 的历史零价和 Ling 的限免徽章均不足以证明有可用免费额度。调用前核对现行模型目录及账户额度。<br>• Sandbox 免费额度只适用于 Sandbox，Agent 发出的模型请求另行计费。 |
 | **邀请 / 特惠活动** | — |
-| **实时巡检证据** | • Novita LLM API 推断是基于使用情况的。如果您的帐户有符合条件的试用积分，则可以根据优惠条款进行使用。在测试前检查可用信用。萨…<br>• I already wrote tutorials with Novita's API for my own projects. Adding a referral link took five minutes, and the dash…<br>• I pitched a fine-tuning demo and got credits to build it. The finished repo now sends steady referrals from GitHub. |
+| **实时巡检证据** | • Novita LLM API 推断是基于使用情况的。如果您的帐户有符合条件的试用积分，则可以根据优惠条款进行使用。在测试前检查可用信用。萨…<br>• 我已经为我自己的项目使用 Novita 的 API 编写了教程。添加推荐链接需要五分钟，仪表板会准确显示哪些帖子带来了注册。<br>• 我提出了一个微调演示并获得了构建它的学分。完成的存储库现在会从 GitHub 发送稳定的推荐。 |
 | **官方直达** | [模型 API 定价表](https://novita.ai/pricing) ｜ [现行模型目录](https://novita.ai/models) ｜ [Apodex 上线促销说明](https://blogs.novita.ai/apodex-1-1-mini-on-novita-ai-api-quickstart-pricing/) |
 
 ### 59. Parallel Web API (数据 / 搜索 API)
@@ -1249,7 +1256,7 @@
 | **前置条件 / 限制** | 以工作邮箱注册 Modular Cloud，创建 API Key；充值才需要绑卡。 |
 | **免费层限制 / 注意事项** | • 免费共享端点消耗赠送 credits，不是免费无限调用；不可据此推断月度发放；独享端点需企业计划。 |
 | **邀请 / 特惠活动** | BentoML/MAX 开源生态，Python 代码一键打包为生产推理服务。 |
-| **实时巡检证据** | • Learn when Modular Cloud rate limits apply and how to increase your organization's limits |
+| **实时巡检证据** | • 了解Modular云速率限制何时适用以及如何提高组织的限制 |
 | **官方直达** | [Modular 定价页](https://www.modular.com/pricing) ｜ [Modular 官网](https://www.modular.com/) ｜ [BentoML（开源框架）](https://www.bentoml.com/) |
 | **特别说明** | 品牌与平台已迁移至 modular.com；bentoml.com 保留开源框架文档。 |
 
@@ -1375,7 +1382,6 @@
 | **前置条件 / 限制** | 中国版个人账号并入豆包/飞书账号体系，手机号验证码登录，旧抖音登录方式不再支持；国际账号独立。 |
 | **免费层限制 / 注意事项** | • 国际版 Free 档无法自由选择全部模型（Auto + all models 为 Pro 及以上专属），仅限 Auto mode<br>• Free 用户的 AI 用量额度是一次性的，不会按月刷新重置<br>• Free 档代码补全上限为 5,000 次/月，标准排队优先级（Standard queue） |
 | **邀请 / 特惠活动** | 国际版定价调整为 Pro $20/月、Pro+ $60/月、Ultra $200/月，年付省 17%。 |
-| **实时巡检证据** | • 使用量是您的计划中包含的以美元计价的余额，在您发出 AI 请求时消耗。对于付费计划，它会在每个订阅期开始时刷新。免费…<br>• Trae 中最多 10 个并发云任务 |
 | **官方直达** | [中国版定价页（免费版 500 积分/月）](https://www.trae.cn/pricing) ｜ [国际版定价页（巡检源）](https://www.trae.ai/pricing) ｜ [中国版官网](https://www.trae.cn/) |
 | **特别说明** | 国际版定价页公开索引确认 Free 为一次性用量、每月 5,000 次补全及 2 个云端并发；中国版定价独立，本次官方中文页确认每月 500 积分。 |
 
@@ -1537,7 +1543,7 @@
 | **前置条件 / 限制** | 注册 Vercel/v0 账号即可；官方定价页未写需要邀请或企业资质，是否需绑卡官方未说明 |
 | **免费层限制 / 注意事项** | • 免费账户的每日条数是限制，不保证有足够 credits；付费计划每日 $2 登录赠额不适用于 Free。<br>• 部署产物的流量与函数按 Vercel 独立计费。 |
 | **邀请 / 特惠活动** | — |
-| **实时巡检证据** | • Premium, Plus, and Business plans include a monthly credit allowance. Free credits follow the offer that applies to you…<br>• New users who sign up under the one-time Free credit offer receive $5 once per user in each personal or team account. E…<br>• On a paid plan, unused monthly credits roll over to the next billing cycle and expire after 65 days. See what happens w… |
+| **实时巡检证据** | • Premium、Plus 和 Business 计划包括每月信用额度。免费积分遵循适用于您帐户的优惠。<br>• 根据一次性免费积分优惠注册的新用户，每个个人或团队帐户中的每位用户可获得一次 5 美元的奖励。现有免费用户保留每月 5 美元的津贴。该项目…<br>• 在付费计划中，未使用的每月积分将转入下一个计费周期，并在 65 天后过期。看看当您转向免费后会发生什么。 |
 | **官方直达** | [定价页](https://v0.app/pricing) |
 
 <!-- LLM-INTEL:END -->

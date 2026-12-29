@@ -527,6 +527,27 @@
 <p>按 $0.07/DBU 的基础费率计算，Databricks GPU 模型服务中 H100 的成本约为 $7.00/GPU-hr。DeepInfra 的专用 H100 端点公开价格为 $2.90/GPU-hr，提供兼容 OpenAI 的 API，并且没有 DBU 计价层。对于主要需要开放权重 LLM 推理而非 Lakehouse 分析的团队，DeepInfra 消除了成本溢价和平台依赖。</p>]]></content:encoded>
     </item>
     <item>
+      <title>2026 年文档处理代理的最佳视觉、OCR 和嵌入 API</title>
+      <link>https://deepinfra.com/blog/vision-ocr-embedding-apis-document-agents</link>
+      <guid isPermaLink="true">https://deepinfra.com/blog/vision-ocr-embedding-apis-document-agents</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Best Vision, OCR and Embedding APIs for Document-Processing Agents in 2026</description>
+    </item>
+    <item>
+      <title>与 2026 年相比，用于实时语音代理的最低延迟 LLM API</title>
+      <link>https://deepinfra.com/blog/low-latency-llm-apis-real-time-voice-agents</link>
+      <guid isPermaLink="true">https://deepinfra.com/blog/low-latency-llm-apis-real-time-voice-agents</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Lowest-Latency LLM APIs for Real-Time Voice Agents, Compared for 2026</description>
+    </item>
+    <item>
+      <title>在发布日（2026 年）推出新的开放权重模型的推理提供商</title>
+      <link>https://deepinfra.com/blog/inference-providers-new-models-launch-day</link>
+      <guid isPermaLink="true">https://deepinfra.com/blog/inference-providers-new-models-launch-day</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Inference Providers That Ship New Open-Weight Models on Launch Day (2026)</description>
+    </item>
+    <item>
       <title>如何为流量波动剧烈的消费级应用部署 LLM，而不必为空闲 GPU 付费（2026）</title>
       <link>https://deepinfra.com/blog/serve-llm-spiky-traffic-cost</link>
       <guid isPermaLink="true">https://deepinfra.com/blog/serve-llm-spiky-traffic-cost</guid>
@@ -4333,227 +4354,6 @@ print(response.json())</code></pre>
 <p>选择 Wan API 供应商，意味着要比较你实际使用的分辨率下的价格、你需要的输入，以及供应商公布了多少运营数据。质量由模型本身决定，因此决策取决于这些实际因素。<a href="https://deepinfra.com/blog/best-api-providers-wan-3-0-integration">Wan 3.0 最佳 API 提供商指南</a>按各家提供商分析这些因素。</p>
 <ul><li>需要在多个 Wan 代际上统一一个 API、以 1080P 出最终成品、并要零保留的数据处理，选 DeepInfra。</li><li>需要第一方访问、区域化定价和 Prime 档，选 Alibaba Cloud。</li><li>需要低 1080P 费率和公开的可靠性数字，选 OpenRouter。</li><li>需要带类型定义的客户端或合规资质清单，选 fal 或 Atlas Cloud。</li></ul>
 <p>语言模型的类似对比涵盖 <a href="https://deepinfra.com/blog/best-glm-5-3-api-providers">GLM-5.3 API 供应商</a>。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>从搜索结果到证据：DeepInfra 上的 NVIDIA Nemotron 3.5 Embed 与 Rerank</title>
-      <link>https://deepinfra.com/blog/nvidia-nemotron-3.5-embed-rerank-release</link>
-      <guid isPermaLink="true">https://deepinfra.com/blog/nvidia-nemotron-3.5-embed-rerank-release</guid>
-      <pubDate>Wed, 21 Oct 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：From Search Results to Evidence: NVIDIA Nemotron 3.5 Embed and Rerank on DeepInfra</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/5a89979bb1cb&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/5a89979bb1cb&amp;lang=en">English</a></p>
-<p><img src="https://deepinfra.com/blog/nvidia-nemotron-3.5-embed-rerank-release.png" alt="从搜索结果到证据：DeepInfra 上的 NVIDIA Nemotron 3.5 Embed 与 Rerank"></p>
-<p><a href="https://huggingface.co/blog/nvidia/nemotron-retriever-world-class-agentic-retrieval">NVIDIA Nemotron 3.5 Embed 与 Rerank</a> 属于 <a href="https://huggingface.co/collections/nvidia/nemotron-retriever">NVIDIA Nemotron Retriever</a> 系列，自发布首日就可在 DeepInfra 上使用。从今天开始，你可以通过 DeepInfra API 访问 <a href="https://deepinfra.com/nvidia/Nemotron-3.5-Embed-1B-BF16">Embed 1B</a>、<a href="https://deepinfra.com/nvidia/Nemotron-3.5-Embed-8B-BF16">Embed 8B</a> 和 <a href="https://deepinfra.com/nvidia/Nemotron-3.5-Rerank-8B-BF16">Rerank 8B</a>，无需任何部署配置，按 token 计费。</p>
-<p>企业级智能体 的上限，取决于它能检索到什么信息。一个客服智能体 需要政策 PDF 里的那一条具体条款。一个财务智能体 需要图表里包含的那个数字，而不是图表周围的文字。</p>
-<p>传统的纯文本检索会漏掉嵌在表格、图表和复杂文档版式里的关键信息。Nemotron 3.5 Embed 帮助在文本与视觉内容中检索信息，而 Rerank 则为下游推理优先排出最相关的结果。</p>
-<p>两者配合，可以帮助开发者构建检索流程，让 智能体获得更有力的证据，同时更高效地使用它们的上下文与推理预算。</p>
-<h2>Nemotron 3.5 Embed 与 Rerank 有哪些新东西？</h2>
-<p>Embed 和 Rerank 属于 NVIDIA Nemotron Retriever——一套开放的、在排行榜上名列前茅的模型集合，用于为智能体构建检索系统；同系列还有 Nemotron 3.5 Parse，用于把复杂文档转成结构化的、可直接交给智能体的内容。</p>
-<p><strong>多模态 embeddings。</strong> Nemotron 3.5 Embed 在文本、表格、图表、图像、示意图和文档页面之间创建统一的表示，因此即使答案是靠视觉方式表达的，智能体也能检索到信息。它有两种规模：1B 面向大规模下的效率，8B 面向以质量为重的检索，尤其是在 智能体工作流中。</p>
-<p><strong>面向智能体的重排。</strong> Nemotron 3.5 Rerank 8B 依据 智能体的问题对检索到的段落打分，然后为推理模型优先排出最相关的证据。它支持会迭代检索、跨多个来源比较证据的 agent。</p>
-<p><strong>更好的检索质量，更高效的 智能体工作流。</strong> NVIDIA Nemotron 3.5 Embed 8B 在 稠密检索 模型中领跑 <a href="https://mteb-leaderboard.hf.space/benchmark/ViDoRe%28v3.1%29">ViDoRe v3.1</a> 排行榜；在 NVIDIA 的评估中，加上 Nemotron 3.5 Rerank 可使 智能体推理成本最多降低 14%。</p>
-<p><strong>开放且可定制。</strong> 权重是开放的，NVIDIA 发布了 NeMo 后训练方案，用于把检索适配到你自己的术语、数据和相关性标准。</p>
-<h2>你可以构建什么</h2>
-<ul><li><strong>面向企业文档的 智能体 RAG：</strong> 从 PDF、演示文稿、扫描页、表格、图表和示意图中检索相关信息——而不只是抽取出来的文本。</li><li><strong>多步研究智能体：</strong> 支持查询改写、迭代检索，以及跨多个资源的证据比较。</li><li><strong>智能体记忆与代码检索：</strong> 从已存储的交互、技术文档和代码仓库中检索相关上下文，以支撑长时运行的工作流和编程智能体。</li></ul>
-<h2>在 DeepInfra 上入门</h2>
-<p>从 <a href="https://deepinfra.com/dash/api_keys">DeepInfra 控制台</a> 获取 API 密钥，并将其设置为 DEEPINFRA_TOKEN。下面的示例用 Embed 1B 嵌入一个客服问题和四个文本片段，保留最接近的三段，再用 Rerank 8B 对它们重排。问题请把 input_type 设为 &quot;query&quot;，你要检索的内容则设为 &quot;passage&quot;。</p>
-<pre><code>import os
-
-import numpy as np
-import requests
-from openai import OpenAI
-
-TOKEN = os.environ[&quot;DEEPINFRA_TOKEN&quot;]
-EMBED = &quot;nvidia/Nemotron-3.5-Embed-1B-BF16&quot;
-RERANK = &quot;nvidia/Nemotron-3.5-Rerank-8B-BF16&quot;
-
-client = OpenAI(
-    api_key=TOKEN,
-    base_url=&quot;https://api.deepinfra.com/v1/openai&quot;,
-)
-
-query = &quot;What is the refund window for annual plans?&quot;
-docs = [
-    &quot;Monthly plans can be cancelled at any time from the billing page.&quot;,
-    &quot;Annual plans can be refunded in full within 30 days of purchase.&quot;,
-    &quot;Enterprise contracts follow the terms in the signed order form.&quot;,
-    &quot;Invoices are emailed on the first business day of each month.&quot;,
-]
-
-# 1. Retrieve: embed the query and documents, keep the closest matches
-q = client.embeddings.create(
-    model=EMBED, input=[query], extra_body={&quot;input_type&quot;: &quot;query&quot;}
-)
-d = client.embeddings.create(
-    model=EMBED, input=docs, extra_body={&quot;input_type&quot;: &quot;passage&quot;}
-)
-q_vec = np.array(q.data[0].embedding)
-d_vecs = np.array([e.embedding for e in d.data])
-similarity = d_vecs @ q_vec  # vectors are L2-normalized
-candidates = [docs[i] for i in np.argsort(-similarity)[:3]]
-
-# 2. Rerank: score each candidate against the query
-resp = requests.post(
-    f&quot;https://api.deepinfra.com/v1/inference/{RERANK}&quot;,
-    headers={&quot;Authorization&quot;: f&quot;Bearer {TOKEN}&quot;},
-    json={&quot;queries&quot;: [query] * len(candidates), &quot;documents&quot;: candidates},
-)
-for score, doc in sorted(zip(resp.json()[&quot;scores&quot;], candidates), reverse=True):
-    print(f&quot;{score:.3f}  {doc}&quot;)</code></pre>
-<p><strong>输出：</strong></p>
-<pre><code>-1.112  Annual plans can be refunded in full within 30 days of purchase.
--2.912  Monthly plans can be cancelled at any time from the billing page.
--3.290  Invoices are emailed on the first business day of each month.</code></pre>
-<p>回答问题的那个段落排在第一位。Rerank 返回的是原始相关性分数，因此出现负值是正常的。</p>
-<p><strong>提示：页面截图也能搜。</strong> Embed 同样接受图像，所以用自然语言问题就能检索到政策表格的截图：</p>
-<p><img src="https://deepinfra.com/blog/nvidia-nemotron-3.5-embed-rerank-release-refund-policy.png" alt="带有退款条款表格的政策页面"></p>
-<pre><code>import base64
-
-with open(&quot;refund_policy_page.png&quot;, &quot;rb&quot;) as f:
-    page_b64 = base64.b64encode(f.read()).decode()
-
-page = client.embeddings.create(
-    model=EMBED,
-    input=[[
-        {&quot;type&quot;: &quot;image_url&quot;, &quot;image_url&quot;: {&quot;url&quot;: f&quot;data:image/png;base64,{page_b64}&quot;}},
-    ]],
-    extra_body={&quot;input_type&quot;: &quot;passage&quot;},
-)
-page_vec = np.array(page.data[0].embedding)
-print(f&quot;{page_vec @ q_vec:.3f}&quot;)</code></pre>
-<p><strong>输出：</strong> 0.576（对比&quot;如何重置密码？&quot;的 0.110）</p>
-<h2>定价</h2>
-<p>DeepInfra 为 Nemotron 3.5 Embed 1B、Embed 8B 和 Rerank 8B 提供按 token 计费的访问。以下为发布时每 100 万输入 token 的价格，三者各自拥有 32K token 的上下文窗口：</p>
-<ul><li><a href="https://deepinfra.com/nvidia/Nemotron-3.5-Embed-1B-BF16">Embed 1B</a> 文本为 $0.015，图像输入为 $0.035</li><li><a href="https://deepinfra.com/nvidia/Nemotron-3.5-Embed-8B-BF16">Embed 8B</a> 文本为 $0.035，图像输入为 $0.070</li><li><a href="https://deepinfra.com/nvidia/Nemotron-3.5-Rerank-8B-BF16">Rerank 8B</a> 为 $0.050</li></ul>
-<p>当前费率见 <a href="https://deepinfra.com/pricing">DeepInfra 定价</a>。</p>
-<h2>在 DeepInfra 上开始使用 Nemotron Retriever</h2>
-<p>构建能在文本与视觉内容中检索、对候选结果重排，并把更相关的证据交给 AI 智能体 的检索流程。</p>
-<p>浏览可用的模型：</p>
-<ul><li><a href="https://deepinfra.com/nvidia/Nemotron-3.5-Embed-1B-BF16">Nemotron 3.5 Embed 1B</a></li><li><a href="https://deepinfra.com/nvidia/Nemotron-3.5-Embed-8B-BF16">Nemotron 3.5 Embed 8B</a></li><li><a href="https://deepinfra.com/nvidia/Nemotron-3.5-Rerank-8B-BF16">Nemotron 3.5 Rerank 8B</a></li></ul>
-<p>获取你的 API 密钥，跟着 Python 示例走一遍，然后开始构建。有问题或反馈？请联系 <a href="mailto:feedback@deepinfra.com">feedback@deepinfra.com</a>。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Wan 3.0 定价指南：阿里巴巴 vs OpenRouter vs DeepInfra</title>
-      <link>https://deepinfra.com/blog/wan-3-0-pricing-guide</link>
-      <guid isPermaLink="true">https://deepinfra.com/blog/wan-3-0-pricing-guide</guid>
-      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Wan 3.0 Pricing Guide: Alibaba vs OpenRouter vs DeepInfra</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/f0ec84a88566&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/f0ec84a88566&amp;lang=en">English</a></p>
-<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/10/wan-pricing-guide.png" alt="Wan 3.0 定价指南：阿里云、OpenRouter 与 DeepInfra 对比"></p>
-<p><a href="https://deepinfra.com/Wan-AI/Wan3.0-Video">Wan3.0</a> 的价格随你在哪里购买而差异巨大。作为模型创造者的阿里云，在新加坡以外地区的标价为每秒 $0.041256 起。OpenRouter 在 480p 下的标价为每秒 $0.0425 起。DeepInfra 将 Wan3.0-Video 标为每秒 $0.20，并接受参考图像、视频、音频、文件和网页。</p>
-<p>阿里巴巴和 OpenRouter 是更便宜的入口。而对多模态、文档密集的工作流来说，DeepInfra 支持更多输入的请求结构可能更具成本效益。</p>
-<h2><strong>Wan3.0 要点概览</strong></h2>
-<p>阿里云按区域为 Wan3.0 定价。其新加坡标价在 480p、720p 和 1080p 下分别为每秒 $0.05、$0.10 和 $0.20。其美国、德国、日本和中国区域统一标价为 $0.041256、$0.082513 和 $0.165025。OpenRouter 将 Wan 3.0 在 480p 下标为每秒 $0.0425 起，这意味着在同样的 15% 折扣下，720p 约为 $0.085、1080p 约为 $0.17。DeepInfra 则不论档位，统一标价每秒 $0.20。</p>
-<p>在正式投入之前，比较不同代际同样重要。OpenRouter 将 Wan 2.6 文生视频标为每秒 $0.04 起，而 DeepInfra 的 Wan2.6 文生视频模型为每秒 $0.10。</p>
-<table><thead><tr><th><strong>最适合</strong></th><th><strong>提供商</strong></th><th><strong>原因</strong></th></tr></thead><tbody><tr><td>新加坡以外的最低标价</td><td>Alibaba Cloud, wan3.0-video</td><td>美国、德国、日本和中国区域标价为每秒 $0.041256 至 $0.165025</td></tr><tr><td>文档密集或输入复杂度高的工作流</td><td>DeepInfra, Wan-AI/Wan3.0-Video</td><td>通过一个 media 数组接受参考图像、视频、音频、文件和网页</td></tr><tr><td>可见的延迟与可用性数据</td><td>OpenRouter, alibaba/wan-3.0</td><td>为其单一路由提供商公布延迟和可用性</td></tr><tr><td>具备生产管控的托管接入</td><td>DeepInfra, Wan-AI/Wan3.0-Video</td><td>上架一个公开的 Partner 模型，带分辨率、时长、水印、提示词扩展和随机种子控制</td></tr></tbody></table>
-<h2><strong>Wan3.0 如何计费</strong></h2>
-<p>视频模型并不遵循语言模型所用的 <a href="https://deepinfra.com/blog/pricing-101-token-math-cost-per-completion">token 定价</a>。你购买的是生成视频的秒数，而价格会随提供商的打包方式和分辨率而变化。</p>
-<h3><strong>什么在推高账单</strong></h3>
-<ul><li>你生成的秒数</li><li>你选择的分辨率档位，多数提供商对不同档位分别定价</li><li>你使用的提供商和区域</li><li>当片段未达目标时，你需要的重新生成次数</li></ul>
-<table><thead><tr><th><strong>计费因素</strong></th><th><strong>它是什么</strong></th><th><strong>为什么重要</strong></th></tr></thead><tbody><tr><td>输出视频秒数</td><td>生成片段的时长</td><td>这是三家提供商共同的主要成本驱动因素</td></tr><tr><td>分辨率档位</td><td>480p、720p 或 1080p 输出</td><td>阿里巴巴和 OpenRouter 的费率随分辨率变化，所以 480p 的草稿只占最终渲染成本的一小部分</td></tr><tr><td>区域</td><td>由哪个阿里云区域处理请求</td><td>新加坡价格比其他五个已列出区域高出约 20%</td></tr><tr><td>提示词与媒体输入</td><td>文本、图像、参考视频、参考音频、文件和链接</td><td>三份标价都没有对输入单独收取 token 费用</td></tr><tr><td>重新生成</td><td>提示词未命中或出现质量问题后的额外付费生成</td><td>如果片段需要频繁重新生成，更低费率也可能花更多钱</td></tr></tbody></table>
-<h2><strong>各提供商的成本优劣</strong></h2>
-<table><thead><tr><th><strong>提供商</strong></th><th><strong>成本优势</strong></th><th><strong>成本劣势</strong></th></tr></thead><tbody><tr><td>Alibaba Cloud, wan3.0-video</td><td>第一方定价，无加价。美国、德国、日本和中国区域给出三者中最低的每秒费率。编辑和延长按同一费率包含在内。</td><td>新加坡定价比其他区域高约 20%。所有地区都适用每分钟 300 次请求的限制，且不支持批量推理和微调。</td></tr><tr><td>OpenRouter, alibaba/wan-3.0</td><td>在所比较网关中 480p 标价较低，为每秒 $0.0425。清晰的每秒计价适合批量生成以及文本或图像驱动的流程。</td><td>标价页只展示文本、图像和参考图像输入。需要文件、链接或参考音频的流水线可能需要额外的预处理。可用性接近 85%，意味着部分请求可能需要重新提交。</td></tr><tr><td>DeepInfra, Wan-AI/Wan3.0-Video</td><td>接受文本、图像、参考视频、参考音频、文件和网页。一个端点就能替代若干预处理步骤。时长、分辨率、随机种子、提示词扩展和水印控制适合生产使用。</td><td>标价为单一的每秒 $0.20，除与新加坡 1080p 标价相同外，在表中其他价格比较上均较高。只需要纯文生视频或图生视频的团队，可能为用不上的灵活性付费。</td></tr></tbody></table>
-<h2><strong>按提供商的实用成本建议</strong></h2>
-<h3><strong>阿里云适合追求最低标价</strong></h3>
-<p>在新加坡以外，阿里巴巴自己的费率在每个分辨率档位上都低于 OpenRouter 和 DeepInfra。能把请求路由到美国、德国、日本或中国区域的团队，可以拿到最便宜的标价，而且没有中间商。</p>
-<h3><strong>OpenRouter 适合较低的网关生成费率</strong></h3>
-<p>在网关选项中，OpenRouter 在 480p 下拥有最低标价，并且公布延迟和可用性数据，这对成本受控的提示词迭代有帮助。</p>
-<h3><strong>DeepInfra 适合处理流程复杂的任务</strong></h3>
-<p>如果一个端点就能接参考图像、参考音频、文件或网页，你需要的外围服务就更少。每秒费率更高，但整个工作流的总成本仍可能更低。</p>
-<h3><strong>合理选择分辨率很重要</strong></h3>
-<p>在 1080p 下测试提示词，会显著提高试验成本。更稳妥的做法大致如下：</p>
-<ul><li>尽可能在 480p 下打草稿。</li><li>验证运动与内容。</li><li>只对入选片段以更高分辨率重新生成。</li></ul>
-<p>节省幅度取决于提供商。阿里巴巴和 OpenRouter 的费率随分辨率下降，而 DeepInfra 是单一费率，所以在 DeepInfra 上用 480p 打草稿省的是时间，不是钱。</p>
-<h3><strong>重新生成是隐性成本</strong></h3>
-<p>OpenRouter 公布的延迟和可用性，有助于你估算不稳定运行的成本。每次未命中都消耗生成时间，每个重新提交的任务都会拖慢流水线。</p>
-<h3><strong>输入复杂度会改变成本结构</strong></h3>
-<p>传文档、URL、音频参考和混合媒体的团队，能从 DeepInfra 支持更多输入的请求结构中获益，它可以省掉中间衔接代码。只发送提示词和偶尔一张首帧图像的团队，则更容易更适合选择阿里云或 OpenRouter 的较低费率。</p>
-<h3><strong>把 token 成本当作渲染成本</strong></h3>
-<p>对语言模型来说，成本跟随提示词和输出的长度。对 Wan3.0 来说，更贴切的理解方式是渲染。每个额外的秒、每个更高的分辨率、每次不必要的重新生成，都会加到账单上。</p>
-<h2><strong>用 DeepInfra 跑 Wan3.0</strong></h2>
-<p>DeepInfra 将 Wan-AI/Wan3.0-Video 定价为每生成秒 $0.20。它把这个模型定位为高端且灵活的视频端点，而不是大宗渲染 API。</p>
-<p>该平台运行在美国数据中心的裸金属基础设施上，并拥有 SOC 2 和 ISO 27001 认证。零保留政策覆盖输入和输出。</p>
-<p>DeepInfra 也托管价格更低的视频模型以应对较轻的任务，包括每秒 $0.10 的 <a href="https://deepinfra.com/Wan-AI/Wan2.6-T2V">Wan2.6 文生视频</a> 和每秒 $0.15 的 <a href="https://deepinfra.com/google/veo-3.1-fast">Google Veo 3.1 Fast</a>。针对某个语言模型的 <a href="https://deepinfra.com/blog/qwen3-8-27b-pricing-deepinfra-vs-alibaba">DeepInfra 与阿里巴巴定价对比</a> 展示了两个平台在同一模型上的差异。</p>
-<h2><strong>面向开发者的真实成本场景</strong></h2>
-<p>每个场景都使用 DeepInfra 的每秒 $0.20 费率。OpenRouter 的数字使用其每秒 $0.17（1080p）和 $0.0425（480p）费率。阿里云的数字使用其新加坡以外的 1080p 费率，即每秒 $0.165025。</p>
-<h3><strong>场景 1：URL 到视频的讲解流水线</strong></h3>
-<p>一个内部工具把产品页、文档和发布 URL 变成简短的讲解片段。DeepInfra 上的 Wan3.0 可以直接解析网页、文件和复杂图像，因此许多请求能跳过单独的抽取层。</p>
-<ul><li>用量：每月 200 个视频，每个 10 秒，即 2,000 秒输出视频</li><li>DeepInfra：2,000 秒 × 每秒 $0.20 = $400</li><li>OpenRouter：1080p 下 $340，480p 下 $85</li><li>阿里云：新加坡以外 1080p 下 $330.05，新加坡则为 $400</li></ul>
-<p>这个场景适合那些接收用户提供的原始链接、上传简报或混合参考素材的应用。</p>
-<h3><strong>场景 2：角色一致的营销视频</strong></h3>
-<p>一个团队需要跨活动复用的短片，要求角色、风格和声音提示保持一致。DeepInfra 通过一个端点支持参考图像、参考视频、参考音频和编辑工作流。</p>
-<ul><li>用量：每月 120 个视频，每个 15 秒，即 1,800 秒输出视频</li><li>DeepInfra：1,800 秒 × 每秒 $0.20 = $360</li><li>OpenRouter：1080p 下 $306，480p 下 $76.50</li><li>阿里云：新加坡以外 1080p 下 $297.05，新加坡则为 $360</li></ul>
-<p>当一致性比最便宜的草稿更重要时，DeepInfra 更高的费率就可能更值得采用。</p>
-<h3><strong>场景 3：可复现输出的创意工具</strong></h3>
-<p>面向开发者的视频 API 或创意 copilot 需要可控的重新生成。DeepInfra 暴露随机种子、时长、分辨率、水印和提示词扩展控制，以实现可重复的重新生成。</p>
-<ul><li>用量：每月 500 个视频，每个 5 秒，即 2,500 秒输出视频</li><li>DeepInfra：2,500 秒 × 每秒 $0.20 = $500</li><li>OpenRouter：1080p 下 $425，480p 下 $106.25</li><li>阿里云：新加坡以外 1080p 下 $412.56，新加坡则为 $500</li></ul>
-<p>这个场景适合开发者希望有标准化生成设置的 SaaS 产品。</p>
-<h3><strong>场景 4：媒体密集型素材转换服务</strong></h3>
-<p>一个服务接收客户媒体包，其中包含作为文件的简报、参考片段、声音提示和一组图像。DeepInfra 在一个模型接口中处理 reference_audio、reference_video、reference_image、file 和 link 输入。</p>
-<ul><li>用量：每月 80 个视频，每个 20 秒，即 1,600 秒输出视频</li><li>DeepInfra：1,600 秒 × 每秒 $0.20 = $320</li><li>OpenRouter：1080p 下 $272，480p 下 $68</li><li>阿里云：新加坡以外 1080p 下 $264.04，新加坡则为 $320</li></ul>
-<p>在这里，DeepInfra 更高的费率最容易辩护，因为它替代了预处理步骤和服务之间的格式交接。</p>
-<h3><strong>场景 5：带音频的生产级批量生成</strong></h3>
-<p>每月稳定的短片批量任务带生成音频，需要一个端点既能跑今天只有提示词的任务，又能跑之后媒体引导更丰富的任务。DeepInfra 的默认音频和宽泛输入设计简化了这种迁移。</p>
-<ul><li>用量：每月 300 个视频，每个 8 秒，即 2,400 秒输出视频</li><li>DeepInfra：2,400 秒 × 每秒 $0.20 = $480</li><li>OpenRouter：1080p 下 $408，480p 下 $102</li><li>阿里云：新加坡以外 1080p 下 $396.06，新加坡则为 $480</li></ul>
-<p>这个场景适合预期从基于提示词的生成转向参考素材繁多的生成的团队。</p>
-<h3><strong>每月成本汇总</strong></h3>
-<p>下表中阿里云的数字使用其新加坡以外的 1080p 费率，即每秒 $0.165025。</p>
-<table><thead><tr><th><strong>场景</strong></th><th><strong>秒输出视频数</strong></th><th><strong>Alibaba Cloud</strong></th><th><strong>OpenRouter 1080p</strong></th><th><strong>OpenRouter 480p</strong></th><th><strong>DeepInfra</strong></th></tr></thead><tbody><tr><td>1. URL 到视频讲解</td><td>2,000</td><td>$330.05</td><td>$340</td><td>$85</td><td>$400</td></tr><tr><td>2. 角色一致的营销</td><td>1,800</td><td>$297.05</td><td>$306</td><td>$76.50</td><td>$360</td></tr><tr><td>3. 可复现的创意工具</td><td>2,500</td><td>$412.56</td><td>$425</td><td>$106.25</td><td>$500</td></tr><tr><td>4. 媒体密集型转换</td><td>1,600</td><td>$264.04</td><td>$272</td><td>$68</td><td>$320</td></tr><tr><td>5. 带音频的生产批量</td><td>2,400</td><td>$396.06</td><td>$408</td><td>$102</td><td>$480</td></tr></tbody></table>
-<h3><strong>这些场景说明了什么</strong></h3>
-<p>在每个场景的 1080p 下，阿里云的非新加坡区域都给出最低成本，因为没有中间商加价。DeepInfra 在 Wan3.0 上的强项是输入范围和生产管控，而不是最低的每秒价格。</p>
-<p>只需要纯文生视频或简单图生视频的应用，仅凭渲染成本就能为阿里巴巴或 OpenRouter 的费率辩护。需要参考音频、参考视频、文件解析、网页内容读取、编辑、复刻或驱动的应用，往往发现 DeepInfra 尽管费率更高却更实用。</p>
-<p>一种拆分式工作流能显示差距。假设做 100 个 10 秒的草稿和 10 个 10 秒的最终稿。全部在 DeepInfra 上跑要用 1,100 秒，花费 $220。在 OpenRouter 上以 480p 打草稿，1,000 秒花 $42.50，再用 DeepInfra 跑 100 个最终秒花 $20，合计 $62.50。</p>
-<h2><strong>结论</strong></h2>
-<p>Wan3.0 的核心决策不止取决于每秒价格，还取决于提供商内建的工作流假设。阿里云和 OpenRouter 提供更低的入门费率，而 OpenRouter 公布延迟和可用性数据，这在快速迭代且成本优先时很有帮助。DeepInfra 提供更丰富的输入范围和生产管控，当流水线从提示词加图像走向参考视频、音频、文件或网页时，这些就变得重要。更大规模的<a href="https://deepinfra.com/blog/inference-economics-ai-costs-at-scale">推理成本</a>遵循同样的逻辑。</p>
-<p>在投入之前权衡四个因素：输入复杂度、预期重新生成率、分辨率选择，以及直连阿里云是否契合你的区域和速率限制需求。每个草稿都默认 1080p，会在任何提供商上迅速改变成本结构。</p>
-<p>如果你的工作流已准备好上生产，并且需要全套参考输入，DeepInfra 的 Wan-AI/Wan3.0-Video 是一个实用的起点。如果你的输入更简单且价格优先，请在投入前把阿里巴巴自己的区域费率与 OpenRouter 做比较。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Granite 4.2 8B API 评测：各供应商对比</title>
-      <link>https://deepinfra.com/blog/granite-4-2-8b-api-review</link>
-      <guid isPermaLink="true">https://deepinfra.com/blog/granite-4-2-8b-api-review</guid>
-      <pubDate>Mon, 19 Oct 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Granite 4.2 8B API Review: Providers Compared</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/d55010ae81b8&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/d55010ae81b8&amp;lang=en">English</a></p>
-<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/10/Granite-4.2-8B-API-Review.png" alt="Granite 4.2 8B API 评测：各供应商对比"></p>
-<h2><strong>Granite 4.2 8B API 评测摘要</strong></h2>
-<table><thead><tr><th><strong>属性</strong></th><th><strong>详情</strong></th></tr></thead><tbody><tr><td>开发者 / 类型</td><td>IBM，开放权重模型</td></tr><tr><td>发布日期</td><td>2026 年 8 月 25 日</td></tr><tr><td>推理</td><td>是，一款内置思维链的推理模型</td></tr><tr><td>模态</td><td>文本输入、文本输出（非多模态，不支持图像输入）</td></tr><tr><td>上下文窗口</td><td>131,072 tokens（约 197 页 A4），并可通过长上下文扩展至 512K</td></tr><tr><td>规模 / 许可证 / 权重</td><td>8B 参数，Apache 2.0，权重发布在 Hugging Face（ibm-granite/granite-4.2-8b）</td></tr><tr><td>智能</td><td>Artificial Analysis Intelligence Index 得分 11，在 141 个模型中排名第 35，高于同规模开放权重模型中位数 8</td></tr><tr><td>成本</td><td>每 1M 输入 tokens $0.06，每 1M 输出 tokens $0.25，缓存折扣 75%，每个 Intelligence Index 任务约 $0.02</td></tr><tr><td>速度</td><td>每秒 98.4 个输出 tokens，高于约 75 的中位数</td></tr><tr><td>延迟（TTFT）</td><td>0.85 秒，优于 1.17 秒的中位数</td></tr><tr><td>输出长度</td><td>在整个 Intelligence Index 上共生成 130M 输出 tokens，中位数为 82M</td></tr><tr><td>可用性</td><td>可通过 CoreWeave 和 DeepInfra 两家 API 供应商访问，价格因供应商而异</td></tr></tbody></table>
-<h2><strong>Granite 4.2 8B 简介</strong></h2>
-<p><a href="https://deepinfra.com/ibm-granite/granite-4.2-8b">Granite 4.2 8B</a> 是 IBM Granite 4.2 家族中的中等规模推理模型。IBM 将其定位为一款面向通用企业应用的均衡模型。内置在 <code>&lt;think&gt;…&lt;/think&gt;</code> 标签之内的思维链推理，支撑它在 AIME 2025（86.67）和 LiveCodeBench v6（73.24）这类偏重推理的基准上取得强劲结果。</p>
-<p>三种推理模式让你能针对每次查询在深度与延迟之间做权衡：完整推理（默认）、关闭推理和低强度推理。</p>
-<p>该模型是仅解码器的稠密 Transformer。它使用分组查询注意力（32 个 attention head 与 8 个 KV head）、旋转位置编码（RoPE），以及带 SwiGLU 激活的 MLP。</p>
-<p>它支持 12 种语言：英语、德语、西班牙语、法语、日语、葡萄牙语、阿拉伯语、捷克语、意大利语、韩语、荷兰语和中文。</p>
-<h3><strong>核心能力</strong></h3>
-<ul><li><strong>内置推理：</strong> 原生 chain-of-thought 提升了在数学、编码和复杂多步问题上的表现。</li><li><strong>灵活的推理模式：</strong> 你可以在同一个模型内切换完整推理、关闭推理和低强度推理模式。</li><li><strong>推理增强的工具调用：</strong> 模型在发起调用之前，会先推理该调用哪个工具、以及为什么调用它。</li><li><strong>智能体工作流：</strong> 强化学习覆盖了真实仓库上的软件工程、多步终端任务和多跳 web 搜索。</li></ul>
-<h2><strong>API 供应商对比</strong></h2>
-<p>Artificial Analysis 为 Granite 4.2 8B 跟踪两家供应商：DeepInfra 和 CoreWeave。OpenRouter 在两者之间做路由，Puter.js 则提供面向开发者的免费集成（由终端用户承担用量费用）。我们的 <a href="https://deepinfra.com/blog/best-api-providers-granite-4-2-8b">Granite 4.2 8B 最佳 API 提供商指南</a>详细介绍各个选项。</p>
-<table><thead><tr><th><strong>供应商</strong></th><th><strong>混合价格（每 1M tokens）</strong></th><th><strong>输出速度</strong></th><th><strong>延迟（首个数据块中位数）</strong></th><th><strong>关键差异点</strong></th></tr></thead><tbody><tr><td>DeepInfra</td><td>$0.05</td><td>120 t/s</td><td>0.77 s</td><td>最低的输入与缓存价格（每 1M 分别为 $0.06 和 $0.015），以及实测最高的输出速度</td></tr><tr><td>CoreWeave</td><td>$0.07</td><td>89 t/s</td><td>0.74 s</td><td>最低的输出价格（每 1M $0.15），首个数据块延迟略低</td></tr><tr><td>OpenRouter</td><td>走 DeepInfra 路由时为 $0.06 输入 / $0.25 输出</td><td>取决于被路由到的供应商</td><td>取决于被路由到的供应商</td><td>通过一个 OpenAI 兼容 API，在 DeepInfra 与 CoreWeave 之间自动故障转移</td></tr><tr><td>Puter.js</td><td>在用户付费模式下对开发者免费</td><td>未公布</td><td>未公布</td><td>免费集成，无需后端或 API key 配置</td></tr></tbody></table>
-<p>表中的延迟是到首个数据块的中位时间。推理模型在生成第一个答案 token 之前还要花时间思考。Artificial Analysis 在 DeepInfra 上测得该时间为 17.78 秒，在 CoreWeave 上为 22.65 秒。</p>
-<p>OpenRouter 自己的供应商表在吞吐上给出了同样的排序，DeepInfra 领先于 CoreWeave。</p>
-<h2><strong>最佳 API 选择</strong></h2>
-<p>三种选择覆盖了大多数用例：</p>
-<table><thead><tr><th><strong>API 选择</strong></th><th><strong>为何是强有力的选择</strong></th></tr></thead><tbody><tr><td>DeepInfra（推荐）</td><td><a href="https://deepinfra.com/ibm-granite/granite-4.2-8b">DeepInfra</a> 提供最低的输入与缓存价格、$0.05 的混合费率，以及在 Artificial Analysis 所跟踪的供应商中实测最高的输出速度。Apache 2.0 权重让模型易于托管，因此你能拿到一个托管 API，而不必承担自托管的开销。</td></tr><tr><td>CoreWeave</td><td>CoreWeave 适合输出量主导账单的工作负载，这得益于其每 1M 输出 $0.15 的价格。它的首个数据块延迟与 DeepInfra 相当。</td></tr><tr><td>OpenRouter</td><td>OpenRouter 通过 OpenAI 兼容端点在这两家供应商之间提供自动故障转移，从而简化集成。它报告 72 小时内可用性为 99.98%。</td></tr></tbody></table>
-<h2><strong>模型的局限</strong></h2>
-<p>在部署 Granite 4.2 8B 之前，有几项局限需要权衡：</p>
-<ul><li><strong>输出较长：</strong> 模型在整个 Intelligence Index 上生成了 130M 输出 tokens，而中位数为 82M。更长的输出会推高<a href="https://deepinfra.com/blog/inference-economics-ai-costs-at-scale">输出成本</a>，因此要为此留出预算。</li><li><strong>推理延迟：</strong> 到第一个答案 token 的时间包含思考时间。关闭推理和低强度推理模式可以缩短对延迟敏感的请求的等待。</li><li><strong>内存占用：</strong> 权重在 bfloat16 下约占 16 GB，4-bit 量化版本可将其缩减到约 4 至 6 GB。KV cache 会随上下文长度和并发量增长，因此要服务完整的 131K 窗口，所需内存远超权重本身。</li><li><strong>多语言差异：</strong> 微调主要依赖英语的指令-回复对，因此多语言对话质量可能参差不齐。IBM 指出 few-shot 示例会有帮助。</li><li><strong>安全与输出质量：</strong> IBM 指出模型偶尔可能产生不准确、有偏或有害的回答，并建议搭配 Granite Guardian 使用。推理标签内的内容是中间思考过程，并不代表最终结论。</li><li><strong>编程能力提升空间：</strong> SWE-Bench Verified 达到 47.67。SWE-Bench Pro 的 19.11 和 Terminal-Bench 2.1 的 20.56 表明，在更难的智能体编程任务上仍有成长空间。</li><li><strong>仅限文本：</strong> 模型只支持文本输入与输出，不具备图像处理能力。</li></ul>
-<h2><strong>评估模型所用的方法</strong></h2>
-<p>本评测综合了独立的 Artificial Analysis 测量、IBM 公布的结果以及供应商数据。</p>
-<h3><strong>智能评估</strong></h3>
-<ul><li>模型按 Artificial Analysis Intelligence Index 评分。它是对 agents（30%）、编码（20%）、科学推理（20%）和通用知识（30%）的加权平均。</li><li>Granite 4.2 8B 得分为 11，高于同规模开放权重模型的中位数 8。</li></ul>
-<h3><strong>性能指标</strong></h3>
-<ul><li><strong>Time to first token（TTFT）：</strong> 从发送请求到收到响应第一个 token 之间的时间。</li><li><strong>输出速度：</strong> 第一个 token 到达之后每秒收到的平均 token 数。</li><li><a href="https://deepinfra.com/blog/pricing-101-token-math-cost-per-completion"><strong>混合定价：</strong></a> 按缓存命中、输入和输出 tokens 的 7:2:1 比例计算，可近似真实的使用成本。</li></ul>
-<h3><strong>基准数据集</strong></h3>
-<p>IBM 针对 8B 模型公布的评测（运行在基于 NeMo Evaluator SDK 的框架上）包括：</p>
-<ul><li>面向软件工程的 SWE-Bench Verified（47.67）、SWE-Bench Multilingual（30.78）和 SWE-Bench Pro（19.11）</li><li>面向科学与数学推理的 GPQA（64.14）和 AIME 2025（86.67）</li><li>面向工具调用的 Berkeley Function Calling Leaderboard v4（52.39）和 τ³-bench（58.06）</li><li>面向指令遵循的 IFBench（79.33）和 Arena-Hard-V2（65.19）</li></ul>
-<p>这些结果是 IBM 自己报告的，因此在独立评测跟上之前，应把它们视为方向性参考。</p>
-<h3><strong>供应商对比</strong></h3>
-<ul><li>Artificial Analysis 从价格、输出速度和延迟三方面对供应商做基准测试。</li><li>OpenRouter 的数据提供了路由行为与可用性信息。</li></ul>
-<h2><strong>分析要点</strong></h2>
-<ul><li><strong>相对其规模而言很强的智能：</strong> Granite 4.2 8B 在 Intelligence Index 上得分 11。这高于可比的开放权重模型的中位数 8，并在全部 141 个模型中排名第 35。</li><li><strong>通过第三方供应商实现的成本效率：</strong> DeepInfra 标价每 1M 输入 tokens $0.06、每 1M 输出 tokens $0.25、每 1M 缓存 tokens $0.015。折算下来是 $0.05 的混合费率，每个 Intelligence Index 任务约 $0.02。</li><li><strong>Apache 2.0 许可证：</strong> 宽松的许可证允许商业部署、微调和自托管。</li><li><strong>灵活的推理模式：</strong> 在完整推理、低强度推理和关闭推理模式之间切换，可以针对每次查询调节深度与延迟的取舍。</li><li><strong>原生</strong> <a href="https://deepinfra.com/blog/deepinfra-function-calling-guide"><strong>工具调用</strong></a><strong>：</strong> 推理增强的工具调用让模型在行动之前先权衡该用哪个工具。IBM 报告 τ³-bench 为 58.06，BFCL v4 为 52.39。</li><li><strong>有竞争力的速度与冗长的输出：</strong> 以每秒 98.4 个输出 tokens 计，模型快于约 75 的中位数。但较长的输出仍然影响总响应时间与成本。</li><li><strong>自托管是可行的：</strong> IBM 发布了 FP8、NVFP4、MXFP4 和 GGUF 变体。在限制上下文长度的情况下，4-bit 版本可以在消费级 GPU 上运行。</li></ul>
-<h2><strong>结论</strong></h2>
-<p>Granite 4.2 8B 以紧凑规模和宽松许可证提供了较强的推理能力。它适合希望具备以下条件的组织：</p>
-<ul><li>具备完整模型权重透明度的企业级推理</li><li>通过有竞争力的第三方 API 供应商实现高性价比部署</li><li>支持原生工具调用与多步推理的智能体工作流</li><li>覆盖 12 种受支持语言的多语言能力</li></ul>
-<p>DeepInfra 是最强的主要 API 选择，它把最低的输入与缓存价格和实测最高的输出速度结合在一起。输出量大的工作负载可以考虑 CoreWeave；当自动故障转移和更高可用性最重要时，选择 OpenRouter。</p>
-<p>该模型适合范围明确的任务，例如分类、元数据生成、<a href="https://deepinfra.com/blog/json-mode">结构化 API 调用</a>、文档处理和内部助手。人工审核应当成为工作流的一部分。要求苛刻的面向客户的分析或前沿的软件工程，可能需要更大的模型。</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

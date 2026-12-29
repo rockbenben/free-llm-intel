@@ -7,7 +7,69 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-jina_ai.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 19 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Omni for Mac: On-Device Search Across Text, Images, Audio an…</title>
+      <link>https://jina.ai/news/omni-for-mac-on-device-search-across-text-images-audio-and-video/</link>
+      <guid isPermaLink="false">https://jina.ai/news/omni-for-mac-on-device-search-across-text-images-audio-and-video/?li=1</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Omni for Mac: On-Device Search Across Text, Images, Audio and Video</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/dff69520f136&amp;lang=en">English</a></p>
+<p><a href="https://arxiv.org/abs/2608.05543">omni-macos: On-Device Omni-Modal Search on Apple Silicon</a></p>
+<p>We present omni-macos, a search engine that embeds text, code, documents, images, audio and video into one representation space and runs on the Mac that already holds the files, so the files, the queries and the vectors stay on that machine. A background indexer and an interactive search box share the device. Each distinct chunk is embedded and stored once, and every file becomes searchable from a small first share of its content. Indexer work is split into smaller units while the user types, and one memory setting reaches every allocator found to draw on unified memory. Once the index is large, queries scan a one-bit replica of it, rescore a shortlist exactly and rank every modality in one list on a common score scale. The engine can also leave the GPU entirely, with the encoder on the Neural Engine and search on the CPU. We measure omni-macos on five Macs spanning an eightfold range of accelerator width and a thirty-twofold range of memory, and its ranking on a labeled multilingual and multimodal testbed. omni-macos is open source under Apache 2.0 at https://github.com/hanxiao/omni-macos.</p>
+<p><a href="https://github.com/hanxiao/omni-macos">hanxiao/omni-macos</a></p>
+<p>Omni for Mac: semantic search over your documents, code, scans, photos, recordings and videos, in any language. A native macOS app that runs entirely on Apple silicon, with a command line and MCP server for AI agents.</p>
+<p><a href="https://hanxiao.io/omni/">Omni for Mac: search your files by meaning</a></p>
+<p>Find documents, code, photos, recordings and videos by describing them. Free, open source, and entirely on your Mac.</p>
+<p>Omni for Mac is an open source application for semantic search over local files. It embeds documents, source code, scanned pages, photos, recordings and videos with <a href="https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/">jina-embeddings-v5.1-omni</a> and ranks them in one list. The model and the index stay on the Mac, so no file, query or vector is sent to a server. Omni runs on Apple silicon with macOS 14 or later and installs with Homebrew.</p>
+<pre><code>brew install omni</code></pre>
+<p><img src="https://hanxiao.io/omni/assets/clips/demo-light.webp" alt="Typing rowing boats on a lake into Omni, with photos of boats and a painting by Manet appearing as the words are typed"></p>
+<p>Results appear while the query is typed.</p>
+<p>Running an embedding model beside the daily work of a laptop raises questions that a hosted search service does not face. The files change all day, other applications need the same GPU and memory, and one index has to hold every modality. This post describes how Omni ranks images against text, searches without a vector database, and shares the GPU. The measurements use jina-embeddings-v5.1-omni-nano unless stated otherwise, and the <a href="https://arxiv.org/abs/2608.05543">paper</a> covers the full design.</p>
+<h2>Results and models</h2>
+<p>A result names the place in the file that matched the query, such as the page of a PDF, the line of a source file, a slide, a range of cells, or the minute of a recording. Opening the result opens the file at that place. A file can also serve as the query, which returns similar images, videos and documents.</p>
+<p><img src="https://hanxiao.io/omni/assets/clips/attention-light.webp" alt="A paper opened to its matching passages, each with its page, above source files at their lines"></p>
+<p>A paper opened to the passages that matched the query, each with its page.</p>
+<p>Omni runs three Jina models. The embedding model is required, and the other two are optional downloads.</p>
+<table><thead><tr><th>Model</th><th>Use in Omni</th><th>Download</th></tr></thead><tbody><tr><td><a href="https://jina.ai/models/jina-embeddings-v5.1-omni-nano/">jina-embeddings-v5.1-omni</a></td><td>Search, similar files, image tags, folder maps</td><td>0.4 GB (Nano) or 1.3 GB (Small), plus 0.8 GB for audio</td></tr><tr><td><a href="https://jina.ai/api-dashboard/reader/?respond_with=jina-ocr-v1">jina-ocr-v1</a></td><td>Scanned pages and images to Markdown</td><td>4.5 GB</td></tr><tr><td><a href="https://jina.ai/api-dashboard/reranker/?model=jina-decision-v1">jina-decision-v1</a></td><td>Closed questions asked by agents and scripts</td><td>16.1 GB, for Macs with at least 32 GB of memory</td></tr></tbody></table>
+<h2>Ranking images against text</h2>
+<p>An omni model embeds text and images into the same space, but the two modalities do not share one score scale. We measured the difference on 2,000 COCO images and their 10,000 captions. The image a caption describes has an average cosine similarity of 0.571 to that caption, while the other captions of the same image average 0.641. In a list sorted by cosine similarity, text therefore ranks above images of equal relevance.</p>
+<p>Omni divides the score of every image, scanned page and video by the ratio of these two averages, which is 0.89 for Nano, and uses a separate ratio for audio. In a pool of the images and the other captions, this moves the matching image from rank 32 to rank 11 at the median. The ratio is measured once per model and applies to every language. We recommend measuring it for any index that mixes modalities.</p>
+<p><img src="https://hanxiao.io/omni/assets/clips/chinese-light.webp" alt="The Omni window with eight photos of mountains and lakes, found by a query in Chinese"></p>
+<p>Photos found by a query in Chinese that means snow mountains reflected in a lake.</p>
+<h2>Search without a vector database</h2>
+<p>An approximate nearest neighbor index would need repair after every edit, and its links would compete with the model for memory. Omni scans all passages for each query and makes the scan cheap with a compact copy of the vectors. Each vector is rotated by a randomized Hadamard transform and stored as one bit per dimension, which is one sixteenth of its size in bf16. A Metal kernel scores these codes, the best 7,680 passages form a shortlist, and the shortlist is ranked again with the original vectors.</p>
+<p>A short film explains the scan.</p>
+<p>On an index of 9.7 million passages from real files, the shortlist returned the same ten results as a full scan of the original vectors for all 510 test queries. Small indexes are scanned at full precision, which is faster below a size that depends on the number of GPU cores.</p>
+<p>The table gives the latency and indexing speed on five Macs. The queries run over an index of 946,568 passages, with the everyday applications of each machine left open.</p>
+<table><thead><tr><th></th><th>M3 Ultra</th><th>M4 Pro</th><th>M4</th><th>M3 Pro</th><th>M2</th></tr></thead><tbody><tr><td>GPU cores</td><td>80</td><td>20</td><td>10</td><td>14</td><td>10</td></tr><tr><td>Text query, median (ms)</td><td><strong>6.0</strong></td><td>8.9</td><td>13.6</td><td>12.1</td><td>16.3</td></tr><tr><td>Similar files, median (ms)</td><td><strong>3.5</strong></td><td>5.9</td><td>8.7</td><td>7.2</td><td>11.9</td></tr><tr><td>Text indexing (tokens/s)</td><td><strong>81,012</strong></td><td>25,776</td><td>12,772</td><td>16,078</td><td>8,967</td></tr><tr><td>Image indexing (images/s)</td><td><strong>57.2</strong></td><td>20.6</td><td>10.5</td><td>13.4</td><td>8.6</td></tr><tr><td>Video indexing (times real time)</td><td><strong>44.3</strong></td><td>16.1</td><td>8.0</td><td>10.1</td><td>5.8</td></tr></tbody></table>
+<p>The model weights, the vectors and the codes are memory-mapped files, which macOS can release when another application needs the memory. With the model and this index loaded, the process holds 363 to 629 MB.</p>
+<h2>Reuse of unchanged content</h2>
+<p>Keeping up with edited files is the largest ongoing cost of a local index. Omni places chunk boundaries by content, so an edit changes only the chunks around it. Every chunk is stored once under a hash of its text, and a chunk whose hash is already known skips the model. This reduces the median cost of saving a file by 76 to 88% on the five Macs.</p>
+<p>The hash also made the upgrade from v5 to v5.1 cheaper. The two versions share their text space for retrieval, so an existing index keeps its text vectors and embeds only its images, audio and video again.</p>
+<h2>Sharing the GPU</h2>
+<p>A command buffer submitted to the GPU cannot be cancelled. When the indexer submits a whole forward pass, a query has to wait until the pass completes, and the median wait on the M2 is 564 ms. Omni submits a few layers at a time, sized to about 20 ms of work, and lets a waiting query run between two groups. While the user is typing, the groups shrink to about 2 ms. The median wait on the M2 falls to 76 ms, and indexing keeps at least 90% of its throughput on every machine.</p>
+<p>Omni can also leave the GPU free. In Neural Engine mode, the model runs on the Neural Engine and the scan of the index runs on the CPU. The table compares both modes, with power measured for the whole machine above its idle draw.</p>
+<table><thead><tr><th>GPU / Neural Engine</th><th>M3 Ultra</th><th>M4 Pro</th><th>M4</th><th>M3 Pro</th><th>M2</th></tr></thead><tbody><tr><td>Text indexing (tokens/s)</td><td><strong>80,646</strong> / 41,936</td><td>25,497 / <strong>26,705</strong></td><td>12,830 / <strong>23,406</strong></td><td>16,004 / <strong>24,248</strong></td><td>8,644 / <strong>20,581</strong></td></tr><tr><td>Image indexing (images/s)</td><td><strong>57.9</strong> / 12.4</td><td><strong>20.8</strong> / 13.6</td><td>10.8 / <strong>11.8</strong></td><td><strong>13.3</strong> / 12.1</td><td>7.6 / <strong>8.2</strong></td></tr><tr><td>Power (W)</td><td>180 / <strong>38.5</strong></td><td>57.0 / <strong>14.2</strong></td><td>29.6 / <strong>10.7</strong></td><td>35.3 / <strong>14.2</strong></td><td>20.3 / <strong>11.7</strong></td></tr><tr><td>Energy (kJ per million tokens)</td><td>2.3 / <strong>0.93</strong></td><td>2.3 / <strong>0.53</strong></td><td>2.3 / <strong>0.46</strong></td><td>2.2 / <strong>0.59</strong></td><td>2.4 / <strong>0.57</strong></td></tr></tbody></table>
+<p>On the four Macs with up to 20 GPU cores, the Neural Engine indexes text faster than the GPU at 20 to 27% of the energy. On the M3 Ultra, the GPU is faster for both text and images.</p>
+<h2>Retrieval quality</h2>
+<p>We evaluate the ranking with 155 queries over a labeled set of 239 files, which include documents in ten languages, scanned pages, slides, spreadsheets, photos, recordings and videos. A hit counts only at the correct page, line or moment. Omni reaches a mean reciprocal rank of 0.914 with Nano and 0.947 with Small, and Neural Engine mode reaches 0.917 and 0.949. Sorting the same vectors by cosine similarity alone gives 0.780 and 0.843.</p>
+<p>Two steps account for most of the gain. An embedding scores a document that contains a given invoice number much like any other invoice, so Omni keeps a small exact index of identifiers, which raises the score of such queries from 0.500 to 1.000 with Nano. The modality ratio described above raises queries for images and recordings from 0.640 to 0.791.</p>
+<h2>Access for agents</h2>
+<p>Omni serves the same index to agents through a local MCP server and a command line. A search returns the file, the matching passage and its page, line or time, and image results arrive as one numbered sheet that the model can inspect.</p>
+<p>A short film shows an agent searching local files with Omni.</p>
+<pre><code># Claude Code
+claude mcp add omni -- /Applications/Omni.app/Contents/Helpers/omni mcp
+
+# Codex
+codex mcp add omni -- /Applications/Omni.app/Contents/Helpers/omni mcp
+
+# Command line
+omni search &quot;invoice from february&quot; --top-k 5</code></pre>
+<p>Passages matter to an agent. We gave Claude 24 questions whose answers are inside the files of the test set. It answered 16 correctly when a search returned only files, and 23 when a search also returned the matching passage and files could be read by page. The second setting used half as many tool calls. The search runs on the Mac, and the passages an agent reads are sent to the provider of its model. For search on the web, agents can use the <a href="https://github.com/jina-ai/MCP">Jina MCP server</a>.</p>
+<h2>Availability</h2>
+<p>Omni is free and its <a href="https://github.com/hanxiao/omni-macos">source code</a> is available under Apache 2.0. The model weights are licensed under CC BY-NC 4.0, and commercial use of the models requires a <a href="https://jina.ai/contact-sales/">license from us</a>. The <a href="https://hanxiao.io/omni/">website</a> has the download, <a href="https://hanxiao.io/omni/films/">ten short films</a> and a <a href="https://hanxiao.io/omni/guides/local-ai-file-search-mac/">comparison with similar applications</a>.</p>]]></content:encoded>
+    </item>
     <item>
       <title>jina-embeddings-v5.1-omni: Stronger Image, Audio and Video E…</title>
       <link>https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/</link>
@@ -5560,281 +5622,6 @@ Directly respond with the required topic and summary, do not include any other d
 <h2>Conclusion</h2>
 <p>In this experiment, we explored how custom segmentation models designed for specific tasks can enhance the performance of RAG. By developing and training models like <code>simple-qwen-0.5</code>, <code>topic-qwen-0.5</code>, and <code>summary-qwen-0.5</code>, we addressed key challenges found in traditional segmentation methods, particularly with maintaining semantic coherence and effectively handling complex content like code snippets. Among the models tested, <code>topic-qwen-0.5</code> consistently delivered the most meaningful and contextually relevant segmentation, especially for multi-topic documents.</p>
 <p>While segmentation models provide the structural foundation necessary for RAG systems, they serve a different function compared to late chunking, which optimizes retrieval performance by maintaining contextual relevance across segments. These two approaches can be complementary, but segmentation is particularly crucial when you need a method that focuses on splitting documents for coherent, task-specific generation workflows.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Jina Classifier API for High Performance Zero-Shot and Few-S…</title>
-      <link>https://jina.ai/news/jina-classifier-for-high-performance-zero-shot-and-few-shot-classification/</link>
-      <guid isPermaLink="false">https://jina.ai/news/jina-classifier-for-high-performance-zero-shot-and-few-shot-classification/?li=1</guid>
-      <pubDate>Tue, 22 Oct 2024 00:00:00 +0000</pubDate>
-      <description>Full title: Jina Classifier API for High Performance Zero-Shot and Few-Shot Classification</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/b6c46475facf&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/b6c46475facf&amp;lang=en">English</a></p>
-<p>Classification is a common downstream task for embeddings. Text embeddings can categorize text into predefined labels for spam detection or sentiment analysis. Multimodal embeddings like <a href="https://jina.ai/api-dashboard/embedding/?model=jina-clip-v1">jina-clip-v1</a> can be applied to content-based filtering or tag annotation. Recently, classification has also found use in routing queries to appropriate LLMs based on complexity and cost, e.g. simple arithmetic queries might be routed to a small language model. Complex reasoning tasks could be directed to more powerful, but costlier LLMs.</p>
-<p>Today, we're introducing Jina AI's Search Foundation's new <strong>Classifier API</strong>. Supporting <strong>zero-shot</strong> and <strong>few-shot</strong> online classification, it's built on our latest embedding models like <a href="https://jina.ai/api-dashboard/embedding/?model=jina-embeddings-v3">jina-embeddings-v3</a> and <a href="https://jina.ai/api-dashboard/embedding/?model=jina-clip-v1">jina-clip-v1</a>. The Classifier API builds on the <a href="https://jmlr.org/papers/v7/crammer06a.html">online passive-aggressive learning</a>, allowing it to adapt to new data in real-time. Users can begin with a zero-shot classifier and use it immediately. They can then incrementally update the classifier by submitting new examples or when concept drift occurs. This enables efficient, scalable classification across various content types <em>without</em> extensive initial labeled data. Users can also publish their classifiers for public use. When our new embeddings release, such as the upcoming multilingual <a href="https://jina.ai/api-dashboard/embedding/?model=jina-clip-v2">jina-clip-v2</a>, users can immediately access them through the Classifier API, ensuring up-to-date classification capabilities.</p>
-<p><a href="https://jina.ai/classifier/">Classifier API</a></p>
-<p>High performance classifier for image and text classification.</p>
-<h2>Zero-Shot Classification</h2>
-<p>The Classifier API offers powerful zero-shot classification capabilities, allowing you to categorize text or image without pre-training on labeled data. Every classifier starts with zero-shot capabilities, which can later be enhanced with additional training data or updates - a topic we'll explore in the next section.</p>
-<h3>Example 1: Route LLM Requests</h3>
-<p>Here's an example using the classifier API for LLM query routing:</p>
-<pre><code>curl https://api.jina.ai/v1/classify \
-  -H &quot;Content-Type: application/json&quot; \
-  -H &quot;Authorization: Bearer YOUR_API_KEY_HERE&quot; \
-  -d '{
-    &quot;model&quot;: &quot;jina-embeddings-v3&quot;,
-    &quot;labels&quot;: [
-      &quot;Simple task&quot;,
-      &quot;Complex reasoning&quot;,
-      &quot;Creative writing&quot;
-    ],
-    &quot;input&quot;: [
-      &quot;Calculate the compound interest on a principal of $10,000 invested for 5 years at an annual rate of 5%, compounded quarterly.&quot;,
-      &quot;分析使用CRISPR基因编辑技术在人类胚胎中的伦理影响。考虑潜在的医疗益处和长期社会后果。&quot;,
-      &quot;AIが自意識を持つディストピアの未来を舞台にした短編小説を書いてください。人間とAIの関係や意識の本質をテーマに探求してください。&quot;,
-      &quot;Erklären Sie die Unterschiede zwischen Merge-Sort und Quicksort-Algorithmen in Bezug auf Zeitkomplexität, Platzkomplexität und Leistung in der Praxis.&quot;,
-      &quot;Write a poem about the beauty of nature and its healing power on the human soul.&quot;,
-      &quot;Translate the following sentence into French: The quick brown fox jumps over the lazy dog.&quot;
-    ]
-  }'</code></pre>
-<p>This example demonstrates the use of <a href="https://jina.ai/api-dashboard/embedding/?model=jina-embeddings-v3">jina-embeddings-v3</a> to route user queries in multiple languages (English, Chinese, Japanese, and German) into three categories, which correspond to three different sizes of LLMs. The API response format is as follows:</p>
-<pre><code>{
-  &quot;usage&quot;: {&quot;total_tokens&quot;: 256, &quot;prompt_tokens&quot;: 256},
-  &quot;data&quot;: [
-    {&quot;object&quot;: &quot;classification&quot;, &quot;index&quot;: 0, &quot;prediction&quot;: &quot;Simple task&quot;, &quot;score&quot;: 0.35216382145881653},
-    {&quot;object&quot;: &quot;classification&quot;, &quot;index&quot;: 1, &quot;prediction&quot;: &quot;Complex reasoning&quot;, &quot;score&quot;: 0.34310275316238403},
-    {&quot;object&quot;: &quot;classification&quot;, &quot;index&quot;: 2, &quot;prediction&quot;: &quot;Creative writing&quot;, &quot;score&quot;: 0.3487184941768646},
-    {&quot;object&quot;: &quot;classification&quot;, &quot;index&quot;: 3, &quot;prediction&quot;: &quot;Complex reasoning&quot;, &quot;score&quot;: 0.35207709670066833},
-    {&quot;object&quot;: &quot;classification&quot;, &quot;index&quot;: 4, &quot;prediction&quot;: &quot;Creative writing&quot;, &quot;score&quot;: 0.3638903796672821},
-    {&quot;object&quot;: &quot;classification&quot;, &quot;index&quot;: 5, &quot;prediction&quot;: &quot;Simple task&quot;, &quot;score&quot;: 0.3561534285545349}
-  ]
-}</code></pre>
-<p>The response includes:</p>
-<ul><li><code>usage</code>: Information about token usage.</li><li><code>data</code>: An array of classification results, one for each input.</li><li>Each result contains the predicted label (<code>prediction</code>) and a confidence score (<code>score</code>). The <code>score</code> for each class is computed via softmax normalization - for zero-shot it's based on cosine similarities between input and label embeddings <a href="https://jina.ai/news/jina-embeddings-v3-a-frontier-multilingual-embedding-model/#parameter-task">under <code>classification</code> task-LoRA</a>; while for few-shot it's based on learned linear transformations of the input embedding for each class - resulting in probabilities that sum to 1 across all classes.</li><li>The <code>index</code> corresponds to the position of the input in the original request.</li></ul>
-<h3>Example 2: Categorize Image &amp; Text</h3>
-<p>Let's explore a multimodal example using <a href="https://jina.ai/api-dashboard/embedding/?model=jina-clip-v1">jina-clip-v1</a>. This model can classify both text and images, making it ideal for content categorization across various media types. Consider the following API call:</p>
-<pre><code>curl https://api.jina.ai/v1/classify \
-  -H &quot;Content-Type: application/json&quot; \
-  -H &quot;Authorization: Bearer YOUR_API_KEY_HERE&quot; \
-  -d '{
-    &quot;model&quot;: &quot;jina-clip-v1&quot;,
-    &quot;labels&quot;: [
-      &quot;Food and Dining&quot;,
-      &quot;Technology and Gadgets&quot;,
-      &quot;Nature and Outdoors&quot;,
-      &quot;Urban and Architecture&quot;
-    ],
-    &quot;input&quot;: [
-      {&quot;text&quot;: &quot;A sleek smartphone with a high-resolution display and multiple camera lenses&quot;},
-      {&quot;text&quot;: &quot;Fresh sushi rolls served on a wooden board with wasabi and ginger&quot;},
-      {&quot;image&quot;: &quot;https://picsum.photos/id/11/367/267&quot;},
-      {&quot;image&quot;: &quot;https://picsum.photos/id/22/367/267&quot;},
-      {&quot;text&quot;: &quot;Vibrant autumn leaves in a dense forest with sunlight filtering through&quot;},
-      {&quot;image&quot;: &quot;https://picsum.photos/id/8/367/267&quot;}
-    ]
-  }'</code></pre>
-<p>Note how we upload images in the request, you can also use <code>base64</code> string to represent an image. The API returns the following classification results:</p>
-<pre><code>{
-  &quot;usage&quot;: {&quot;total_tokens&quot;: 12125, &quot;prompt_tokens&quot;: 12125},
-  &quot;data&quot;: [
-    {&quot;object&quot;: &quot;classification&quot;, &quot;index&quot;: 0, &quot;prediction&quot;: &quot;Technology and Gadgets&quot;, &quot;score&quot;: 0.30329811573028564},
-    {&quot;object&quot;: &quot;classification&quot;, &quot;index&quot;: 1, &quot;prediction&quot;: &quot;Food and Dining&quot;, &quot;score&quot;: 0.2765541970729828},
-    {&quot;object&quot;: &quot;classification&quot;, &quot;index&quot;: 2, &quot;prediction&quot;: &quot;Nature and Outdoors&quot;, &quot;score&quot;: 0.29503118991851807},
-    {&quot;object&quot;: &quot;classification&quot;, &quot;index&quot;: 3, &quot;prediction&quot;: &quot;Urban and Architecture&quot;, &quot;score&quot;: 0.2648046910762787},
-    {&quot;object&quot;: &quot;classification&quot;, &quot;index&quot;: 4, &quot;prediction&quot;: &quot;Nature and Outdoors&quot;, &quot;score&quot;: 0.3133063316345215},
-    {&quot;object&quot;: &quot;classification&quot;, &quot;index&quot;: 5, &quot;prediction&quot;: &quot;Technology and Gadgets&quot;, &quot;score&quot;: 0.27474141120910645}
-  ]
-}</code></pre>
-<h3>Example 3: Detect If Jina Reader Gets Genuine Content</h3>
-<p>An interesting application of zero-shot classification is determining website accessibility through <a href="https://jina.ai/reader/">Jina Reader</a>. While this might seem like a straightforward task, it's surprisingly complex in practice. Blocked messages vary widely from site to site, appearing in different languages and citing various reasons (paywalls, rate limits, server outages). This diversity makes it challenging to rely on regex or fixed rules to capture all scenarios.</p>
-<pre><code>import requests
-import json
-
-response1 = requests.get('https://r.jina.ai/https://jina.ai')
-
-url = 'https://api.jina.ai/v1/classify'
-headers = {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer $YOUR_API_KEY_HERE'
-}
-data = {
-    'model': 'jina-embeddings-v3',
-    'labels': ['Blocked', 'Accessible'],
-    'input': [{'text': response1.text[:8000]}]
-}
-response2 = requests.post(url, headers=headers, data=json.dumps(data))
-
-print(response2.text)</code></pre>
-<p>The script fetches content via <code>r.jina.ai</code> and classifies it as <code>&quot;Blocked&quot;</code> or <code>&quot;Accessible&quot;</code> using the Classifier API. For instance, <a href="https://r.jina.ai/https://www.crunchbase.com/organization/jina-ai">https://r.jina.ai/https://www.crunchbase.com/organization/jina-ai</a> would likely be <code>&quot;Blocked&quot;</code> due to access restrictions, while <a href="https://r.jina.ai/https://jina.ai">https://r.jina.ai/https://jina.ai</a> should be &quot;Accessible&quot;.</p>
-<pre><code>{&quot;usage&quot;:{&quot;total_tokens&quot;:185,&quot;prompt_tokens&quot;:185},&quot;data&quot;:[{&quot;object&quot;:&quot;classification&quot;,&quot;index&quot;:0,&quot;prediction&quot;:&quot;Blocked&quot;,&quot;score&quot;:0.5392698049545288}]}</code></pre>
-<p>The Classifier API can effectively distinguish between genuine content and blocked results from Jina Reader.</p>
-<p>This example leverages <a href="https://jina.ai/api-dashboard/embedding/?model=jina-embeddings-v3">jina-embeddings-v3</a> and offers a quick, automated way to monitor website accessibility, useful for content aggregation or web scraping systems especially in multilingual settings.</p>
-<h3>Example 4: Filtering Statements from Opinions for Grounding</h3>
-<p>Another intriguing application of zero-shot classification is filtering statement-like claims from opinions in long documents. Note that the classifier itself cannot determine if something is factually true. Instead, it identifies text that is <em>written in the style of a factual statement</em>, which can then be verified through a grounding API, which is often quite expensive. This two-step process is key to effective fact-checking: first filtering out all those opinions and feelings, then sending the remaining statements for grounding.</p>
-<p><a href="https://jina.ai/news/fact-checking-with-new-grounding-api-in-jina-reader/">Fact-Checking with New Grounding API in Jina Reader</a></p>
-<p>With the new g.jina.ai, you can easily ground statements to reduce LLM hallucinations or improve the integrity of human-written content.</p>
-<p>Consider this paragraph about the Space Race in 1960s:</p>
-<pre><code>The Space Race of the 1960s was a breathtaking testament to human ingenuity. When the Soviet Union launched Sputnik 1 on October 4, 1957, it sent shockwaves through American society, marking the undeniable start of a new era. The silvery beeping of that simple satellite struck fear into the hearts of millions, as if the very stars had betrayed Western dominance. NASA was founded in 1958 as America's response, and they poured an astounding $28 billion into the Apollo program between 1960 and 1973. While some cynics claimed this was a waste of resources, the technological breakthroughs were absolutely worth every penny spent. On July 20, 1969, Neil Armstrong and Buzz Aldrin achieved the most magnificent triumph in human history by walking on the moon, their footprints marking humanity's destiny among the stars. The Soviet space program, despite its early victories, ultimately couldn't match the superior American engineering and determination. The moon landing was not just a victory for America - it represented the most inspiring moment in human civilization, proving that our species was meant to reach beyond our earthly cradle.</code></pre>
-<p>This text intentionally mixes different types of writing - from statement-like claims (such as &quot;Sputnik 1 launched on October 4, 1959&quot;), to clear opinions (&quot;breathtaking testament&quot;), emotional language (&quot;struck fear into hearts&quot;), and interpretive claims (&quot;marking the undeniable start of a new era&quot;).</p>
-<p>The zero-shot classifier's job <strong>is purely semantic</strong> - it identifies whether a piece of text is written as a statement or as an opinion/interpretation. For example, <code>&quot;The Soviet Union launched Sputnik 1 on October 4, 1959&quot;</code> is written as a statement, while <code>&quot;The Space Race was a breathtaking testament&quot;</code> is clearly written as an opinion.</p>
-<pre><code>headers = {
-    'Content-Type': 'application/json',
-    'Authorization': f'Bearer {API_KEY}'
-}
-
-# Step 1: Split text and classify
-chunks = [chunk.strip() for chunk in text.split('.') if chunk.strip()]
-labels = [
-    &quot;subjective, opinion, feeling, personal experience, creative writing, position&quot;,
-    &quot;fact&quot;
-]
-
-# Classify chunks
-classify_response = requests.post(
-    'https://api.jina.ai/v1/classify',
-    headers=headers,
-    json={
-        &quot;model&quot;: &quot;jina-embeddings-v3&quot;,
-        &quot;input&quot;: [{&quot;text&quot;: chunk} for chunk in chunks],
-        &quot;labels&quot;: labels
-    }
-)
-
-# Sort chunks
-subjective_chunks = []
-factual_chunks = []
-for chunk, classification in zip(chunks, classify_response.json()['data']):
-    if classification['prediction'] == labels[0]:
-        subjective_chunks.append(chunk)
-    else:
-        factual_chunks.append(chunk)
-
-print(&quot;\nSubjective statements:&quot;, subjective_chunks)
-print(&quot;\nFactual statements:&quot;, factual_chunks)</code></pre>
-<p>And you will get:</p>
-<pre><code>Subjective statements: ['The Space Race of the 1960s was a breathtaking testament to human ingenuity', 'The silvery beeping of that simple satellite struck fear into the hearts of millions, as if the very stars had betrayed Western dominance', 'While some cynics claimed this was a waste of resources, the technological breakthroughs were absolutely worth every penny spent', &quot;The Soviet space program, despite its early victories, ultimately couldn't match the superior American engineering and determination&quot;]
-
-Factual statements: ['When the Soviet Union launched Sputnik 1 on October 4, 1957, it sent shockwaves through American society, marking the undeniable start of a new era', &quot;NASA was founded in 1958 as America's response, and they poured an astounding $28 billion into the Apollo program between 1960 and 1973&quot;, &quot;On July 20, 1969, Neil Armstrong and Buzz Aldrin achieved the most magnificent triumph in human history by walking on the moon, their footprints marking humanity's destiny among the stars&quot;, 'The moon landing was not just a victory for America - it represented the most inspiring moment in human civilization, proving that our species was meant to reach beyond our earthly cradle']</code></pre>
-<p>Remember, just because something is written as a statement doesn't mean it's true. That's why we need the second step - feeding these statement-like claims into a grounding API for actual fact verification. For example, let's verify this statement: <code>&quot;NASA was founded in 1958 as America's response, and they poured an astounding $28 billion into the Apollo program between 1960 and 1973&quot;</code> with the code below.</p>
-<pre><code>ground_headers = {
-        'Accept': 'application/json',
-        'Authorization': f'Bearer {API_KEY}'
-    }
-
-ground_response = requests.get(
-    f'https://g.jina.ai/{quote(factual_chunks[1])}',
-    headers=ground_headers
-)
-
-print(ground_response.json())</code></pre>
-<p>which gives you:</p>
-<pre><code>{'code': 200, 'status': 20000, 'data': {'factuality': 1, 'result': True, 'reason': &quot;The statement is supported by multiple references confirming NASA's founding in 1958 and the significant financial investment in the Apollo program. The $28 billion figure aligns with the data provided in the references, which detail NASA's expenditures during the Apollo program from 1960 to 1973. Additionally, the context of NASA's budget peaking during this period further substantiates the claim. Therefore, the statement is factually correct based on the available evidence.&quot;, 'references': [{'url': 'https://en.wikipedia.org/wiki/Budget_of_NASA', 'keyQuote': &quot;NASA's budget peaked in 1964–66 when it consumed roughly 4% of all federal spending. The agency was building up to the first Moon landing and the Apollo program was a top national priority, consuming more than half of NASA's budget.&quot;, 'isSupportive': True}, {'url': 'https://en.wikipedia.org/wiki/NASA', 'keyQuote': 'Established in 1958, it succeeded the National Advisory Committee for Aeronautics (NACA)', 'isSupportive': True}, {'url': 'https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo.html', 'keyQuote': 'More details on Apollo lunar landings', 'isSupportive': True}, {'url': 'https://usafacts.org/articles/50-years-after-apollo-11-moon-landing-heres-look-nasas-budget-throughout-its-history/', 'keyQuote': 'NASA has spent its money so far.', 'isSupportive': True}, {'url': 'https://www.nasa.gov/history/', 'keyQuote': 'Discover the history of our human spaceflight, science, technology, and aeronautics programs.', 'isSupportive': True}, {'url': 'https://www.nasa.gov/the-apollo-program/', 'keyQuote': 'Commander for Apollo 11, first to step on the lunar surface.', 'isSupportive': True}, {'url': 'https://www.planetary.org/space-policy/cost-of-apollo', 'keyQuote': 'A rich data set tracking the costs of Project Apollo, free for public use. Includes unprecedented program-by-program cost breakdowns.', 'isSupportive': True}, {'url': 'https://www.statista.com/statistics/1342862/nasa-budget-project-apollo-costs/', 'keyQuote': 'NASA&amp;#x27;s monetary obligations compared to Project Apollo&amp;#x27;s total costs from 1960 to 1973 (in million U.S. dollars)', 'isSupportive': True}], 'usage': {'tokens': 10640}}}</code></pre>
-<p>With a factuality score of 1, the grounding API confirms this statement is well-grounded in historical fact. This approach opens up fascinating possibilities, from analyzing historical documents to fact-checking news articles in real-time. By combining zero-shot classification with fact verification, we create a powerful pipeline for automated information analysis - first filtering out opinions, then verifying the remaining statements against trusted sources.</p>
-<h3>Remarks on Zero-Shot Classification</h3>
-<h4>Using Semantic Labels</h4>
-<p>When working with zero-shot classification, <strong>it's crucial to use semantically meaningful labels rather than abstract symbols or numbers.</strong> For example, <code>&quot;Technology&quot;</code>, <code>&quot;Nature&quot;</code>, and <code>&quot;Food&quot;</code> are far more effective than <code>&quot;Class1&quot;</code>, <code>&quot;Class2&quot;</code>, <code>&quot;Class3&quot;</code> or <code>&quot;0&quot;</code>, <code>&quot;1&quot;</code>, <code>&quot;2&quot;</code>. <code>&quot;Positive sentiment&quot;</code> is more effective than <code>&quot;Positive&quot;</code> and <code>&quot;True&quot;</code>. Embedding models understand semantic relationships, so descriptive labels enable the model to leverage its pre-trained knowledge for more accurate classifications. Our previous post explores how to create effective semantic labels for better classification results.</p>
-<p><a href="https://jina.ai/news/rephrased-labels-improve-zero-shot-text-classification-30/">Rephrased Labels Improve Zero-Shot Text Classification by 30%</a></p>
-<p>When using embedding models for zero-shot classification, rephrasing the class label to “This is seriously about ‘LABEL’” gives higher accuracy vs. using LABEL alone. But how, and why?</p>
-<h4>Stateless Nature</h4>
-<p>Zero-shot classification is fundamentally stateless, unlike traditional machine learning approaches. <strong>This means that given the same input and model, results will always be consistent, regardless of who uses the API or when.</strong> The model doesn't learn or update based on classifications it performs; each task is independent. This allows for immediate use without setup or training, and offers flexibility to change categories between API calls.</p>
-<p>This stateless nature contrasts sharply with few-shot and online learning approaches, which we'll explore next. In those methods, models can adapt to new examples, potentially yielding different results over time or between users.</p>
-<h2>Few-Shot Classification</h2>
-<p>Few-shot classification offers an easy approach to creating and updating classifiers with minimal labeled data. This method provides two primary endpoints: <code>train</code> and <code>classify</code>.</p>
-<p>The <code>train</code> endpoint lets you create or update a classifier with a small set of examples. Your first call to <code>train</code> will return a <code>classifier_id</code>, which you can use for subsequent training whenever you have new data, notice changes in data distribution, or need to add new classes. This flexible approach allows your classifier to evolve over time, adapting to new patterns and categories without starting from scratch.</p>
-<p>Similar to zero-shot classification, you'll use the <code>classify</code> endpoint for making predictions. The main difference is that you'll need to include your <code>classifier_id</code> in the request, but you won't need to provide candidate labels since they're already part of your trained model.</p>
-<h3>Example: Train a Support Ticket Assigner</h3>
-<p>Let's explore these features through an example of classifying customer support tickets for assignment to different teams in a rapidly growing tech startup.</p>
-<h4>Initial Training</h4>
-<pre><code>curl -X 'POST' \
-  'https://api.jina.ai/v1/train' \
-  -H 'accept: application/json' \
-  -H 'Authorization: Bearer YOUR_API_KEY_HERE' \
-  -H 'Content-Type: application/json' \
-  -d '{
-  &quot;model&quot;: &quot;jina-embeddings-v3&quot;,
-  &quot;access&quot;: &quot;private&quot;,
-  &quot;input&quot;: [
-    {
-      &quot;text&quot;: &quot;I cant log into my account after the latest app update.&quot;,
-      &quot;label&quot;: &quot;team1&quot;
-    },
-    {
-      &quot;text&quot;: &quot;My subscription renewal failed due to an expired credit card.&quot;,
-      &quot;label&quot;: &quot;team2&quot;
-    },
-    {
-      &quot;text&quot;: &quot;How do I export my data from the platform?&quot;,
-      &quot;label&quot;: &quot;team3&quot;
-    }
-  ],
-  &quot;num_iters&quot;: 10
-}'</code></pre>
-<p>Note that in few-shot learning, we are free to use <code>team1</code> <code>team2</code> as the class labels even though they don't have inherent semantic meaning. In the response, you will get a <code>classifier_id</code> that represents this newly created classifier.</p>
-<pre><code>{
-  &quot;classifier_id&quot;: &quot;918c0846-d6ae-4f34-810d-c0c7a59aee14&quot;,
-  &quot;num_samples&quot;: 3,
-}</code></pre>
-<p>Note the <code>classifier_id</code> down, you will need it to refer to this classifier later.</p>
-<h4>Updating Classifier to Adapt Team Restructuring</h4>
-<p>As the example company grows, new types of issues emerge, and the team structure also changes. The beauty of few-shot classification lies in its ability to quickly adapt to these changes. We can easily update the classifier giving <code>classifier_id</code> and new examples, introducing new team categories (e.g. <code>team4</code>) or reassigning existing issue types to different teams as the organization evolves.</p>
-<pre><code>curl -X 'POST' \
-  'https://api.jina.ai/v1/train' \
-  -H 'accept: application/json' \
-  -H 'Authorization: Bearer YOUR_API_KEY_HERE' \
-  -H 'Content-Type: application/json' \
-  -d '{
-  &quot;classifier_id&quot;: &quot;b36b7b23-a56c-4b52-a7ad-e89e8f5439b6&quot;,
-  &quot;input&quot;: [
-    {
-      &quot;text&quot;: &quot;Im getting a 404 error when trying to access the new AI chatbot feature.&quot;,
-      &quot;label&quot;: &quot;team4&quot;
-    },
-    {
-      &quot;text&quot;: &quot;The latest security patch is conflicting with my company firewall.&quot;,
-      &quot;label&quot;: &quot;team1&quot;
-    },
-    {
-      &quot;text&quot;: &quot;I need help setting up SSO for my organization account.&quot;,
-      &quot;label&quot;: &quot;team5&quot;
-    }
-  ],
-  &quot;num_iters&quot;: 10
-}'</code></pre>
-<h4>Using a Trained Classifier</h4>
-<p>During inference, you only need to provide the input text and the <code>classifier_id</code>. The API handles the mapping between your input and the previously trained classes, returning the most appropriate label based on the classifier's current state.</p>
-<pre><code>curl -X 'POST' \
-  'https://api.jina.ai/v1/classify' \
-  -H 'accept: application/json' \
-  -H 'Authorization: Bearer YOUR_API_KEY_HERE' \
-  -H 'Content-Type: application/json' \
-  -d '{
-  &quot;classifier_id&quot;: &quot;b36b7b23-a56c-4b52-a7ad-e89e8f5439b6&quot;,
-  &quot;input&quot;: [
-    {
-      &quot;text&quot;: &quot;The new feature is causing my dashboard to load slowly.&quot;
-    },
-    {
-      &quot;text&quot;: &quot;I need to update my billing information for tax purposes.&quot;
-    }
-  ]
-}'</code></pre>
-<p>The few-shot mode has two unique parameters.</p>
-<h3>Parameter <code>num_iters</code></h3>
-<p>The <code>num_iters</code> parameter tunes how intensively the classifier learns from your training examples. While the default value of 10 works well for most cases, you can strategically adjust this value based on <strong>your confidence in the training data</strong>. For high-quality examples that are crucial for classification, increase <code>num_iters</code> to reinforce their importance. Conversely, for less reliable examples, lower <code>num_iters</code> to minimize their impact on the classifier's performance. This parameter can also be used to implement time-aware learning, where more recent examples get higher iteration counts to adapt to evolving patterns while maintaining historical knowledge.</p>
-<h3>Parameter <code>access</code></h3>
-<p>The <code>access</code> parameter lets you control who can use your classifier. By default, classifiers are private and only accessible to you. Setting access to &quot;public&quot; allows anyone with your <code>classifier_id</code> to <strong>use it with their own API key and token quota.</strong> This enables sharing classifiers while maintaining privacy - users can't see your training data or configuration, and you can't see their classification requests. This parameter is only relevant for few-shot classification, as zero-shot classifiers are stateless. There's no need to share zero-shot classifiers since identical requests will always yield the same responses regardless of who makes them.</p>
-<h3>Remarks on Few-Shot Learning</h3>
-<p>Few-shot classification in our API has some unique characteristics worth noting. Unlike traditional machine learning models, our implementation uses one-pass online learning - training examples are processed to update the classifier's weights but aren't stored afterward. This means you can't retrieve historical training data, but it ensures better privacy and resource efficiency.</p>
-<p>While few-shot learning is powerful, it does require a warm-up period to outperform zero-shot classification. Our benchmarks show that 200-400 training examples typically provide enough data to see superior performance. However, you don't need to provide examples for all classes upfront - the classifier can scale to accommodate new classes over time. Just be aware that newly added classes may experience a brief cold-start period or class imbalance until sufficient examples are provided.</p>
-<h2>Benchmark</h2>
-<p>For our benchmark analysis, we evaluated zero-shot and few-shot approaches across diverse datasets, including text classification tasks like emotion detection (6 classes) and spam detection (2 classes), as well as image classification tasks like CIFAR10 (10 classes). The evaluation framework used standard train-test splits, with zero-shot requiring no training data and few-shot using portions of the training set. We tracked key metrics like train size and target class count, allowing for controlled comparisons. To ensure robustness, particularly for few-shot learning, each input went through multiple training iterations. We compared these modern approaches against traditional baselines like Linear SVM and RBF SVM to provide context for their performance.</p>
-<p><img src="https://cms.jina.ai/content/images/2024/10/Multi-class-classification.svg" alt=""></p>
-<p><img src="https://cms.jina.ai/content/images/2024/10/Image-classification.svg" alt=""></p>
-<p><img src="https://cms.jina.ai/content/images/2024/10/Text-classification--1-.svg" alt=""></p>
-<p>F1 scores are plotted. For the full benchmark settings, please check out <a href="https://docs.google.com/spreadsheets/d/15vK6VPlcAM4e7lSJw6IeVtTtyariXEVQurDTFKXwwtY/edit?gid=249584681#gid=249584681">this Google spreadsheet</a>.</p>
-<p>The F1 plots reveal interesting patterns across three tasks. Not surprisingly, zero-shot classification shows constant performance from the start, regardless of training data size. In contrast, few-shot learning demonstrates a rapid learning curve, initially starting lower but quickly surpassing zero-shot performance as training data increases. Both methods ultimately <strong>achieve comparable accuracy around the 400-sample mark</strong>, with few-shot maintaining a slight edge. This pattern holds true for both multi-class and image classification scenarios, suggesting that few-shot learning can be particularly advantageous when some training data is available, while zero-shot offers reliable performance even without any training examples. The table below summarizes the difference between zero-shot and few-shot classification from the API user point of view.</p>
-<table><thead><tr><th>Feature</th><th>Zero-shot</th><th>Few-shot</th></tr></thead><tbody><tr><td>Primary Use Case</td><td>Default solution for general classification</td><td>For data outside v3/clip-v1's domain or time-sensitive data</td></tr><tr><td>Training Data Required</td><td>No</td><td>Yes</td></tr><tr><td>Labels Required in /train</td><td>N/A</td><td>Yes</td></tr><tr><td>Labels Required in /classify</td><td>Yes</td><td>No</td></tr><tr><td>Classifier ID Required</td><td>No</td><td>Yes</td></tr><tr><td>Semantic Labels Required</td><td>Yes</td><td>No</td></tr><tr><td>State Management</td><td>Stateless</td><td>Stateful</td></tr><tr><td>Continuous Model Updates</td><td>No</td><td>Yes</td></tr><tr><td>Access Control</td><td>No</td><td>Yes</td></tr><tr><td>Maximum Classes</td><td>256</td><td>16</td></tr><tr><td>Maximum Classifiers</td><td>N/A</td><td>16</td></tr><tr><td>Maximum Inputs per Request</td><td>1,024</td><td>1,024</td></tr><tr><td>Maximum Token Length per Input</td><td>8,192 tokens</td><td>8,192 tokens</td></tr></tbody></table>
-<h2>Summary</h2>
-<p>The Classifier API offers powerful zero-shot and few-shot classification for both text and image content, powered by advanced embedding models like <a href="https://jina.ai/api-dashboard/embedding/?model=jina-embeddings-v3">jina-embeddings-v3</a> and <a href="https://jina.ai/api-dashboard/embedding/?model=jina-clip-v1">jina-clip-v1</a>. Our benchmarks show that zero-shot classification provides reliable performance without training data, making it an excellent starting point for most tasks with support for up to 256 classes. While few-shot learning can achieve slightly better accuracy with training data, we recommend beginning with zero-shot classification for its immediate results and flexibility.</p>
-<p>The API's versatility supports various applications, from routing LLM queries to detecting website accessibility and categorizing multilingual content. Whether you're starting with zero-shot or transitioning to few-shot learning for specialized cases, the API maintains a consistent interface for seamless integration into your pipeline. We're particularly excited to see how developers will leverage this API in their applications, and we'll be rolling out support for new embedding models like <a href="https://jina.ai/api-dashboard/embedding/?model=jina-clip-v2">jina-clip-v2</a> in the future.</p>]]></content:encoded>
     </item>
   </channel>
 </rss>
