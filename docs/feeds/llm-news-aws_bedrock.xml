@@ -9,18 +9,198 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-aws_bedrock.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>重用层：当人工智能工程师离开房间时会发生什么复合</title>
+      <title>复用层：AI 工程师离开后，什么仍能持续积累？</title>
       <link>https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/</link>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/</guid>
       <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Reuse Layer: What compounds when AI engineers leave the room</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/53b74e514f92&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/53b74e514f92&amp;lang=en">English</a></p>
+<h1>复用层：AI 工程师离开后，什么仍能持续积累？</h1>
+<p>前线部署式 AI 工程（forward-deployed AI engineering）将工程师和 AI agent 直接嵌入客户团队，在数天内交付生产系统。其吸引力很直观：知识能够跨团队持续积累，每一次项目合作都应该让所有工程师的下一次合作更快，而不只是让亲自做过这项工作的人受益。但在实践中，工程师轮换离开时，绝大部分经验也随之流失。下一个团队在写下第一行业务逻辑之前，就不得不重新搭建前端、身份认证、API 层、agent 运行时、记忆、可观测性，还要重新进行安全审查。这不是因为没有可复用的起点，而是因为他们找不到它，无法验证它是否经过安全审查，也无法确认它是否适合自己的用例。AI 编程 agent 同样无济于事：它们生成的代码未经安全审查，也缺乏跨项目一致性。我们最近发布的文章<a href="https://aws.amazon.com/blogs/machine-learning/accelerating-generative-ai-delivery-with-reusable-assets/">利用可复用资产加速生成式 AI 交付</a>介绍了包含 23 个开源构建模块的目录，帮助 DoorDash 和 Ricoh 等公司将交付周期从数月压缩至数周。本文将介绍我们构建的架构、所选择的 AWS 服务及其原因和经验教训，帮助你为自己的组织构建一个复用层（Reuse Layer）。</p>
+<p>问题不在于要不要构建可复用 AI 资产，而在于是否有一个能让这些资产持续累积价值的系统。如何依据意图而非关键词找到恰当的资产？如何知道开发者是否在利用现有资产？如何衡量复用是否带来了营收？我们构建了称为复用层的系统：一个受治理的系统，从各个构建源摄取资产，并通过安全审查状态、摘要和使用历史等信任元数据丰富资产信息，让人类工程师和 AI agent 都能依据意图发现资产。通过这种方法，我们可以管理目录中的 100 多项资产，衡量并维持较高的复用率，并将每项可复用资产影响的营收追溯至实际使用它的项目合作。我们的原生 AI 发现与推荐系统能够以高准确率将客户机会与适当的资产相匹配；通过比较推荐结果与工程师实际选择的资产评估表现。每一次合作都以前一次的成果为基础，而不是重复前一次的工作。</p>
+<h2>如何构建复用层：架构</h2>
+<p>我们构建的复用层是一个受治理的目录与发现系统。它从各个构建源摄取资产，并借助安全审查状态、摘要和使用历史等信任元数据丰富资产信息。它使用户能够依据意图发现资产，并针对给定用例推荐恰当的资产，同时在整个过程中实施访问控制。</p>
+<p>借助 <a href="https://aws.amazon.com/servicecatalog/">AWS Service Catalog</a>，你可以治理并共享获准使用的基础设施即代码（IaC）产品，当可复用资产是需要预置的产品时，它非常适合。复用层涵盖更广泛的资产，包括 agent 框架、提示词库和评估数据集，并支持按意图发现资产、提供信任元数据以及供 AI agent 访问。你仍然可以使用 AWS Service Catalog 来预置复用层所推荐的 IaC 资产。</p>
+<p>该架构包含四个层次，每一层都有不同的职责。授权由 API 强制执行，而非由模型决定。</p>
+<p>下图展示复用层架构：四个层次从左到右流动，并通过反馈环将使用数据返回目录。</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/16/ML-22059-1-1.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/16/ML-22059-1-1.png" alt="复用层架构图：四层（来源和摄取、智能、发现和推荐、访问和使用）从左到右流动，并有一条虚线表示从访问和使用返回智能层的使用与结果反馈路径。"></a></p>
+<p>图 1：复用层架构</p>
+<p>图中资产在四个层次间自左向右流动。在来源与摄取层，存储库、代码制品和注册表通过摄取管道进入元数据存储。在智能层，目录增加摘要、嵌入与向量，以及分类与标签。在发现与推荐层，混合检索结合 BM25 关键词搜索、近似最近邻（ANN）搜索及筛选条件。随后，排序与评分综合考虑相关性、新鲜度和安全性，资产理解功能使开发者能够详细审查推荐的资产。在访问与使用层，目录 UI、API、模型上下文协议（MCP）服务器和 agent 技能在经过授权步骤后，才为工程师、审查人员及 AI agent 提供服务。一条虚线表示的反馈路径，将访问与使用层的使用情况、成果和采纳数据返回到分类和标签环节。</p>
+<h3>来源、摄取与元数据基础</h3>
+<p>系统从内部和外部的开源存储库中摄取资产。系统还从 CRM、wiki、内部目录、销售作战手册、客户案例和客户合作项目中摄取额外的元数据，以便向开发者和 agent 提供完整背景。定时运行的摄取管道使用 Amazon EventBridge、AWS Step Functions 和 AWS Lambda 从各来源拉取信息、规范化记录并将其写入目录。摄取流程应轻量且解耦，使某一个缓慢的数据源不会阻塞其他数据源。</p>
+<p>元数据基础采用多种存储技术。Amazon DynamoDB 使用灵活的模式保存核心资产记录。Amazon Simple Storage Service（Amazon S3）保存较大的制品，例如 README、图表和部署包。Amazon OpenSearch Service 处理资产元数据的分面查询。借助 Amazon Simple Queue Service（Amazon SQS）和 Lambda，事件驱动的补充流程会异步完成评分和摘要，因此写入操作不会因模型调用而阻塞。</p>
+<h3>智能层</h3>
+<p>这一层让目录理解其保存的内容。它承担三项工作：</p>
+<h4>摘要</h4>
+<p>Amazon Bedrock 通过多轮处理生成自然语言摘要：从文件级到模块级，再到资产级；在生成文本摘要的同时，提取涵盖技术栈、设计模式和依赖图的结构化元数据。</p>
+<h4>语义嵌入</h4>
+<p>基础模型的嵌入向量进入向量存储（Amazon Bedrock Knowledge Bases、Amazon OpenSearch Serverless 或 Amazon Aurora pgvector）。这样便可以依据意图而不仅仅是关键词找到资产，例如“一款带记忆功能和安全前端的会话 agent”。借助分块级嵌入和分层检索，你既能找到适当的资产，也能找到资产中适当的部分。</p>
+<h4>分类</h4>
+<p>自动标注依据领域、模式和成熟度将资产分配至不同分类体系。Amazon Comprehend 负责实体提取。由 Amazon Bedrock 提供支持的分类器处理领域专属的分类体系。</p>
+<p>这三项工作都会向元数据层反馈，持续丰富记录。</p>
+<p>模型可用性和 AWS 区域支持有所差异。选择摘要、嵌入和分类模型之前，请查看 Amazon Bedrock 文档，确认你所在区域可用的模型。</p>
+<h3>发现与推荐，包括资产理解和详细审查</h3>
+<p>这一层回答每位开发者都会提出的问题：“对于我即将构建的东西，哪个已经过验证的起点最合适？”</p>
+<p>下图展示为基于意图的资产发现提供支持的 AWS 服务。</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/16/ML-22059-2-1.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/16/ML-22059-2-1.png" alt="发现引擎架构：客户端通过 Amazon Cognito 验证身份后访问 Amazon API Gateway 和 AWS Lambda，进而访问运行 Advisor Agent 的 Amazon Bedrock AgentCore 层；该 agent 调用由 Amazon Kendra 和 Amazon Bedrock Knowledge Bases 支持的搜索工具；摄取管道由 Amazon S3、Amazon EventBridge、AWS Lambda 和 Amazon DynamoDB 组成，为其提供数据。"></a></p>
+<p>图 2：构建发现引擎：为基于意图的资产发现提供支持的 AWS 服务</p>
+<p>图中，客户端（Web 应用、CLI、IDE、MCP 和聊天）通过 Amazon Cognito 进行身份验证，然后访问 Amazon API Gateway 和 AWS Lambda。随后，请求到达 AgentCore 智能与发现层。在此层中，使用 Strands Agents 构建的 Advisor Agent 运行在 AgentCore runtime 上。它使用 AgentCore memory、Amazon Bedrock Guardrails 与 Amazon Bedrock 模型推理，具体包括 Anthropic 的 Claude Sonnet 和 Amazon Nova Lite。它还调用用于资产搜索、知识库搜索、文档搜索、市场及 MCP 的 agent 工具。AgentCore runtime 和 AgentCore memory 是 Amazon Bedrock AgentCore 的功能。这些工具查询 Amazon Kendra 进行词法搜索，并查询 Amazon Bedrock Knowledge Bases 进行语义检索，后者使用 Amazon Titan Text Embeddings V2。两者均使用摄取与信息丰富管道中的数据。在该管道中，数据源写入 Amazon S3，Amazon EventBridge 触发 Lambda 函数，补充每项资产的信息并生成摘要，再将结果作为资产元数据写入 Amazon DynamoDB。</p>
+<h4>检索</h4>
+<p>混合检索将词法搜索、语义向量搜索和结构化筛选相结合。在图 2 所示架构中，Amazon Bedrock Knowledge Bases 提供混合检索，原生结合词法搜索和语义搜索。如果希望自行管理搜索索引，也可以在 Amazon OpenSearch Service 中使用 BM25 关键词搜索和近似最近邻（ANN）搜索。Amazon Bedrock 针对你的查询并行执行两次搜索，根据得分和排名合并结果，然后将排名靠前的文本块发给模型。</p>
+<h4>排序</h4>
+<p>评分函数综合考虑语义相关性、新鲜度、安全状况、复用次数和成果数据。先使用加权评分，随着使用数据的积累，再逐步借助 Amazon Personalize 或 Amazon SageMaker 实现学习排序。排序应当透明，因为开发者需要了解复用层推荐某项资产的原因。</p>
+<h4>推荐</h4>
+<p>当开发者开始一项合作，或编程 agent 开始搭建脚手架时，系统会主动推荐资产。使用 Strands Agents 构建并运行于 AgentCore runtime 的 Advisor Agent 编排多步骤工作流。它解析意图、检索候选项、对照需求进行比较，并返回附带解释的候选资产排序清单。</p>
+<h4>资产理解与详细审查</h4>
+<p>只有当开发者能够深入询问推荐内容时，推荐才有用。这意味着需要一个能够读取整个代码库及其项目制品、构建结构化索引并根据实际代码回答自然语言问题的系统。它可以进行跨文件推理、发现文档与实际实现之间的偏差，同时服务于技术人员和非技术人员。</p>
+<h3>访问、使用与信任边界</h3>
+<p>React 目录 UI（Amazon CloudFront 和 Amazon S3）和 API（Amazon API Gateway 和 Lambda）同时为人员与 AI agent 提供服务。参见图 3。API 通过 Amazon Cognito 和 SigV4 强制执行授权，而不是由模型决定访问权限。</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/16/ML-22059-3-1.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/16/ML-22059-3-1.png" alt="智能顾问界面截图，解读用户请求并从目录中推荐匹配的可复用资产。"></a></p>
+<p>图 3：智能顾问示例，可以理解你的需求并连接可复用资产。我们的开源资产链接：FAST 和 Agentic Chatbot</p>
+<p>复用层与共享网盘有三个不同之处：</p>
+<ol><li>目录可供机器读取。agent 查询目录的方式与人员浏览目录相同。如果 agent 无法查询目录，它们每次都会重新生成脚手架，这违背了复用的初衷。</li><li>治理能力原生内置，而非事后附加。安全审查状态、测试覆盖率和合规认证都是一等元数据。开发者可在数秒内判断资产是否已具备使用条件。</li><li>反馈环让系统持续发挥作用。使用情况和成果会反馈给排序环节。频繁复用的资产首先出现，陈旧资产会自然下降。如果没有这个环节，目录就会沦为堆满失效链接的墓地。</li></ol>
+<h3>负责任 AI 的注意事项</h3>
+<p>复用层使用生成式 AI 进行资产摘要、分类和推荐，因此应当从一开始就对这些组件应用负责任 AI 实践。</p>
+<ul><li>先评估，再信任。使用带标签的自有资产样本测试摘要、分类和推荐，在模型或提示词变化后重新评估。</li><li>从一开始就应用护栏。对 Advisor Agent 的输入和输出使用 Amazon Bedrock Guardrails，过滤有害内容并帮助保护敏感信息。</li><li>保留人工参与。将模型生成的摘要和标签作为建议。由人工审查人员设置安全审查状态，而不是从模型输出中推导此状态；同时向开发者展示每项推荐的排序依据，使其可以核实。</li></ul>
+<h2>复用层在实践中如何运作</h2>
+<p>以下介绍复用层在实际客户合作中的运作方式。</p>
+<h3>找到适合的起点</h3>
+<p>当我们的工程师开始一项需要生产级 agent 的新合作项目，并且该 agent 需要安全前端、身份认证、记忆以及工具访问能力时，他们会查询复用层。发现层会返回最佳匹配，例如 <a href="https://github.com/awslabs/fullstack-solution-template-for-agentcore">FAST（Full Stack AgentCore Solution Template）。</a> FAST 是通过安全审查的基础模板，包含 React 前端、Amazon Cognito 身份认证、AgentCore runtime、AgentCore memory、AgentCore Gateway（Amazon Bedrock AgentCore 的一项功能）以及 AWS Cloud Development Kit（AWS CDK）和 Terraform 部署。</p>
+<h3>先理解，再构建</h3>
+<p>工程师开始深入审查该资产。几分钟内，他们就可以查询 CDK 技术栈、Cognito 配置和 Cedar 策略。对于“前端身份认证如何连接至 AgentCore Gateway？”的问题，系统会提供文件路径和行号作为答案。安全审查人员可以在浏览器中询问“此模板授予哪些 IAM 权限？”，无需使用终端。团队在编写自定义代码之前便能理解该资产。</p>
+<h3>复用的回报</h3>
+<p>工程师部署基础模板，仅编写具体客户合作项目所需的逻辑。客户特定代码保留在客户处。回流到目录中的是共享基础的改进：不涉及任何单个客户数据或业务逻辑的缺陷修复、安全补丁和强化后的配置。当另一项客户合作中的下一位工程师查询复用层时，获得的模板已经包含上游的所有改进。运行时、身份认证和部署模式都相同，但模板经过了更多生产环境验证。复用层追踪复用情况及成果，让每次部署都能加速下一次部署。</p>
+<h3>价值持续积累的资产</h3>
+<p>当同一个构建模块在多个合作中产生实际成果时，复用层的价值便会彰显。GenAI IDP Accelerator 就是一个例子。它提供利用 Amazon Textract OCR、Amazon Bedrock 分类与提取以及人工参与审查的无服务器文档处理。5 家不同的客户基于同一个加速器构建了生产系统。每家客户所处理的文档类型与业务逻辑都不同，但都从同一套通过安全审查的基础方案起步，并一路用每次合作的经验强化这一基础：</p>
+<ul><li><a href="https://aws.amazon.com/blogs/machine-learning/how-ricoh-built-a-scalable-intelligent-document-processing-solution-on-aws/">Ricoh</a> 构建了可扩展的智能文档处理解决方案。</li><li><a href="https://aws.amazon.com/blogs/machine-learning/how-myriad-genetics-achieved-fast-accurate-and-cost-efficient-document-processing-using-the-aws-open-source-generative-ai-intelligent-document-processing-accelerator/">Myriad Genetics</a> 实现了快速、准确且具有成本效益的文档处理。</li><li><a href="https://aws.amazon.com/blogs/machine-learning/how-associa-transforms-document-classification-with-the-genai-idp-accelerator-and-amazon-bedrock/">Associa</a> 改造了文档分类方式。</li><li><a href="https://aws.amazon.com/blogs/machine-learning/built-technologies-builds-an-ai-powered-document-intelligence-solution-on-aws-to-power-agents-across-real-estate-finance/">Built Technologies</a> 为房地产金融领域构建了 AI 驱动的文档智能解决方案。</li><li><a href="https://aws.amazon.com/blogs/industries/how-wellrithms-achieved-30-times-faster-bill-processing-with-aws/">WellRithms</a> 将账单处理速度提高了 30 倍。</li></ul>
+<p>这是 1 项资产、5 个采用同样构建模块的合作项目。如果没有一个共享起点，每个团队都会独立重建同样的文档处理基础设施。这种模式在我们的整个目录中不断重现，例如 FAST（Full Stack AgentCore Solution Template）、Agentic Chatbot Accelerator、AgentCore Deep Research 和 IRIS（Indexed Repository Intelligence System），这些资产都已在本文前文或相关文章<a href="https://aws.amazon.com/blogs/machine-learning/accelerating-generative-ai-delivery-with-reusable-assets/">利用可复用资产加速生成式 AI 交付</a>中进行了详细介绍。</p>
+<p>这些资产建立于 Amazon Bedrock AgentCore 之上，该服务用于大规模构建、连接和优化 agent。</p>
+<h2>经验教训</h2>
+<p>为自己的团队构建复用层这一过程让我们学到了三点。</p>
+<p>首先，信任元数据比搜索质量更重要。开发者首先问的是资产是否经过安全审查、是否已在生产环境部署，而不是它与查询的匹配程度如何。在我们让每项资产都明确显示安全审查状态、部署历史和维护状态之前，无论发现体验多好，采纳率都没有增长。</p>
+<p>其次，集中式模型配置很早就带来了收益。通过将模型选择抽象到配置层，我们可以修改配置而不是修改代码来更换摘要或嵌入模型。当 Amazon Bedrock 发布新的基础模型时，我们会评估并更换模型，无需重新部署管道。</p>
+<p>第三，只有当目录对 AI 编程 agent 开放时，它们才会复用经过验证的资产。无法查询目录的 agent 每次都会从头重新生成脚手架。通过采用与 API 相同授权方式的 MCP 服务器向 agent 开放目录，使复用由可选变为自动进行。</p>
+<h3>如何开始</h3>
+<p>如需开始构建自己的可复用资产解决方案，我们建议采用与我们相同的四个阶段进行建设。每个阶段本身都能带来价值，因此你可以从小处着手，随着目录增长逐渐增加能力。</p>
+<ul><li><strong>阶段 1：</strong> 目录基础 —— 将资产纳入一个可搜索的统一注册表，使用一致的元数据记录其用途、创建者、最后更新时间以及是否经过安全审查。仅此一项就是我们所做的影响最大的改变。大部分重建工作并非因为资产不存在，而是没人能找到它。</li><li><strong>阶段 2：</strong> 智能与发现 —— 添加摘要、嵌入、混合检索和分类功能。资产可以依据意图而不仅仅是关键词被找到。构建排序函数，让目录能够推荐资产，而不只是罗列资产。</li><li><strong>阶段 3：</strong> 深度理解与反馈 —— 添加详细资产审查（以 IRIS 为模式），通过向排序环节反馈使用情况和成果来闭合反馈环。每一项客户合作都会使目录变得更智能。</li><li><strong>阶段 4：</strong> agent 原生使用 —— 使目录从摄取到使用的整个流程均可供机器读取。AI 编程 agent 可通过 MCP 服务器或 agent 技能，以编程方式查询并评估已验证资产，并据此搭建脚手架。</li></ul>
+<h2>结论</h2>
+<p>在组织内部拥有可复用资产会改变生成式 AI 交付的经济性。但资产本身的价值并不会自然积累。它们需要一个令其可发现、可信且可衡量的系统。复用层提供这样的系统：一个受治理的目录，从各个构建源摄取资产，通过信任元数据丰富资产信息，依据意图呈现合适的资产，并追踪复用是否实际带来了成果。</p>
+<p>采用这种方法，我们可以管理整个目录中的资产，衡量并维持较高的复用率，并将每项可复用资产所影响的营收追溯至使用它的客户合作项目。我们的原生 AI 发现和推荐系统能够以高准确率将客户机会匹配至恰当的资产，通过比较推荐结果与工程师实际选用的资产来评估表现。每一次合作都以前一次成果为基础，而不是重复前一次的工作。</p>
+<p>如需开始使用，请查看我们的相关文章<a href="https://aws.amazon.com/blogs/machine-learning/accelerating-generative-ai-delivery-with-reusable-assets/">利用可复用资产加速生成式 AI 交付</a>中的开源构建模块。</p>
+<p>从人员与 agent 都能利用的共享安全审查基础起步，每一次合作都能够建立在前一次的成果之上，而不是重复前一次的工作。</p>
+<p>如需专家协助，请联系 <a href="https://aws.amazon.com/ai/generative-ai/innovation-center/">AWS Generative AI Innovation Center</a>。</p>
+<h2>关于作者</h2>
+<ul><li>Sabine Khan</li><li>Harshit Kumar Gupta</li><li>Sanchita Basak</li></ul>]]></content:encoded>
     </item>
     <item>
-      <title>无需人工、无需浏览器、没有问题：使用 Amazon Bedrock AgentCore 进行受控模型访问</title>
+      <title>无人值守、无需浏览器：借助 Amazon Bedrock AgentCore 实现受治理的模型访问</title>
       <link>https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/</link>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/</guid>
       <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/e305072f15d9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/e305072f15d9&amp;lang=en">English</a></p>
+<h1>无人值守、无需浏览器：借助 Amazon Bedrock AgentCore 实现受治理的模型访问</h1>
+<p>编程 agent 已不只在开发者的笔记本电脑上运行。如今，它们也在远程环境中无人值守地运行，例如自主 agent 化的软件工厂、持续集成（CI）管道，或响应某个工单或失败的测试。相关文章<a href="https://aws.amazon.com/blogs/machine-learning/its-safe-to-close-your-laptop-now-hosting-coding-agents-on-amazon-bedrock-agentcore/">在 Amazon Bedrock AgentCore 上托管编程 agent</a>展示了如何为这些 agent 提供安全的运行场所。本文介绍另一方面：agent 如何通过 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-targets-inference.html">Amazon Bedrock AgentCore 网关推理目标</a>获得对驱动自身运行的模型的受治理访问能力。</p>
+<p>大型企业往往将模型流量经由一个中央大语言模型（LLM）网关路由，该网关使用企业身份提供商（IdP）对每个调用者进行身份验证。编程 agent 的模型调用也包含在内。这样运营团队便有了一个统一位置，可观察和控制使用情况，例如进行成本控制、访问控制或审计。</p>
+<p>当 agent 在无人值守的情况下运行时，例如在 CI 管道中应用刚刚发布的安全公告所给出的修复，或在工作流中处理传入的数据记录，它需要自己的机器身份，与可能调用它的任何人员身份相互独立。整个流程及其与 LLM 网关的连接都不能依赖交互式浏览器登录，因为现场没有人可以完成登录。</p>
+<p>解决方案是利用 <a href="https://datatracker.ietf.org/doc/html/rfc6749#section-4.4">OAuth 2.0 客户端凭据授权模式</a> 为 agent 提供自己的身份，这是一种广泛采用的机器到机器（M2M）授权流程。你在 IdP 中将每个 agent（或每类 agent）注册为一个 OAuth 客户端。agent 使用其客户端 ID 和密钥交换短期有效的 JSON Web Token（JWT）。这为无人值守的 agent 提供了四项重要特性：</p>
+<ul><li><strong>不需要人工参与。</strong> token 交换只需一次 HTTPS 调用，因此 agent 可以在会话启动的时刻完成身份认证。</li><li><strong>统一身份平面。</strong> agent 的身份与其他工作负载使用同一 IdP（例如 Okta、Ping Identity 或 Amazon Cognito），因此审计、权限范围和撤销都保留在同一系统中。</li><li><strong>agent 无需使用 AWS 凭据访问模型。</strong> 在这个设计中，只向网关的 AWS Identity and Access Management（IAM）角色授予 Amazon Bedrock 访问权限。agent 使用短期有效的 token 向网关进行身份验证，自身没有 Amazon Bedrock 权限。</li><li><strong>范围小且可撤销。</strong> 如果 agent 环境发生非预期访问，暴露范围仅为一个 OAuth 客户端。你可以在 IdP 中禁用它，而不必修改 IAM；已颁发的 token 则会在短暂的有效期结束时失效。</li></ul>
+<p>本文展示如何使用 Amazon Bedrock AgentCore 实现上述模式。它是一个可借助任意框架或模型大规模构建、连接和优化 agent 的平台。其<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-targets-inference.html">网关推理目标（Gateway inference targets）</a>可作为托管的 LLM 网关，无需你自行运维软件。该模式并不局限于 AgentCore 网关。如果你已经在运行中央 LLM 网关，只要它能够验证你的 IdP 颁发的 token，并提供 Claude Code 支持的 API（参见<a href="https://code.claude.com/docs/en/llm-gateway-connect">连接 Claude Code 到 LLM 网关</a>），你的 agent 也可以使用相同的客户端凭据流程。我们将逐步讲解 Amazon Bedrock AgentCore 示例仓库中的一个可部署示例：<a href="https://github.com/awslabs/agentcore-samples/tree/main/01-features/02-host-your-agent/01-runtime/04-coding-agents/07-claude-code-with-gateway-inference-targets">使用网关推理目标的 Claude Code</a>。该示例在 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html">AgentCore runtime</a> 上以无界面模式运行 <a href="https://code.claude.com/docs/en/overview">Claude Code</a>，并通过 AgentCore 网关发送其模型请求。</p>
+<h2>解决方案概述</h2>
+<p>AgentCore 网关使用指向你的 IdP 的自定义 JWT 授权器验证 agent 的 JWT。随后，一个使用 <code>bedrock-mantle</code> 连接器的推理目标将请求转发给 Amazon Bedrock，转发请求使用网关的 IAM 角色签名。网关提供 Anthropic Messages API，因此你可以将 Claude Code 配置为使用这个 Anthropic 兼容端点。</p>
+<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/24/ML-21862-figure1.png" alt=""></p>
+<p>图 1：AgentCore runtime 上的 Claude Code 通过 AgentCore 网关向 Amazon Bedrock 发送请求的流程。</p>
+<p>具体流程如下：</p>
+<ol><li>每次调用时，agent 都会向 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html">AgentCore identity</a> 请求短期有效的 JWT。AgentCore identity 保存 OAuth 客户端凭据，并向你的 IdP 执行客户端凭据授权流程，因此不必向 agent 代码传递客户端密钥。整个过程不需要用户或浏览器参与。</li><li>Claude Code 在 <code>Authorization: Bearer</code> 标头中携带 JWT，将每个请求发送给网关。</li><li>网关验证 token 的签名、客户端及权限范围，再使用自身的 IAM 角色调用 Amazon Bedrock。</li></ol>
+<p>通过网关，你可以使用 agent 化编程通常依赖的模型能力，包括提示词缓存、扩展思考、图像输入和工具使用。该示例包含一个脚本，可用来检查所选模型是否具备其中每项能力。</p>
+<h2>先决条件</h2>
+<p>要部署该示例，你需要：</p>
+<ul><li>一个 <a href="https://docs.aws.amazon.com/accounts/latest/reference/getting-started.html">AWS 账户</a>，在你的区域有权访问 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-get-started-cli.html">Amazon Bedrock AgentCore</a> 和计划使用的 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html">Claude 模型</a>（参见<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/models-region-compatibility.html">按模型划分的区域可用性</a>）</li><li>已配置凭据的 <a href="https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html">AWS Command Line Interface（AWS CLI）</a></li><li>Python 3.10 或更高版本，以及足够新的、支持推理网关目标的 <code>boto3</code> 版本（<code>pip install --upgrade boto3</code>）</li><li>配备 <code>buildx</code> 且支持构建 <code>linux/arm64</code> 镜像的 Docker，这是 AgentCore runtime 的要求（Docker Desktop 和 ARM64 主机已包含这一支持。在 x86_64 Linux 上，需先安装 QEMU 模拟器）</li></ul>
+<p>示例使用 <a href="https://aws.amazon.com/cognito/">Amazon Cognito</a> 作为 IdP，因此可在单一账户内运行。如需改用企业 IdP，只需将授权器指向其 OpenID Connect 发现 URL。</p>
+<h2>操作步骤</h2>
+<p>完整代码位于<a href="https://github.com/awslabs/agentcore-samples/tree/main/01-features/02-host-your-agent/01-runtime/04-coding-agents/07-claude-code-with-gateway-inference-targets">使用网关推理目标的 Claude Code</a>示例中。克隆仓库并进入示例目录：</p>
+<pre><code>git clone https://github.com/awslabs/agentcore-samples.git
+cd agentcore-samples/01-features/02-host-your-agent/01-runtime/04-coding-agents/07-claude-code-with-gateway-inference-targets</code></pre>
+<h3>步骤 1：预置网关</h3>
+<pre><code>python setup.py --region us-east-1</code></pre>
+<p>该脚本创建以下资源，并在运行过程中将各自的 ID 记录在 <code>.provision-state.json</code> 中。因此，如果运行中途停止，可以恢复运行或执行清理：</p>
+<ul><li>一个 Cognito 用户池，带有定义 <code>bedrock-gateway/invoke</code> 权限范围的资源服务器。</li><li>一个仅限使用 <code>client_credentials</code> 授权模式的应用客户端，即 agent 的身份。</li><li>一个供网关使用、受 <code>bedrock-agentcore.amazonaws.com</code> 信任的 IAM 角色。</li><li>一个带自定义 JWT 授权器的网关。</li><li>一个名为 <code>mantle</code> 的推理目标，使用 <code>bedrock-mantle</code> 连接器。</li></ul>
+<p>授权器仅接受颁发给 agent 客户端且包含预期权限范围的 token：</p>
+<pre><code>gw = agc.create_gateway(
+    name=f&quot;{prefix}-gateway&quot;,
+    roleArn=role[&quot;Arn&quot;],
+    authorizerType=&quot;CUSTOM_JWT&quot;,
+    authorizerConfiguration={
+        &quot;customJWTAuthorizer&quot;: {
+            &quot;discoveryUrl&quot;: discovery_url,
+            &quot;allowedClients&quot;: [client_id],
+            &quot;allowedScopes&quot;: [scope],
+        }
+    },
+)</code></pre>
+<p>推理目标不需要提供商密钥。连接器负责模型发现和模型 ID 转换，网关则使用自身的角色向 Amazon Bedrock 进行身份认证：</p>
+<pre><code>agc.create_gateway_target(
+    gatewayIdentifier=gateway_id,
+    name=&quot;mantle&quot;,
+    targetConfiguration={
+        &quot;inference&quot;: {&quot;connector&quot;: {&quot;source&quot;: {&quot;connectorId&quot;: &quot;bedrock-mantle&quot;}}}
+    },
+    credentialProviderConfigurations=[
+        {&quot;credentialProviderType&quot;: &quot;GATEWAY_IAM_ROLE&quot;}
+    ],
+)</code></pre>
+<p>该脚本向网关角色授予两个操作：<code>bedrock-mantle:ListModels</code> 和 <code>bedrock-mantle:CreateInference</code>。<code>bedrock-mantle</code> 有自己独立的 IAM 命名空间，并不包含在 <code>bedrock:*</code> 中。如果缺少 <code>ListModels</code>，目标虽然可以成功创建，但之后在模型发现环节会失败。</p>
+<h3>步骤 2：通过网关验证模型能力</h3>
+<pre><code>python verify.py</code></pre>
+<p>脚本生成一个 token，并通过网关发送真实的 Messages API 请求。它检查响应中的信号，而不是 HTTP 状态码：</p>
+<ul><li><strong>提示词缓存：</strong> 第一次调用报告 <code>cache_creation_input_tokens &gt; 0</code>，内容完全相同的第二次调用报告 <code>cache_read_input_tokens &gt; 0</code>。</li><li><strong>扩展思考：</strong> 响应中报告非零的 thinking token 数量。</li><li><strong>图像输入：</strong> 模型说出嵌入的 PNG 图像的颜色。</li><li><strong>工具使用：</strong> 给定一个工具定义后，模型用 <code>tool_use</code> 块作答。</li></ul>
+<p>此步骤仅需要网关，大约消耗 6 次模型调用。若模型不支持<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-adaptive-thinking.html">自适应思考（adaptive thinking）</a>，请传递 <code>--thinking-form enabled</code>。</p>
+<h3>步骤 3：部署 agent</h3>
+<pre><code>python deploy.py --region us-east-1</code></pre>
+<p>脚本构建 ARM64 容器镜像，将它推送至新建的 <a href="https://aws.amazon.com/ecr/">Amazon Elastic Container Registry（Amazon ECR）存储库</a>，并创建 AgentCore runtime。它还会创建：</p>
+<ul><li>一个保存 OAuth 客户端凭据的 AgentCore identity OAuth2 凭据提供商。脚本仅将该提供商的名称作为环境变量传递给容器，因为任何拥有 <code>bedrock-agentcore:GetAgentRuntime</code> 权限的主体都能读取 runtime 的环境变量。</li><li>一个执行角色，可以从上述唯一的提供商获取 token、从示例的存储库拉取镜像，并写入 <code>/aws/bedrock-agentcore/runtimes/*</code> 下的 AgentCore runtime 日志组。该角色没有 Amazon Bedrock 权限。</li></ul>
+<p>AgentCore identity 将客户端密钥保存到 <a href="https://aws.amazon.com/secrets-manager/">AWS Secrets Manager</a> 中，并使用 agent 的角色读取该密钥，因此该角色保留针对这一个密钥的 <code>secretsmanager:GetSecretValue</code> 权限。<code>aws:CalledVia</code> 条件仅允许经 AgentCore 发出的请求执行此读取操作，这有助于阻止容器内运行的代码（例如 Bash 工具调用）直接读取密钥。</p>
+<p>容器内由一个小型 HTTP 服务器实现 AgentCore runtime 的接口契约。每次调用时，它都会从 AgentCore identity 获得全新的 token，并以无界面模式运行 Claude Code：</p>
+<pre><code>def run_claude(prompt: str, workload_token: str) -&gt; tuple[bool, str]:
+    env = dict(os.environ)
+    env[&quot;ANTHROPIC_AUTH_TOKEN&quot;] = mint_token(workload_token)  # AgentCore Identity, M2M
+    env[&quot;CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS&quot;] = &quot;1&quot;
+    proc = subprocess.run(
+        [&quot;claude&quot;, &quot;-p&quot;, prompt, &quot;--allowedTools&quot;, &quot;Read,Write,Bash&quot;],
+        cwd=WORKSPACE, env=env, capture_output=True, text=True, timeout=1800,
+    )
+    ...</code></pre>
+<p>Claude Code 需要三项设置才能与网关配合工作：</p>
+<ul><li><code>ANTHROPIC_BASE_URL</code> 是网关的推理端点，格式为 <code>https://&lt;gateway-id&gt;.gateway.bedrock-agentcore.&lt;region&gt;.amazonaws.com/inference</code>。网关提供 Anthropic Messages API，因此 Claude Code 使用其 Anthropic 兼容模式，而非 Amazon Bedrock 模式。</li><li><code>ANTHROPIC_AUTH_TOKEN</code> 携带所生成的 JWT，Claude Code 将其作为 <code>Authorization: Bearer</code> 发送。不要使用 <code>apiKeyHelper</code>：它同时在 <code>Authorization</code> 和 <code>x-api-key</code> 中发送凭据，网关会以 401 拒绝该请求。</li><li><code>CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1</code> 可阻止 Claude Code 发送实验性的 <code>anthropic-beta</code> 标志，否则 Amazon Bedrock 会以 <code>400 invalid beta flag</code> 拒绝请求。工具使用、缓存和流式输出不受影响。</li></ul>
+<p>模型通过包含目标限定的 ID 来寻址，斜杠之前的部分指定网关目标的名称。示例在 <code>deploy.py</code> 中将 <code>ANTHROPIC_MODEL</code> 设置为 <code>mantle/anthropic.claude-sonnet-5</code>，并将 <code>ANTHROPIC_DEFAULT_HAIKU_MODEL</code> 设置为 <code>mantle/anthropic.claude-haiku-4-5</code>。确认这两个模型均可在你的区域的 <code>bedrock-mantle</code> 端点使用。参见<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/models-region-compatibility.html">按模型划分的区域可用性</a>。</p>
+<h3>步骤 4：调用 agent</h3>
+<p>首先进行连通性检查：</p>
+<pre><code>python invoke.py 'Reply with exactly the word: ok'</code></pre>
+<p><code>invoke.py</code> 将你的 IAM ARN 作为 <code>runtimeUserId</code> 传递，因为 AgentCore runtime 只有在调用中指定用户时才会向 agent 提供工作负载访问 token。你的 IAM 身份既需要 <code>bedrock-agentcore:InvokeAgentRuntimeForUser</code> 权限，也需要 <code>bedrock-agentcore:InvokeAgentRuntime</code> 权限。</p>
+<p>接着执行一轮在容器内端到端调用工具的测试。要在多个提示词之间保留会话及其工作空间，请生成一个会话 ID 并在每次调用时传递：</p>
+<pre><code>SESSION_ID=$(uuidgen)
+python invoke.py --session-id &quot;$SESSION_ID&quot; 'Write the word gateway to answer.txt, then read it back and reply.'
+python invoke.py --session-id &quot;$SESSION_ID&quot; 'What does answer.txt contain?'</code></pre>
+<p>要查看来自 Amazon CloudWatch 的每轮执行耗时和失败详情，请运行：</p>
+<pre><code>python logs.py</code></pre>
+<h3>步骤 5：发布变更</h3>
+<p>runtime 会固定其在创建时解析出的镜像摘要，因此仅推送新的 <code>:latest</code> 标签不会产生效果。修改 agent 代码或设置后，重新构建镜像并将现有 runtime 滚动更新到新镜像，无需更改其 ARN：</p>
+<pre><code>python update.py --region us-east-1</code></pre>
+<h3>步骤 6：清理</h3>
+<p>为避免持续产生费用，请删除所有资源：</p>
+<pre><code>python cleanup.py</code></pre>
+<p>脚本先删除 runtime 技术栈，再删除网关技术栈，顺序与资源创建的顺序相反。这也包括 AgentCore 自动创建的 runtime <a href="https://aws.amazon.com/cloudwatch/">Amazon CloudWatch</a> 日志组（<code>/aws/bedrock-agentcore/runtimes/&lt;runtime-id&gt;-DEFAULT</code>），其中包含提示词文本。任何删除失败的资源都会保留在相应状态文件中，因此可以重试。若丢失了网关状态文件，<code>python cleanup.py --discover</code> 可依据名称前缀查找网关资源。</p>
+<h2>生产部署的注意事项</h2>
+<p>在规划生产部署时，请考虑以下事项：</p>
+<ul><li><strong>token 有效期。</strong> Claude Code 每个进程只读取一次 <code>ANTHROPIC_AUTH_TOKEN</code>。示例每次调用都从 AgentCore identity 获得 token，这已足够，因为每一轮都是一个短期运行的 <code>claude -p</code> 进程。对于持续时间超过 token 有效期的长时间会话，可以在容器中运行一个小型代理，在每次请求时注入新的 token。</li><li><strong>身份粒度。</strong> 为每种 agent 类型或每个团队颁发一个 OAuth 客户端，便于在该粒度上归属使用量并撤销访问权限。如果使用 Cognito，请通过 <code>allowedClients</code> 限制访问权限，因为 Cognito 客户端凭据 token 不携带 <code>aud</code> 声明。</li><li><strong>模型限制。</strong> <code>bedrock-mantle</code> 连接器公开网关角色可访问的模型。要限制 agent 可调用哪些模型，请改为在推理目标上使用显式的提供商配置，如 <a href="https://github.com/awslabs/agentcore-samples/tree/main/01-features/07-centralize-and-govern-your-ai-infrastructure/01-gateway/01-attach-targets/llm-inference">LLM 推理目标教程</a>所示。</li><li><strong>基础设施即代码（IaC）。</strong> 示例使用 Python 脚本，以便每个步骤都能直观地理解。AWS CloudFormation 也通过 <code>AWS::BedrockAgentCore::GatewayTarget</code> 支持推理目标，因此可以将网关及其目标作为 IaC 进行管理。生产部署应采用 IaC。</li></ul>
+<h2>结论</h2>
+<p>当你大规模运行自主 agent 时，既需要一个安全的运行场所，也需要对模型进行受治理的访问。在 AgentCore runtime 上托管编程 agent 的<a href="https://aws.amazon.com/blogs/machine-learning/its-safe-to-close-your-laptop-now-hosting-coding-agents-on-amazon-bedrock-agentcore/">相关文章</a>介绍了第一方面，本文介绍了第二方面。</p>
+<p>远程编程 agent 需要在无用户在场时仍然可以运行、同时受到集中控制的模型访问机制。将 OAuth 2.0 客户端凭据授权模式与 Amazon Bedrock AgentCore 网关推理目标相结合，可以为每个 agent 从企业 IdP 获取自身短期有效且可撤销的身份，同时将 Amazon Bedrock 权限保留在网关的 IAM 角色上，而不是分配给 agent。</p>
+<p>如需尝试，请在自己的账户中部署<a href="https://github.com/awslabs/agentcore-samples/tree/main/01-features/02-host-your-agent/01-runtime/04-coding-agents/07-claude-code-with-gateway-inference-targets">使用网关推理目标的 Claude Code</a>示例，然后将 Cognito 授权器替换为你的企业 IdP。</p>
+<p>如需了解更多信息，请参阅以下资源：</p>
+<ul><li><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-supported-targets.html">Amazon Bedrock AgentCore 网关支持的目标</a></li><li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/models-region-compatibility.html">Amazon Bedrock 中按模型划分的区域可用性</a></li><li><a href="https://aws.amazon.com/blogs/machine-learning/its-safe-to-close-your-laptop-now-hosting-coding-agents-on-amazon-bedrock-agentcore/">在 Amazon Bedrock AgentCore 上托管编程 agent</a></li><li><a href="https://docs.aws.amazon.com/solutions/claude-code-with-amazon-bedrock/">将 Claude Code 与 Amazon Bedrock 配合使用的指导</a></li><li><a href="https://code.claude.com/docs/en/llm-gateway-connect">连接 Claude Code 到 LLM 网关</a></li><li><a href="https://code.claude.com/docs/en/env-vars">Claude Code 环境变量</a></li></ul>
+<h2>关于作者</h2>
+<ul><li>Roger Thant</li><li>Georgios Tsoukas</li><li>David Sauerwein</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>WEX 如何借助 Amazon Bedrock AgentCore 构建适用于人员和 agent 的共享身份感知 MCP…</title>

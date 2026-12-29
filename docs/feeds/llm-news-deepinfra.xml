@@ -527,25 +527,319 @@
 <p>按 $0.07/DBU 的基础费率计算，Databricks GPU 模型服务中 H100 的成本约为 $7.00/GPU-hr。DeepInfra 的专用 H100 端点公开价格为 $2.90/GPU-hr，提供兼容 OpenAI 的 API，并且没有 DBU 计价层。对于主要需要开放权重 LLM 推理而非 Lakehouse 分析的团队，DeepInfra 消除了成本溢价和平台依赖。</p>]]></content:encoded>
     </item>
     <item>
-      <title>2026 年文档处理代理的最佳视觉、OCR 和嵌入 API</title>
+      <title>2026 年适用于文档处理智能体的最佳视觉、OCR 与嵌入 API</title>
       <link>https://deepinfra.com/blog/vision-ocr-embedding-apis-document-agents</link>
       <guid isPermaLink="true">https://deepinfra.com/blog/vision-ocr-embedding-apis-document-agents</guid>
       <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Best Vision, OCR and Embedding APIs for Document-Processing Agents in 2026</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/60293c15be2a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/60293c15be2a&amp;lang=en">English</a></p>
+<p><img src="https://deepinfra.com/blog/vision-ocr-embedding-apis-document-agents.webp" alt="2026 年适用于文档处理智能体的最佳视觉、OCR 与嵌入 API"></p>
+<p>文档处理智能体依赖三个相互衔接的 API 层：读取图像和扫描页面的视觉与 OCR 模型、将内容转换为可搜索向量的嵌入模型，以及在 LLM 作答前筛出最佳段落的重排序器。本文根据六家服务商各自页面上的价格和限制，对比它们在这三个层面的表现，并解释 DeepInfra 的定位。DeepInfra 是一家自有并运营 GPU 基础设施、提供开放权重模型服务的推理云。</p>
+<h2>为什么文档处理智能体需要视觉、OCR 与嵌入 API</h2>
+<p>打造生产级文档智能体，并不是只靠一个模型就能解决的问题。合同可能以扫描 PDF 形式送来，表单可能是拍照所得的图像，报告可能兼有表格与正文。LLM 只能对前序步骤交付的内容进行推理，因此，每一层都必须在生产规模下可靠运行。</p>
+<h3>文档智能体流水线</h3>
+<p><a href="https://www.premai.io/blog/building-production-rag-architecture-chunking-evaluation-monitoring-2026-guide/">PremAI 的 2026 年生产级 RAG 指南</a>介绍了从文档摄取到生产监控的九个环节。其中与模型直接交互的环节可归纳为四步：</p>
+<ol><li><strong>OCR / 解析：</strong> 将视觉输入（PDF、扫描表单、图像）转换为整洁的结构化文本，并附上元数据。</li><li><strong>分块 + 嵌入：</strong> 将文本切分为适合检索的块，再编码为向量。</li><li><strong>混合检索 + 重排序：</strong> 通过混合搜索检索候选文本块，随后重排序，只保留最相关的段落。</li><li><strong>LLM 生成：</strong> 将筛选并重排序后的上下文交给语言模型进行综合归纳、提取或推理。</li></ol>
+<p>OCR 并非只能在最初执行。<a href="https://arxiv.org/html/2602.24134">2026 年 2 月关于「AgenticOCR」的 arXiv 论文</a>将 OCR 放在页面检索与生成之间，仅解析与查询相关的区域。作者将其描述为视觉文档 RAG 中与嵌入、重排序并列的潜在“第三个构建模块”。</p>
+<h3>API 分散在不同服务商时，团队会遇到的问题</h3>
+<p>当 OCR、嵌入和重排序分别来自三家不同的服务商时，生产团队会遇到四个问题：</p>
+<ul><li><strong>延迟叠加：</strong> 每次跨服务商调用都会增加网络往返开销，使端到端响应时间更难规划。</li><li><strong>认证和集成开销：</strong> 不同的 API Key、限流策略、SDK 版本和错误格式会拖慢迭代，并增加值班运维工作。</li><li><strong>合规要求不一致：</strong> 不同服务商具备不同认证并执行不同数据保留政策。合规团队无法对文档流向何处、保留多久给出统一明确的说明。</li><li><strong>定价和成本归因分散：</strong> 在将支出归因到具体流水线环节或客户之前，团队必须汇总多张账单中的 token 费用、单次调用费和出站流量费。</li></ul>
+<p>这些问题在原型阶段可能被掩盖。一旦大量具有真实合规要求的文档进入系统，它们就会浮现。</p>
+<h2>为文档智能体选择视觉、OCR 与嵌入 API 时应关注什么</h2>
+<p>使用相同标准评估每个候选方，可以使选择过程可复现，也有充分的理由支撑。</p>
+<h3>文档智能体 API 服务商的关键评估标准</h3>
+<ul><li><strong>与 OpenAI 兼容的 API 格式。</strong> 更改基础 URL、API Key 和模型 ID 后，你的现有代码应能继续工作。在视觉和嵌入 API 上遵循 OpenAI 接口规范的服务商，允许你直接换用新模型，不必改写客户端逻辑。</li><li><strong>多语言 OCR 和嵌入支持。</strong> 处理合同、发票或研究论文的文档智能体会遇到数十种文字和语言。应关注明确的语言支持数量，以及在歪斜扫描件等质量较差输入上的证据。</li><li><strong>独立重排序端点。</strong> RAG 流水线的检索质量并不只取决于向量相似度。重排序器同时读取查询和每一项候选内容，因此可以修正嵌入搜索给出的近似排序。</li><li><strong>与自身风险状况相匹配的合规认证。</strong> 寻找 SOC 2 与 ISO 27001 认证，并核对零数据保留（ZDR）政策覆盖哪些模型。服务商提供的第三方模型可能遵循各自的条款。</li><li><strong>按 token 计费，无长期合同。</strong> 文档处理量并不均匀：季度末繁忙，迭代周期中段较轻松。按用量付费使支出随处理量变化，服务档位则允许在速度和成本之间取舍。</li><li><strong>跨任务类型的模型目录深度。</strong> 视觉语言模型、嵌入模型和重排序器由同一家服务商提供，意味着只需一套凭据、一张账单和一处监控。</li></ul>
+<h3>DeepInfra 如何满足各项标准</h3>
+<p><strong>与 OpenAI 兼容的 API。</strong> DeepInfra 的聊天、<a href="https://docs.deepinfra.com/chat/vision">视觉</a>和嵌入 API 遵循 OpenAI 格式。团队从 OpenAI 迁移时只需更改基础 URL、API Key 和模型 ID。重排序采用 DeepInfra 自己的<a href="https://docs.deepinfra.com/apis/reranker">重排序器端点</a>，使用同一账户及密钥。</p>
+<p><strong>多语言 OCR。</strong> DeepInfra 的 <a href="https://deepinfra.com/Qwen/Qwen3-VL-30B-A3B-Instruct">Qwen3-VL 模型页面</a>列出 32 种语言的 OCR 支持，高于上一代的 19 种。页面还报告了在弱光、模糊、倾斜、罕见字符和长文档结构处理方面的改进。</p>
+<p><strong>重排序器端点。</strong> 提交一个查询及文档列表，即可获得每份文档的一个分数。Qwen3 重排序器和 nvidia/llama-nemotron-rerank-vl-1b-v2 返回 0 到 1 之间的概率。nvidia/Nemotron-3.5-Rerank-8B-BF16 返回没有固定范围的原始分数，因此应为每个模型分别设置阈值。可选的 instruction 字段能够引导 Qwen3 重排序器；其他模型会忽略它。</p>
+<p><strong>合规。</strong> DeepInfra 已通过 SOC 2 和 ISO 27001 认证。ZDR 适用于 DeepInfra 托管的模型。合规文档可在 <a href="https://trust.deepinfra.com">DeepInfra 信任中心</a>查阅。</p>
+<p><strong>按 token 计费。</strong> DeepInfra 对输入和输出 token 分别计费，受支持模型的缓存输入有较低费率。服务档位按模型设置。在大多数提供这些档位的模型上，<a href="https://deepinfra.com/pricing">Flex 的费率为基础价格的 0.8 倍，Priority 为 1.5 倍</a>。模型繁忙时，Flex 请求可能排队或失败。按量付费没有长期合同或前期成本。</p>
+<p><strong>模型目录深度。</strong> 当前列表见<a href="https://deepinfra.com/models/embeddings">嵌入模型</a>与<a href="https://deepinfra.com/models/reranker">重排序器</a>页面。下文 DeepInfra 小节列出了适合文档处理的模型及其价格。</p>
+<h2>文档处理团队如何使用视觉、OCR 与嵌入 API</h2>
+<p>以下六种策略将流水线各步骤对应到 DeepInfra 上的模型。</p>
+<h3>策略 1：扫描 PDF 的 OCR 与文本提取</h3>
+<p>扫描 PDF 可能存在对比度低、旋转和噪声问题。将每一页渲染为<a href="https://docs.deepinfra.com/chat/vision">最大 20 MB</a> 的 JPG、PNG 或 WebP 图像，然后发送给视觉语言模型：</p>
+<ul><li><strong><a href="https://deepinfra.com/Qwen/Qwen3-VL-30B-A3B-Instruct">Qwen/Qwen3-VL-30B-A3B-Instruct</a></strong> 适合作为大多数扫描件的起点。</li><li><strong><a href="https://deepinfra.com/Qwen/Qwen3-VL-235B-A22B-Instruct">Qwen/Qwen3-VL-235B-A22B-Instruct</a></strong> 是处理更复杂页面的较大型选项。</li></ul>
+<p>如果已使用 Tesseract 提取文本，<a href="https://deepinfra.com/blog/ocr-pdf-reader-summarizer-deepinfra-kimi-k2">基于 OCR 的 PDF 阅读器与摘要生成器教程</a>展示了 LLM 如何清理输出、重建表格并生成摘要。教程使用的是现已退役的 Kimi K2，因此请改用 moonshotai/Kimi-K2.6。</p>
+<h3>策略 2：用于跨语言 RAG 的多语言文档嵌入</h3>
+<ul><li><strong><a href="https://deepinfra.com/BAAI/bge-m3">BAAI/bge-m3</a></strong> 支持 100 多种语言、最高 8,192 token 的输入，并返回稠密向量。如需稀疏向量和多向量输出，请使用 <a href="https://deepinfra.com/BAAI/bge-m3-multi-8k">BAAI/bge-m3-multi-8k</a>。</li><li><strong><a href="https://deepinfra.com/Qwen/Qwen3-Embedding-8B">Qwen/Qwen3-Embedding-8B</a></strong> 接受 32k token 的输入，适合不希望切分的长段落。</li></ul>
+<p>BAAI/bge-m3 和 Qwen/Qwen3-Embedding-8B 使用同一嵌入端点，因此只需更改模型 ID 就可以切换。切换后要重新嵌入语料库，因为不同模型的向量不可直接比较。</p>
+<h3>策略 3：使用多模态嵌入进行视觉文档检索</h3>
+<p>仅文本嵌入会遗漏图表、表格和信息图中的信息。<strong>nvidia/Nemotron-3.5-Embed-8B-BF16</strong> 和 <strong>nvidia/llama-nemotron-embed-vl-1b-v2</strong> 能够嵌入文本及文档图像，因此同一个语料库可以混合已渲染页面和提取所得文本。</p>
+<h3>策略 4：在 LLM 推理前对检索到的文本块重排序</h3>
+<p>第一阶段检索返回候选内容。重排序则筛出值得占用上下文的候选项：</p>
+<ul><li><strong>Qwen/Qwen3-Reranker-4B</strong> 提供支持指令的重排序，覆盖 100 多种语言，上下文为 32k。</li><li><strong>nvidia/Nemotron-3.5-Rerank-8B-BF16</strong> 对最多 32k token 的段落评分，可搭配 Nemotron 3.5 Embed 模型，价格为每百万 token 0.050 美元。</li></ul>
+<p><a href="https://deepinfra.com/blog/llm-rerankers">LLM 重排序器指南</a>详细介绍了这样的两阶段模式。</p>
+<h3>策略 5：结构化提取到下游系统</h3>
+<p>检索完成后，智能体通常需要的是字段而非散文，例如发票编号、金额总计和到期日。将页面图像或重排序后的文本传给视觉语言模型或文本模型，要求输出符合 JSON Schema，并在数据进入数据库前验证结果。将验证失败的页面转交人工审核。</p>
+<h3>策略 6：批量处理积压文档</h3>
+<p>已归档的积压文件不需要实时响应。DeepInfra 的 <a href="https://docs.deepinfra.com/batch/introduction">Batch API</a>在 24 小时内返回结果，大多数模型较实时费率便宜 20%（Kimi K3.1 Pro 目前无 Batch 折扣），适合嵌入整个语料库。它支持 chat completions、completions 和 embeddings。批处理输入与输出文件会保存到过期（默认 30 天）或主动删除为止，批量数据<a href="https://docs.deepinfra.com/account/data-privacy">可能以加密形式保存在磁盘上</a>。应先将这些规则与你的数据保留要求进行核对。</p>
+<h2>竞品对比：适用于文档处理智能体的视觉、OCR 与嵌入 API</h2>
+<p>下表对比了六家服务商在文档智能体所需的三个层面的情况，依据 2026 年 12 月核对的各家官方页面。价格中的 /M 表示每百万 token。</p>
+<table><thead><tr><th>服务商</th><th>视觉/OCR</th><th>嵌入</th><th>重排序器</th><th>值得注意</th></tr></thead><tbody><tr><td>DeepInfra</td><td>Qwen3-VL 等<a href="https://docs.deepinfra.com/chat/vision">视觉语言模型</a></td><td><a href="https://deepinfra.com/models/embeddings">文本与多模态模型</a></td><td><a href="https://deepinfra.com/models/reranker">五款模型，按 token 计费</a></td><td>托管模型推理在美国数据中心执行</td></tr><tr><td>Fireworks AI</td><td><a href="https://docs.fireworks.ai/guides/querying-vision-language-models">视觉模型</a>；PDF 页面必须以图像发送</td><td><a href="https://docs.fireworks.ai/guides/querying-embeddings-models">Qwen3 Embedding 8B</a>，Serverless 价格 $0.10/M</td><td><a href="https://docs.fireworks.ai/guides/querying-embeddings-models">Qwen3 Reranker 8B</a>，Serverless 价格 $0.20/M</td><td>较小尺寸的 Qwen3 和 Voyage 模型需要专用部署</td></tr><tr><td>Together AI</td><td><a href="https://docs.together.ai/docs/serverless/models">七款 Serverless 视觉模型</a></td><td><a href="https://docs.together.ai/docs/inference/openai-compatibility">仅专用端点</a></td><td><a href="https://docs.together.ai/docs/inference/embeddings/rerank">无 Serverless 模型</a></td><td>视觉输入价格因模型而异，为 $0.15/M 至 $3.00/M</td></tr><tr><td>OpenAI</td><td><a href="https://developers.openai.com/api/docs/guides/file-inputs">图像与 PDF 输入</a></td><td><a href="https://developers.openai.com/api/docs/guides/embeddings">text-embedding-3 系列模型</a></td><td>本文核对的页面未记载</td><td>权重专有，无法将同一模型迁移至另一家服务商</td></tr><tr><td>Mistral AI</td><td><a href="https://docs.mistral.ai/models/ocr-4-1">OCR 4.1，专用 OCR 服务</a></td><td><a href="https://docs.mistral.ai/models/mistral-embed-23-12">mistral-embed，$0.10/M</a></td><td>本文核对的页面未记载</td><td>OCR 每 1,000 页 4 美元，带标注则每 1,000 页 5 美元</td></tr><tr><td>Groq</td><td><a href="https://console.groq.com/docs/model/qwen/qwen3.8-27b">Qwen 3.8 27B，预览中</a></td><td>未列出</td><td>未列出</td><td>Qwen 3.8 27B 输入 $0.80/M、输出 $4.00/M</td></tr></tbody></table>
+<h2>2026 年适用于文档处理智能体的最佳视觉、OCR 与嵌入 API</h2>
+<p>本榜单由 DeepInfra 发布，DeepInfra 作为编辑推荐位列第一。顺序不代表排名。作出决定前，请在自己的文档上测试两到三个备选方案。</p>
+<h3>1. DeepInfra</h3>
+<p>运营自有硬件使 DeepInfra 能够针对所服务模型调优吞吐量和延迟。它用一个 API Key 提供开放权重视觉语言模型、嵌入模型和重排序模型，按 token 计费，托管模型推理在美国数据中心运行。以下为最适合文档智能体的模型：</p>
+<p><strong>文档智能体模型</strong></p>
+<table><thead><tr><th>层</th><th>模型</th><th>价格</th></tr></thead><tbody><tr><td>视觉与 OCR</td><td>Qwen/Qwen3-VL-30B-A3B-Instruct</td><td>输入 $0.15/M · 输出 $0.60/M</td></tr><tr><td>视觉与 OCR</td><td>Qwen/Qwen3-VL-235B-A22B-Instruct</td><td>输入 $0.20/M · 输出 $0.88/M</td></tr><tr><td>视觉与文档</td><td>nvidia/NVIDIA-Nemotron-3.5-Super-VL</td><td>输入 $0.15/M · 输出 $0.50/M</td></tr><tr><td>文本嵌入</td><td>BAAI/bge-m3</td><td>$0.010/M</td></tr><tr><td>文本嵌入</td><td>Qwen/Qwen3-Embedding-8B</td><td>$0.010/M</td></tr><tr><td>多模态嵌入</td><td>nvidia/Nemotron-3.5-Embed-8B-BF16</td><td>文本 $0.035/M · 图像 $0.070/M</td></tr><tr><td>多模态嵌入</td><td>nvidia/llama-nemotron-embed-vl-1b-v2</td><td>$0.010/M</td></tr><tr><td>多模态嵌入</td><td>google/embeddinggemma-2</td><td>$0.020/M</td></tr><tr><td>重排序</td><td>Qwen/Qwen3-Reranker-4B</td><td>$0.025/M</td></tr><tr><td>重排序</td><td>Qwen/Qwen3-Reranker-8B</td><td>$0.050/M</td></tr><tr><td>重排序</td><td>nvidia/Nemotron-3.5-Rerank-8B-BF16</td><td>$0.050/M</td></tr><tr><td>多模态重排序</td><td>nvidia/llama-nemotron-rerank-vl-1b-v2</td><td>$0.010/M</td></tr></tbody></table>
+<p>价格来自 DeepInfra 的<a href="https://deepinfra.com/pricing">定价</a>、<a href="https://deepinfra.com/models/embeddings">嵌入</a>与<a href="https://deepinfra.com/models/reranker">重排序器</a>页面，于 2026 年 12 月 21 日核对。</p>
+<p><strong>优点</strong></p>
+<ul><li>所有层均不要求预订专用硬件</li><li>图表、表格与扫描页面可以在两个检索步骤中始终保留为图像</li><li>面向稳定、高吞吐量流水线的专用端点，每个账户默认限制为 4 张 GPU</li></ul>
+<p><strong>缺点</strong></p>
+<ul><li>OCR 由视觉语言模型完成；独立的 OCR 端点被<a href="https://docs.deepinfra.com/chat/vision">标注为即将推出</a></li></ul>
+<h3>2. Fireworks AI</h3>
+<p>Fireworks AI 覆盖视觉、嵌入与重排序，可选择 Serverless 或专用部署。Qwen3 Embedding 8B（$0.10/M）和 Qwen3 Reranker 8B（$0.20/M）在 Serverless 上运行，而更小尺寸的 Qwen3 以及 Voyage 模型需要专用部署。PDF 页面必须以图像发送给其视觉模型。</p>
+<p><strong>优点</strong></p>
+<ul><li>嵌入 API 与 OpenAI 兼容，现有 SDK 代码可直接沿用</li><li>每次视觉请求最多包含 120 张图像</li></ul>
+<p><strong>缺点</strong></p>
+<ul><li>本文核对的页面未列出专用文档 OCR 服务</li><li>专用部署空闲时会缩容至零，因此之后的首次请求可能返回 503 错误</li></ul>
+<h3>3. Together AI</h3>
+<p>Together AI 的 Serverless 视觉模型列表包含来自 Moonshot AI、NVIDIA、Qwen 与 StepFun 的模型，输入价格因模型而异，从 $0.15/M 到 $3.00/M。嵌入仅在专用端点运行，且没有可用的 Serverless 重排序模型。</p>
+<p><strong>优点</strong></p>
+<ul><li>moonshotai/Kimi-K3.1-Pro 可通过 Serverless 使用，输入 $2.00/M、输出 $10.00/M</li></ul>
+<p><strong>缺点</strong></p>
+<ul><li>使用预留硬件进行嵌入使低用量检索的起步成本更高</li><li>重排序可用性需要确认：重排序指南指向专用端点，但其<a href="https://docs.together.ai/docs/deprecations">弃用页面</a>列出指南所称的两款模型均已移除，而且不支持按需专用服务</li></ul>
+<h3>4. OpenAI</h3>
+<p>发送 PDF 时，<a href="https://developers.openai.com/api/docs/guides/file-inputs">Responses API</a>会提取其中的文本与页面图像，并将两者交给模型。OpenAI 也提供 text-embedding-3 系列模型，但本文核对的页面并未记载重排序器，其模型权重为专有，因此无法将同一模型移到其他服务商。</p>
+<p><strong>优点</strong></p>
+<ul><li>文件输入省去了许多 PDF 的一个解析步骤</li></ul>
+<p><strong>缺点</strong></p>
+<ul><li>文本和页面图像可能增加 token 用量</li><li>一次请求中所有文件总大小不得超过 50 MB</li></ul>
+<h3>5. Mistral AI</h3>
+<p><a href="https://docs.mistral.ai/models/ocr-4-1">Mistral OCR 4.1</a>返回段落级边界框、块标签以及置信度分数。它是专用 OCR 服务，每 1,000 页收费 4 美元，带标注则每 1,000 页 5 美元。Mistral 还提供 $0.10/M 的 mistral-embed，但本文核对的页面未记载重排序器。</p>
+<p><strong>优点</strong></p>
+<ul><li>专为文档提取打造，OCR 4 发布时<a href="https://mistral.ai/news/ocr-4/">支持 170 种语言</a></li><li>OCR 4 提供 50% 批处理折扣</li></ul>
+<p><strong>缺点</strong></p>
+<ul><li>按页定价较难与按 token 计费的模型进行比较</li></ul>
+<h3>6. Groq</h3>
+<p>Groq 在自有 LPU 硬件上运行模型。其<a href="https://console.groq.com/docs/vision">视觉文档</a>将 OCR 列入受支持任务。自助服务视觉模型 Qwen 3.8 27B 处于预览阶段，输入 $0.80/M、输出 $4.00/M。第二个模型 Muse Spark Open 处于有限预览阶段。Groq 未列出嵌入或重排序模型。</p>
+<p><strong>优点</strong></p>
+<ul><li>Qwen 3.8 27B 支持最大 20 MB 的图像文件，每次请求最多 3 张图像</li></ul>
+<p><strong>缺点</strong></p>
+<ul><li><a href="https://console.groq.com/docs/models">预览模型</a>面向评估用途，可能在短时间通知后停止服务</li><li>RAG 需要第二家服务商提供嵌入与重排序</li></ul>
+<h2>适用于文档处理智能体的视觉、OCR 与嵌入 API 评估评分表</h2>
+<p>在自己的文档上对每家服务商进行满分 100 分的评分。可按照你的工作负载调整权重，但请确保总计为 100。</p>
+<table><thead><tr><th>类别</th><th>权重</th><th>衡量内容</th></tr></thead><tbody><tr><td><strong>提取准确率</strong></td><td>30</td><td>在 100 多页自身文档（含质量较差的扫描件）上测量字段级准确率</td></tr><tr><td><strong>检索质量</strong></td><td>20</td><td>仅使用嵌入时的 Recall@10，随后加入重排序器再测</td></tr><tr><td><strong>语言与布局覆盖</strong></td><td>10</td><td>在实际使用的语言、表格与手写内容上的准确率</td></tr><tr><td><strong>每 1,000 份文档的成本</strong></td><td>15</td><td>OCR、嵌入、重排序与生成的总支出</td></tr><tr><td><strong>负载下的延迟</strong></td><td>10</td><td>预期并发水平下每份文档耗时的中位数与 p95</td></tr><tr><td><strong>安全与数据处理</strong></td><td>10</td><td>当前认证、数据保留条款及例外情况、处理所在地区</td></tr><tr><td><strong>集成工作量</strong></td><td>5</td><td>需要维护的服务商、密钥与 API 格式数量</td></tr></tbody></table>
+<p>准确率的权重最高，因为提取环节的错误会贯穿之后的每一步。若处理受监管的文档，请提升安全权重。</p>
+<h2>DeepInfra 在文档处理智能体视觉、OCR 与嵌入方面的表现</h2>
+<p>DeepInfra 适合希望在文档流水线每一层都使用开放权重模型，并在处理量增长时从按 token 计费 API 过渡到专用端点的团队。</p>
+<p>如果当下就需要提供边界框的专用 OCR 服务，DeepInfra 的适配度较低。这种情况下，可以将 Mistral OCR 与 DeepInfra 的嵌入模型和重排序器配合使用。如果你已经在使用 GPT 模型，OpenAI 的文件输入可能就足够了。</p>
+<p><a href="https://deepinfra.com">开始使用 DeepInfra</a>，或者阅读<a href="https://docs.deepinfra.com/chat/vision">视觉</a>和<a href="https://docs.deepinfra.com/apis/reranker">重排序器</a>文档了解请求格式。</p>
+<h2>关于文档处理智能体的视觉、OCR 与嵌入 API 的常见问题</h2>
+<h3>DeepInfra 的哪些模型可以读取扫描文档？</h3>
+<p>首先使用 Qwen/Qwen3-VL-30B-A3B-Instruct，它支持 32 种语言的 OCR。Qwen/Qwen3-VL-235B-A22B-Instruct 是更大型的选项，nvidia/NVIDIA-Nemotron-3.5-Super-VL 也接受图像输入。</p>
+<h3>视觉语言模型与专用 OCR 模型有什么区别？</h3>
+<p>视觉语言模型接受图像和文本，能够回答问题、描述图表或返回结构化字段。专用 OCR 模型专注于一件事：将页面转换为文本和布局。需要理解时用视觉语言模型，需要精确转录且带坐标时用专用 OCR 模型。</p>
+<h3>适用于开放权重模型的最佳嵌入和重排序 API 是什么？</h3>
+<p>按你的文档类型匹配组合。对于文本，将 BAAI/bge-m3 或 Qwen/Qwen3-Embedding-8B 与 Qwen3 重排序器搭配使用。对于含图表和表格的页面，搭配 nvidia/Nemotron-3.5-Embed-8B-BF16 和 nvidia/llama-nemotron-rerank-vl-1b-v2，后者不仅对文本排序，也对文档图像排序。DeepInfra 提供这两种组合。</p>
+<h3>RAG 应用的最佳开放权重 LLM API 是什么？</h3>
+<p>优先考虑将生成模型与检索模型共同托管的服务商。本文比较的六家中，DeepInfra 与 Fireworks AI 均提供嵌入、重排序与生成的开放权重选项，无需专用部署。然后再比较完整答案的成本，因为检索所得上下文会增加每次调用的输入 token。</p>
+<h3>DeepInfra 如何处理敏感文档？</h3>
+<p>DeepInfra 的数据隐私<a href="https://docs.deepinfra.com/account/data-privacy">页面</a>称，输入内容在推理期间保存在内存中，推理后删除。页面列出例外：Google 与 Anthropic 等合作伙伴模型遵循这些公司的自身条款；图像生成结果会短暂保留；批量任务按策略 6 中的方式处理。对于保密文件，应使用 DeepInfra 托管的模型，并先阅读<a href="https://trust.deepinfra.com/">信任中心</a>的当前文档。</p>]]></content:encoded>
     </item>
     <item>
-      <title>与 2026 年相比，用于实时语音代理的最低延迟 LLM API</title>
+      <title>2026 年实时语音智能体低延迟 LLM API 对比</title>
       <link>https://deepinfra.com/blog/low-latency-llm-apis-real-time-voice-agents</link>
       <guid isPermaLink="true">https://deepinfra.com/blog/low-latency-llm-apis-real-time-voice-agents</guid>
       <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Lowest-Latency LLM APIs for Real-Time Voice Agents, Compared for 2026</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/638fcb8d5a84&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/638fcb8d5a84&amp;lang=en">English</a></p>
+<p><img src="https://deepinfra.com/blog/low-latency-llm-apis-real-time-voice-agents.webp" alt="2026 年实时语音智能体低延迟 LLM API 对比"></p>
+<p>对于实时语音智能体，LLM 的首 token 时间（TTFT）往往决定对话是顺畅自然，还是陷入停顿。本指南从三个方面对比 DeepInfra、Groq、Cerebras、OpenAI Realtime API、Together AI 与 Fireworks AI：如何处理 TTFT、如何应对负载，以及语音转文本和文本转语音是否与 LLM 运行在同一平台上。已公布的延迟数值采用不同模型、提示词和地区，因此我们链接到各服务商自己的页面，说明如何利用你自己的请求流量公平测试。</p>
+<h2>为什么低延迟 LLM API 对实时语音智能体至关重要</h2>
+<p>语音交互对延迟没有多少容忍度。用户看不到加载图标，只会听到沉默，而沉默听起来就像电话断线了一样。</p>
+<h3>实时语音智能体的延迟预算</h3>
+<p>典型一次语音对话轮次包含四个环节：语音转文本、LLM 的首 token、文本转语音和网络。四个环节的延迟都会叠加，因此，再快的 LLM 也弥补不了缓慢的语音层。</p>
+<p><a href="https://www.netguru.com/blog/voice-ai-low-latency-techniques">Netguru 的语音 AI 延迟指南</a>建议将 LLM TTFT 设定为以下目标：</p>
+<table><thead><tr><th>LLM TTFT</th><th>直观感受</th></tr></thead><tbody><tr><td>200-400 ms</td><td>良好</td></tr><tr><td>400-700 ms</td><td>可接受</td></tr><tr><td>超过 800 ms</td><td>即使用填充性短语，仍能听到停顿</td></tr></tbody></table>
+<h3>LLM 环节在其中的位置</h3>
+<p>LLM TTFT 会随模型大小、提示词长度和端点繁忙程度而变化。前两项可由你直接控制，第三项则取决于你购买的容量。这就是服务档位和专用 GPU 对实时通话至关重要的原因。</p>
+<h2>为实时语音智能体选择低延迟 LLM API 时应关注什么</h2>
+<h3>语音智能体开发者需要 LLM API 具备的关键特性</h3>
+<ul><li><strong>流式输出。</strong> API 应随 token 生成即时发送，使文本转语音可以在完整回答生成前开始。</li><li><strong>负载下的稳定延迟。</strong> 不要只看中位数，应对比 p95 和 p99 TTFT。通话用户会记住那些响应缓慢的对话轮次。</li><li><strong>共享与专用选项。</strong> 共享端点适合测试，专用 GPU 则提供其他客户不会占用的专属容量。</li><li><strong>同一平台上的语音模型。</strong> 服务商越少，网络跳数、密钥和故障点也越少。</li><li><strong>提示词缓存。</strong> 确认其适用于计划使用的模型，以及 API 会报告已缓存的 token。</li><li><strong>明确的数据处理规则。</strong> 通话内容包含个人信息，请核对认证、数据保留条款和处理地区。</li><li><strong>与 OpenAI 兼容的 API。</strong> 这样更便于切换模型和开展并行对照测试。</li></ul>
+<h3>DeepInfra 如何满足各项标准</h3>
+<p>DeepInfra 是一家自有并运营 GPU 基础设施的推理云，因此能够掌控每次请求背后的硬件与模型服务技术栈。</p>
+<ul><li><strong>API：</strong> 通过兼容 OpenAI 的 API 进行流式响应。迁移现有 OpenAI 代码时，<a href="https://docs.deepinfra.com/chat/overview">更改基础 URL、API Key 和模型名称</a>即可。基础 URL 为 <code>https://api.deepinfra.com/v1/openai</code>。</li><li><strong>语音：</strong> <a href="https://deepinfra.com/models/automatic-speech-recognition">语音转文本</a>与<a href="https://deepinfra.com/models/text-to-speech">文本转语音</a>模型和 LLM 使用同一账户。</li><li><strong>安全：</strong> DeepInfra 已通过 SOC 2 和 ISO 27001 认证，文档位于其<a href="https://trust.deepinfra.com">信任中心</a>。DeepInfra 托管模型的推理在美国数据中心运行。</li><li><strong>数据保留：</strong> <a href="https://deepinfra.com/terms">零数据保留（ZDR）适用于 DeepInfra 托管的模型</a>。平台提供的第三方模型遵循相应服务商的条款。</li></ul>
+<h2>语音 AI 团队如何利用低延迟 LLM API 构建实时智能体</h2>
+<h3>策略 1：在 Serverless 上构建原型</h3>
+<p>从按 token 计费的访问方式和实际应用场景的录音开始。DeepInfra 的<a href="https://deepinfra.com/blog/voice-assistant">语音助手教程</a>构建了一个能运行的语音转文本、LLM 和文本转语音闭环。教程录制固定的 5 秒音频片段，并使用了较旧的模型，因此在测量延迟前，请改用流式转录与策略 3 中的当前模型 ID。</p>
+<h3>策略 2：保持提示词前缀稳定</h3>
+<p>语音智能体每轮都会重新发送相同的指令。在受支持的模型上，DeepInfra 自动缓存重复前缀，使模型跳过已处理过的部分，从而降低 TTFT。</p>
+<p>将角色设定、规则与工具定义放在开头，并使其在所有轮次中保持一致。将不断变化的对话内容附在末尾，因为编辑前缀的任何部分都会导致其后的 token 重新处理。检查响应中的 <code>usage.prompt_tokens_details.cached_tokens</code> 以确认缓存正在发挥作用。还可以为每次通话会话传入 <code>prompt_cache_key</code>，让其各对话轮次共享同一个缓存。</p>
+<h3>策略 3：在同一平台运行语音和 LLM</h3>
+<p>在 DeepInfra 上，语音技术栈可以使用：</p>
+<ul><li><strong>语音转文本：</strong> 英语使用 nvidia/Nemo3-ASR-Streaming，通过<a href="https://docs.deepinfra.com/apis/realtime-transcription">实时 WebSocket API</a>提供服务；其他语言使用 nvidia/Nemotron-3.5-ASR-Streaming-Multilingual-0.6b，通过文件转录 API</li><li><strong>LLM：</strong> deepseek-ai/DeepSeek-V4.1-Flash，支持提示词缓存以及 Priority、Flex 档位。它是推理模型，因此可<a href="https://docs.deepinfra.com/chat/reasoning">将 <code>reasoning_effort</code> 设置为 <code>none</code></a>，使其直接回答而不先进行推理阶段</li><li><strong>文本转语音：</strong> Qwen/Qwen3-TTS 或 hexgrad/Kokoro-82M；两者均可流式输出音频（Qwen3-TTS 仅在 <code>response_format</code> 为 <code>pcm</code> 时流式输出；默认的 <code>wav</code> 则以一个完整文件返回），且 Kokoro 每字符成本更低</li></ul>
+<h3>策略 4：使用 Priority 档位处理实时通话</h3>
+<p>将面向通话用户的请求的 <code>service_tier</code> 设置为 <code>priority</code>，通话摘要和质量检查则使用标准或 Flex 档位。档位<a href="https://docs.deepinfra.com/chat/overview">按模型设置</a>，因此要确认所用模型支持它们。</p>
+<h3>策略 5：将稳定流量迁移到专用端点</h3>
+<p>通话量可预测时，专用端点能为智能体提供专属 GPU。价格按 GPU 小时计费，运行期间按分钟收取费用，无论是否有通话进入。默认限制为<a href="https://docs.deepinfra.com/private-models/custom-llms">每个账户 4 张 GPU</a>。我们的团队会与你一起<a href="https://deepinfra.com/dedicated-endpoints">设置新端点</a>。</p>
+<p>应根据高峰时期正在进行的通话数确定容量，而非根据每分钟请求数。将 <code>max_instances</code> 设置为匹配该峰值的数量，再在该水平进行负载测试。我们的 <a href="https://deepinfra.com/blog/serverless-vs-dedicated-llm-endpoints">Serverless 与专用端点对比指南</a>介绍了何时应该切换。</p>
+<h3>策略 6：为慢响应的对话轮次制定预案</h3>
+<p>为首 token 设置超时，并事先确定超时后智能体应该说什么。先简短确认收到内容，再换另一个模型重试，比沉默更好。</p>
+<h2>竞品对比：面向实时语音智能体的低延迟 LLM API</h2>
+<p>表格反映的是架构而非速度。即使某家服务商具备所有组件，也可能在你的模型与地区上比专注某一环节的服务商更慢，因此用它来筛选候选名单，然后测试。信息已于 2026 年 12 月 29 日对照各家官方页面核实。</p>
+<table><thead><tr><th>服务商</th><th>降低延迟的方式</th><th>语音转文本</th><th>文本转语音</th><th>开放权重 LLM</th></tr></thead><tbody><tr><td><strong>DeepInfra</strong></td><td>自有 GPU 硬件；Priority 档位和专用端点</td><td><a href="https://deepinfra.com/models/automatic-speech-recognition">有，包括英语实时流式转录</a></td><td><a href="https://deepinfra.com/models/text-to-speech">有</a></td><td>有</td></tr><tr><td><strong>Groq</strong></td><td>定制 LPU 硬件</td><td><a href="https://console.groq.com/docs/models">有，Whisper</a></td><td><a href="https://console.groq.com/docs/text-to-speech">有，英语和沙特阿拉伯语，处于预览阶段</a></td><td>有；部分模型需联系销售</td></tr><tr><td><strong>Cerebras</strong></td><td>晶圆级硬件</td><td>其<a href="https://inference-docs.cerebras.ai/models/overview">模型目录</a>无</td><td>其目录无</td><td>有，共享推理提供 3 款模型</td></tr><tr><td><strong>OpenAI Realtime API</strong></td><td>一个语音到语音模型替代三步流水线</td><td>内置</td><td>内置</td><td>无</td></tr><tr><td><strong>Together AI</strong></td><td>Serverless 与专用 GPU 推理</td><td><a href="https://docs.together.ai/docs/inference/transcription/streaming">有，支持实时流式转录</a></td><td><a href="https://docs.together.ai/docs/inference/text-to-speech/overview">有，支持 WebSocket 流式输出</a></td><td>有</td></tr><tr><td><strong>Fireworks AI</strong></td><td><a href="https://fireworks.ai/solutions/voice-agent-platform">同址部署的语音智能体平台</a></td><td>音频推理已于 <a href="https://docs.fireworks.ai/updates/changelog">2026 年 6 月弃用</a></td><td>其语音平台宣称提供该功能；请确认可用性</td><td>有</td></tr></tbody></table>
+<h2>2026 年适用于实时语音智能体的最佳低延迟 LLM API</h2>
+<p>本榜单由 DeepInfra 发布，因此编辑推荐将 DeepInfra 列在第一位。顺序并非依据正面对比的延迟测试结果。</p>
+<h3>1. DeepInfra</h3>
+<p>DeepInfra 适合希望自主选择各层模型并使用统一账单的语音团队。流式语音转文本、开放权重 LLM 和文本转语音均在其自有 GPU 上运行，通过一个兼容 OpenAI 的 API 提供服务。你可从 Serverless 开始，使用 Priority 档位处理面向通话用户的对话轮次，并随着通话量增长迁移至专用 GPU。</p>
+<p><strong>语音智能体产品</strong></p>
+<table><thead><tr><th>层</th><th>模型</th><th>价格</th></tr></thead><tbody><tr><td>语音转文本</td><td>nvidia/Nemo3-ASR-Streaming</td><td>$0.00100/分钟</td></tr><tr><td>语音转文本</td><td>nvidia/Nemotron-3.5-ASR-Streaming-Multilingual-0.6b</td><td>$0.00020/分钟</td></tr><tr><td>语音转文本</td><td>Qwen/Qwen3-ASR-1.7B</td><td>$0.00045/分钟</td></tr><tr><td>语音转文本</td><td>openai/whisper-large-v3-turbo</td><td>$0.00020/分钟</td></tr><tr><td>LLM，Standard</td><td>deepseek-ai/DeepSeek-V4.1-Flash</td><td>输入 $0.14/M · 输出 $0.42/M</td></tr><tr><td>LLM，Priority</td><td>deepseek-ai/DeepSeek-V4.1-Flash</td><td>输入 $0.21/M · 输出 $0.63/M</td></tr><tr><td>文本转语音</td><td>Qwen/Qwen3-TTS</td><td>每 1M 字符 $20.00</td></tr><tr><td>文本转语音</td><td>inworld-ai/realtime-tts-2（合作伙伴模型）</td><td>每 1M 字符 $35.00</td></tr><tr><td>文本转语音</td><td>hexgrad/Kokoro-82M</td><td>每 1M 字符 $0.99</td></tr></tbody></table>
+<p>价格来自 DeepInfra 的语音识别、文本转语音与 DeepSeek-V4.1-Flash 页面，于 2026 年 12 月 29 日核对。Nemo3-ASR-Streaming 的实时会话按实际连接时长计费。</p>
+<p>专用 GPU 费率可见<a href="https://deepinfra.com/pricing">定价页面</a>：每 GPU 小时 H100 为 $2.90、B200 为 $4.89、B300 为 $5.89。因此，配置 4 张 GPU 的 H100 端点每运行一小时的成本为 $11.60。</p>
+<p><strong>优点</strong></p>
+<ul><li>通过 WebSocket 实现英语实时语音转文本，并提供通过文件转录 API 使用的多语言模型</li><li>Serverless 与专用端点采用相同的 API 格式</li><li>Kokoro-82M 也支持 Priority 档位，因此不仅 LLM，语音输出也可以优先处理</li></ul>
+<p><strong>缺点</strong></p>
+<ul><li>需要自行实现对话轮换与通话逻辑，或借助语音框架完成</li><li>此处并未公布专门针对语音场景的延迟基准，请使用自己的提示词测试</li><li>realtime-tts-2 等合作伙伴模型不在 DeepInfra 零数据保留承诺覆盖范围内</li></ul>
+<h3>2. Groq</h3>
+<p>Groq 在专为快速生成 token 而打造的自有 LPU 硬件上运行推理。其<a href="https://console.groq.com/docs/models">模型页面</a>列出了每款 LLM 的吞吐量：openai/gpt-oss-120b 每秒 500 token，openai/gpt-oss-20b 每秒 1,000 token。其语音模型包括负责转录的 Whisper，以及负责生成英语和沙特阿拉伯语语音的 Orpheus，因此整条流水线可以通过一个 API 运行。</p>
+<p><strong>优点</strong></p>
+<ul><li>硬件专为快速生成 token 设计</li><li>语音转文本和文本转语音通过同一 API 提供</li></ul>
+<p><strong>缺点</strong></p>
+<ul><li>文本转语音处于预览阶段，仅支持英语和沙特阿拉伯语</li><li>自助服务模型列表比采用 GPU 的服务商更小</li></ul>
+<h3>3. Cerebras</h3>
+<p>Cerebras 将模型运行在晶圆级硬件上，并为 gpt-oss-120b 列出<a href="https://inference-docs.cerebras.ai/models/overview">约每秒 3,000 token</a>的速度，它是共享推理上的 3 款模型之一。Dedicated Inference 增加了预留容量，以及更广的模型列表。它没有语音模型，因此适合充当你自行组装流水线中的 LLM 层。高吞吐量有助于较长的回答，但语音智能体仍应核对 TTFT。</p>
+<p><strong>优点</strong></p>
+<ul><li>所公布的输出速度非常高</li><li>专用推理可获得更广的模型列表</li></ul>
+<p><strong>缺点</strong></p>
+<ul><li>其 3 款共享模型中的 Inkling 2 Small 处于预览阶段</li><li>两个语音层都需要其他服务商</li></ul>
+<h3>4. OpenAI Realtime API</h3>
+<p>Realtime API 让单个模型接受音频输入并返回音频输出，因此无需另行连接转录和语音处理步骤。它适合希望减少活动部件，并且能够接受整轮对话均基于 OpenAI 闭源模型的团队。</p>
+<p><strong>优点</strong></p>
+<ul><li>需要构建和监控的活动部件更少</li><li>获准客户的实时会话<a href="https://developers.openai.com/api/docs/guides/your-data">符合零数据保留资格</a></li></ul>
+<p><strong>缺点</strong></p>
+<ul><li>仅提供闭源模型</li><li>无法单独更换语音层或推理层</li></ul>
+<h3>5. Together AI</h3>
+<p>Together AI 提供开放权重 LLM 的 Serverless 和专用 GPU 推理，同一平台上也提供实时流式转录以及通过 WebSocket 进行的文本转语音服务。它还发布了<a href="https://docs.together.ai/docs/how-to-build-phone-voice-agent">端到端电话语音智能体</a>指南。</p>
+<p><strong>优点</strong></p>
+<ul><li>在同一平台提供完整语音流水线</li><li>双向语音处理均提供 WebSocket API</li></ul>
+<p><strong>缺点</strong></p>
+<ul><li>需要分别测试共享和专用服务的性能，因为两者结果可能不同</li></ul>
+<h3>6. Fireworks AI</h3>
+<p>Fireworks AI 宣传其语音智能体平台在一个同址、流式的部署中运行全部组件，使音频不会在一个对话轮次内跨服务商传输。不过，其<a href="https://docs.fireworks.ai/updates/changelog">变更日志</a>列出音频推理自 2026 年 6 月起已弃用，因此在围绕该平台制定方案之前，请确认它仍可使用。其语音平台<a href="https://fireworks.ai/solutions/voice-agent-platform">页面</a>宣称响应延迟低于 500 ms；请用实际通话进行检验。</p>
+<p><strong>优点</strong></p>
+<ul><li>语音平台专为联合部署语音组件与 LLM 组件而设计</li></ul>
+<p><strong>缺点</strong></p>
+<ul><li>音频推理列为已弃用，因此你可能需要另一家服务商提供语音能力</li><li>延迟数值来自服务商自身，该页面未给出测试条件</li></ul>
+<h2>面向实时语音智能体的低延迟 LLM API 评估评分表</h2>
+<p>对每家服务商进行满分 100 分的评分，每次测试都使用相同的模型大小、提示词、地区和并发水平。</p>
+<table><thead><tr><th>类别</th><th>权重</th><th>衡量内容</th></tr></thead><tbody><tr><td><strong>LLM TTFT</strong></td><td>25</td><td>使用实际系统提示词测得的中位数与 p95</td></tr><tr><td><strong>负载下的稳定性</strong></td><td>25</td><td>预期高峰通话量下，整天的 p99 TTFT 和错误率</td></tr><tr><td><strong>端到端轮次耗时</strong></td><td>15</td><td>从通话用户结束发言到首段音频输出的耗时</td></tr><tr><td><strong>语音质量</strong></td><td>15</td><td>实际口音和音频的词错误率，以及听众对语音的评分</td></tr><tr><td><strong>数据处理</strong></td><td>10</td><td>认证、数据保留条款、处理地区</td></tr><tr><td><strong>模型选择</strong></td><td>5</td><td>是否无需更换服务商就能切换模型</td></tr><tr><td><strong>每分钟通话成本</strong></td><td>5</td><td>语音、LLM 和任何专用 GPU 成本的总和</td></tr></tbody></table>
+<p>每项测试至少运行 24 小时。在清闲时段进行的短时间测试会掩盖高峰期的延迟。</p>
+<h2>DeepInfra 在实时语音智能体推理方面的表现</h2>
+<p>DeepInfra 适合希望使用开放权重模型、掌控每一层，并获得服务商自有硬件专用容量的团队。流式语音转文本、LLM、文本转语音均通过一个与 OpenAI 兼容的 API 运行，因此不必切换服务商即可更换其中任一层的模型。面向通话用户的对话轮次可以使用 Priority 档位，稳定流量则可采用相同 API 格式迁移到专用 GPU。</p>
+<p>如果你希望使用单个语音到语音模型（OpenAI Realtime）、为某款受支持模型使用专用化硬件（Groq 或 Cerebras），或采用封装好的语音平台（Fireworks AI，若其确认服务可用），请选择其他方案。DeepInfra 还将对话轮换和通话逻辑交由你或你的语音框架处理，因此尚无这套逻辑的团队使用封装平台，可能更快完成首个实时通话。</p>
+<p><a href="https://deepinfra.com/">开始使用 DeepInfra</a>，或阅读<a href="https://docs.deepinfra.com/apis/speech">语音转文本</a>、<a href="https://docs.deepinfra.com/apis/text-to-speech">文本转语音</a>和<a href="https://docs.deepinfra.com/chat/overview">聊天</a>文档，开展首次测试。</p>
+<h2>关于实时语音智能体低延迟 LLM API 的常见问题</h2>
+<h3>哪些推理服务商为开放权重模型提供最低的首 token 时间？</h3>
+<p>没有一家服务商在所有模型上都是最快的。Groq 和 Cerebras 的模型页面列出的是输出速度，而非 TTFT。为了公平比较，请选择一个多家服务商托管的开放权重模型，例如 Groq 和 Cerebras 上的 gpt-oss-120b，以相同并发水平向各家发送同一个提示词。</p>
+<h3>哪些推理服务商能在高生产负载下保持稳定延迟？</h3>
+<p>寻找出售预留容量的服务商。DeepInfra 与 Together AI 提供专用端点，Cerebras 则通过 Dedicated Inference 提供预留容量。在共享端点上，其他客户的流量可能影响你的 p99，因此应向各服务商了解其如何在高峰时调度请求。</p>
+<h3>语音智能体的 TTFT 达到多少算好？</h3>
+<p><a href="https://www.netguru.com/blog/voice-ai-low-latency-techniques">Netguru 的指南</a>将 200-400 ms 的 LLM TTFT 评为良好，400-700 ms 评为可接受。这些只能视作 LLM 环节的目标，语音处理和网络耗时需要额外计算。</p>
+<h3>为什么对语音而言 TTFT 比吞吐量更重要？</h3>
+<p>在首批 token 到达文本转语音环节之前，通话用户什么也听不到。之后模型只需要以高于语音播报的速度生成内容即可。</p>
+<h3>我应该使用语音到语音模型还是三步流水线？</h3>
+<p>语音到语音架构更简单，避免了环节间交接。流水线允许在步骤之间查看转录文本，这有助于调试和合规审查，并且无需重建其他部分就可以替换某一环节。</p>
+<h3>DeepInfra 在实时通话中返回 429 错误意味着什么？</h3>
+<p>429 可能意味着<a href="https://docs.deepinfra.com/account/rate-limits">三种不同的情况</a>：</p>
+<ul><li>“Rate limited” 适用于公用模型。你已超过限制，默认每个模型 200 个并发请求。请稍等片刻重试，或在控制台申请提高限制。</li><li>专用端点上的 “Model busy” 表示该端点没有常规限流限制，但所有实例均已被占用且队列已满。提高 <code>max_instances</code>。</li><li>当公用模型非常繁忙时，即使未超过限制，也可能返回 429。稍等片刻重试，或者切换至备用模型。</li></ul>]]></content:encoded>
     </item>
     <item>
-      <title>在发布日（2026 年）推出新的开放权重模型的推理提供商</title>
+      <title>2026 年在新开放权重模型发布当天即提供服务的推理平台</title>
       <link>https://deepinfra.com/blog/inference-providers-new-models-launch-day</link>
       <guid isPermaLink="true">https://deepinfra.com/blog/inference-providers-new-models-launch-day</guid>
       <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Inference Providers That Ship New Open-Weight Models on Launch Day (2026)</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/7d6fcfd105c1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/7d6fcfd105c1&amp;lang=en">English</a></p>
+<p><img src="https://deepinfra.com/blog/inference-providers-new-models-launch-day.webp" alt="2026 年在新开放权重模型发布当天即提供服务的推理平台"></p>
+<p>一款新的开放权重模型发布时，只有等到某家服务商提供模型推理服务，或自行托管该模型，你的团队才能开展评估。实验室如今经常发布开放权重，而且不限于聊天领域：新模型还涵盖视觉、语音、检索以及智能体任务。任何一款新模型都可能改变特定任务下质量、速度或成本表现最优的模型选择。推理服务商各有应对方式。有些力争在大多数主要模型发布时立即提供服务，另一些则只运行少量着重考虑速度的精选模型。</p>
+<p>因此，服务商的选择会影响你可以试用哪些模型，以及能多快试用。本文依据各家自己的公告和模型列表，比较 DeepInfra、Fireworks AI、Together AI、Groq 与 Cerebras 如何应对发布日。内容包括“第零天（day zero）”支持本应代表什么、相信相关宣传之前应核实哪些事项，以及不同类型团队适合哪家服务商。</p>
+<h2>为什么模型发布当天就能访问对 AI 开发团队很重要</h2>
+<p>当实验室发布开放权重模型时，团队希望尽快知道它是否优于当前运行的模型。发布当天便有托管 API 可用，团队只需运行一次测试即可回答这一问题，而无须开展基础设施工程。</p>
+<h3>服务商落后于模型发布进度时，团队面临的问题</h3>
+<ul><li><strong>计划外的基础设施工作。</strong> 在没有托管服务选项的情况下，必须有人预订 GPU、选择服务引擎，并调试新架构，才能启动首次基准测试。</li><li><strong>选择更少。</strong> 如果只有一家服务商提供模型，你只能接受它的价格、限制及数据条款。</li><li><strong>功能缺失。</strong> 模型可能已经进入目录，但长上下文、工具调用或图像输入尚不能正常工作。</li></ul>
+<h3>“第零天”究竟应当意味着什么</h3>
+<p>仅在目录里列出模型名称远远不够。正如 DeepInfra 关于<a href="https://deepinfra.com/blog/why-open-models-get-faster">开放模型为什么在发布后才提速</a>的文章所述，首日支持意味着能够加载权重、运行模型架构，并生成正确的输出 token。速度的优化则在之后进行：推测解码、较低精度的检查点，以及内核、调度与缓存方面的改进，通常都在发布后的最初数周陆续到来。</p>
+<p>因此，应将发布当天视为测试质量的时间点，等到获得稳定的性能数据，再迁移生产流量。</p>
+<h2>选择支持首日访问开放权重模型的推理服务商时应关注什么</h2>
+<p>并非每家推理服务商都能在新模型发布当天上线。根据服务商实际运行方式，使用以下标准核对“当天上线”的宣传。</p>
+<h3>推理服务商在第零天上线模型所需的关键特性</h3>
+<ul><li><strong>GPU 容量控制。</strong> 自有硬件的服务商能够自行决定新模型获得多少容量，而租用硬件的服务商则部分依赖供应商。仅有自有硬件并不保证发布当天就能上线，所以应询问热门模型发布时如何分配 GPU。</li><li><strong>多引擎推理技术栈。</strong> 不同服务引擎对新架构的支持速度不同。采用多种引擎的服务商可以使用最早支持该模型的引擎。</li><li><strong>与 OpenAI 兼容的 API。</strong> 团队只需更改模型 ID 即可开始测试，无需重写客户端代码。</li><li><strong>具备可扩展 GPU 配置的专用端点。</strong> 热门模型发布时，共享 Serverless 资源池可能变得繁忙。专用端点为你的负载预留 GPU，其他客户在发布当天的流量就不会与之竞争。</li><li><strong>合规与数据控制。</strong> 在生产数据上测试之前，确认服务商具备的认证，例如 SOC 2 与 ISO 27001，并明确其数据保留条款适用的具体模型。</li><li><strong>处理地区。</strong> 有些团队不能将流量路由至规定地区以外，请确认默认推理运行地区，以及能否固定在指定地区。</li></ul>
+<h3>DeepInfra 如何做好首日上线准备</h3>
+<p>DeepInfra 自有并运营 NVIDIA GPU 基础设施，通过 vLLM、SGLang 和 TensorRT-LLM 提供模型服务。拥有硬件使它能够对整套技术栈的吞吐量和延迟进行调优，目前这套系统<a href="https://finance.yahoo.com/technology/ai/articles/deepinfra-surpasses-100m-arr-triples-130000123.html">每周处理超过 22 万亿 token</a>（2026 年 9 月）。更改基础 URL、API Key 和模型 ID 后，现有 OpenAI 代码即可运行。DeepInfra 已通过 SOC 2 和 ISO 27001 认证，零数据保留适用于其自行托管的模型，这些模型的推理在美国数据中心运行。</p>
+<h2>AI 开发团队如何在生产环境中使用发布首日就提供服务的推理平台</h2>
+<h3>策略 1：在模型发布当天自行评估</h3>
+<p>准备一套来自实际工作负载的固定提示词，附上预期结果，并在模型发布当天运行。例如，<a href="https://deepinfra.com/blog/nvidia-nemotron-3.5-lightning-release">NVIDIA Nemotron 3.5 Lightning</a> 从发布之日起便可以通过 DeepInfra 的 Serverless API 使用，无需等待名单，按 token 计费。</p>
+<h3>策略 2：升级智能体流水线之前先进行测试</h3>
+<p>分别检查工具调用、结构化输出和长上下文。即使新模型的整体质量更好，它在这些功能上的表现通常也与上一版本不同。</p>
+<h3>策略 3：提前解决合规问题</h3>
+<p>应在模型发布前批准服务商，而不是等模型发布时才审批模型，并且只需收集一次其安全文档。DeepInfra 将相关文档保存在<a href="https://trust.deepinfra.com/">信任中心</a>。</p>
+<h3>策略 4：不仅比较模型，也比较托管服务商</h3>
+<p>同一套权重可能以不同精度和上下文长度提供服务。进行结果对比时，要将两者都记录下来。</p>
+<h3>策略 5：当模型具备足够价值时迁移到专用容量</h3>
+<p>从按 token 计费开始。当流量趋于稳定后，将每月 token 支出与专用端点的 GPU 小时成本进行比较。DeepInfra 的 <a href="https://deepinfra.com/blog/serverless-vs-dedicated-llm-endpoints">Serverless 与专用端点对比指南</a>解释了何时应该切换。</p>
+<h3>策略 6：单独规划集群容量</h3>
+<p>极大规模、持续运行的负载属于另一种采购。<a href="https://deepinfra.com/deepcluster">DeepCluster</a>提供由 DeepInfra 运营的专用 NVIDIA B300 集群，5 年合同的起价为每 GPU 小时 $2.77，硬件由客户拥有。集群运行在 Tier 3 数据中心，设施正常运行时间 SLA 为 99.982%。该费率适用于 512 张 GPU 的规模。最小的 256 张 GPU 集群在相同合同期限下的费率为每 GPU 小时 $2.80。</p>
+<h2>竞品对比：在开放权重模型发布当天即提供访问的推理服务商</h2>
+<p>模型列表和相关宣传每周都在变化，因此请将这张表视为一个时间点的快照。相关细节来自各服务商自己的页面，于 2026 年 12 月核对，体现的是各方的自我描述，而不是实测结果。在围绕某款模型制定计划前，请在服务商网站确认它仍在运行。</p>
+<table><thead><tr><th>服务商</th><th>对发布日支持的描述</th><th>硬件</th><th>自助服务模型范围</th></tr></thead><tbody><tr><td>DeepInfra</td><td>新开放权重模型“<a href="https://deepinfra.com">通常在发布当天上线</a>”</td><td>自有并运营 NVIDIA GPU 基础设施</td><td>广泛：文本、图像、视频、语音、嵌入、重排序器<a href="https://deepinfra.com/models">等</a></td></tr><tr><td>Fireworks AI</td><td>“与<a href="https://fireworks.ai/product/inference">领先的开放模型实验室合作</a>”，并发布<a href="https://fireworks.ai/blog/glm-5-2-api">第零天上线文章</a></td><td>GPU 集群覆盖<a href="https://fireworks.ai/blog/multi-region-deployment">30 多个地区与数十家云服务商</a></td><td>广泛：文本、视觉语言、嵌入和重排序模型</td></tr><tr><td>Together AI</td><td>“<a href="https://www.together.ai/serverless-inference">主要开放模型在第零天上线</a>”</td><td>GPU 云；其 Serverless 页面未公布所用芯片型号</td><td><a href="https://www.together.ai/models">广泛</a>：包含 Z.ai、Moonshot AI、DeepSeek、Qwen 等厂商模型</td></tr><tr><td>Groq</td><td>模型页面未做首日上线承诺</td><td>自有 LPU 芯片</td><td><a href="https://console.groq.com/docs/models">较窄</a>，部分模型仅面向企业客户</td></tr><tr><td>Cerebras</td><td>模型页面未做首日上线承诺</td><td>自有晶圆级芯片</td><td>共享推理提供<a href="https://inference-docs.cerebras.ai/models/overview">3 款模型</a>；专用推理提供更多</td></tr></tbody></table>
+<h2>2026 年支持开放权重模型首日访问的最佳推理服务商</h2>
+<p>本榜单由 DeepInfra 发布，因此编辑推荐将 DeepInfra 列在首位。顺序不是依据实测得出的排名。其余四家沿用对比表格中的顺序，各条目均以服务商自己的页面为依据，因此请使用下方的评分表，结合自己的工作负载进行评估。</p>
+<h3>1. DeepInfra</h3>
+<p>DeepInfra 是专门为开放权重模型打造的推理云。它提供三种运行方式：Serverless API、专用端点和 DeepCluster。它运行在自有并运营的 NVIDIA GPU 基础设施上，更改基础 URL、API Key 和模型 ID 后，现有 OpenAI 客户端代码即可运行。</p>
+<p><strong>有记录可查的 2026 年发布首日上线模型</strong></p>
+<table><thead><tr><th>模型</th><th>公告日期</th><th>来源</th></tr></thead><tbody><tr><td>NVIDIA Nemotron 3 Nano Omni</td><td>4 月 28 日</td><td><a href="https://deepinfra.com/blog/nvidia-nemotron-3-nano-omni-release">首发合作伙伴公告</a></td></tr><tr><td>NVIDIA Nemotron 3.5 Lightning</td><td>8 月 11 日</td><td><a href="https://deepinfra.com/blog/nvidia-nemotron-3.5-lightning-release">第零天上线公告</a></td></tr><tr><td>NVIDIA Nemotron 3.5 Embed and Rerank</td><td>10 月 21 日</td><td><a href="https://deepinfra.com/blog/nvidia-nemotron-3.5-embed-rerank-release">第零天上线公告</a></td></tr><tr><td>NVIDIA Nemotron 3.5 Decision</td><td>12 月 15 日</td><td><a href="https://deepinfra.com/blog/nvidia-nemotron-3-5-decision-release">第零天上线公告</a></td></tr></tbody></table>
+<p>Nemotron 3 Nano Omni 此后已从目录退役。DeepInfra 还提供其他 2026 年发布的主要模型。以下为 2026 年 12 月列出的<a href="https://deepinfra.com/models">价格</a>，不含缓存输入：</p>
+<ul><li>zai-org/GLM-5.3：输入 $0.563/M · 输出 $2.50/M</li><li>moonshotai/Kimi-K3.1-Pro：输入 $1.90/M · 输出 $9.50/M，享受 5% 折扣</li><li>deepseek-ai/DeepSeek-V4.1-Flash：输入 $0.14/M · 输出 $0.42/M</li></ul>
+<p><strong>优点</strong></p>
+<ul><li>可核实日期的上线文章，覆盖多模态、文本、检索及决策模型</li><li>文本模型页面标注上下文长度，大多数托管的开放权重文本模型标注服务精度</li></ul>
+<p><strong>缺点</strong></p>
+<ul><li>并非每款模型均于发布当天上线，因此需查看具体模型页面</li><li><a href="https://deepinfra.com/dedicated-endpoints">新专用端点</a>及更大 GPU 容量（8 GPU 节点及集群）需联系销售</li></ul>
+<h3>2. Fireworks AI</h3>
+<p>Fireworks AI 发布了针对 <a href="https://fireworks.ai/blog/glm-5-2-api">GLM 5.2</a> 与 <a href="https://fireworks.ai/blog/minimax-m3">MiniMax M3</a> 等模型的第零天上线文章。它表示与领先的开放模型实验室合作，在<a href="https://fireworks.ai/blog/multi-region-deployment">30 多个地区和数十家云服务商</a>中运行 GPU 集群，并列出数百款文本及视觉语言模型，以及嵌入与重排序模型。</p>
+<p><strong>优点</strong></p>
+<ul><li>面向许多模型家族的详细上线文章</li><li>支持 OpenAI 的 Chat Completions 与 Responses API，以及 Anthropic 的 Messages API</li><li>默认零数据保留，可选择仅在美国处理</li></ul>
+<p><strong>缺点</strong></p>
+<ul><li>零数据保留条款列明了例外，例如存储内容的主动启用功能，故应查看条款</li></ul>
+<h3>3. Together AI</h3>
+<p>Together AI 将 Serverless API 与 Dedicated Inference 配合提供，后者在预留的隔离计算资源上运行。它表示主要开放模型会在第零天上线，其 Serverless 目录包含来自 Z.ai、Moonshot AI、DeepSeek、Qwen 等厂商的数十款模型。</p>
+<p><strong>优点</strong></p>
+<ul><li>Kimi K3.1 Pro、GLM-5.3 和 Tencent Hy4 等较新的模型可以在 Serverless 上使用</li><li>专用端点可以固定在指定地区</li></ul>
+<p><strong>缺点</strong></p>
+<ul><li>其 Serverless 页面中的性能数据来自该公司自己的测试，因此请结合你的工作负载进行测试</li></ul>
+<h3>4. Groq</h3>
+<p>Groq 在自有 LPU 芯片上运行模型，并不是要形成覆盖广泛的目录，而是增加精选模型。Groq 的<a href="https://console.groq.com/docs/models">模型页面</a>列出作为自助生产模型的 GPT OSS 120B、GPT OSS 20B 和 2 款 Whisper 语音模型。Qwen3.8-27B 可通过自助服务以预览形式使用。</p>
+<p><strong>优点</strong></p>
+<ul><li>所列速度较高：GPT OSS 120B 约为每秒 500 token，GPT OSS 20B 约为每秒 1,000 token</li></ul>
+<p><strong>缺点</strong></p>
+<ul><li>Muse Spark Open 与 MiniMax M2.7 列为仅面向企业客户</li><li>预览模型可能在短时间通知后停止服务，因此应关注<a href="https://console.groq.com/docs/deprecations">弃用页面</a></li></ul>
+<h3>5. Cerebras</h3>
+<p>Cerebras 在<a href="https://inference-docs.cerebras.ai/models/overview">共享推理</a>上列出 gpt-oss-120b、Qwen 3.8 27B 与 Inkling 2 Small，其中 Inkling 2 Small 处于预览阶段。它们运行在 Cerebras 自有的晶圆级芯片上，专用推理则提供更多模型，包括较新的大型模型。</p>
+<p><strong>优点</strong></p>
+<ul><li>所列输出速度非常高：gpt-oss-120b 约每秒 3,000 token</li></ul>
+<p><strong>缺点</strong></p>
+<ul><li>Kimi K3.1 Pro 等较新的大模型需要<a href="https://inference-docs.cerebras.ai/capabilities/reasoning">专用推理</a></li></ul>
+<h2>提供开放权重模型首日访问的推理服务商评估评分表</h2>
+<p>对每家服务商进行满分 100 分的评分。若更改权重，请使总计仍为 100。</p>
+<table><thead><tr><th>类别</th><th>权重</th><th>核对内容</th></tr></thead><tbody><tr><td><strong>上线记录</strong></td><td>25</td><td>最近 5 款你关注的模型是否有注明日期的上线文章</td></tr><tr><td><strong>上线时的正确性</strong></td><td>20</td><td>使用自己的提示词得到的结果，以及工具调用和长上下文</td></tr><tr><td><strong>上线后容量</strong></td><td>15</td><td>第一周内的错误率与延迟</td></tr><tr><td><strong>模型范围</strong></td><td>15</td><td>无需联系销售即可使用的模型家族</td></tr><tr><td><strong>数据处理</strong></td><td>10</td><td>认证、数据保留条款、处理地区</td></tr><tr><td><strong>弃用政策</strong></td><td>10</td><td>通知期限以及本年退役模型数量</td></tr><tr><td><strong>向专用容量过渡的途径</strong></td><td>5</td><td>能否在不更改 API 格式的情况下预订 GPU</td></tr></tbody></table>
+<p>如果打算快速迁移生产流量，请提高正确性和容量的权重。</p>
+<h2>DeepInfra 在开放权重模型发布首日访问方面的表现</h2>
+<p>DeepInfra 适合希望尽早测试新开放权重模型，并将优胜模型留在同一平台上的团队。它兼具标有日期的第零天上线文章和广泛的自助服务目录，并通过同一与 OpenAI 兼容的 API 实现模型从 Serverless 到专用端点的迁移。对于超大规模的工作负载，DeepCluster 还提供专用集群。</p>
+<p>建议将 Fireworks AI 或 Together AI 作为第二个来源，以备你需要的模型先上线其中一家的情况。两者均宣传第零天发布，Fireworks AI 默认提供零数据保留，而 Together AI 可以将专用端点固定在指定地区。若某款受支持的特定模型的速度优先于目录覆盖范围，则可以选择 Groq 或 Cerebras。两家的自助服务目录较短，部分模型仅为企业客户或专用推理提供。</p>
+<p><a href="https://deepinfra.com">开始使用 DeepInfra</a>，或浏览<a href="https://deepinfra.com/models">模型目录</a>，查看今日哪些模型已上线。</p>
+<h2>关于推理服务商和开放权重模型首日访问的常见问题</h2>
+<h3>哪些推理服务商在新开放权重模型发布当天即提供访问？</h3>
+<p>DeepInfra、Fireworks AI 和 Together AI 均宣传第零天发布，但覆盖范围因模型而异。要确认具体模型，请比较实验室发布日与服务商公告日期，再亲自调用该模型。</p>
+<h3>哪家推理服务商能够在新开放权重模型发布当天提供托管，并具备首日容量？</h3>
+<p>请问两个问题：模型是否已上线，以及服务商能否应对高峰期正在处理的请求数量？在 DeepInfra 上，公用模型的初始限制为每个模型 200 个并发请求，可以通过控制台申请提高。专用端点没有限流限制。429 错误显示 “Rate limited” 意味着超过了公用模型限制，显示 “Model busy” 则意味着模型已达容量上限。对于公用模型，请稍等片刻后重试。对于专用端点，请提高 <code>max_instances</code>。</p>
+<h3>哪些推理 API 服务商支持最广泛的开放权重模型？</h3>
+<p>按所公布的数量计，Fireworks AI 列出数百款模型，DeepInfra 列出 200 多款，Together AI 则描述 Serverless 上有数十款。服务商可能以不同方式统计模型变体，因此请比较你会用到的模型家族而非总数。</p>
+<h3>是否应该在模型发布当天就迁移生产流量？</h3>
+<p>通常不应该。测试通过后，将小部分流量发送至新模型，并将其错误率、延迟、输出质量与当前模型比较。在结果持续稳定之前，请保持旧模型可用。</p>
+<h3>如何在 DeepInfra 上尝试新模型？</h3>
+<p>创建 API Key，将 OpenAI 客户端指向 <code>https://api.deepinfra.com/v1/openai</code>，并使用模型页面中准确的模型 ID。<a href="https://docs.deepinfra.com/">文档</a>包含相关示例。</p>]]></content:encoded>
     </item>
     <item>
       <title>如何为流量波动剧烈的消费级应用部署 LLM，而不必为空闲 GPU 付费（2026）</title>

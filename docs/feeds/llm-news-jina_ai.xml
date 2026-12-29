@@ -9,11 +9,66 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-jina_ai.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>Omni for Mac：跨文本、图像、音频和视频的设备上搜索</title>
+      <title>Omni for Mac：跨文本、图像、音频和视频的端侧搜索</title>
       <link>https://jina.ai/news/omni-for-mac-on-device-search-across-text-images-audio-and-video/</link>
       <guid isPermaLink="true">https://jina.ai/news/omni-for-mac-on-device-search-across-text-images-audio-and-video/</guid>
       <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Omni for Mac: On-Device Search Across Text, Images, Audio and Video</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/dff69520f136&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/dff69520f136&amp;lang=en">English</a></p>
+<p><a href="https://arxiv.org/abs/2608.05543">omni-macos：Apple Silicon 上的端侧全模态搜索</a></p>
+<p>我们介绍 omni-macos，这是一款将文本、代码、文档、图像、音频和视频嵌入到同一个表征空间中的搜索引擎。它运行在本来就存有这些文件的 Mac 上，因此文件、查询和向量都保留在该机器上。后台索引器与交互式搜索框共享同一设备。每个不同的内容块仅嵌入并存储一次，只需先处理少量内容，就可以让每个文件能够被搜索到。用户输入时，索引器的工作会被划分为更小的任务单元；一项内存设置覆盖所有已识别出会占用统一内存的分配器。当索引规模变大时，查询会扫描其一位（one-bit）副本，对候选短名单进行精确重新评分，并将每种模态的结果按照统一分数尺度在同一列表中排序。引擎也可以完全不占用 GPU，由 Neural Engine（神经网络引擎）运行编码器，CPU 执行搜索。我们在五台 Mac 上测试了 omni-macos，这些设备的加速器宽度最大相差 8 倍、内存容量最大相差 32 倍；同时也在一个带标注的多语言、多模态测试平台上测量了它的排序效果。omni-macos 采用 Apache 2.0 协议开源，地址为 https://github.com/hanxiao/omni-macos。</p>
+<p><a href="https://github.com/hanxiao/omni-macos">hanxiao/omni-macos</a></p>
+<p>Omni for Mac：用任何语言对文档、代码、扫描件、照片、录音和视频进行语义搜索。一款完全在 Apple Silicon 上运行的原生 macOS 应用，同时为 AI agent 提供命令行工具和 MCP 服务器。</p>
+<p><a href="https://hanxiao.io/omni/">Omni for Mac：按语义搜索文件</a></p>
+<p>通过描述内容查找文档、代码、照片、录音和视频。免费、开源，完全在你的 Mac 上运行。</p>
+<p>Omni for Mac 是一款面向本地文件语义搜索的开源应用。它使用 <a href="https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/">jina-embeddings-v5.1-omni</a> 为文档、源代码、扫描页面、照片、录音和视频生成嵌入，并在一个列表中对它们排序。模型和索引均保留在 Mac 上，因此不会将任何文件、查询或向量发送至服务器。Omni 可以在运行 macOS 14 或更高版本的 Apple Silicon 设备上运行，并可通过 Homebrew 安装。</p>
+<pre><code>brew install omni</code></pre>
+<p><img src="https://hanxiao.io/omni/assets/clips/demo-light.webp" alt="在 Omni 中输入“rowing boats on a lake”（湖上的划艇），随着文字输入，船只照片和马奈的一幅画作逐步显示出来"></p>
+<p>输入查询内容时，结果便会显示出来。</p>
+<p>在笔记本电脑进行日常工作时同时运行嵌入模型，会遇到托管式搜索服务不必面对的问题：文件每天都在不断变化，其他应用也需要使用相同的 GPU 和内存，同时一个索引必须容纳全部模态。本文介绍 Omni 如何对图像与文本进行统一排序、如何在没有向量数据库的情况下搜索，以及如何共享 GPU。除非另有说明，测量使用的都是 jina-embeddings-v5.1-omni-nano，<a href="https://arxiv.org/abs/2608.05543">论文</a> 涵盖了完整设计。</p>
+<h2>搜索结果与模型</h2>
+<p>搜索结果会注明文件中与查询匹配的具体位置，例如 PDF 页码、源文件行号、幻灯片、单元格范围或录音中的分钟位置。打开结果即可在文件中定位到该处。文件本身也可作为查询输入，返回相似的图像、视频和文档。</p>
+<p><img src="https://hanxiao.io/omni/assets/clips/attention-light.webp" alt="一篇论文打开并定位到匹配的段落，标注了各段页码，下方是定位到相应行的源文件"></p>
+<p>论文打开并定位至与查询匹配的段落，标注了每段对应的页码。</p>
+<p>Omni 运行三种 Jina 模型。嵌入模型是必需项，另外两种模型可以选择性下载。</p>
+<table><thead><tr><th>模型</th><th>在 Omni 中的用途</th><th>下载大小</th></tr></thead><tbody><tr><td><a href="https://jina.ai/models/jina-embeddings-v5.1-omni-nano/">jina-embeddings-v5.1-omni</a></td><td>搜索、相似文件、图像标签、文件夹映射</td><td>0.4 GB（Nano）或 1.3 GB（Small），另需 0.8 GB 用于音频</td></tr><tr><td><a href="https://jina.ai/api-dashboard/reader/?respond_with=jina-ocr-v1">jina-ocr-v1</a></td><td>将扫描页面和图像转换为 Markdown</td><td>4.5 GB</td></tr><tr><td><a href="https://jina.ai/api-dashboard/reranker/?model=jina-decision-v1">jina-decision-v1</a></td><td>agent 与脚本提出的封闭式问题</td><td>16.1 GB，适用于内存至少为 32 GB 的 Mac</td></tr></tbody></table>
+<h2>图像与文本的统一排序</h2>
+<p>全模态模型会将文本和图像嵌入同一个空间，但这两种模态的评分尺度并不相同。我们用 2,000 张 COCO 图像以及这些图像的 10,000 条描述进行测量。某条描述与它所描述的图像之间的平均余弦相似度为 0.571，而它与同一图像的其他描述之间的平均余弦相似度是 0.641。因此，在按余弦相似度排序的列表中，文本会排在同等相关性的图像之前。</p>
+<p>Omni 将每张图像、扫描页面和视频的分数除以这两个平均值的比值（Nano 为 0.89），音频则采用独立的比值。在由这些图像及其他描述组成的候选集合中，这使匹配图像的排名中位数从第 32 位升至第 11 位。每个模型只需测量一次该比值，所有语言都适用。我们建议对任何混合模态的索引都测量这个比值。</p>
+<p><img src="https://hanxiao.io/omni/assets/clips/chinese-light.webp" alt="Omni 窗口中展示八张山峦和湖泊的照片，这些照片是通过中文查询找到的"></p>
+<p>通过含义为“湖中倒映着雪山”的中文查询找到的照片。</p>
+<h2>不使用向量数据库的搜索</h2>
+<p>近似最近邻索引会需要在每次编辑后修复，且其中的链接会与模型争夺内存。Omni 在每次查询时扫描所有片段，并使用紧凑的向量副本降低扫描成本。首先使用随机化 Hadamard 变换旋转每个向量，然后使每个维度仅占用一位来存储，大小只有其 bf16 表示的十六分之一。一个 Metal 内核对这些编码评分，得分最高的 7,680 个片段组成候选短名单，随后利用原始向量重新排序。</p>
+<p>一部短片解释了扫描过程。</p>
+<p>对于包含来自真实文件的 970 万个片段的索引，全部 510 个测试查询通过候选短名单返回的前十个结果，与完整扫描原始向量得到的结果相同。小型索引以全精度扫描，在低于某个由 GPU 核心数量决定的规模时，这种方法更快。</p>
+<p>该表列出了五台 Mac 上的延迟和索引速度。查询运行在包含 946,568 个片段的索引上，每台设备都保持其日常应用处于打开状态。</p>
+<table><thead><tr><th></th><th>M3 Ultra</th><th>M4 Pro</th><th>M4</th><th>M3 Pro</th><th>M2</th></tr></thead><tbody><tr><td>GPU 核心</td><td>80</td><td>20</td><td>10</td><td>14</td><td>10</td></tr><tr><td>文本查询延迟中位数（ms）</td><td><strong>6.0</strong></td><td>8.9</td><td>13.6</td><td>12.1</td><td>16.3</td></tr><tr><td>相似文件查询延迟中位数（ms）</td><td><strong>3.5</strong></td><td>5.9</td><td>8.7</td><td>7.2</td><td>11.9</td></tr><tr><td>文本索引（tokens/s）</td><td><strong>81,012</strong></td><td>25,776</td><td>12,772</td><td>16,078</td><td>8,967</td></tr><tr><td>图像索引（张/s）</td><td><strong>57.2</strong></td><td>20.6</td><td>10.5</td><td>13.4</td><td>8.6</td></tr><tr><td>视频索引（实时速度的倍数）</td><td><strong>44.3</strong></td><td>16.1</td><td>8.0</td><td>10.1</td><td>5.8</td></tr></tbody></table>
+<p>模型权重、向量和编码都以内存映射文件形式存放，其他应用需要内存时，macOS 可以将它们所占的内存释放掉。载入模型和该索引后，进程占用 363 至 629 MB 内存。</p>
+<h2>复用未变化的内容</h2>
+<p>跟进文件编辑是维护本地索引持续开销最大的部分。Omni 根据内容划定内容块的边界，因此编辑只改变修改位置周围的内容块。每个内容块依据其文本的哈希值仅存储一次，哈希值已知的内容块则跳过模型。这在五台 Mac 上将保存文件的开销中位数降低了 76% 至 88%。</p>
+<p>哈希还降低了从 v5 升级至 v5.1 的开销。这两个版本共用检索用的文本表征空间，因此已有索引会保留其文本向量，只需重新嵌入图像、音频和视频。</p>
+<h2>共享 GPU</h2>
+<p>向 GPU 提交的命令缓冲区无法取消。当索引器提交一次完整的前向传播时，查询就必须等待该过程结束；在 M2 上，等待时间中位数为 564 ms。Omni 每次仅提交几层计算，每组计算量约为 20 ms，并让等待中的查询在两组之间运行。用户正在输入时，每组的规模又缩减至约 2 ms。M2 上的等待时间中位数降至 76 ms，而且所有设备都保持了至少 90% 的索引吞吐量。</p>
+<p>Omni 也可以不占用 GPU。在 Neural Engine 模式下，模型运行在 Neural Engine 上，索引扫描在 CPU 上执行。该表对比两种模式，功耗测量涵盖整个机器，扣除空闲功耗。</p>
+<table><thead><tr><th>GPU / Neural Engine</th><th>M3 Ultra</th><th>M4 Pro</th><th>M4</th><th>M3 Pro</th><th>M2</th></tr></thead><tbody><tr><td>文本索引（tokens/s）</td><td><strong>80,646</strong> / 41,936</td><td>25,497 / <strong>26,705</strong></td><td>12,830 / <strong>23,406</strong></td><td>16,004 / <strong>24,248</strong></td><td>8,644 / <strong>20,581</strong></td></tr><tr><td>图像索引（张/s）</td><td><strong>57.9</strong> / 12.4</td><td><strong>20.8</strong> / 13.6</td><td>10.8 / <strong>11.8</strong></td><td><strong>13.3</strong> / 12.1</td><td>7.6 / <strong>8.2</strong></td></tr><tr><td>功耗（W）</td><td>180 / <strong>38.5</strong></td><td>57.0 / <strong>14.2</strong></td><td>29.6 / <strong>10.7</strong></td><td>35.3 / <strong>14.2</strong></td><td>20.3 / <strong>11.7</strong></td></tr><tr><td>能耗（kJ/百万 token）</td><td>2.3 / <strong>0.93</strong></td><td>2.3 / <strong>0.53</strong></td><td>2.3 / <strong>0.46</strong></td><td>2.2 / <strong>0.59</strong></td><td>2.4 / <strong>0.57</strong></td></tr></tbody></table>
+<p>在 GPU 核心数量不超过 20 的四台 Mac 上，Neural Engine 的文本索引速度比 GPU 更快，而其能耗仅为后者的 20% 至 27%。在 M3 Ultra 上，GPU 在文本和图像索引方面均更快。</p>
+<h2>检索质量</h2>
+<p>我们使用 155 个查询，在包含 239 个文件的带标注集合上评估排序效果。该集合包括十种语言的文档，以及扫描页面、幻灯片、电子表格、照片、录音和视频。命中的结果只有准确定位到对应页面、行或时刻才算有效。Omni 使用 Nano 时达到 0.914 的平均倒数排名（MRR），使用 Small 时为 0.947；Neural Engine 模式则分别达到 0.917 和 0.949。如果同样的向量仅按余弦相似度排序，结果分别为 0.780 和 0.843。</p>
+<p>其中两个步骤贡献了大部分提升。对于包含特定发票号码的文档，嵌入模型给出的分数与其他发票大致相同，因此 Omni 维护了一个小型标识符精确索引，使用 Nano 时，此类查询的分数从 0.500 升至 1.000。上文所述的模态比值则将图像和录音查询的分数从 0.640 提升至 0.791。</p>
+<h2>为 agent 提供访问</h2>
+<p>Omni 通过本地 MCP 服务器和命令行将同一个索引提供给 agent。搜索返回文件、匹配片段及对应页码、行号或时间；图像结果则以一张带编号的拼图形式呈现，供模型查看。</p>
+<p>一部短片演示 agent 如何用 Omni 搜索本地文件。</p>
+<pre><code># Claude Code
+claude mcp add omni -- /Applications/Omni.app/Contents/Helpers/omni mcp
+
+# Codex
+codex mcp add omni -- /Applications/Omni.app/Contents/Helpers/omni mcp
+
+# Command line
+omni search &quot;invoice from february&quot; --top-k 5</code></pre>
+<p>片段对于 agent 十分重要。我们向 Claude 提出了 24 个问题，答案均在测试集合的文件内。当搜索只返回文件时，它答对了 16 道；当搜索同时返回匹配片段，且文件可按页读取时，它答对了 23 道。第二种设置使用的工具调用次数只有第一种的一半。搜索在 Mac 上运行，而 agent 读取的片段会发送给其所用模型的提供商。如需搜索互联网，agent 可使用 <a href="https://github.com/jina-ai/MCP">Jina MCP server</a>。</p>
+<h2>可用性</h2>
+<p>Omni 免费，其<a href="https://github.com/hanxiao/omni-macos">源代码</a>按照 Apache 2.0 协议发布。模型权重遵循 CC BY-NC 4.0 许可，模型的商业使用需要<a href="https://jina.ai/contact-sales/">向我们取得许可</a>。<a href="https://hanxiao.io/omni/">官网</a>提供下载、<a href="https://hanxiao.io/omni/films/">十部短片</a>和<a href="https://hanxiao.io/omni/guides/local-ai-file-search-mac/">与类似应用的对比</a>。</p>]]></content:encoded>
     </item>
     <item>
       <title>jina-embeddings-v5.1-omni：保持模型规模，提升图像、音频和视频嵌入表现</title>

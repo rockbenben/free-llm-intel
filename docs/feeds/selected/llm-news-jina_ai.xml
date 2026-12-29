@@ -9,11 +9,15 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/selected/llm-news-jina_ai.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>Omni for Mac：跨文本、图像、音频和视频的设备上搜索</title>
+      <title>Omni for Mac：跨文本、图像、音频和视频的端侧搜索</title>
       <link>https://jina.ai/news/omni-for-mac-on-device-search-across-text-images-audio-and-video/</link>
       <guid isPermaLink="true">https://jina.ai/news/omni-for-mac-on-device-search-across-text-images-audio-and-video/</guid>
       <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Omni for Mac: On-Device Search Across Text, Images, Audio and Video</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/dff69520f136&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/dff69520f136&amp;lang=en">English</a></p>
+<p><a href="https://arxiv.org/abs/2608.05543">omni-macos：Apple Silicon 上的端侧全模态搜索</a></p>
+<p>我们介绍 omni-macos，这是一款将文本、代码、文档、图像、音频和视频嵌入到同一个表征空间中的搜索引擎。它运行在本来就存有这些文件的 Mac 上，因此文件、查询和向量都保留在该机器上。后台索引器与交互式搜索框共享同一设备。每个不同的内容块仅嵌入并存储一次，只需先处理少量内容，就可以让每个文件能够被搜索到。用户输入时，索引器的工作会被划分为更小的任务单元；一项内存设置覆盖所有已识别出会占用统一内存的分配器。当索引规模变大时，查询会扫描其一位（one-bit）副本，对候选短名单进行精确重新评分，并将每种模态的结果按照统一分数尺度在同一列表中排序。引擎也可以完全不占用 GPU，由 Neural Engine（神经网络引擎）运行编码器，CPU 执行搜索。我们在五台 Mac 上测试了 omni-macos，这些设备的加速器宽度最大相差 8 倍、内存容量最大相差 32 倍；同时也在一个带标注的多语言、多模态测试
+<p><a href="https://jina.ai/news/omni-for-mac-on-device-search-across-text-images-audio-and-video/">阅读完整文章 →</a></p>]]></content:encoded>
     </item>
     <item>
       <title>jina-embeddings-v5.1-omni：保持模型规模，提升图像、音频和视频嵌入表现</title>

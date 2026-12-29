@@ -9,7 +9,7 @@
 
 ## 全部文章（共 81 篇，按日期倒序；无日期条目列于最后）
 
-1. [零训练奖励黑客检测，部署次数减少 60 倍](https://www.ai21.com/blog/find-reward-hacks-before-rl-training/)（2026-12-29） <!--orig:Zero-training reward hack detection with 60× fewer rollouts-->
+1. [零训练检测奖励投机，所需采样轨迹减少至约六十分之一](https://www.ai21.com/blog/find-reward-hacks-before-rl-training/)（2026-12-29） <!--orig:Zero-training reward hack detection with 60× fewer rollouts-->
 2. [初始化时的一个小推动即可恢复隐藏的 RL 更新](https://www.ai21.com/blog/frozen-dither-faster-rl-training/)（2026-12-22） <!--orig:One small nudge at initialization brings hidden RL updates back-->
 3. [Harness Optimizer 实战：六个真实场景](https://www.ai21.com/blog/real-world-use-cases-harness-optimizer/)（2026-12-17） <!--orig:The Harness Optimizer at work: Six real-world use cases-->
 4. [2026 年，我们不再手动调优智能体，转而构建 Harness Optimizer](https://www.ai21.com/blog/stop-tuning-agents-by-hand-harness-optimizer/)（2026-12-17） <!--orig:2026 was the year we stopped hand-tuning agents and built a Harness Optimizer instead-->

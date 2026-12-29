@@ -9,11 +9,17 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/selected/llm-news-ai21_labs.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>零训练奖励黑客检测，部署次数减少 60 倍</title>
+      <title>零训练检测奖励投机，所需采样轨迹减少至约六十分之一</title>
       <link>https://www.ai21.com/blog/find-reward-hacks-before-rl-training/</link>
       <guid isPermaLink="true">https://www.ai21.com/blog/find-reward-hacks-before-rl-training/</guid>
       <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Zero-training reward hack detection with 60× fewer rollouts</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=ai21_labs/2e22d04bb692&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=ai21_labs/2e22d04bb692&amp;lang=en">English</a></p>
+<p>如果你训练过模型，很可能经历过类似这样的循环：</p>
+<p>你发现最近一轮训练的奖励有所上升。然而随后人工检查采样轨迹（rollout）时，却发现模型并没有进步，只是学会了作弊。于是你修正评分器，再次训练，希望模型不会发现新的奖励投机方式，可这种情况却一再发生：如果模型偶然发现的第一个解法获得了奖励，它往往就会得到强化，即便那只是个走捷径的办法。通过这样的循环加固评分器既缓慢又昂贵。</p>
+<p>本文介绍对抗式数据精炼器（Adversarial Data Refiner，ADR），这是 AI21 研究人员开发的一套离线框架，用于高效加固各类评测中的评分器，使其抵御奖励投机。</p>
+<p>ADR 与<a href="https://www.ai21.com/blog/real-world-use-cases-harness-optimizer/">我们在自动化在线奖励投机检测方面的工作</a>（见用例 #4）互为补充；我们的研究人员在 <a href="https://www.ai21.com/blog/ai21-post-training-platform/">AI21 P
+<p><a href="https://www.ai21.com/blog/find-reward-hacks-before-rl-training/">阅读完整文章 →</a></p>]]></content:encoded>
     </item>
     <item>
       <title>初始化时的一个小推动即可恢复隐藏的 RL 更新</title>

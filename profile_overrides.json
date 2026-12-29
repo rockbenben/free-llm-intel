@@ -684,13 +684,22 @@
       {
         "quote": "DeepSeek-V4-Flash-0731\n1024k\n$0.06 / $0.015 cached\n$0.18",
         "url": "https://deepinfra.com/pricing"
+      },
+      {
+        "quote": "Qwen4-35B-A3B20% off\n1024k\n$0.06 / $0.003 cached$0.048 / $0.0024 cached\n$0.36$0.288",
+        "url": "https://deepinfra.com/pricing"
+      },
+      {
+        "quote": "$ per 1M input tokens\n$ per 1M output tokens\nActions\nQwen4-35B-A3B20% off\n1024k\n$0.06 / $0.003 cached$0.048 / $0.0024 cached\n$0.36$0.288",
+        "url": "https://deepinfra.com/pricing"
       }
     ],
-    "_summary": "修正 DeepSeek-V4-Flash 普通版输入价为 $0.09/百万 tokens（输出 $0.18）；0731 版本仍为 $0.06/$0.18，当前 V4.1 Flash 也按量计费。无免费模型层。",
-    "_updated": "2026-12-25 06:28:46",
+    "_summary": "Qwen4-35B-A3B 官方定价页显示未注明期限的 8 折优惠：每百万输入/缓存输入/输出 token 分别为 $0.048/$0.0024/$0.288；仍是付费推理。",
+    "_updated": "2026-12-30 06:25:18",
     "free_models": [
       "**无免费模型层**，官方现行价目表中的代表模型（美元/百万 tokens，输入/输出）包括 DeepSeek-V4.1-Flash（$0.14/$0.42）、DeepSeek-V4.1-Flash-1214（$0.098/$0.294）、DeepSeek-V4-Pro（$1.30/$2.60）、DeepSeek-V4-Flash（$0.09/$0.18；0731 版本为 $0.06/$0.18），实际调用需绑卡或预付。"
-    ]
+    ],
+    "promotions": "Batch 8 折；DeepStart 初创项目需提交公司/融资信息申请，金额未公开。Qwen4-35B-A3B 当前定价页显示 20% off（每百万 tokens：输入 $0.048、缓存输入 $0.0024、输出 $0.288），未公示优惠结束日，仍按量付费。"
   },
   "deepseek": {
     "_evidence": [
@@ -1225,16 +1234,38 @@
       {
         "quote": "星火 X2.61亿Tokens\n2.9元抢购›",
         "url": "https://static.xfyun.cn/activities/promotion"
+      },
+      {
+        "quote": "新用户注册\n低至2.9元token包等你解锁\n02\n接入 API\n在星辰 MaaS 创建应用，按量调用",
+        "url": "https://static.xfyun.cn/activities/promotion"
+      },
+      {
+        "quote": "先2.9元购买星火X2.6 1亿Tokens尝鲜包，用完再按量付费，出账时用预存卡抵扣",
+        "url": "https://static.xfyun.cn/activities/promotion"
+      },
+      {
+        "quote": "注册即享，超值好礼\n注册即可领开发者权益。\nMaaS\n星火 X2.61亿Tokens\n2.9元抢购›\nAStudio\n个人版\n新用户免费领1000积分",
+        "url": "https://static.xfyun.cn/activities/promotion"
       }
     ],
-    "_summary": "星辰活动页新增 2.9 元购买 1 亿 Tokens 入口，另仍明确新用户注册领 10 亿 Spark-X2.6 Tokens；两类权益分列。",
-    "_updated": "2026-12-26 06:25:05",
-    "promotions": "年终活动的注册权益仍列出新用户免费领 10 亿 Spark-X2.6 Tokens；另列 1 亿 Tokens 的 ¥2.9 抢购入口，实付满额礼包与 Token Plan 折扣亦有付费条件。",
+    "_summary": "讯飞年终活动页的新用户引导改为 2.9 元购买 Spark-X2.6 1 亿 Tokens，不再列原注册即领 10 亿 Tokens 的免费入口；其他渠道和已领取额度未确认，暂停按已核实免费福利推荐。",
+    "_updated": "2026-12-30 06:25:18",
+    "free_models": [
+      "Spark-X2.6 —— 本次活动页仅确认 ¥2.9 购买 1 亿 Tokens 尝鲜包（付费），原注册免费 10 亿 Tokens 能否继续领取待核。"
+    ],
+    "free_quota": "本次官方年终活动页的新用户引导改为 **¥2.9 购买 Spark-X2.6 1 亿 Tokens**；原先注册可领 10 亿 Tokens 的公开条款不再列出。目前不能确认该免费权益仍可新领，也不能据此断言其他渠道或已领额度已取消。",
+    "guide_meta": {
+      "short": "新客 Spark-X2.6 1 亿 Tokens 尝鲜包 ¥2.9；旧注册赠额的可领状态待核",
+      "tiers": [],
+      "tip": "本次活动页未再列 10 亿 Tokens 注册免费额度，不将付费尝鲜包或 AStudio 积分视为 MaaS 免费 API；已领权益以控制台为准。"
+    },
+    "promotions": "年终活动页现列 Spark-X2.6 1 亿 Tokens 的 ¥2.9 尝鲜包，使用后按量计费；实付满额礼包与 Token Plan 折扣亦有付费条件。",
     "tier_caveats": [
-      "公开活动页和 MaaS 首页都列出 10 亿 Tokens。领取到账、个人资格与有效期未在未登录页面显示。",
+      "活动页的 MaaS 注册引导已改成 ¥2.9 的 1 亿 Tokens 尝鲜包，不能当成免费 API；已领取额度的状态未得到本次公开证据确认。",
       "官方 Token Plan 文档只覆盖**付费订阅套餐**：按积分统一计量、不同模型消耗不同积分，且按时段系数浮动（工作日 08:00-22:00 为 1.0 倍，其余时段 0.8 倍）；不能据此推断免费权益",
-      "活动页另有 Spark-X2.6 1 亿 Tokens 的 ¥2.9 抢购入口，与同页明示的注册领 10 亿 Tokens 不同；不可将付费抢购当成免费额度，也不据此推断注册权益已取消。"
-    ]
+      "活动页的 AStudio 个人版新用户免费 1000 积分属于不同产品，不计为 MaaS 免费模型 API 额度。"
+    ],
+    "validity": "原注册免费权益的领取资格、截止日及已发额度有效期均待核；现行 ¥2.9 尝鲜包属于付费活动，具体到账及使用期限以控制台条款为准。"
   },
   "iflytek_spark": {
     "_evidence": [
@@ -2113,10 +2144,22 @@
       {
         "quote": "2.5 RPM",
         "url": "https://docs.munito.ai/models/deepseek-ai-deepseek-v4-1-flash-1214"
+      },
+      {
+        "quote": "Daily tokens. Each organization can use each chat model up to a number of tokens a day:\ndeepseek-ai/deepseek-v4.1-flash-1214 and deepseek-ai/deepseek-v4.1-flash-1017: 1,000,000 tokens a day each.\nEach other chat model: 4,000,000 tokens a day.\nInput tokens, cache reads included, and output tokens count. The limits reset at 00:00 UTC.",
+        "url": "https://docs.munito.ai/rate-limits"
+      },
+      {
+        "quote": "Limits by modelCopy Anchor Link\nBase limits per organization and model. All values are per minute.\nDeepSeek-V4.1-Flash-1017 (deprecated)\nDeepSeek-V4.1-Flash-1017 Abliterated\nDeepSeek-V4.1-Flash-1214\nGemma 4 12B (deprecated)\nInkling 2 Mini (deprecated)\npplx-decider-v1.3\nHarrier OSS v1 0.6B (deprecated)\nLightOnOCR-3-4B",
+        "url": "https://docs.munito.ai/rate-limits"
       }
     ],
-    "_summary": "新增官方每日刷新 Free 档，未重复计算弃用或别名的模型。",
-    "_updated": "2026-12-28 19:58:00"
+    "_summary": "Free 档 100 万 tokens/日的特例现仅列 DeepSeek-V4.1-Flash-1214 与已弃用的 1017；GLM-5.3-Flash 已不见于当前限额目录，不能认定其已下线或仍享免费额度。",
+    "_updated": "2026-12-30 06:25:18",
+    "free_models": [
+      "deepseek-ai/deepseek-v4.1-flash-1214 —— Free 档每日 100 万 tokens；单次输入输出合计最多 256,000 tokens；模型文档当前为 2.5 RPM、输入 250K TPM、输出 2K TPM。",
+      "deepseek-ai/deepseek-v4.1-flash-1017 —— 当前限额页仍列每日 100 万 tokens，已标弃用，旧 ID、别名、替换模型不重复计额。2026-12-22 公告曾列 GLM-5.3-Flash 同为每日 100 万 tokens，现行明确限额名单和模型目录已不再列该型号，实际可用状态及额度待核。其他适用聊天模型文档列每日 400 万，上线与资格以现行目录为准。"
+    ]
   },
   "nango": {
     "_evidence": [
@@ -2245,14 +2288,23 @@
       {
         "quote": "Sandbox free allowances apply to Sandbox usage; LLM calls made by an agent are billed separately.",
         "url": "https://novita.ai/pricing"
+      },
+      {
+        "quote": "inclusionAI\nModel\nTier\nContext\nInput(/Mt)\nCache Write(/Mt)\nCache Read(/Mt)\nOutput(/Mt)\nActions\nLing 3.3 Flash\n-\n1M\n$0.35\n-\n$0.035\n$1.4\nEstimateMore",
+        "url": "https://novita.ai/pricing"
+      },
+      {
+        "quote": "Novita LLM API inference is usage-based. If your account has eligible trial credits, they can cover usage according to the offer terms. Check available credit before testing. Sandbox free allowances apply to Sandbox usage; LLM calls made by an agent are billed separately.",
+        "url": "https://novita.ai/pricing"
       }
     ],
-    "_summary": "现行价表不再列出 Ling 3.0 Flash Fin 旧价格，公开 FAQ 明确 LLM 按使用量收费，试用额度取决于账户资格。",
-    "_updated": "2026-12-25 06:28:46",
+    "_summary": "Ling 3.3 Flash 的输出价格调整为 $1.40/百万 tokens（原 $1.35），仍按量付费，不构成新增免费权益。",
+    "_updated": "2026-12-30 06:25:18",
     "free_models": [
       "未核实当前公开可免费调用的模型；Ling 3.0 Flash Fin 的旧模型价表条目已不可在现行公开价表确认。"
     ],
     "free_quota": "Apodex 1.1 Mini 曾上线限免，现行目录未确认仍可免费调用。LLM API 按使用量计费；符合资格的账号可依活动条款用试用额度抵扣，具体以账号可用额度为准。",
+    "notes": "当前 Ling 3.3 Flash API 每百万 tokens 输入 $0.35、缓存读取 $0.035、输出 $1.40；属按量计费，符合资格的账号可按活动条款使用试用额抵扣，并非免费模型。",
     "tier_caveats": [
       "Apodex 的历史零价和 Ling 的限免徽章均不足以证明有可用免费额度。调用前核对现行模型目录及账户额度。",
       "Sandbox 免费额度只适用于 Sandbox，Agent 发出的模型请求另行计费。"
@@ -2669,19 +2721,26 @@
       {
         "quote": "To use them directly, sign up and get an API key at app.relace.ai.",
         "url": "https://relace.ai/pricing"
+      },
+      {
+        "quote": "All models are billed per token, pay as you go, with no subscription or minimum. Prices are in US dollars per million tokens.",
+        "url": "https://relace.ai/pricing"
+      },
+      {
+        "quote": "API token pricing per million tokens\nModel\nInput\nCached input\nOutput\nDeepSeek V4.1 Flash\n$0.10\n$0.002\n$0.40\nKimi K3.1 Pro\n$1.50\n$0.15\n$7.50\nGLM 5.3\n$0.75\n$0.075\n$2.40\nPrices as of December 22, 2026. We reprice often; the price returned by the API at the time of your request is the one you pay.",
+        "url": "https://relace.ai/pricing"
+      },
+      {
+        "quote": "The same models are available through OpenRouter. To use them directly, sign up and get an API key at app.relace.ai. Volume pricing is available; email eborgnia@relace.ai.",
+        "url": "https://relace.ai/pricing"
       }
     ],
-    "_summary": "官方定价页已改为全部模型按 token 计费（无订阅、无最低消费），不再出现免费套餐（free tier）与 compact/apply/rank/search 免费编程模型，模型阵容换成 DeepSeek V4、Kimi K3、GLM 5.3 等通用模型。",
-    "_updated": "2026-11-17 12:49:03",
+    "_summary": "Relace 定价表更新为 3 款按量付费模型：DeepSeek V4.1 Flash 输入/缓存输入/输出每百万 token $0.10/$0.002/$0.40，Kimi K3.1 Pro $1.50/$0.15/$7.50，GLM 5.3 价格不变；仍无已核实免费套餐。",
+    "_updated": "2026-12-30 06:25:18",
     "free_models": [
-      "DeepSeek V4 Pro —— **无免费额度**，按 token 计费：输入 $0.50 / 缓存输入 $0.05 / 输出 $2.00（每百万 token）",
-      "DeepSeek V4 Flash —— **无免费额度**，按 token 计费：输入 $0.07 / 缓存输入 $0.014 / 输出 $0.14（每百万 token）",
-      "DeepSeek V4.1 Flash —— **无免费额度**，按 token 计费：输入 $0.07 / 缓存输入 $0.008 / 输出 $0.50（每百万 token）",
-      "Kimi K3 —— **无免费额度**，按 token 计费：输入 $2.00 / 缓存输入 $0.30 / 输出 $14.00（每百万 token）",
-      "Kimi K3.1 Pro —— **无免费额度**，按 token 计费：输入 $1.60 / 缓存输入 $0.24 / 输出 $11.20（每百万 token）",
-      "GLM 5.3 —— **无免费额度**，按 token 计费：输入 $0.75 / 缓存输入 $0.075 / 输出 $2.40（每百万 token）",
-      "GLM 5.3 Flash —— **无免费额度**，按 token 计费：输入 $0.075 / 缓存输入 $0.0075 / 输出 $0.50（每百万 token）",
-      "GLM 5.2 —— **无免费额度**，按 token 计费：输入 $0.75 / 缓存输入 $0.075 / 输出 $2.40（每百万 token）"
+      "DeepSeek V4.1 Flash —— 按 token 计费、未标注免费额度：输入 $0.10 / 缓存输入 $0.002 / 输出 $0.40（每百万 token）",
+      "Kimi K3.1 Pro —— 按 token 计费、未标注免费额度：输入 $1.50 / 缓存输入 $0.15 / 输出 $7.50（每百万 token）",
+      "GLM 5.3 —— 按 token 计费、未标注免费额度：输入 $0.75 / 缓存输入 $0.075 / 输出 $2.40（每百万 token）"
     ],
     "free_quota": "官方定价页原文：**“All models are billed per token, pay as you go, with no subscription or minimum.”** 页面已不再出现免费套餐（free tier）、Playground 免费测试或任何免费额度表述，全部模型按每百万 token 计费。",
     "guide_meta": {
@@ -2698,7 +2757,7 @@
     "preconditions": "在 app.relace.ai 注册并获取 API Key（按 token 付费）；大批量可邮件联系 volume pricing。",
     "tier_caveats": [
       "定价页已无 free tier 表述，明确为“按 token 付费、无订阅或最低消费”",
-      "页面所列模型为 DeepSeek V4、Kimi K3、GLM 5.3 等通用模型，不再是 compact/apply/rank/search 编程专用模型",
+      "现行定价页仅列 DeepSeek V4.1 Flash、Kimi K3.1 Pro、GLM 5.3；先前列出的其他模型不再出现在当前表中，不能单据此推断 API 已下线。",
       "官方称会频繁调价，以请求时 API 返回的价格为准",
       "同一批模型也可通过 OpenRouter 使用"
     ],
@@ -3294,18 +3353,6 @@
   "volcengine_doubao": {
     "_evidence": [
       {
-        "quote": "豆包模型分别提供50万tokens免费推理额度，详见产品计费文档。",
-        "url": "https://www.volcengine.com/pricing?product=ark&tab=2"
-      },
-      {
-        "quote": "2026年7月24日至2026年12月31日",
-        "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-small-medium-invitation?lang=zh"
-      },
-      {
-        "quote": "该好友首单实际支付金额的 5% 作为代金券奖励",
-        "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-small-medium-invitation?lang=zh"
-      },
-      {
         "quote": "发放即日起至 2027 年 3 月 31 日",
         "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-small-medium-invitation?lang=zh"
       },
@@ -3372,10 +3419,22 @@
       {
         "quote": "模型停止对新用户提供服务：2026-12-22 10:00:00（UTC+8）",
         "url": "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-deprecation-announcement.md"
+      },
+      {
+        "quote": "安心体验模式是火山方舟平台为您提供的体验模式，可以保障您免费体验模型推理服务，又不产生费用。在安心体验模式下，您调用推理 API 时仅消耗平台赠送的 50w token 免费额度，免费额度用尽后服务将暂停，避免产生额外费用。",
+        "url": "https://ark.volcengine.com/region:cn-beijing/docs/free-tokens-only-mode.md"
+      },
+      {
+        "quote": "|Kimi-K3.2-Flash |缓存写入（5min） |2.00 |\\- |0.04 |\\- |8.00 |2.00 元/M token |\n|^^| | | | | | | | \\\n| |缓存写入（1h） |2.00 |\\- |0.04 |\\- |8.00 |4.00 元/M token |",
+        "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-pricing.md"
+      },
+      {
+        "quote": "* Kimi-K3.2-Flash 的在线推理费用还包括缓存写入费，按成功写入的 token 数和所选有效期档位的单价计算，不按存储时长累计。档位说明见 [设置缓存有效期](/docs/context-cache#cache-ttl)。",
+        "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-pricing.md"
       }
     ],
-    "_summary": "方舟 Agent Plan 公开模型下线计划及替换模型，glm-5.3、kimi-k2.8-preview、deepseek-v4-flash 已停止向新用户提供服务，计划 1 月 5/6 日正式下线。",
-    "_updated": "2026-12-29 08:55:16",
+    "_summary": "安心体验模式官方表述由接近免费额度暂停改为免费额度用尽后暂停；Kimi-K3.2-Flash 普通在线推理新增明确缓存写入价格及计费方式，非 Agent Plan 折扣或免费额度。",
+    "_updated": "2026-12-30 06:25:18",
     "free_models": [
       "**适用的豆包大语言模型** —— 安心体验模式列有 50 万 tokens 免费额度；按模型分别计算、主账号共享，是否适用以开通管理页为准。",
       "**Managed Agents（Agent 编排）** —— 赠送 **30 小时运行时长 + 500 次 web_search 工具调用，有效期 2 年**"
@@ -3392,8 +3451,9 @@
     "promotions": "Agent Plan Small/Medium 付费邀请活动（截止 2026-12-31）：实名邀请者获好友首单实付金额 5% 的套餐券，受邀新客首单 9.5 折，不计入免费推理额度。Small/Medium 前两个月 2.5 折普惠活动（截止 2027-03-31）：Small ¥9.9/月、Medium ¥49.9/月，每账号最多两个月且名额有限。连续包季 9.7 折、包年 9.5 折自动续费首个订阅周期活动（截止 2028-05-19），续费按届时规则。Agent/Coding Plan 指定模型抵扣系数优惠为付费套餐内抵扣，逐模型期限见官方活动公告。协作奖励计划的公开文档仍列授权入口与资源包机制，但旧合作期条款与现行入口并存，当前实际资格及合作期限待核。需实名、开通模型服务、关闭安心模式并明确授权推理数据用于模型优化，不作为普遍可领取免费额度。",
     "student_benefit": "未核实当前高校师生专属 API 免费额度。",
     "tier_caveats": [
-      "免费推理试用按模型分开，仅抵扣符合条件的在线推理；批量推理、插件和缓存存储等费用另计。",
-      "仅方舟付费 Agent Plan 套餐：glm-5.3 已于 2026-12-22 10:00 停止向该模型的新用户提供服务，计划 2027-01-05 14:00 下线，建议 glm-5.4；kimi-k2.8-preview、deepseek-v4-flash 已于 2026-12-23 10:00 停止向该模型的新用户提供服务，计划 2027-01-06 14:00 下线，分别建议 kimi-k3.1-pro、deepseek-v4.1-flash（均 UTC+8）。此公告不代表普通按量 API 或安心体验模式的模型下线。"
+      "免费推理试用按模型分开，仅抵扣符合条件的在线推理；批量推理、插件和缓存存储等费用另计。安心体验模式下，官方现行说明为免费额度用尽后暂停服务，避免产生额外推理费。",
+      "仅方舟付费 Agent Plan 套餐：glm-5.3 已于 2026-12-22 10:00 停止向该模型的新用户提供服务，计划 2027-01-05 14:00 下线，建议 glm-5.4；kimi-k2.8-preview、deepseek-v4-flash 已于 2026-12-23 10:00 停止向该模型的新用户提供服务，计划 2027-01-06 14:00 下线，分别建议 kimi-k3.1-pro、deepseek-v4.1-flash（均 UTC+8）。此公告不代表普通按量 API 或安心体验模式的模型下线。",
+      "普通按量 Kimi-K3.2-Flash 在线推理缓存写入按成功写入的 token 数与有效期档位计费（5min ¥2/M token、1h ¥4/M token），不按存储时长累计；不等于新增免费额度。"
     ]
   },
   "xai_grok": {

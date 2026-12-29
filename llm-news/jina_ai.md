@@ -9,7 +9,7 @@
 
 ## 全部文章（共 51 篇，按日期倒序；无日期条目列于最后）
 
-1. [Omni for Mac：跨文本、图像、音频和视频的设备上搜索](https://jina.ai/news/omni-for-mac-on-device-search-across-text-images-audio-and-video/)（2026-12-29） <!--orig:Omni for Mac: On-Device Search Across Text, Images, Audio and Video-->
+1. [Omni for Mac：跨文本、图像、音频和视频的端侧搜索](https://jina.ai/news/omni-for-mac-on-device-search-across-text-images-audio-and-video/)（2026-12-29） <!--orig:Omni for Mac: On-Device Search Across Text, Images, Audio and Video-->
 2. [jina-embeddings-v5.1-omni：保持模型规模，提升图像、音频和视频嵌入表现](https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/)（2026-12-19） <!--orig:jina-embeddings-v5.1-omni: Stronger Image, Audio and Video Embeddings at the Same Size-->
 3. [jina-decision-v1：在安全性上领先的通用决策模型](https://jina.ai/news/jina-decision-v1-a-general-decision-model-that-leads-on-security/)（2026-12-15） <!--orig:jina-decision-v1: A General Decision Model That Leads on Security-->
 4. [EMNLP 2026 交流会：用嵌入、重排序和小语言模型改进搜索](https://jina.ai/news/emnlp2026-bof-embeddings-rerankers-smalllm-for-better-search/)（2026-10-11） <!--orig:EMNLP 2026 BoF on Embeddings, Rerankers and Small LMs for Better Search-->

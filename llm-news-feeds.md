@@ -4,7 +4,7 @@
 
 ## 厂商博客 / 更新动态订阅源
 
-> 由 `crawler_llm_intel.py` 自动整理，最近整理：**2026-12-30 06:17:26**。
+> 由 `crawler_llm_intel.py` 自动整理，最近整理：**2026-12-30 06:28:00**。
 >
 > 各厂商的官方博客、工程文章、更新日志**单独维护在此**，不混入 README 的免费额度情报；
 > 每个厂商下方列出从官方 RSS / 博客页**实际抓取的最新文章**（标题自动汉化、附发布日期与原文链接）。
@@ -312,8 +312,8 @@
 ### Amazon Bedrock (aws_bedrock)
 - 📡 [官方 RSS](https://aws.amazon.com/blogs/machine-learning/category/artificial-intelligence/amazon-machine-learning/amazon-bedrock/feed/)：`https://aws.amazon.com/cn/blogs/machine-learning/category/artificial-intelligence/amazon-machine-learning/amazon-bedrock/feed/`
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [重用层：当人工智能工程师离开房间时会发生什么复合](https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/)（2026-12-29）
-  2. [无需人工、无需浏览器、没有问题：使用 Amazon Bedrock AgentCore 进行受控模型访问](https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/)（2026-12-29）
+  1. [复用层：AI 工程师离开后，什么仍能持续积累？](https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/)（2026-12-29）
+  2. [无人值守、无需浏览器：借助 Amazon Bedrock AgentCore 实现受治理的模型访问](https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/)（2026-12-29）
   3. [WEX 如何借助 Amazon Bedrock AgentCore 构建适用于人员和 agent 的共享身份感知 MCP Gateway](https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/)（2026-12-28）
   4. [Amazon Bedrock Managed Agents for OpenAI 现已推出（预览版）](https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/)（2026-12-28）
   5. [为快速迭代的模型做好设计：Amazon Bedrock 基础模型生命周期终止管理](https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/)（2026-12-28）
@@ -362,7 +362,7 @@
   2. [2026 年为客户建设及运营自有 GPU 集群的最佳托管服务商](https://deepinfra.com/blog/managed-gpu-cluster-providers-you-own)（2026-12-29）
   3. [Batch、Flex 与 Priority：如何为开源 LLM 选择推理档位（2026）](https://deepinfra.com/blog/batch-flex-priority-inference-tiers)（2026-12-29）
   4. [2026 年企业开放权重 LLM 推理的 AWS Bedrock 替代方案](https://deepinfra.com/blog/aws-bedrock-alternatives-open-weight-llms)（2026-12-29）
-  5. [2026 年文档处理代理的最佳视觉、OCR 和嵌入 API](https://deepinfra.com/blog/vision-ocr-embedding-apis-document-agents)（2026-12-29）
+  5. [2026 年适用于文档处理智能体的最佳视觉、OCR 与嵌入 API](https://deepinfra.com/blog/vision-ocr-embedding-apis-document-agents)（2026-12-29）
   - 📄 完整文章归档（共 91 篇）：[deepinfra.md](llm-news/deepinfra.md)
 
 ### Modular (modular_cloud)
@@ -380,7 +380,7 @@
   - 🔌 官方未提供 RSS/Atom 订阅源，条目取自官方数据接口
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-ai21_labs.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-ai21_labs.xml)
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [零训练奖励黑客检测，部署次数减少 60 倍](https://www.ai21.com/blog/find-reward-hacks-before-rl-training/)（2026-12-29）
+  1. [零训练检测奖励投机，所需采样轨迹减少至约六十分之一](https://www.ai21.com/blog/find-reward-hacks-before-rl-training/)（2026-12-29）
   2. [初始化时的一个小推动即可恢复隐藏的 RL 更新](https://www.ai21.com/blog/frozen-dither-faster-rl-training/)（2026-12-22）
   3. [Harness Optimizer 实战：六个真实场景](https://www.ai21.com/blog/real-world-use-cases-harness-optimizer/)（2026-12-17）
   4. [2026 年，我们不再手动调优智能体，转而构建 Harness Optimizer](https://www.ai21.com/blog/stop-tuning-agents-by-hand-harness-optimizer/)（2026-12-17）
@@ -391,7 +391,7 @@
 - 页面：[官方博客](https://jina.ai/news/)
   - 📡 RSS/Atom：https://jina.ai/feed.rss
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [Omni for Mac：跨文本、图像、音频和视频的设备上搜索](https://jina.ai/news/omni-for-mac-on-device-search-across-text-images-audio-and-video/)（2026-12-29）
+  1. [Omni for Mac：跨文本、图像、音频和视频的端侧搜索](https://jina.ai/news/omni-for-mac-on-device-search-across-text-images-audio-and-video/)（2026-12-29）
   2. [jina-embeddings-v5.1-omni：保持模型规模，提升图像、音频和视频嵌入表现](https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/)（2026-12-19）
   3. [jina-decision-v1：在安全性上领先的通用决策模型](https://jina.ai/news/jina-decision-v1-a-general-decision-model-that-leads-on-security/)（2026-12-15）
   4. [EMNLP 2026 交流会：用嵌入、重排序和小语言模型改进搜索](https://jina.ai/news/emnlp2026-bof-embeddings-rerankers-smalllm-for-better-search/)（2026-10-11）

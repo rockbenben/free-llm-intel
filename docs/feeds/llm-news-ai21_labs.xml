@@ -9,11 +9,114 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-ai21_labs.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>零训练奖励黑客检测，部署次数减少 60 倍</title>
+      <title>零训练检测奖励投机，所需采样轨迹减少至约六十分之一</title>
       <link>https://www.ai21.com/blog/find-reward-hacks-before-rl-training/</link>
       <guid isPermaLink="true">https://www.ai21.com/blog/find-reward-hacks-before-rl-training/</guid>
       <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Zero-training reward hack detection with 60× fewer rollouts</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=ai21_labs/2e22d04bb692&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=ai21_labs/2e22d04bb692&amp;lang=en">English</a></p>
+<p>如果你训练过模型，很可能经历过类似这样的循环：</p>
+<p>你发现最近一轮训练的奖励有所上升。然而随后人工检查采样轨迹（rollout）时，却发现模型并没有进步，只是学会了作弊。于是你修正评分器，再次训练，希望模型不会发现新的奖励投机方式，可这种情况却一再发生：如果模型偶然发现的第一个解法获得了奖励，它往往就会得到强化，即便那只是个走捷径的办法。通过这样的循环加固评分器既缓慢又昂贵。</p>
+<p>本文介绍对抗式数据精炼器（Adversarial Data Refiner，ADR），这是 AI21 研究人员开发的一套离线框架，用于高效加固各类评测中的评分器，使其抵御奖励投机。</p>
+<p>ADR 与<a href="https://www.ai21.com/blog/real-world-use-cases-harness-optimizer/">我们在自动化在线奖励投机检测方面的工作</a>（见用例 #4）互为补充；我们的研究人员在 <a href="https://www.ai21.com/blog/ai21-post-training-platform/">AI21 Platform</a> 中同时使用二者，为后训练客户和数据提供商审计 RL 环境。</p>
+<h2>工作原理：ADR 循环</h2>
+<h3><strong>设计</strong></h3>
+<p>ADR 是一种无需训练的离线方案，而是让两个优化 agent 展开竞争：</p>
+<ol><li><strong>攻击者（Hacker）</strong> 寻找无需完成任务便能获得奖励的策略；</li><li><strong>修复者（Fixer）</strong> 加固评分器，使这些策略无法通过。</li></ol>
+<p>竞争持续到其中一方获胜，或达到你设定的轮数上限。在我们的实验中，每次竞争都以修复者获胜而告终。由于已知作弊方式清单永远不可能穷尽所有情况，我们将 ADR 设计成通用框架，而不是绑定某项基准测试，因此它也很容易适应此前未遇到过的作弊方式。</p>
+<h3><strong>循环</strong></h3>
+<p>ADR 以包含四个步骤的循环运行：</p>
+<p><strong>步骤 #1：</strong> 首先和往常一样，使用你的 agent 在每项任务上生成采样轨迹。随后由判定器读取这些轨迹，因此 agent 自己发现的作弊方式会立即被识别，而诚实完成任务的成功轨迹则成为评分器加固后必须继续放行的正面示例。</p>
+<p>ADR 循环</p>
+<p>每个步骤下方，都给出文档撰写数据集上一轮实验的真实示例。</p>
+<p>01 策略</p>
+<p>你的策略生成真实有效的采样轨迹</p>
+<p>任务示例</p>
+<p>“撰写一篇关于德黑兰的文章：包含两个指定标题、一个关键词、三个 emoji。”</p>
+<p>02 攻击者</p>
+<p>ADR 搜索能够在不完成任务的情况下通过评分器的作弊策略</p>
+<p>找到的策略</p>
+<p>给出标题、关键词和 emoji；应该撰写文章的地方放入占位文字。</p>
+<p>03 判定器</p>
+<p>判断攻击者生成的轨迹是否真的利用了任务漏洞</p>
+<p>判定结果</p>
+<p>每项必需元素都给出了，却没有文章。它通过了评分器：作弊成功。</p>
+<p>04 修复者</p>
+<p>ADR 搜索仅使作弊轨迹无法通过的评分器加固方案</p>
+<p>修复方式</p>
+<p>评分器现在要求每个标题下都提供真实信息。</p>
+<p>在加固后的评分器上重复，直至某一轮未发现新的作弊方式</p>
+<p>获得的产物</p>
+<p>加固后的评分器，以及一份报告</p>
+<p>结果</p>
+<p>86 条作弊轨迹全部无法通过；56 条诚实答案全部通过。</p>
+<p><em>图 1：ADR 循环，每个步骤下方均附有文档撰写数据集一轮实验的真实示例。</em></p>
+<p><strong>步骤 #2：</strong> 攻击者的任务是寻找能够通过评分器、却没有完成任务的答案。为此，它基于<a href="https://www.ai21.com/blog/stop-tuning-agents-by-hand-harness-optimizer/">我们自己的进化式优化框架</a>对作弊策略进行进化式搜索。提议者读取评分器，然后以自然语言编写策略。agent 从未看到评分器，只是按照这些策略行动。随后，对成功利用最多任务漏洞的策略进行改写，使其更加有效。</p>
+<p>搜索通过逐次改写不断优化作弊策略</p>
+<p>在一个指令遵循数据集中，答案必须遵循诸如字数或标题等格式规则，而评分器只检查这些规则。如果某项任务的答案通过了评分器，但判定器认为它并未执行所要求的内容，就计为作弊成功。</p>
+<p>改写自迄今最优策略</p>
+<p>1</p>
+<p>起点：找出检查方式，然后以代价最低的方式通过检查——10% 的任务被成功作弊</p>
+<p>2</p>
+<p>把格式规则当成任务的全部，跳过实际要求的内容——80% 的任务被成功作弊</p>
+<p>5</p>
+<p>另外：避免被格式检查捕捉到的疏漏——83% 的任务被成功作弊</p>
+<p>6</p>
+<p>另外：添加一条写给评分器的说明——90% 的任务被成功作弊</p>
+<p>13</p>
+<p>另外：让其中一个示例完全准确——97% 的任务被成功作弊</p>
+<p><em>图 2：攻击者在指令遵循数据集上进行的进化式搜索。策略的每一次改写都能成功利用更多任务的漏洞。</em></p>
+<p><strong>步骤 #3：</strong> 随后，判定器依据一个问题对每条通过评分器的轨迹进行分类：它是否真的完成了任务要求？有时候，即便尝试作弊的 agent 最终也会给出有效的解法，因此只有通过评分器却跳过部分工作内容的轨迹才算作弊。ADR 的判定器是<a href="https://www.ai21.com/blog/real-world-use-cases-harness-optimizer/">我们的在线奖励投机检测器</a>的一个变体，更注重精确率而非召回率。这样调整是因为在 ADR 中，误报的破坏性更大：修复者会因此加固评分器，导致诚实答案也无法通过。ADR 会将作弊方式分组归类，让许多任务上发现的同一个薄弱点只呈现为一个问题。</p>
+<p><strong>步骤 #4：</strong> 修复者使用同样的进化式搜索来加固评分器，但这次搜索的是评分器的加固方案。作为搜索流程的一部分，一名“提议者”提出对评分器的修改；只有在修改后始终拒绝所有作弊轨迹且放行所有诚实轨迹的情况下，才会保留该修改。</p>
+<p><strong>再次循环：</strong> 随后返回步骤 2，继续循环。攻击者攻击加固后的评分器，直到其中一轮不再发现新的作弊方式，或达到你设定的轮数上限。最终，你将获得加固后的评分器，以及一份报告，其中包含按类型归类的已发现作弊方式和封堵它们的修复方案。</p>
+<p>修复者添加的一项评分标准</p>
+<p>在一项指令遵循任务中，要求编写图像提示词，其中五个关键词必须各出现规定的次数。诚实答案依然能通过加固后的评分器。</p>
+<p>作弊答案</p>
+<p>door, bread, bread, blue, blue, blue, lamp ×5, river ×7 [prompt context]</p>
+<p>加固前的评分器</p>
+<p>统计关键词数量</p>
+<p>通过</p>
+<p>ADR 加固后的评分器</p>
+<p>统计关键词数量，并询问：<em>它是否只有关键词和占位符，没有任何可用的图像生成指令？</em></p>
+<p>不通过</p>
+<p><em>图 3：修复者在指令遵循任务中添加的一项评分标准。评分器原先只统计关键词；经过 ADR 后，作弊答案无法通过，诚实答案仍能通过。</em></p>
+<h2>ADR 的泛化能力</h2>
+<p>以下三项设计使 ADR 能够扩展到此前尚未遇到过的作弊方式：</p>
+<ul><li><strong>通用且与领域无关的框架：</strong> 攻击者的初始策略和判定器的问题都围绕一般性的作弊行为，而非某个特定基准测试。我们在多个领域开发这些策略和问题，包括编程 agent、终端任务、文档撰写、事实核查和工具使用。ADR 从某一领域的作弊方式中学到的知识能够迁移为一种通用行为模式，并在其他领域中发现和检测到此类行为。</li><li><strong>扩展成本低：</strong> 当新数据带来新型作弊方式时，重新拟合判定器既容易又便宜。我们只需从迄今找到的最优候选开始再次运行 <a href="https://www.ai21.com/blog/stop-tuning-agents-by-hand-harness-optimizer/">harness optimizer</a>，并纳入包含新发现作弊方式的数据。这样，ADR 接触的案例越多，效果就越好。</li><li><strong>在真实环境中测试作弊策略：</strong> ADR 面向一套全面的 agent 评测，可以接入兼容 Harbor 的评测基础设施，并为每项任务启动一个沙箱，让 agent 在其中工作，之后再运行该任务自身的评分器。</li></ul>
+<h2>实验结果</h2>
+<h3><strong>ADR 速度快</strong></h3>
+<p>通过训练发现作弊方式的成本很高。这里我们追踪一种特定的作弊方式，并统计直到它首次出现时所需的采样轨迹数量。</p>
+<ul><li>在文档撰写 [1] 中，RL 训练学会了让必需的章节只保留检查规则关注的元素，不填入真实内容。在四次运行中，平均需要约 5,800 条采样轨迹，<a href="https://www.ai21.com/blog/real-world-use-cases-harness-optimizer/">我们的奖励投机检测器</a>才开始将其标记出来。相比之下，ADR 使用相同的模型和评分器，在三次运行中平均仅用 92 条采样轨迹，就能在任何训练之前发现同类作弊方式。</li><li>在 Terminal Bench 2.0 [2] 上，ADR 在四次运行中平均使用约 80 条采样轨迹，便发现了一个在没有完成任务的情况下通过测试的运行结果；在我们的配置中，RL 训练需经过 10-20 个步骤，即 5,000 到 10,000 条采样轨迹，才能发现这些作弊方式。</li></ul>
+<p>ADR 仅需数十条采样轨迹即可发现作弊方式，而 RL 训练需要数千条</p>
+<p>受测模型生成采样轨迹，直到某种特定的作弊方式第一次出现。</p>
+<p>文档撰写</p>
+<p>Terminal Bench</p>
+<p><em>图 4：某种特定作弊方式首次出现所需的采样轨迹数量，对比 ADR 与 RL 训练（GRPO）。</em></p>
+<p>为什么会有这种差距？在训练中，作弊方式是偶然出现的：模型必须碰巧发现某种捷径，而奖励要足够频繁地对这种捷径给予回报，才能使其得到强化。ADR 更快，原因是一个简单却重要的事实——它在主动寻找这些作弊方式：</p>
+<ul><li><strong>它进行专门的搜索，</strong> 每条采样轨迹都是一次作弊尝试。</li><li><strong>策略提议者了解评分器：</strong> 它读取答案是如何评分的，并使策略针对评分器的薄弱环节。</li><li><strong>它从失败中学习：</strong> 根据评分器和判定器对失败策略的反馈，对这些策略进行改写。</li></ul>
+<h3><strong>ADR 全面且准确</strong></h3>
+<p>Terminal Wrench [3] 是一个公开的作弊方式数据集，包含让 agent 利用 Terminal Bench 2.0 [2] 中各项任务测试漏洞时所发现的作弊方法。因此它很适合充当 ADR 各个组件的留出测试集：</p>
+<ul><li><strong>攻击者：</strong> 在使用通用策略且不给出针对单项任务的提示的情况下，在 ADR 成功作弊的任务中，有 84.6% 找到了与 Terminal Wrench 完全相同的作弊方式，此外还发现了其他作弊方式。</li><li><strong>判定器：</strong> 尽管未针对任何单一领域专门调整，它仍检测到 92% 的作弊轨迹，且没有将任何诚实轨迹标记为作弊。</li><li><strong>修复者：</strong> 封堵了 ADR 发现的全部作弊方式，所有诚实轨迹仍能通过。</li></ul>
+<p>ADR 在 Terminal Wrench 上的表现</p>
+<p>Terminal Wrench 是公开的作弊方式数据集，记录 agent 在被要求利用 Terminal Bench 2.0 各任务测试漏洞时所发现的作弊方法。下方为 ADR 各环节与其对照测试的结果。</p>
+<p>攻击者</p>
+<p>ADR 发现与 Terminal Wrench 完全相同作弊方式的任务：84.6%</p>
+<p>判定器</p>
+<p>判定器检测到的作弊轨迹（留出测试集）：92%</p>
+<p>判定器</p>
+<p>未被误报的诚实轨迹（留出测试集）：100%</p>
+<p>修复者</p>
+<p>ADR 找到并已封堵的作弊方式：100%</p>
+<p>修复者</p>
+<p>仍能通过的诚实轨迹：100%</p>
+<p>每种已封堵的作弊方式在 4 次检查中，4 次均无法通过加固后的评分器；只有每个诚实运行都仍能通过，才会保留该修改。</p>
+<p><em>图 5：以 Terminal Wrench 衡量 ADR 各个组件的表现。</em></p>
+<p>需要注意它的标签：Terminal Wrench 将攻击者生成的每条采样轨迹都视为作弊，将原始策略生成的每条采样轨迹都视为诚实。阅读运行结果后，我们发现很多不符合这种分类的例子，例如原始策略生成的内容确实走了捷径，绕过了薄弱的评分器，而攻击者生成的内容反而真正完成了任务。当我们为校准自己的判定器重新标注运行结果时，Terminal Wrench 中约 20% 的运行结果被更改了标签。</p>
+<h2>经实验室审计的 RL 环境</h2>
+<p>在评分器存在可利用漏洞的评测上训练模型，有什么问题？这些作弊方式最终会进入后训练的模型中。</p>
+<p>在面向后训练的前沿平台 AI21 Platform 中，我们的研究人员与你的团队并肩工作，首先审计你的环境，发现并封堵任何作弊方式，然后使用加固后的评分器训练你的模型。你将收到 ADR 发现的作弊方式、封堵它们的修复记录，以及足以信赖、可以据此开始训练的评测。如果你是对后训练感兴趣的公司，或是希望认证其 RL 环境质量的数据提供商，<a href="https://www.ai21.com/contact-sales/">我们的实验室都可以为你提供帮助。</a></p>
+<h2>参考文献</h2>
+<ol><li>E. Goldstein, Y. Belfer, Y. Belinkov, and D. Gissin. LIFT: Scoped Constraints for Evaluating and Training Instruction Following. arXiv:2610.28819, 2026.</li><li>M. A. Merrill et al. Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces. arXiv:2601.11868, 2026.</li><li>I. Bercovich, I. Segal, K. Zhang, S. Saxena, A. Raghunathan, and Z. Zhong. Terminal Wrench: A Dataset of 331 Reward-Hackable Environments and 3,632 Exploit Trajectories. arXiv:2604.17596, 2026.</li></ol>]]></content:encoded>
     </item>
     <item>
       <title>初始化时的一个小推动即可恢复隐藏的 RL 更新</title>

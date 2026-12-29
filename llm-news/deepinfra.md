@@ -13,9 +13,9 @@
 2. [2026 年为客户建设及运营自有 GPU 集群的最佳托管服务商](https://deepinfra.com/blog/managed-gpu-cluster-providers-you-own)（2026-12-29） <!--orig:Best Managed GPU Cluster Providers That Build and Run Clusters You Own (2026)-->
 3. [Batch、Flex 与 Priority：如何为开源 LLM 选择推理档位（2026）](https://deepinfra.com/blog/batch-flex-priority-inference-tiers)（2026-12-29） <!--orig:Batch vs Flex vs Priority: Choosing an Inference Tier for Open-Source LLMs (2026)-->
 4. [2026 年企业开放权重 LLM 推理的 AWS Bedrock 替代方案](https://deepinfra.com/blog/aws-bedrock-alternatives-open-weight-llms)（2026-12-29） <!--orig:AWS Bedrock Alternatives for Enterprise Open-Weight LLM Inference in 2026-->
-5. [2026 年文档处理代理的最佳视觉、OCR 和嵌入 API](https://deepinfra.com/blog/vision-ocr-embedding-apis-document-agents)（2026-12-29） <!--orig:Best Vision, OCR and Embedding APIs for Document-Processing Agents in 2026-->
-6. [与 2026 年相比，用于实时语音代理的最低延迟 LLM API](https://deepinfra.com/blog/low-latency-llm-apis-real-time-voice-agents)（2026-12-29） <!--orig:Lowest-Latency LLM APIs for Real-Time Voice Agents, Compared for 2026-->
-7. [在发布日（2026 年）推出新的开放权重模型的推理提供商](https://deepinfra.com/blog/inference-providers-new-models-launch-day)（2026-12-29） <!--orig:Inference Providers That Ship New Open-Weight Models on Launch Day (2026)-->
+5. [2026 年适用于文档处理智能体的最佳视觉、OCR 与嵌入 API](https://deepinfra.com/blog/vision-ocr-embedding-apis-document-agents)（2026-12-29） <!--orig:Best Vision, OCR and Embedding APIs for Document-Processing Agents in 2026-->
+6. [2026 年实时语音智能体低延迟 LLM API 对比](https://deepinfra.com/blog/low-latency-llm-apis-real-time-voice-agents)（2026-12-29） <!--orig:Lowest-Latency LLM APIs for Real-Time Voice Agents, Compared for 2026-->
+7. [2026 年在新开放权重模型发布当天即提供服务的推理平台](https://deepinfra.com/blog/inference-providers-new-models-launch-day)（2026-12-29） <!--orig:Inference Providers That Ship New Open-Weight Models on Launch Day (2026)-->
 8. [如何为流量波动剧烈的消费级应用部署 LLM，而不必为空闲 GPU 付费（2026）](https://deepinfra.com/blog/serve-llm-spiky-traffic-cost)（2026-12-28） <!--orig:How to Serve an LLM for Spiky Consumer Traffic Without Paying for Idle GPUs (2026)-->
 9. [自有 GPU 与租用 GPU：为什么基础设施所有权对推理数据安全至关重要（2026）](https://deepinfra.com/blog/owned-gpus-inference-data-security)（2026-12-28） <!--orig:Owned vs Rented GPUs: Why Infrastructure Ownership Matters for Inference Data Security (2026)-->
 10. [购买还是租用 B300 GPU：专用集群 3 年的真实成本（2026）](https://deepinfra.com/blog/own-vs-rent-b300-gpu-cluster-cost)（2026-12-28） <!--orig:Own vs Rent B300 GPUs: The Real Cost of a Dedicated Cluster Over 3 Years (2026)-->

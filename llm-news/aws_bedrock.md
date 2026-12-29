@@ -9,8 +9,8 @@
 
 ## 全部文章（共 922 篇，按日期倒序；无日期条目列于最后）
 
-1. [重用层：当人工智能工程师离开房间时会发生什么复合](https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/)（2026-12-29） <!--orig:Reuse Layer: What compounds when AI engineers leave the room-->
-2. [无需人工、无需浏览器、没有问题：使用 Amazon Bedrock AgentCore 进行受控模型访问](https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/)（2026-12-29） <!--orig:No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore-->
+1. [复用层：AI 工程师离开后，什么仍能持续积累？](https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/)（2026-12-29） <!--orig:Reuse Layer: What compounds when AI engineers leave the room-->
+2. [无人值守、无需浏览器：借助 Amazon Bedrock AgentCore 实现受治理的模型访问](https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/)（2026-12-29） <!--orig:No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore-->
 3. [WEX 如何借助 Amazon Bedrock AgentCore 构建适用于人员和 agent 的共享身份感知 MCP Gateway](https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/)（2026-12-28） <!--orig:How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore-->
 4. [Amazon Bedrock Managed Agents for OpenAI 现已推出（预览版）](https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/)（2026-12-28） <!--orig:Introducing Amazon Bedrock Managed Agents for OpenAI (preview)-->
 5. [为快速迭代的模型做好设计：Amazon Bedrock 基础模型生命周期终止管理](https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/)（2026-12-28） <!--orig:Design for fast-changing models: Managing foundation model end-of-life on Amazon Bedrock-->
