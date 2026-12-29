@@ -238,7 +238,7 @@
       "validity": "自代金券发放日起 3 个月，到期失效。",
       "free_models": [
         "`kimi-k3.1-pro`、`kimi-k3`（1,048,576 tokens 上下文）—— 付费模型，**完成首次充值后领取的 15 元代金券可用其抵扣**；不可用于高速版 `Kimi K3.1 Pro Highspeed`",
-        "Kimi K3.2 Flash 已发布，但官方明确尚未上线公开 API；不能把网页或第三方服务的可用性当作原生 API。",
+        "`kimi-k3.2-flash`（1,048,576 tokens 上下文）—— 官方开放平台已提供原生 API 接入说明，模型推理按量付费；当前代金券适用模型清单未包含 K3.2 Flash。",
         "`kimi-k2.7-code`、`kimi-k2.6`（262,144 tokens 上下文）—— 付费模型；官方提示将于 2026 年 10 月 31 日起停止向新注册用户开放，计划 12 月底下线",
         "旧 `moonshot-v1` 全系列与 `kimi-k2.5` 已下线"
       ],
@@ -254,7 +254,7 @@
         "api_key_label": "控制台申请",
         "api_key_url": "https://platform.kimi.com/console/api-keys",
         "base_url": "https://api.moonshot.cn/v1",
-        "models": "`kimi-k3.1-pro`, `kimi-k3`, `kimi-k2.7-code`, `kimi-k2.6`",
+        "models": "`kimi-k3.2-flash`, `kimi-k3.1-pro`, `kimi-k3`, `kimi-k2.7-code`, `kimi-k2.6`",
         "summary": "国内用户首次充值后领取 15 元券（可抵扣 K3/K3.1 Pro）"
       },
       "links": [
@@ -283,8 +283,8 @@
           "https://platform.kimi.com/docs/pricing/chat"
         ]
       ],
-      "reviewed": "2026-12-27",
-      "profile_updated": "2026-12-28",
+      "reviewed": "2026-12-29",
+      "profile_updated": "2026-12-29",
       "evidence_urls": [
         "https://platform.kimi.com/docs/guide/account-and-payments",
         "https://platform.kimi.com/docs/pricing/chat",
@@ -370,7 +370,8 @@
         "**Managed Agents（Agent 编排）** —— 赠送 **30 小时运行时长 + 500 次 web_search 工具调用，有效期 2 年**"
       ],
       "tier_caveats": [
-        "免费推理试用按模型分开，仅抵扣符合条件的在线推理；批量推理、插件和缓存存储等费用另计。"
+        "免费推理试用按模型分开，仅抵扣符合条件的在线推理；批量推理、插件和缓存存储等费用另计。",
+        "仅方舟付费 Agent Plan 套餐：glm-5.3 已于 2026-12-22 10:00 停止向该模型的新用户提供服务，计划 2027-01-05 14:00 下线，建议 glm-5.4；kimi-k2.8-preview、deepseek-v4-flash 已于 2026-12-23 10:00 停止向该模型的新用户提供服务，计划 2027-01-06 14:00 下线，分别建议 kimi-k3.1-pro、deepseek-v4.1-flash（均 UTC+8）。此公告不代表普通按量 API 或安心体验模式的模型下线。"
       ],
       "preconditions": "注册火山引擎账号可领取符合条件的免费试用并创建 API Key；额度耗尽后需实名认证、手动开通后续服务。",
       "promotions": "Agent Plan Small/Medium 付费邀请活动（截止 2026-12-31）：实名邀请者获好友首单实付金额 5% 的套餐券，受邀新客首单 9.5 折，不计入免费推理额度。Small/Medium 前两个月 2.5 折普惠活动（截止 2027-03-31）：Small ¥9.9/月、Medium ¥49.9/月，每账号最多两个月且名额有限。连续包季 9.7 折、包年 9.5 折自动续费首个订阅周期活动（截止 2028-05-19），续费按届时规则。Agent/Coding Plan 指定模型抵扣系数优惠为付费套餐内抵扣，逐模型期限见官方活动公告。协作奖励计划的公开文档仍列授权入口与资源包机制，但旧合作期条款与现行入口并存，当前实际资格及合作期限待核。需实名、开通模型服务、关闭安心模式并明确授权推理数据用于模型优化，不作为普遍可领取免费额度。",
@@ -421,8 +422,8 @@
           "https://ark.volcengine.com/region:cn-beijing/docs/collaboration-reward-program"
         ]
       ],
-      "reviewed": "2026-12-27",
-      "profile_updated": "2026-12-28",
+      "reviewed": "2026-12-29",
+      "profile_updated": "2026-12-29",
       "evidence_urls": [
         "https://www.volcengine.com/pricing?product=ark&tab=2",
         "https://docs.volcengine.com/docs/ark/agent-plan-personal-small-medium-invitation?lang=zh",
@@ -432,7 +433,8 @@
         "https://ark.volcengine.com/region:cn-beijing/docs/free-tokens-only-mode.md",
         "https://ark.volcengine.com/region:cn-beijing/docs/model-pricing.md",
         "https://ark.volcengine.com/region:cn-beijing/docs/collaboration-reward-program.md",
-        "https://docs.volcengine.com/docs/ark/free-inference-quota?lang=zh&redirect=1"
+        "https://docs.volcengine.com/docs/ark/free-inference-quota?lang=zh&redirect=1",
+        "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-deprecation-announcement.md"
       ]
     },
     {
@@ -869,7 +871,8 @@
       "tier_caveats": [
         "**0 元只覆盖指定对话/翻译、向量/重排、画图/OCR/语音模型**（PaddleOCR-VL、Hunyuan-MT、bge 系列、Kolors、SenseVoiceSmall 等）；Xing4.1-Preview 与 XingChenASR 系列多款已标价，DeepSeek-V4、GLM-5.x、Kimi-K2.7 等旗舰按量计费，可用赠券抵扣。",
         "免费模型清单随定价调整，接入前核对当前价目表和生命周期公告。官方公告明示 `XingChenAGI/Xing4.0-29B` 于 2026-12-04 下线，`XingChenAGI/XingChenGSR-V1.0` 于 2026-12-25 下线；旧 FAQ 免费示例不能证明当前可调用。各模型实际限流以平台模型详情为准。",
-        "已开启动态限流的模型不再沿用 L0–L5 固定权益，未接入模型保持按等级限流；2027-01-08 计划下线 DeepSeek-R1、DeepSeek-V3、DeepSeek-V3.1-Terminus（含 Pro 版本）。"
+        "已开启动态限流的模型不再沿用 L0–L5 固定权益，未接入模型保持按等级限流；2027-01-08 计划下线 DeepSeek-R1、DeepSeek-V3、DeepSeek-V3.1-Terminus（含 Pro 版本）。",
+        "2027-01-08 起不再保留 Pro/ 版：Pro/moonshotai/Kimi-K2.6、Pro/deepseek-ai/DeepSeek-V3.2、Pro/BAAI/bge-m3、Pro/BAAI/bge-reranker-v2-m3、Pro/Qwen/Qwen2.5-7B-Instruct 旧请求自动指向相应非 Pro 版并按对应模型计费；Pro/moonshotai/Kimi-K2.5 名称彻底失效，需改用标准版名称。当前免费清单未因该公告改变，届时仍应核对价目表。"
       ],
       "preconditions": "国内站手机号注册并完成实名认证（个人可用支持的证件和支付宝扫码人脸识别）；指定免费模型不收取调用费用。",
       "promotions": "推荐官计划截止 2026-12-31，符合邀请条件的双方各获 16 元通用券，可用于 API、批量推理、微调及 Pro 模型。",
@@ -906,8 +909,8 @@
           "https://www.siliconflow.cn/developer-talk/od7wj9rr23p95uhihmhrombp"
         ]
       ],
-      "reviewed": "2026-12-27",
-      "profile_updated": "2026-12-28",
+      "reviewed": "2026-12-29",
+      "profile_updated": "2026-12-29",
       "evidence_urls": [
         "https://www.siliconflow.cn/pricing",
         "https://docs.siliconflow.cn/docs/release-notes/overview",
@@ -1157,20 +1160,21 @@
       "signup": "email",
       "tiers": [],
       "model_api": false,
-      "summary": "未核实当前免费额度；MOSS-MOVA-1.1 计费待核实",
-      "summary_en": "No verified current free allowance; MOSS-MOVA-1.1 billing remains unverified.",
+      "summary": "未核实当前免费额度；MOSS-MOVA-1.1 已明确计费",
+      "summary_en": "No verified current free allowance; confirmed pricing for MOSS-MOVA-1.1.",
       "no_card": false,
       "in_guide": false,
       "free_quota": "未见账户级注册赠金；当前免费额度未核实。",
-      "validity": "MOSS-MOVA-1.1 公告的计费生效时间为北京时间 2026-12-28 15:00，已过该时间。模型页仍标 0 积分，具体新费率待官方明确，不视为当前免费权益。",
+      "validity": "MOSS-MOVA-1.1 已于公告所述 12 月 28 日 15:00 开始计费，模型页现明确列出 480p ¥0.50/秒、768p ¥0.90/秒；不作为当前免费权益。",
       "free_models": [
         "未核实当前可用的免费模型。",
-        "已付费：MOSS-VL-1.0（输入 ¥1、输出 ¥6/百万 tokens），MOSS-VL-Realtime-1.0（¥0.04/分钟）；MOSS-Live-1.1 语音/视听活跃 ¥0.25/¥0.40、待机 ¥0.05/¥0.08 每分钟；Nex-N2.6 输入 ¥0.80、缓存读 ¥0.23、输出 ¥2.80/百万 tokens。"
+        "已付费：MOSS-VL-1.0（输入 ¥1、输出 ¥6/百万 tokens），MOSS-VL-Realtime-1.0（¥0.04/分钟）；MOSS-Live-1.1 语音/视听活跃 ¥0.25/¥0.40、待机 ¥0.05/¥0.08 每分钟；Nex-N2.6 输入 ¥0.80、缓存读 ¥0.23、输出 ¥2.80/百万 tokens。 MOSS-MOVA-1.1 已标价（480p ¥0.50/秒、768p ¥0.90/秒）。"
       ],
       "tier_caveats": [
         "MOSS-MOVA-1.1 使用视频生成协议，不适用 Chat Completions；VL 与 Live 使用各自 Responses/实时协议。",
         "Nex-N2.6 是付费推理模型，需留足输出 token 预算。",
-        "MOSS-MOVA-1.1 官方公告与模型页计费文案不一致，不应据旧 0 积分提示推断可免费调用。"
+        "MOSS-MOVA-1.1 已开始计费，模型页明确列出 480p ¥0.50/秒（10 积分/秒）、768p ¥0.90/秒（18 积分/秒）；不再视为免费。",
+        "MOSS-VL-Realtime-1.0 计划于 2027-01-04 下线；官方未公布具体时刻或时区，提前安排迁移。"
       ],
       "preconditions": "注册 MOSS 开放平台账号并创建 API Key（`sk-` 开头），控制台获取；调用带 `Authorization: Bearer <key>`",
       "promotions": "",
@@ -1211,8 +1215,8 @@
           "https://platform.moss.cn/docs/errors-and-limits/limits"
         ]
       ],
-      "reviewed": "2026-12-27",
-      "profile_updated": "2026-12-28",
+      "reviewed": "2026-12-29",
+      "profile_updated": "2026-12-29",
       "evidence_urls": [
         "https://platform.moss.cn/docs/models",
         "https://platform.moss.cn/ja/docs/models",
@@ -1630,7 +1634,7 @@
         "API 没有自助免费试用；Claude 网页 Free 与付费订阅 API credits 分开。"
       ],
       "preconditions": "网页端注册账号即可；API 需绑定付款方式；**免费版不含 Claude Code**（官方原文 “Claude Code is included in all paid plans”）",
-      "promotions": "Pro 订阅 $20/月（年付 $17/月）含 Claude Code；Max 为 $100/月（含每月 $100 API 额度，5x Pro 额度）；新增 Ultra 计划 $200/月（含每月 $200 API 额度，10x Pro 周额度，认证账号无 5 小时限制）；Team 计划含最高 $500/月池化 API 额度；Batch 5 折、提示缓存读低至 0.1x。",
+      "promotions": "Pro 订阅 $20/月（年付 $17/月）含 Claude Code；Max 为 $100/月（含每月 $100 API 额度，5x Pro 额度）；新增 Ultra 计划 $200/月（含每月 $200 API 额度，10x Pro 周额度，认证账号无 5 小时限制）；Team 计划含最高 $500/月池化 API 额度；Batch 5 折、提示缓存读低至 0.1x。教育计划（Education plan）面向高校机构整体采购，向学生、教职员工提供折扣访问与专用 API credits；额度金额、获取条款未公开。",
       "openai_compat": null,
       "links": [
         [
@@ -1650,8 +1654,8 @@
           "https://platform.claude.com/docs/en/about-claude/pricing"
         ]
       ],
-      "reviewed": "2026-12-26",
-      "profile_updated": "2026-12-24",
+      "reviewed": "2026-12-29",
+      "profile_updated": "2026-12-29",
       "evidence_urls": [
         "https://platform.claude.com/docs/en/about-claude/pricing",
         "https://claude.com/pricing"
@@ -1724,11 +1728,13 @@
       "summary_en": "AI Studio: free tier for Gemini 3.x Flash.",
       "no_card": true,
       "in_guide": true,
-      "free_quota": "符合免费资格的 Google AI Studio 账号可使用常设免费层，无需绑卡；部分免费项目或账号需手机设备验证。2026 年 3 月起 $300 Google Cloud 试用金不能支付 Gemini API / AI Studio 费用；付费层需关联结算账户并预付最低 $5。",
+      "free_quota": "符合免费资格的 Google AI Studio 账号可使用常设免费层，无需绑卡；部分免费项目或账号需手机设备验证。2026 年 3 月起 $300 Google Cloud 试用金不能支付 Gemini API / AI Studio 费用；付费层需关联结算账户。",
       "validity": "每日请求额度（RPD）按项目在太平洋时间午夜重置（12 月为北京时间 16:00）",
       "free_models": [
         "`Gemini 3.x Flash`、`Gemma 4`、Gemini Embedding 系列 —— **免费层可用**，多数模型官方不公开逐模型限额，调用前以 AI Studio 的 Rate Limit 页为准",
         "`Gemini Decision 1` —— **免费层可用**：200 RPM / 50,000 TPM / 10,000 RPD（Decisions API；不支持 Batch API）",
+        "`gemini-live-1` —— **免费层可用**（Live Interactions API / `BidiGenerateContent`）：免费层共享并发会话上限 5；具体项目限额以 AI Studio 为准。",
+        "`gemini-live-duplex-1` —— **免费层可用**（v1beta Live Interactions API，WebRTC / WebSocket）；不适用于持续在线场景，按项目实际并发会话和 token 限额使用。",
         "`gemini-4-live` —— **免费层可用**（Gemini Live API）：**TPM 65,000**，RPM / RPD 官方标注 Not set",
         "`gemini-4-live-translate` —— **免费层可用**（Gemini Live API / Live Translate）：**TPM 20,000**，RPM / RPD 官方标注 Not set",
         "`gemini-transcribe-1` —— **免费层可用**（Interactions API 与 `generateContent`）：30 RPM / 100,000 TPM / 300 RPD；不支持 Batch、Flex、Priority",
@@ -1740,10 +1746,10 @@
         "**不是所有模型都有免费层**：Flash 级部分模型 / Gemma 4 / Embedding 系列可用，但官方不再逐一公示；`Gemini 4 Carbon/Argon/Neon`、`Genie 4`、`Gemini 3.1 Pro Preview`、`Gemini Omni Flash`、Nano Banana 图像系列**无免费层**，调错模型会直接付费或报错",
         "**隐私代价**：免费层输入/输出数据可能被用于改进 Google 产品；敏感数据不要走免费层",
         "免费层限速官方已不再公开固定数值，以 AI Studio 内 Rate Limit 页为准；RPD 按太平洋时间午夜重置",
-        "$300 Google Cloud 试用金**不能**用于 Gemini API / AI Studio（2026 年 3 月起）；付费层需关联结算账户并预付最低 $5"
+        "$300 Google Cloud 试用金**不能**用于 Gemini API / AI Studio（2026 年 3 月起）；付费层需关联结算账户"
       ],
       "preconditions": "Google 账号即可申请 API Key，免费层免绑卡；部分免费项目或账号需手机扫码验证，免费层数据可能用于产品改进。",
-      "promotions": "付费层预付 $5 起；与 Google Gemini Enterprise Agent Platform（原 Vertex AI）深度集成。Contributor Tier 仅邀请制：参与模型的 Standard token 费率优惠 50%，换取 Google 可使用提示和回复改进产品；不是免费额度。",
+      "promotions": "付费层 Prepay 标准最低充值通常 $5（或本币等值金额），首次可能更高；与 Google Gemini Enterprise Agent Platform（原 Vertex AI）深度集成。Contributor Tier 仅邀请制：参与模型的 Standard token 费率优惠 50%，换取 Google 可使用提示和回复改进产品；不是免费额度。",
       "openai_compat": {
         "summary": "免绑卡；RPD 在太平洋时间午夜重置（12 月北京时间 16:00）",
         "api_key_label": "AI Studio 申请",
@@ -1781,16 +1787,17 @@
           "https://aistudio.google.com/docs/whats-new-gemini-3.6#migrate-to-gemini-3-5-flash-lite"
         ]
       ],
-      "reviewed": "2026-12-27",
-      "profile_updated": "2026-12-28",
+      "reviewed": "2026-12-29",
+      "profile_updated": "2026-12-29",
       "evidence_urls": [
         "https://aistudio.google.com/docs/rate-limits.md",
         "https://aistudio.google.com/docs/pricing.md",
-        "https://aistudio.google.com/docs/verification"
+        "https://aistudio.google.com/docs/verification",
+        "https://aistudio.google.com/docs/billing.md"
       ],
       "recurring_summary": {
-        "zh": "符合免费资格的账号可使用常设免费层，指定模型免费，无需绑卡。",
-        "en": "Eligible Google AI Studio accounts can use the ongoing free tier for selected models, no credit card required."
+        "zh": "符合免费资格的账号可使用常设免费层，指定模型免费，无需绑卡；部分账号需手机设备验证。",
+        "en": "Eligible Google AI Studio accounts can use the ongoing free tier for selected models without a credit card; some accounts require phone device verification."
       }
     },
     {
@@ -2511,7 +2518,7 @@
           "https://fireworks.ai/blog/train-inkling-2-small-and-glm-5.3-flash-for-free"
         ]
       ],
-      "reviewed": "2026-12-27",
+      "reviewed": "2026-12-29",
       "profile_updated": "2026-12-28",
       "evidence_urls": [
         "https://fireworks.ai/pricing",
@@ -2560,7 +2567,7 @@
           "https://docs.deepinfra.com/"
         ]
       ],
-      "reviewed": "2026-12-28",
+      "reviewed": "2026-12-29",
       "profile_updated": "2026-12-25",
       "evidence_urls": [
         "https://deepinfra.com/pricing"
@@ -2803,7 +2810,7 @@
           "https://www.morphllm.com/"
         ]
       ],
-      "reviewed": "2026-12-25",
+      "reviewed": "2026-12-29",
       "profile_updated": "2026-12-28",
       "evidence_urls": [
         "https://www.morphllm.com/pricing",
@@ -3166,8 +3173,8 @@
           "https://inference.net/"
         ]
       ],
-      "reviewed": "2026-12-26",
-      "profile_updated": "2026-12-28",
+      "reviewed": "2026-12-29",
+      "profile_updated": "2026-12-29",
       "evidence_urls": [
         "https://inference.net/subscription/",
         "https://inference.net/docs/billing/"
@@ -3328,7 +3335,7 @@
           "https://blogs.novita.ai/apodex-1-1-mini-on-novita-ai-api-quickstart-pricing/"
         ]
       ],
-      "reviewed": "2026-12-27",
+      "reviewed": "2026-12-29",
       "profile_updated": "2026-12-25",
       "evidence_urls": [
         "https://novita.ai/pricing"

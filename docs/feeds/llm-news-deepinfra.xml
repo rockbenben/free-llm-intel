@@ -9,53 +9,815 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-deepinfra.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>US Data Residency for LLM Inference: Keeping Prompts on US S…</title>
+      <title>LLM 推理的美国数据驻留：2026 年如何让提示词留在美国境内</title>
       <link>https://deepinfra.com/blog/us-data-residency-llm-inference</link>
       <guid isPermaLink="true">https://deepinfra.com/blog/us-data-residency-llm-inference</guid>
       <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
-      <description>完整标题：US Data Residency for LLM Inference: Keeping Prompts on US Soil in 2026</description>
+      <description>原文标题：US Data Residency for LLM Inference: Keeping Prompts on US Soil in 2026</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/432b01999fd5&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/432b01999fd5&amp;lang=en">English</a></p>
+<p><img src="https://deepinfra.com/blog/us-data-residency-llm-inference.webp" alt="LLM 推理的美国数据驻留：2026 年如何让提示词留在美国境内"></p>
+<p>数据驻留已经成为企业采购 AI 服务时的一项筛选条件，AI 数据处理面临的监管压力也在持续增大。本指南详细解释了在 LLM 推理语境下美国数据驻留的含义、驱动这一要求的监管框架、应该向供应商提出的问题，以及 DeepInfra 如何通过自有 GPU 硬件和位于美国的数据中心开展推理来满足这些要求。</p>
+<p>如今，采购方不仅向云服务和 SaaS 供应商询问数据驻留问题，也会向推理提供商提出同样的问题。单条提示词就可能包含客户记录、健康详情或源代码；提示词在哪里处理、记录和存储，以及谁能够访问它，都与美国司法部数据安全计划（DOJ Data Security Program）和得克萨斯州 S.B. 1188 等法规相关。以下各节将区分数据驻留、数据主权和零数据保留，介绍相关法规及供应商核对清单，并展示注重合规的团队如何使用 DeepInfra 在美国进行推理。</p>
+<h2>什么是 LLM 推理的美国数据驻留？</h2>
+<p>应用调用 LLM API 时，会迅速接连发生三件事：传输提示词、在 GPU 硬件上计算中间张量，以及返回补全结果。美国数据驻留意味着所有这三个步骤，包括传输、计算和任何临时存储，都在实际位于美国境内的硬件上执行。对于受监管行业，这一物理边界是所有合规讨论的起点。</p>
+<h3>数据驻留、数据主权与数据本地化</h3>
+<p>这三个术语经常被混用，但它们的含义并不相同。混淆它们会造成实际的合规缺口。</p>
+<p><strong>数据驻留（Data residency）</strong> 指存储和处理数据的物理位置。如果你的推理请求在美国数据中心的 GPU 上执行，就体现了数据驻留，这关乎地理位置。</p>
+<p><strong>数据主权（Data sovereignty）</strong> 指对数据拥有管辖权的法律辖区，无论数据在物理上位于何处。这一区别在实践中至关重要：一家美国运营的平台即使在法兰克福运行服务器，仍可能受到美国 CLOUD Act 的管辖，而这可能与 GDPR 义务产生冲突。区域选择控制的是数据驻留，无法决定数据主权。从总部位于美国的大型云服务商那里选择欧洲区域，并不能使你的数据免受美国法律的管辖。</p>
+<p><strong>数据本地化（Data localization）</strong> 是一项法律规定，即要求数据保留在特定国界内的监管要求。数据本地化是法律施加的义务；数据驻留是基础设施的技术属性；数据主权则关乎哪一司法机构有权强制要求披露数据。</p>
+<p>不要将供应商的“美国托管”标识当作数据驻留已得到验证的证据。在得出合规结论前，请要求提供子处理商名单、基础设施证明及审计报告。</p>
+<h3>为什么数据驻留不同于零数据保留</h3>
+<p>限定在美国区域的流量仍有可能被记录、存储和保留；数据驻留与数据保留是彼此独立的控制措施，两者都必须分别验证。</p>
+<p>某家提供商可能在弗吉尼亚州处理你的提示词，同时将所有输入和输出写入持久化日志存储。这符合数据驻留要求，但不符合零数据保留要求。</p>
+<p>在 DeepInfra 上，DeepInfra 自行托管的模型的标准推理输入只保留在内存中，在推理调用过程中不写入磁盘。DeepInfra 自行托管的模型采用的零数据保留是一项独立的附加控制措施：输入、输出及用户数据均不存储，但存在下文 DeepInfra 专节所列的已记录例外情况。</p>
+<p>DeepInfra 也在其拥有和运营的 GPU 上执行推理，而非使用从大型云服务商租用的容量。</p>
+<p>数据驻留限定地理位置。零数据保留在已记录的例外情况之外消除提示词日志。两项控制措施都很重要，DeepInfra 旨在为其自行托管的模型提供二者。</p>
+<h2>为什么 2026 年 LLM 推理的美国数据驻留至关重要</h2>
+<p>企业 AI 部署面临的监管压力急剧加速。联邦、特定行业以及州级的三种不同法律框架，如今都汇聚到两个运营问题上：推理在哪里运行？谁可以访问数据？对于通过第三方 LLM API 路由敏感提示词的团队，这些问题已不再是理论问题，而是决定了供应商资格、合同结构与审计合规状态。</p>
+<h3>美国司法部数据安全计划与批量数据阈值</h3>
+<p>于 2025 年四月 8 日生效的美国司法部数据安全计划（28 CFR Part 202）禁止数据经纪活动，并限制某些供应商、雇佣和投资协议，防止这些活动或协议使受关注国家（中国、俄罗斯、伊朗等）或受规管人员访问美国大规模敏感个人数据。批量数据的阈值有明确规定：个人健康或金融数据涉及超过 10,000 名美国个人，生物识别标识涉及超过 1,000 名美国个人，精确地理位置数据涉及超过 1,000 台美国设备（<a href="https://www.law.cornell.edu/cfr/text/28/202.205">28 CFR § 202.205</a>）。对大型企业而言，这些并不是罕见的边缘情况；面向中端市场的医疗应用或金融分析流水线，可能在一次批量推理任务中就超过这些阈值。</p>
+<p>该计划也适用于供应商协议，因此，如果推理提供商属于受规管人员，或允许受规管人员访问数据，就可能落入该计划的规管范围。这也是法律团队要求 AI 推理供应商证明提示词数据不会传输到与受关注国家相关联的基础设施的原因。</p>
+<h3>HIPAA、GLBA 与州级要求</h3>
+<p>HIPAA 本身并不规定地理位置方面的数据驻留要求。它要求的是，与所有处理受保护健康信息的供应商签署商业伙伴协议（BAA）。当供应商在自己拥有的美国数据中心硬件上运行推理时，更容易证明 PHI（受保护健康信息）传输到了哪里，以及谁曾有权访问。接受 HIPAA 审计的团队应该直接与各供应商确认 BAA 条款，并结合可证明仅位于美国的基础设施。</p>
+<p>GLBA 为金融服务企业增加了一项对应的义务：受规管机构必须确保服务提供商保护客户金融数据。虽然 GLBA 未列出专门针对推理的要求，但其《保障规则》（Safeguards Rule）要求企业挑选有能力的服务提供商，以合同约束他们，并定期进行评估（<a href="https://www.law.cornell.edu/cfr/text/16/314.4">16 CFR 314.4(f)</a>）。客户数据在哪里处理，自然是这项评估的组成部分。</p>
+<p>得克萨斯州 S.B. 1188 加强了州级健康数据要求。该法律于 2025 年九月 1 日生效，并自 2026 年一月 1 日起，要求受规管实体将电子健康记录实际保留在美国境内，包括由云服务提供商存储的记录（<a href="https://capitol.texas.gov/tlodocs/89R/analysis/pdf/SB01188H.pdf">得克萨斯州立法机构法案分析</a>）。它与美国司法部数据安全计划和 HIPAA BAA 要求一起，让采购方有了明确的理由询问推理在哪里运行。</p>
+<h3>企业采用趋势</h3>
+<p>采购现状反映了这一监管转变。企业 AI 团队如今比较 LLM API 供应商时，会把数据驻留与价格和性能并列考虑。</p>
+<p>对于“我们的提示词去往何处”这一问题，DeepInfra 的答案非常简洁：其自行托管的模型在美国数据中心进行推理，使用 DeepInfra 自有硬件，并采用零数据保留。下文的 DeepInfra 专节将介绍细节。</p>
+<h2>美国数据驻留合规中的常见挑战及推理平台解决方法</h2>
+<p>从纸面上看，数据驻留合规似乎很简单：选择一家在美国处理数据的供应商即可。实际上，供应商的营销说辞与已签署的数据处理协议所作的实际承诺之间，可能存在很大的差距，足以形成实际的审计风险。对于大规模运行 LLM 推理的企业团队，这种差距会表现为五种反复出现的情形。</p>
+<h3>企业面临的主要问题</h3>
+<p><strong>1. 无法验证的供应商声明。</strong> 安全页面上的“美国托管”标识，并不是数据驻留保证。如果没有明确列出存储、处理和记录日志所用区域的 DPA（数据处理协议），采购团队就没有可强制执行的承诺。营销文案和信任页面并不是合同。</p>
+<p><strong>2. 多云路由绕过声明的区域。</strong> 很多推理提供商建立在共享云基础设施之上，会出于容量考虑动态跨可用区或区域路由请求。即使供应商打算通过美国端点提供服务，如果缺少流量区域锁定控制，请求也可能在无提示的情况下流出到美国境外的节点，而 API 响应通常不显示任何可见信号。</p>
+<p><strong>3. 日志和可观测性流水线默认保留数据。</strong> 标准云可观测性技术栈，包括请求日志、追踪信息导出和错误处理流水线，经常默认保留提示词和补全文本。如果 ZDR（零数据保留）的适用范围未明确规定，且未在基础设施层面实施，推理输入就可能持久保存在供应商公开承诺的数据驻留边界之外的日志系统中。</p>
+<p><strong>4. 行业内取消 ZDR 资格的事件。</strong> 这不是理论风险。2026 年十一月 22 日，OpenRouter 在安全研究人员发现数据受损或政策未得到履行后，将三家推理提供商下架，并取消 125 个端点的零数据保留资格（<a href="https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/">OpenRouter</a>）。部分取消是出于预防性考虑。这些事件是整个行业的警示信号，表明 ZDR 声明需要独立验证，而不是仅依赖供应商自我证明。</p>
+<p><strong>5. 混淆模型来源。</strong> 一种常见误解是，将模型在哪里训练、使用谁的权重与推理实际在哪里运行混为一谈。这些是不同的问题。中国来源的模型在美国裸机基础设施上采用零数据保留运行，与同一个模型运行在经由非美国节点路由的基础设施上，在数据处理方面存在实质差异。采购方需要询问推理位置，而不只是模型来源。</p>
+<h3>专门构建的推理云如何解决这些缺口</h3>
+<p>拥有自有硬件、由单一运营商运行的推理提供商，可以因为涉及的数据处理方更少而弥补其中若干缺口。</p>
+<p>对于自行托管的模型，DeepInfra 在美国数据中心内的自有、自营 GPU 上进行推理，将从大型云服务商租用的容量排除在推理路径之外。</p>
+<p>在 ZDR 方面，DeepInfra 对自行托管的模型实施零数据保留，并在其条款中明确写出例外情况，而非仅作隐含说明（见下文 DeepInfra 专节）。</p>
+<p>在模型来源方面，DeepInfra 自行托管的模型，包括来自中国的开放权重模型，都在美国数据中心采用零数据保留运行（见下文策略 4）。</p>
+<p>实际意义在于：自有硬件和公开文档为企业团队提供了可审计的内容，而不只是落地页上的一个标识。下一节列出了应当索取的信息。</p>
+<h2>为满足美国数据驻留要求，推理提供商应具备哪些条件</h2>
+<p>采购团队需要跳出营销话术，要求供应商以书面形式明确存储、处理和记录日志的区域。<em>声称</em> 支持美国数据驻留的提供商和真正实施该要求的提供商之间的区别，取决于可验证的技术控制措施、有文件记录的法律承诺和第三方认证，而不是落地页上的一个复选框。</p>
+<h3>注重合规的企业采购方必备的功能</h3>
+<p><strong>1. 位于明确指定的美国设施内的自有或专用硬件</strong> 当提供商通过大型云服务商的全球网络路由推理请求时，每经过一跳，数据驻留保证就变得模糊一些。应寻找在美国数据中心内拥有和运营自身 GPU 基础设施的供应商，而不是从多区域云租用容量的供应商。自有硬件意味着推理留在合同规定的位置。</p>
+<p><strong>2. 托管模型的零数据保留默认启用，而不是主动选择启用</strong> ZDR 默认启用意味着输入和输出不会被写入磁盘，无需执行配置步骤或增加定制合同条款。确认该政策覆盖整个推理路径：输入提示词、输出补全结果、无数据存储。询问有文件记录的例外情况，这些例外应该在条款中明确列出，而不是隐藏起来。</p>
+<p><strong>3. 明确列出的子处理商全部位于美国</strong> 每一家使用第三方支付、日志或基础设施服务的供应商，都会产生可能超出数据驻留边界的数据流。值得信赖的提供商会公布完整的子处理商名单，并注明各供应商开展业务所在的国家。标准推理输入应只保存在内存中，完全不应传给子处理商。</p>
+<p><strong>4. 公布明确规定存储、处理和日志区域的 DPA</strong> 使用“主要在美国”或“尽合理努力在国内存储数据”等表述的数据处理协议，并不是可强制执行的数据驻留承诺。DPA 必须以合同义务的形式书面列明特定区域，或至少承诺所有处理、存储及日志记录都在美国国界内进行。</p>
+<p><strong>5. SOC 2 与 ISO 27001 认证</strong> 第三方审计证实提供商的安全控制措施真实且可重复执行，而非仅停留在愿景层面。SOC 2 报告涵盖安全性，以及供应商所选择的其他信任准则。ISO 27001 则提供一个国际公认的信息安全管理框架。索取当前报告和证书，并检查报告类型、范围及时间段。</p>
+<p><strong>6. 行业专用合同条款</strong> 对于医疗保健、生命科学以及任何涉及受保护健康信息的工作负载，商业伙伴协议是法律前提条件，而非可有可无的附加项。直接向各供应商询问是否签署此类协议、协议覆盖的内容及适用的合同条款。</p>
+<p><strong>7. 具有可获取政策文件的透明 Trust Center</strong> 如果政策文件公开且可搜索，而非必须先签署 NDA（保密协议）或与销售人员通话才能访问，企业安全审查就能更快进行。成熟的 Trust Center（信任中心）至少应当公布 DPA、访问控制政策、加密政策、数据保留政策，以及业务连续性与灾难恢复政策，理想情况下还应提供版本历史和审计报告摘要。</p>
+<p>下文 DeepInfra 专节展示了其基础设施和文档如何对应这些标准。</p>
+<h2>注重合规的团队如何使用 DeepInfra 在美国运行 LLM 推理</h2>
+<p>医疗组织、金融科技平台、与政府业务相邻的承包商和受监管行业的工程团队有一个共同的限制：推理必须在美国境内进行，但他们不能等到建成自己的 GPU 基础设施后才实施这项要求。DeepInfra 的自有硬件模式为这些团队提供了一条直接使用美国推理服务的途径：在其自行托管的模型上开展推理，且推理路径中没有租用的 GPU 云服务。以下是注重合规的采购方在实际工作中使用的六种策略。</p>
+<h3>策略 1：通过兼容 OpenAI 的 API 进行无服务器推理</h3>
+<p>DeepInfra 的无服务器服务层通过兼容 OpenAI 的 API 提供 200+ 个开源和前沿模型。DeepInfra 自行托管的模型，包括 deepseek-ai/DeepSeek-V4.1-Flash（根据 2026 年十二月 28 日的<a href="https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash">模型页面</a>，输入 $0.14/M、输出 $0.42/M），均在美国数据中心运行。对于需要获得数据驻留保证、但不想承诺使用专用容量的团队，无服务器是最快的接入路径：从 OpenAI API 切换只需更改 base URL、API key 和模型名称，而不用重写代码；自行托管模型的 ZDR 默认启用。</p>
+<h3>策略 2：为隔离工作负载使用专用端点</h3>
+<p>当工作负载需要单租户计算资源时，例如一个不得与其他租户共享 GPU 内存的文档审查流水线，专用端点可以在硬件层面隔离执行过程。账户默认限制为 4 块 GPU，端点运行期间按 GPU 小时计费（<a href="https://docs.deepinfra.com/private-models/custom-llms">DeepInfra 文档</a>）；当前 GPU 定价请见 <a href="https://deepinfra.com/pricing">deepinfra.com/pricing</a>。合规方面的结果是：提示词数据不会接触共享推理容量，且端点在 DeepInfra 的美国数据中心内运行，与平台其他部分一样受到 ZDR 和 SOC 2 控制措施的覆盖。</p>
+<h3>策略 3：用于专用单租户集群的 DeepCluster</h3>
+<p>对于需要大规模专用 NVIDIA GPU 容量、但不希望运营数据中心的团队，DeepCluster 提供由 DeepInfra 代表客户采购、部署和运营的私有集群。每个集群使用 NVIDIA Blackwell B300 GPU，每块 GPU 配备 288 GB HBM3e，托管于正常运行时间 SLA 为 99.982% 的 Tier 3 数据中心。集群规模从 256 到 5,000 块 B300 GPU，合同期限为 5 年，包含全部费用的价格从 $2.77/GPU-hr 起（此价格针对 512 块 GPU 的集群报价；最终价格以定制方案为准）（<a href="https://deepinfra.com/deepcluster">DeepCluster</a>）。客户拥有硬件，DeepInfra 负责运营。合规方面的结果是：客户拥有专用容量，不涉及共享租户的数据暴露问题。在确定集群需求时，请与 DeepInfra 确认数据中心区域。</p>
+<h3>策略 4：在满足美国数据驻留要求的情况下运行中国来源的模型</h3>
+<p>模型来源与推理所处的管辖区域是两个独立的问题，DeepInfra 在架构上将二者分离。DeepInfra 自行托管的每个模型，包括 deepseek-ai/DeepSeek-V4.1-Flash 等来自中国的模型权重，都在美国数据中心运行并采用零数据保留。推理位置不取决于模型权重的来源地。这种解耦让受监管的团队能够使用 DeepInfra 自行托管的来自任意来源的开放权重模型，而无需承担外国数据处理的风险。DeepInfra 在 deepseek-ai/DeepSeek-V4.1-Flash 模型页面上标注了“Zero retention”（零保留），采购团队在供应商审查时可以直接引用该列表。合作伙伴模型则属于例外：它们在合作伙伴的基础设施上运行，遵循合作伙伴的数据条款。这包括 Google 和 Anthropic 的模型以及 Qwen4-Max 等部分中国供应商的模型，因此在依赖美国数据驻留之前，应检查模型页面上的合作伙伴标签（<a href="https://trust.deepinfra.com/faq">Trust Center FAQ</a>）。</p>
+<h3>策略 5：受监管的金融和健康相关工作负载</h3>
+<p>金融服务和健康相关团队经常需要向审计人员详细说明客户数据在哪里处理，以及是否被存储。DeepInfra 结合自有美国基础设施、其自行托管模型的零数据保留，以及 SOC 2 和 ISO 27001 认证，为这些团队提供了两个问题都有文件佐证的答案。对于医疗工作负载，DeepInfra 在年度合同中提供符合 HIPAA 的支持和 BAA。采购期间请提出此项要求以及任何其他行业专用合同要求，并以书面形式确认条款。</p>
+<h3>策略 6：通过 Trust Center 验证数据驻留</h3>
+<p>数据驻留声明的可信程度取决于其背后的文档。DeepInfra 的 Trust Center 公布安全政策文件，包括数据处理协议、访问控制政策、加密政策、数据保留政策，以及业务连续性与灾难恢复政策。采购团队和法律审核人员可以在签订合同前，直接从 <a href="https://trust.deepinfra.com/">trust.deepinfra.com</a> 获取这些文件。对于涉及数据处理、保留或基础设施控制措施的任何供应商安全问卷，Trust Center 都是合适的起点。</p>
+<p>贯穿全部六项策略的是基础设施所有权。自有硬件消除了共享大型云服务商容量带来的路由不确定性，使美国数据驻留更容易验证。开始使用 <a href="https://deepinfra.com/">DeepInfra</a>，或查看<a href="https://docs.deepinfra.com/">文档</a>，以验证适合你工作负载的部署路径。</p>
+<h2>验证和维护 LLM 推理美国数据驻留的最佳实践</h2>
+<p>合规团队不能只依赖供应商的营销材料。DeepInfra 推荐的采购和运营方法，是将数据驻留视为可验证的合同合规状态，而非一个复选框。以下六项实践为你的团队评估任何推理提供商（包括 DeepInfra 自身）提供了具体基准。</p>
+<ul><li><strong>要求 DPA 明确列出存储、处理和日志区域。</strong> 安全网页上的“美国托管”标识不是数据驻留保证。你的数据处理协议必须针对每个阶段明确特定区域，或至少明确仅限美国境内的约束：静态数据、传输中的数据、推理处理以及日志存储。泛泛的保证在审计时没有法律效力。</li><li><strong>签约前查看子处理商名单，确认是否存在非美国实体。</strong> 即使提供商运营美国基础设施，处理日志或账单数据的非美国子处理商也可能造成意外的数据驻留缺口。请向每家供应商索取相应的书面名单。</li><li><strong>确认 ZDR 默认启用而非选择启用，并了解例外情况。</strong> 每一种 ZDR 政策都有明确的例外情况。要求供应商逐项明确列出所有例外，并验证其中无一涉及跨境传输。</li><li><strong>索取实际的 SOC 2 和 ISO 27001 审计报告，而不仅仅是认证标识。</strong> 网站上的标志不能证实审计范围、时间段或发现问题的严重程度。请索取完整报告，检查审计时间段，并确认纳入审计范围的系统符合自己的生产用途。如果某家供应商无法在 NDA 保护下提供报告，就应将其视为危险信号。</li><li><strong>对于 HIPAA 适用的工作负载，应在发送任何 PHI 之前签署 BAA。</strong> HIPAA 并不规定地理位置方面的数据驻留要求，但要求与任何处理受保护健康信息的供应商签署 BAA。确认供应商的 BAA 所指基础设施也是相同的仅限美国范围；即使已经签署 BAA，设置在美国境外的故障切换节点也会增加必须评估的风险。</li><li><strong>独立、持续地监控供应商的 ZDR 状态。</strong> 政策会变化。前述 OpenRouter 取消 ZDR 资格的事件表明，仅在某一时间点对供应商进行审查并不足够。安排定期复查、订阅提供商安全公告，并确认你在合同上依赖的任何 ZDR 政策仍然有效。</li></ul>
+<p>对于 DeepInfra，请从其 Trust Center <a href="https://trust.deepinfra.com/">trust.deepinfra.com</a> 开始建立审计追踪记录。</p>
+<h2>仅在美国境内的推理基础设施对企业 AI 团队的优势</h2>
+<p>在仅位于美国的基础设施上运行 LLM 推理，不只是满足一个检查项。它还可以减轻合规负担，降低静态数据风险，并向企业团队提供单一、可审计的数据监管链。DeepInfra 通过自有硬件、经过认证的运营以及在 DeepInfra 自营硬件上运行的推理技术栈，支持以下五项优势。</p>
+<p><strong>1. 简化合规链</strong></p>
+<p>美国基础设施结合 SOC 2 和 ISO 27001 认证，让审计人员通过单一的供应商关系，就能明确掌握数据在哪里处理，而这是州级审查直接询问的问题。对 DeepInfra 自行托管模型的推理调用默认在美国数据中心运行。需要将其作为合同条款的团队，应在企业协议中提出这一要求。</p>
+<p><strong>2. 零数据保留默认降低数据保留风险</strong></p>
+<p>DeepInfra 对其自行托管的每个模型实行零数据保留，返回响应后不存储提示词和补全结果，但下文列出的已记录例外情况除外。这不是一项可选功能或付费高级附加项。对于标准请求，不会存储提示词，因此法律团队可以用简短的答案解释上一季度的查询记录。</p>
+<p><strong>3. GPU 和推理技术栈均由一个运营商负责</strong></p>
+<p>DeepInfra 拥有并运营自己的 GPU 基础设施。这在合规审计中非常重要：自行托管模型使用的 GPU 和推理技术栈都由一家供应商负责，其他参与的供应商在公开的子处理商名单中列出。</p>
+<p><strong>4. 200+ 个模型的目录，DeepInfra 自行托管的模型（包括来自中国的模型）在美国数据中心运行</strong></p>
+<p>DeepInfra 的 200+ 模型目录涵盖文本、图像、语音、嵌入模型等，且 DeepInfra 自行托管的模型在美国数据中心运行并实行零保留。团队可以根据能力从托管模型中选取，而不牺牲数据驻留保障。</p>
+<p><strong>5. 从无服务器扩展到专用集群</strong></p>
+<p>DeepInfra 的基础设施覆盖全部企业部署规模。一端是按 token 计费的无服务器 API 调用；另一端是 DeepCluster，它在正常运行时间 SLA 为 99.982% 的 Tier 3 设施中提供专用 NVIDIA B300 GPU 集群（容量规模及定价见策略 3）。对 DeepInfra 自行托管模型的无服务器和专用推理都在美国数据中心运行。</p>
+<h2>DeepInfra 如何将你的提示词留在美国境内</h2>
+<p>许多推理提供商把请求路由至既不拥有、也无法完全控制的第三方云区域。DeepInfra 的构建方式不同。DeepInfra 拥有并运营自己的 NVIDIA GPU 基础设施，且其自行托管模型的推理在美国数据中心运行。请求由 DeepInfra 自有 GPU 提供服务，而非运行于从大型云服务商租用的计算资源上。每周处理超过<a href="https://www.storagenewsletter.com/2026/10/05/deepinfra-surpasses-100m-arr-triples-token-volume/">22 万亿 token</a>，且获得 NVIDIA 参与的<a href="https://deepinfra.com/blog/deepinfra-series-b">$107M 的 B 轮融资</a>支持，DeepInfra 的运营规模已达到使得自行拥有基础设施对注重合规的团队而言非常合理的程度。</p>
+<h3>自有基础设施，而非租用容量</h3>
+<p>DeepInfra 自行采购、部署和运营 GPU 集群，使硬件、网络和推理软件均由单一运营商负责。</p>
+<p>DeepInfra 使用基于 vLLM、SGLang 和 TensorRT-LLM 构建的自定义推理技术栈，并针对大规模场景下的吞吐量和延迟进行优化。当你向 DeepInfra 自行托管的模型发出请求时，请求进入 DeepInfra 网络，在 DeepInfra GPU 上执行并返回给你，这一路径没有经过租用的 GPU 云资源。</p>
+<h3>托管模型默认开启零数据保留</h3>
+<p>对于 DeepInfra 自行托管的模型，平台默认实施零数据保留。标准推理输入只保留在内存中，在处理后丢弃，绝不会被写入持久存储。请求内容不会记录进日志；DeepInfra 仅保留请求 ID、成本及采样参数等元数据（<a href="https://docs.deepinfra.com/account/data-privacy">数据隐私文档</a>）。</p>
+<p>该政策具有明确规定适用范围的例外情况，企业采购方应该了解它们：</p>
+<ul><li><strong>支持请求</strong>，指经过你的书面授权，DeepInfra 为解决问题而保留的数据。</li><li><strong>法律与安全记录</strong>，根据适用法律要求保留，或用于调查欺诈、安全事件或滥用行为。</li><li><strong>合作伙伴模型</strong>，例如 Google 和 Anthropic 的模型：请求发送给合作伙伴，并适用合作伙伴条款，因此这些模型不属于 DeepInfra 零数据保留及其美国数据中心的范围。</li><li><strong>你选择使用的功能：</strong> 批量请求、异步媒体（例如会短暂存储的图像生成输出）、集成，以及付费缓存保留。</li></ul>
+<p>在上述明确适用范围的例外情况之外，输入和输出不会持久保存。DeepInfra 在 <a href="https://trust.deepinfra.com/subprocessors">trust.deepinfra.com/subprocessors</a> 公布其子处理商名单。2026 年十二月，名单列出 Amazon Web Services 和 Google Cloud Platform（IT 基础设施）、Stripe（支付），以及 Slack 和 Pylon（协作和支持），它们均位于美国。</p>
+<h3>企业合规技术栈：SOC 2 和 ISO 27001</h3>
+<p>DeepInfra 已通过 SOC 2 和 ISO 27001 认证，且零数据保留适用于 DeepInfra 自行托管的模型。它的数据处理协议及安全政策已发布于 Trust Center（参见策略 6）。</p>
+<h3>DeepCluster：实现最大程度隔离的专用 GPU 集群</h3>
+<p>对于需要超出共享推理容量所能提供的物理隔离程度的团队，DeepCluster 提供由 DeepInfra 部署和运营、由你拥有的专用 NVIDIA Blackwell B300 GPU 集群。容量规模、期限和定价都在策略 3 中介绍。你的模型运行在专用芯片上，没有产生干扰的相邻租户，没有共享推理池，也无需猜测你的数据曾接触哪个机架。</p>
+<p>这种架构消除了企业最常见的反对意见：“我们不能与其他客户共享 GPU。”借助 DeepCluster，你确实不需要共享。</p>
+<p>准备在可以明确追踪的硬件上运行推理了吗？开始使用 <a href="https://deepinfra.com/">DeepInfra</a>，探索其共享推理模型目录，DeepInfra 自行托管的模型在美国数据中心运行并实行零数据保留。对于正在评估专用基础设施的团队，可以向 DeepInfra 申请演示，讨论 DeepCluster 容量、合规文档和合同条款。</p>
+<h2>LLM 推理美国数据驻留的未来：核心要点及后续步骤</h2>
+<p>推理基础设施面临的监管压力尚未趋于平稳，而是在加速增加。得克萨斯州 S.B. 1188 的适用关键在于健康记录存储的位置，美国司法部数据安全计划的适用关键则在于谁能访问数据。随着企业从试点转向生产，面向特定行业的合同要求日益严格。总体而言，这些法规使基础设施的来源成为一项长期的采购标准，而不是一个临时合规检查项。</p>
+<p>面对这一局面的企业采购方，可以特别关注四项不可妥协的条件：自有硬件（而非借用云容量）、默认启用且适用范围限定为提供商自行托管模型的零数据保留、明确列出数据处理地点的合同条款，以及能够交给法律团队的审计文件。要求每个提供商展示全部四项，并在合同中弥补任何缺口。这些标准将为注重合规的工作负载构建的推理云，与大型云服务商仅增加数据驻留选项的附加服务区分开来。</p>
+<p>对于自行托管的模型，DeepInfra 在自有硬件上运行并默认实施零数据保留，其 Trust Center 公布了相关安全文件。如果需要将仅限美国的数据处理作为合同条款，请在企业协议中提出。其每周处理量已超过 22 万亿 token，在 A 轮和 B 轮融资之间 token 处理量增长了 25 倍，已经具备企业级运营规模。如果你的组织需要基于美国的 LLM 推理，即可开始使用 <a href="https://deepinfra.com/">DeepInfra</a>，或者向 DeepInfra 申请演示，详细讨论你的具体数据驻留和合规要求。</p>
+<h2>关于仅在美国数据中心处理数据的推理提供商的常见问题</h2>
+<h3>什么是 LLM 推理的美国数据驻留？它为何在 2026 年如此重要？</h3>
+<p>美国数据驻留意味着你的提示词、补全结果和中间张量均在美国国界内进行物理存储与处理，而非经由外国基础设施路由或在美国境外的服务器上记录日志。其重要性在于，得克萨斯州 S.B. 1188 等州级法规规定了数据位置要求，美国司法部数据安全计划和行业审查也会询问谁能访问数据。DeepInfra 直接应对这一问题：DeepInfra 自行托管的模型在美国数据中心进行推理，且 DeepInfra 对它们采用零数据保留。</p>
+<h3>DeepInfra 如何确保推理留在美国数据中心？</h3>
+<p>DeepInfra 自行托管模型的推理，在美国数据中心的 DeepInfra 自有 GPU 上运行，而不是从大型云服务商租用的计算资源上运行。标准推理输入只保留在内存中，DeepInfra 对其自行托管的所有模型实行零数据保留，也就是说输入和输出不写入持久存储。</p>
+<h3>AI 的数据驻留、数据主权和零数据保留有什么区别？</h3>
+<p>这三种不同控制措施常常被混为一谈。数据驻留决定数据在物理上存储和处理的位置。数据主权指对数据拥有管辖权的法律辖区，不取决于物理位置。零数据保留（ZDR）意味着推理完成后不再存储输入和输出。仅凭 ZDR 无法判断处理地点，因此提供商可能只提供其中一项控制措施而不提供另一项。DeepInfra 将两项措施结合起来：其自行托管的模型在美国数据中心进行推理（数据驻留），这些模型也实行零数据保留（ZDR）。了解自己的合规框架要求哪项控制措施，有助于向供应商提出正确的问题。</p>
+<h3>哪些 DeepSeek API 提供商为企业提供零数据保留？</h3>
+<p>DeepInfra 在 deepseek-ai/DeepSeek-V4.1-Flash 页面标注了 ZDR，这表示在 DeepInfra 的基础设施上，该模型的输入和输出不会被存储。推理也在美国数据中心运行，因此可以同时获得数据驻留和 ZDR。Together AI 同样提供 DeepSeek V4.1 Flash。其文档称，新组织默认启用 ZDR，DeepSeek 模型托管于北美数据中心（<a href="https://docs.together.ai/docs/privacy-and-security">Together AI</a>），所以请确认设置和实际处理数据的国家。</p>
+<h3>哪些 LLM API 提供零数据保留，并且不会使用我的数据进行训练？</h3>
+<p>请寻找默认启用零数据保留且有书面声明的提供商。在 DeepInfra 上，零数据保留适用于其自行托管的模型：除了批量请求等有文件记录的例外情况外，不存储输入和输出。DeepInfra 的文档还称，不使用所提交的数据进行训练，Google 和 Anthropic 等合作伙伴模型除外；这些模型适用合作伙伴的政策（<a href="https://docs.deepinfra.com/account/data-privacy">数据隐私文档</a>）。推理在美国数据中心内的 DeepInfra 自有硬件上进行。无论选择哪家供应商，都应在 DPA 中确认不保留数据、不使用数据训练的条款，而不是依赖营销页面。</p>
+<h3>美国司法部批量数据规则如何影响我选择 LLM 推理提供商？</h3>
+<p>美国司法部数据安全计划限制使受关注国家或受规管人员能够访问美国大规模敏感个人数据的交易，包括供应商协议（阈值已在本指南前文列出）。无论服务器位于何处，该规则都关注谁可以访问数据，因此要向各家供应商询问其员工、所有者以及子处理商中是否存在受规管人员。DeepInfra 自行托管模型的美国境内推理和零数据保留，降低了此类暴露风险：推理在美国数据中心运行，输入不予存储。</p>
+<h3>DeepInfra 的企业推理服务拥有哪些合规认证？</h3>
+<p>DeepInfra 已通过 SOC 2 和 ISO 27001 认证。它的 DPA 和安全政策文件公布在 <a href="https://trust.deepinfra.com/">trust.deepinfra.com</a> 上，因此采购和法律团队可以在通过 DeepInfra API 发送受监管数据之前审查这些文件。请从 trust.deepinfra.com 开始供应商评估。</p>
+<h3>什么是 DeepCluster？它如何为数据驻留要求提供支持？</h3>
+<p>DeepCluster 是 DeepInfra 的专用 NVIDIA Blackwell B300 GPU 集群服务，由 DeepInfra 在与客户商定区域的 Tier 3 数据中心内采购、部署和运营。每块 B300 GPU 配备 288 GB HBM3e，设施的正常运行时间 SLA 为 99.982%。价格从 $2.77/GPU-hr 起，合同期 5 年，硬件由客户拥有。对于需要完全隔离计算环境的团队，DeepCluster 提供不经共享租户路由的专用容量。如果需要美国数据驻留，请在合同中指定美国数据中心的区域。可联系 DeepInfra 的销售团队，明确 DeepCluster 部署范围。</p>
+<h3>如何验证 LLM 推理提供商确实在美国境内处理数据？</h3>
+<p>索取子处理商名单，确认每个子处理商都在美国运营。要求提供注明基础设施审计范围的 SOC 2 或 ISO 27001 审计报告。验证 ZDR 默认启用，而非需要提交支持工单后才能开启的可选功能。DeepInfra 已在其 Trust Center 公布 DPA 和子处理商名单（2026 年十二月列有五家供应商，均注明在美国）。</p>
+<h3>哪些推理提供商仅在美国数据中心处理数据？</h3>
+<p>DeepInfra 针对自行托管模型采取这种方式：这些模型在美国数据中心的 DeepInfra 自有 GPU 上运行，且实行零数据保留。Fireworks AI 对开放模型默认提供 ZDR，并持有 SOC 2 Type II 和 HIPAA 证明，但其安全页面列出了数据处理涉及的多个国家；仅在美国境内处理数据属于需主动启用的区域设置（<a href="https://fireworks.ai/security">Fireworks</a>）。Amazon Bedrock、Microsoft Foundry 和 OpenAI 都提供区域处理选项，通常需要显式配置。DeepInfra 对其自行托管模型默认实行美国数据驻留，而不需要你额外激活配置层。</p>
+<h3>通过其 API 发送受监管数据之前，我应该向推理供应商询问些什么？</h3>
+<p>请将以下清单用作采购基准，其中包含 DeepInfra 的答案：</p>
+<ol><li><strong>你们的 DPA 是否明确说明存储、处理和日志记录的区域？</strong> DeepInfra：其自行托管的模型在美国数据中心推理（<a href="https://trust.deepinfra.com/faq">Trust Center FAQ</a>）。公开的 DPA 没有列明具体区域，因此请要求将仅限美国境内的数据处理作为合同条款。</li><li><strong>你们的子处理商名单是否公开？</strong> DeepInfra：是，参见 <a href="https://trust.deepinfra.com/subprocessors">trust.deepinfra.com/subprocessors</a>。</li><li><strong>ZDR 默认启用，还是需要主动启用？</strong> DeepInfra：所有 DeepInfra 自行托管的模型均默认开启 ZDR。</li><li><strong>你们能否提供 SOC 2 或 ISO 27001 审计报告？</strong> DeepInfra：已通过 SOC 2 和 ISO 27001 认证，可按要求提供报告。</li><li><strong>你们是否签署行业专用协议（例如 BAA），适用什么条款？</strong> DeepInfra：年度合同可以提供 BAA；请书面确认其适用范围。</li><li><strong>专用基础设施提供的正常运行时间 SLA 是多少？</strong> DeepInfra：DeepCluster 在正常运行时间 SLA 为 99.982% 的 Tier 3 设施中运行；请在方案中确认集群层面的条款。</li><li><strong>是否有任何推理路径经过外国云基础设施？</strong> DeepInfra：对 DeepInfra 自行托管模型的推理在美国数据中心的自有 GPU 上运行。</li><li><strong>你们的日志记录和遥测系统是否也位于美国？</strong> DeepInfra：不记录请求内容，只记录元数据；请书面询问日志记录所在区域。</li><li><strong>审计报告有列明纳入审计范围的基础设施吗？</strong> 检查纳入范围的系统是否与实际处理你的数据的系统相符。</li></ol>]]></content:encoded>
     </item>
     <item>
-      <title>Best Managed GPU Cluster Providers That Build and Run Cluste…</title>
+      <title>2026 年为客户建设及运营自有 GPU 集群的最佳托管服务商</title>
       <link>https://deepinfra.com/blog/managed-gpu-cluster-providers-you-own</link>
       <guid isPermaLink="true">https://deepinfra.com/blog/managed-gpu-cluster-providers-you-own</guid>
       <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
-      <description>完整标题：Best Managed GPU Cluster Providers That Build and Run Clusters You Own (2026)</description>
+      <description>原文标题：Best Managed GPU Cluster Providers That Build and Run Clusters You Own (2026)</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/3a7998d3392e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/3a7998d3392e&amp;lang=en">English</a></p>
+<p><img src="https://deepinfra.com/blog/managed-gpu-cluster-providers-you-own.webp" alt="2026 年为客户建设及运营自有 GPU 集群的最佳托管服务商"></p>
+<p>模型实验室与 AI 原生企业越来越希望让 NVIDIA 硬件进入自身的资产负债表，自行拥有、折旧和控制硬件，却无须配备完整的基础设施团队来采购、上架和运维。这个缺口定义了一种特定的采购模式：客户拥有、供应商运营的 GPU 集群。2026 年，只有少数供应商能够真正提供此类服务。DeepInfra 的 DeepCluster 正是面向这种模式构建的：专用 NVIDIA Blackwell B300 集群由 DeepInfra 采购、部署和运营，而客户自第一天起即拥有硬件。</p>
+<p>本文将 DeepInfra 的 DeepCluster（本文编辑推荐，也是五家中唯一由客户拥有硬件的服务商）与四家租赁替代方案 CoreWeave、Lambda、Nebius 和 Crusoe 进行比较。我们按四个维度评估各服务商：所有权模式、集群规模、运维深度以及承诺期的总成本。无论你是计划训练任务的模型实验室，还是在构建专用推理档位的 AI 原生企业，本指南都为你提供选择合适合作伙伴的标准。</p>
+<h2>为什么公司选择真正归自己所有的托管 GPU 集群？</h2>
+<p>模型实验室、规模化 AI 原生公司以及推进生产规模推理或训练工作负载的企业都会遇到同样的难题：它们需要专用的高密度 GPU 算力，却无法组建或承担维持硬件运维团队的成本。单纯云租赁意味着用的是别人的硬件、遵循别人的折旧计划，以及长期不断增长的成本。完全内部自建则意味着招聘 NOC 工程师、谈判 OEM 合同、掌握 InfiniBand 网络架构设计。对于大多数组织，这两种极端都不适合。托管所有权模式恰好填补了这一空缺。</p>
+<h3>运维缺口：没有硬件团队时会发生什么？</h3>
+<p>没有专职硬件人员来搭建生产 GPU 集群不只是麻烦，更是一项运营风险。仅 InfiniBand 网络验收就需要专业网络工程师，而多数 AI 团队并无此类在职人员。固件管理、故障维修协调和 24/7 监控各自需要的专业能力，完全超出了模型实验室和 AI 产品团队的核心竞争力。结果形成了人员配置陷阱：2026 年所需的竞争性算力规模意味着必须拥有需要多年才能内部建立的基础设施专业知识，但实际部署窗口却只有数月。</p>
+<h3>推动托管所有权集群需求的问题</h3>
+<ul><li><strong>缺乏与 OEM 谈判的采购优势。</strong> 单个团队没有足量的采购关系来与 Supermicro、Dell、HPE 或 Lenovo 谈判竞争性价格，而这些供应商决定实际硬件成本。</li><li><strong>缺乏托管机房合作关系。</strong> 获得具备合适功率密度、冷却能力和物理安全的 Tier 3 数据中心空间，需要大多数 AI 团队从未建立过的成熟设施合作伙伴关系。</li><li><strong>没有 24/7 NOC。</strong> 生产 GPU 集群不能容忍无人监控的停机。在内部建立全天候网络运营中心需要多年时间，并承诺招聘多名人员。</li><li><strong>财务部门想要 CapEx，而非 OpEx。</strong> 租用云 GPU 通常属于运营支出，到期后不会留下资产。财务团队往往希望将硬件列入资产负债表，使其符合折旧条件，并在合同期末保留剩余价值，纯租赁模式无法做到这一点。</li><li><strong>缺乏 InfiniBand 专业知识。</strong> 高吞吐训练工作负载依赖经过正确验证的 IB 拓扑与机架布局。这方面的错误会直接降低模型训练吞吐量，而且诊断并非易事。</li></ul>
+<p>托管所有权服务商可在一次合作中承担以上五项问题：服务商负责设计、采购、部署和运营集群，而硬件仍记在客户的账上。下文的 DeepInfra 介绍将展示 DeepCluster 如何处理各步骤。</p>
+<h2>在托管 GPU 集群服务商中应该寻找什么？</h2>
+<p>并不是每一种“托管 GPU 集群”产品都会给你真正有意义的控制权。有些将硬件锁定在服务商的资产负债表上，有些限制集群规模，或以含糊的正常运行时间描述掩饰 SLA 的薄弱。以下标准适用于任何服务商，并为后续比较设定框架。选对这些标准，你便拥有一项在自己账上折旧、随路线图扩展、且无须专职运维团队即可运行的集群资产。</p>
+<h3>关键功能和能力：全托管 GPU 集群服务必须提供什么？</h3>
+<ul><li><strong>硬件所有权转移</strong>，从第一天起集群就列入你的资产负债表，符合 CapEx 处理、折旧计划和合同期末剩余价值回收的条件。若不具备这一点，你只能算是租赁，而非拥有。</li><li><strong>集群规模范围</strong>，最小与最大 GPU 数量决定服务商是否适合目前及两年后的工作负载。选择范围足够宽的产品，能够涵盖首个训练集群到超大规模扩展，并可在签约之后增加容量。</li><li><strong>高速互连网络</strong>，每块 GPU 的 InfiniBand 带宽应满足你的最大分布式任务。当前 Blackwell 集群提供每块 GPU 最高 800 Gbps（InfiniBand XDR）的带宽；速度较慢的网络会比 GPU 更早成为瓶颈。</li><li><strong>SLA 与正常运行时间保障</strong>，公开的正常运行时间指标，须由 Tier 3 托管机房的冗余电力、冷却和物理安全支撑。没有数字 SLA 的承诺只是愿景，不是保证。</li><li><strong>合规认证</strong>，SOC 2 和 ISO 27001 是企业与受监管工作负载的最低门槛。确认认证目前有效，而非尚在办理。</li><li><strong>24/7 运维覆盖</strong>，托管服务必须负责采购、部署和持续运维，让你的团队专注于模型工作，而非硬件运维。</li><li><strong>可选高性能存储</strong>，附加部署同一机房的存储集群，让检查点与数据靠近 GPU，延迟低于远程存储。</li></ul>
+<h2>模型实验室和 AI 原生团队如何使用托管 GPU 集群？</h2>
+<p>DeepInfra 的理想客户具有明确的共同特征：运行多阶段训练流水线的模型实验室、实现生产规模推理吞吐量的成熟 AI 原生初创企业，以及有实际合规需求的企业 AI 团队。每一类客户都希望最大化 GPU 控制权，又无须内部建立硬件运维职能。以下介绍各类客户如何使用自有的托管集群。</p>
+<h3>策略 1：没有硬件运维团队时的大规模 LLM 预训练</h3>
+<p>模型实验室需要高密度 GPU 集群与可靠的正常运行时间，而非管理固件、布线和故障维修工单的全职运维人员。</p>
+<ul><li><strong>交付整个生命周期</strong>：由服务商负责设计、OEM 采购、部署与 24/7 运维，让团队把时间投入训练任务，而非解决硬件事故。</li></ul>
+<h3>策略 2：生产规模的专用推理</h3>
+<p>生产推理需要可预测的延迟、有保障的可用性，以及不与其他租户共享的硬件。</p>
+<ul><li><strong>Tier 3 设施内的单租户集群</strong>：DeepCluster 为生产推理团队提供专用 B300 硬件，设施的正常运行时间 SLA 为 99.982%。该 SLA 不涵盖集群硬件或软件。</li></ul>
+<h3>策略 3：将硬件列入资产负债表的长期 CapEx 规划</h3>
+<p>企业财务团队越来越希望 GPU 支出体现为基础设施投资，而不是随用量增长的运营支出项目。</p>
+<ul><li><strong>拥有资产</strong>：采购、财务和法务部门可以得到清晰的资产所有权说明，且硬件不能在合同期内被重新定价或分配给其他租户。</li></ul>
+<h3>策略 4：对合规敏感的企业工作负载</h3>
+<p>受监管行业、金融服务、医疗相关和政府相关垂直领域的 AI 团队，在处理第一个 token 之前就需要认证、数据控制措施与基础设施位置保障。</p>
+<ul><li><strong>核实认证与数据处理</strong>：DeepInfra 持有 SOC 2 和 ISO 27001 认证。对于 DeepInfra 自营云上的推理，零数据保留（ZDR）适用于 DeepInfra 托管的模型，但条款中的例外情况除外。DeepCluster 部署在 Tier 3 托管机房，DeepInfra 可根据客户偏好的区域进行合作。企业安全团队可在 <a href="https://trust.deepinfra.com/">trust.deepinfra.com</a> 核实完整的安全状况。</li></ul>
+<h3>策略 5：合同期内扩展集群容量</h3>
+<p>AI 工作负载会增长。按今天的训练任务设定规模的集群，在六个月后下一代模型开始开发时可能就显得过小。</p>
+<ul><li><strong>无须重新设计架构即可扩展</strong>：DeepCluster 规模在合同签订时不会被锁定。团队可以随着增长增加服务器，由 DeepInfra 负责采购、上架及集成到现有 InfiniBand 网络。</li></ul>
+<h3>策略 6：将 DeepCluster 与 DeepInfra 推理云搭配使用</h3>
+<p>并非所有工作负载都适合放在专用集群上。团队经常需要一个大型自有集群用于训练或大规模推理，同时还需要弹性容量来处理较低优先级的任务、实验或突发流量。</p>
+<ul><li><strong>主工作负载路由到集群，突发流量交给云端</strong>：DeepInfra 的推理云通过兼容 OpenAI 的 API 提供超过 200 个开源和前沿模型。专用端点运行于预留 GPU 上，每个账号默认限制为 4 块 GPU。团队可以将主工作负载路由到自有 DeepCluster，把突发流量交给无服务器 API 或专用端点，使用一家服务商、一个集成接口，无须拼接多家服务商。</li></ul>
+<p>以下比较的四家竞争对手租出其自有的硬件。DeepCluster 将客户所有权与完整的运维交付结合，并可与 DeepInfra 推理云搭配使用。从 <a href="https://deepinfra.com/">DeepInfra</a> 开始，或在 <a href="https://deepinfra.com/deepcluster">DeepCluster 页面</a> 查看规格和价格。</p>
+<h2>竞争对手比较：2026 年托管 GPU 集群服务商</h2>
+<p>这一领域的服务商并不都具备相同的所有权模式、运维深度或硬件代际。下表对五家领先服务商进行并列比较，涵盖硬件所有权、集群规模、运维处理方式、已公布的 Blackwell GPU 费率，以及决定其是否适合模型实验室、规模化 AI 原生团队和需要购买自有算力的企业的关键区别。通过这张表过滤营销措辞，将合适的服务商与你的采购要求匹配。</p>
+<table><thead><tr><th>服务商</th><th>硬件所有权</th><th>集群规模</th><th>运维模式</th><th>Blackwell GPU 费率（GPU·小时）</th><th>主要差异</th></tr></thead><tbody><tr><td>DeepInfra (DeepCluster)</td><td>客户拥有</td><td>256-5,000 块 GPU</td><td>由 DeepInfra 全托管：采购、部署与持续运维</td><td>$2.77/GPU·小时起（5 年期，512 块 GPU；256 块 GPU 时为 $2.80）</td><td>客户自第一天起拥有硬件；NVIDIA B300 每块 GPU 配备 288 GB HBM3e 显存；Tier 3 数据中心，设施正常运行时间 SLA 为 99.982%</td></tr><tr><td>CoreWeave</td><td>服务商拥有</td><td>大规模预留容量块</td><td>服务商管理硬件生命周期；客户管理工作负载</td><td>$14.38/GPU·小时按需（B200）；$18.80/GPU·小时按需（B300）；GB300：联系销售</td><td>加权平均合同期限约为 5 年；2026 年合同中 70% 收取了预付款；单租户访问；硬件所有权留在 CoreWeave</td></tr><tr><td>Lambda</td><td>服务商拥有</td><td>16-2,000+ 块 GPU（1-Click Clusters）</td><td>Lambda 提供 InfiniBand、Kubernetes/Slurm 和存储；客户按固定期限租用</td><td>$8.87-$9.86/GPU·小时（B200 1-Click Cluster；256+ 块 GPU 时费率较低）；按需 8-GPU 实例：$7.69/GPU·小时（B200）、$9.50/GPU·小时（B300）</td><td>通过托管网络和存储快速启动集群；客户不拥有硬件；预留期从 2 周至 1 年，更长期限需询价</td></tr><tr><td>Nebius</td><td>服务商拥有</td><td>多 GPU VM 和集群</td><td>托管 Kubernetes 和托管 Slurm；客户租用 GPU 容量</td><td>$9.50/GPU·小时按需（B300，自 2026 年 10 月 1 日起）</td><td>垂直整合的 GPU 云，长期承诺有折扣；硬件保留在 Nebius 资产负债表上</td></tr><tr><td>Crusoe</td><td>服务商拥有</td><td>专用、隔离的企业集群</td><td>全托管 Kubernetes（CMK）、托管 Slurm、自动故障恢复、深度可观测性</td><td>$8.50/GPU·小时按需（B200）；$9.90/GPU·小时按需（B300）</td><td>数据中心位于美国和欧洲；注重企业合规；专用集群隔离；Crusoe 保留硬件所有权</td></tr></tbody></table>
+<p>Crusoe 公布了按需实例费率；预留集群的价格须联系销售获取。</p>
+<p>表中其他所有服务商都将使用其硬件的权利租给客户。DeepCluster 是其中唯一让硬件列入你的资产负债表、同时由服务商运营的方案。5 年期起价为 2.77 美元/GPU·小时；租赁替代方案列出的按需与预留 Blackwell 容量费率介于 7.69 和 18.80 美元/GPU·小时之间，均不包含所有权。模式不同：DeepCluster 是 5 年期全包所有权费率（硬件、数据中心、电力及管理），其他则是租赁费率。若要进一步了解集群规模和上线时间，请直接联系 DeepInfra。</p>
+<h2>2026 年为客户建设及运维自有 GPU 集群的最佳托管服务商</h2>
+<h3>1. DeepInfra (DeepCluster)</h3>
+<p>DeepCluster 是 DeepInfra 的专用 GPU 集群计划：NVIDIA Blackwell B300 硬件由 DeepInfra 采购、部署和运营，客户从第一天起即拥有硬件。这种所有权上的区别使 DeepCluster 不同于列表中的所有其他服务商。集群列入你的资产负债表，符合 CapEx 处理与折旧条件；而 DeepInfra 负责从机架设计到故障维修协调的一切事务。</p>
+<h4>关键功能</h4>
+<ul><li><strong>NVIDIA Blackwell B300 GPU</strong>，每块 GPU 配备 288 GB HBM3e，每块 GPU 的 NVLink 5 带宽为 1.8 TB/s，并配有全速 InfiniBand XDR 网络：每块 GPU 800 Gbps，每台服务器 6.4 Tb/s</li><li><strong>256 至 5,000 块 GPU 的规模范围</strong>，签约后可扩展</li><li><strong>四步生命周期</strong>：设计（服务器密度、IB 拓扑、机架布局、数据中心电力）、采购（与 Supermicro、Dell、HPE 和 Lenovo 进行 OEM 谈判）、部署（Tier 3 设施选择、设备安装、IB 网络验收）、运营（24/7 监控、固件/操作系统管理、故障维修协调）</li><li><strong>可选的高性能存储</strong>集群可作为附加项使用</li><li>硬件所有权从第一天起转移给客户，合同到期后设备仍归你所有</li></ul>
+<h4>托管 GPU 集群产品</h4>
+<ul><li>5 年期合同</li><li>Tier 3 托管机房，设施正常运行时间 SLA 为 99.982%，配备冗余电力、冷却和物理安全保障；DeepInfra 可以根据你偏好的地区进行合作</li><li>通过 SOC 2 和 ISO 27001 认证</li></ul>
+<h4>定价</h4>
+<p>DeepCluster 的 5 年期起价为 2.77 美元/GPU·小时，硬件归客户所有。该费率适用于 512-GPU 集群；256-GPU 集群的费率为 2.80 美元/GPU·小时。价格为全包费率：硬件摊销、数据中心、电力和 DeepInfra 的管理费。请向 DeepInfra 销售团队确认现行报价。GPU 节点通过销售渠道提供，而非自助服务。</p>
+<h4>优点</h4>
+<ul><li>硬件归客户所有，符合 CapEx 处理和折旧条件，并保留所有剩余价值</li><li>此次比较中最低的每 GPU 小时费率，不过这是 5 年期所有权费率而非租赁价格</li><li>Tier 3 设施，正常运行时间 SLA 为 99.982%</li><li>NVIDIA B300 配备 800 Gbps/GPU 的 InfiniBand XDR 网络</li><li>签约后可以扩大集群规模</li></ul>
+<h4>缺点</h4>
+<ul><li>最小集群规模为 256 块 GPU，不适合小型或实验性工作负载</li><li>需要承诺 5 年合同期限</li><li>需通过 DeepInfra 销售下单，而非自助平台</li></ul>
+<h3>2. CoreWeave</h3>
+<p>CoreWeave 是一家大规模 GPU 云服务商，通过预留多年期合同面向企业 AI 和 HPC 工作负载。它提供高密度 GPU 容量及成熟的 Kubernetes 和 Slurm 工具，但硬件仍然列在 CoreWeave 的资产负债表上。</p>
+<h4>关键功能</h4>
+<ul><li>52 个数据中心，运行中的供电容量超过 1.7 GW（2026 年 12 月）</li><li>H100、H200、B200 和 B300 实例以整台 8-GPU 服务器提供</li><li>Kubernetes（CKS）和 SUNK（Slurm-on-Kubernetes）用于工作负载编排</li><li>预留多年期合同，提供专用单租户访问权限；2025 年加权平均合同期限由约 4 年增至约 5 年</li></ul>
+<h4>托管 GPU 集群产品</h4>
+<ul><li>预留企业合同，提供独占集群访问权限；公开条款设定每月正常运行时间目标为 99.9%（多区域）或 99%（单区域），并提供财务抵扣</li><li>预付款很常见：CoreWeave 在 2026 年 70% 的交易中收取了预付款，部分客户提前支付多达合同总价值的 100%</li><li>由 CoreWeave 管理硬件生命周期</li></ul>
+<h4>定价</h4>
+<ul><li>B200：按需 $14.38/GPU·小时（每个 8-GPU 节点 $115.04）</li><li>B300：按需 $18.80/GPU·小时（每个 8-GPU 节点 $150.40）</li><li>GB300 NVL72：联系销售</li></ul>
+<h4>优点</h4>
+<ul><li>设备规模巨大，企业合同经验丰富</li><li>开箱即可使用 Kubernetes 和 Slurm 工具</li><li>专用单租户集群访问权限</li></ul>
+<h4>缺点</h4>
+<ul><li>CoreWeave 保留硬件所有权，客户没有自有资产</li><li>预留合同通常需要预付款</li><li>预留价格未公开列出</li></ul>
+<h3>3. Lambda</h3>
+<p>Lambda 通过其 1-Click Clusters 产品提供按需与预留 GPU 集群，覆盖 16 至 2,000+ 块 GPU，并提供 InfiniBand 网络配置和存储配置。这是一项 GPU 租赁服务：硬件归 Lambda 所有，客户运营自己的软件技术栈。</p>
+<h4>关键功能</h4>
+<ul><li>1-Click Clusters 规模从 16 至 2,000+ 块 GPU</li><li>Lambda 在集群启动时负责 InfiniBand 网络配置、Kubernetes 或 Slurm 设置及存储配置</li><li>GPU 选项广泛，包括 H100 和 B200</li><li>灵活且较短的最低期限，从 2 周起</li></ul>
+<h4>托管 GPU 集群产品</h4>
+<ul><li>预留集群期限从 2 周至 1 年，更长时间须询价</li><li>Lambda 提供集群，客户运作自己的训练与服务软件技术栈</li></ul>
+<h4>定价</h4>
+<ul><li>H100（1-Click Cluster，预留）：<strong>$5.54-$6.16/GPU·小时</strong>（256+ 块 GPU 时费率较低）</li><li>B200（1-Click Cluster，预留）：<strong>$8.87-$9.86/GPU·小时</strong>（256+ 块 GPU 时费率较低）</li><li>按需 8-GPU 实例：B200 <strong>$7.69/GPU·小时</strong>，B300 <strong>$9.50/GPU·小时</strong></li></ul>
+<h4>优点</h4>
+<ul><li>可迅速提供多种 GPU 类型的集群</li><li>灵活且较短的最低期限降低了承诺风险</li><li>简单透明的每 GPU 小时定价</li></ul>
+<h4>缺点</h4>
+<ul><li>Lambda 保留硬件所有权，客户资产负债表上没有相应资产</li><li>集群提供后，客户仍须运营自己的训练和服务技术栈</li></ul>
+<h3>4. Nebius AI Cloud</h3>
+<p>Nebius AI Cloud 总部位于阿姆斯特丹，在 Nasdaq 上市，是面向机器学习工作负载建设的全栈 GPU 云。它在 H100、H200、L40S、B200 和 B300 容量上提供托管 Kubernetes 和托管 Slurm，长期承诺可享受折扣，但由于容量紧张，2026 年 10 月价格上涨了 17-21%。</p>
+<h4>关键功能</h4>
+<ul><li>托管 Kubernetes 和托管 Slurm 集群</li><li>H100、H200、L40S、B200 及 B300 GPU 选项</li><li>长期承诺相比按需费率享有折扣</li><li>包含存储和网络的全栈 ML 云</li></ul>
+<h4>托管 GPU 集群产品</h4>
+<ul><li>GPU VM 和集群可按预留或按需方式获得</li><li>Nebius 保留硬件所有权，客户租用容量</li></ul>
+<h4>定价（按需，自 2026 年 10 月 1 日起）</h4>
+<ul><li>H100：<strong>$4.50/GPU·小时</strong></li><li>H200：<strong>$5.40/GPU·小时</strong></li><li>B200：<strong>$8.50/GPU·小时</strong></li><li>B300：<strong>$9.50/GPU·小时</strong></li></ul>
+<h4>优点</h4>
+<ul><li>全栈 ML 云，包含托管编排</li><li>跨代 GPU 选择广泛</li><li>于 Nasdaq 上市，有机构支持（Meta 在 2026 年 3 月签署了价值最高约 270 亿美元的协议，其中 120 亿美元用于专用容量）</li></ul>
+<h4>缺点</h4>
+<ul><li>硬件归服务商所有，没有客户自有资产</li><li>由于容量紧张，2026 年 10 月价格上涨 17-21%（三个月内第二次涨价）</li></ul>
+<h3>5. Crusoe Cloud</h3>
+<p>Crusoe Cloud 是一家垂直整合的 AI 基础设施公司，为企业客户获取能源、建设数据中心和运营专用、隔离的 GPU 集群。Crusoe 在美国与欧洲的 GPU 基础设施之上，提供托管 Kubernetes（CMK）、托管 Slurm、自动故障恢复和深度集群可观测能力。其 Intelligence Foundry 平台覆盖推理服务。</p>
+<h4>关键功能</h4>
+<ul><li>配备托管 Kubernetes（CMK）和 Slurm 的专用、隔离 GPU 集群</li><li>自动故障恢复和深度集群可观测性</li><li>位于美国和欧洲的数据中心，垂直整合的能源采购（截至 2026 年 9 月，签约总容量超过 6 GW，约 1 GW 已投入运行）</li><li>Intelligence Foundry 平台涵盖从无服务器推理到定制化企业 SLA 部署</li></ul>
+<h4>托管 GPU 集群产品</h4>
+<ul><li>Intelligence Foundry：无服务器推理、自助按每 GPU 小时计价部署及定制化企业 SLA 部署</li><li>客户向 Crusoe 租赁，不拥有硬件</li></ul>
+<h4>定价</h4>
+<ul><li>按需 GPU 实例（Crusoe Cloud）：B200 $8.50/GPU·小时，B300 $9.90/GPU·小时</li><li>自助部署（Intelligence Foundry 中的专用推理端点）：H100 $6.30/GPU·小时，B200 $10.20/GPU·小时</li></ul>
+<h4>优点</h4>
+<ul><li>全托管编排及专用、隔离集群</li><li>自动故障恢复及深度可观测工具</li><li>垂直整合的能源，签约总容量超过 6 GW</li></ul>
+<h4>缺点</h4>
+<ul><li>能源优先的定位与垂直整合模式可能不符合所有企业采购工作流程</li><li>预留集群价格未公开列出</li></ul>
+<h2>2026 年托管 GPU 集群服务商的评估标准</h2>
+<p>模型实验室和企业 AI 团队面对的采购决策包含数百万至数亿级别的资本承诺，以及对单一服务商数年的运营依赖。结构化评估标准迫使买方在签约前权衡财务成果（折旧资格、剩余价值、每 GPU 小时总成本）与运营成果（正常运行时间保障、合规认证、故障维修范围）。否则，团队通常会只针对最看重的指标进行优化，直到硬件上架后才发现 SLA、合规范围或 OEM 采购优势上的缺口。</p>
+<table><thead><tr><th>类别</th><th>高性能指标</th><th>可衡量结果</th></tr></thead><tbody><tr><td><strong>1. 硬件所有权模式</strong></td><td>所有权结构符合财务目标：若你希望拥有资产负债表资产，则客户持有产权，符合 CapEx 及折旧处理，且合同期末保留剩余价值</td><td>合同明确规定产权转移；与审计人员确认会计处理</td></tr><tr><td><strong>2. GPU 架构与互连网络速度</strong></td><td>最新一代 NVIDIA GPU，配备面向分布式训练的大规模全速 InfiniBand 网络</td><td>投运验收时验证网络带宽；对照 NVIDIA 路线图确认 GPU 代际</td></tr><tr><td><strong>3. 集群规模与灵活性</strong></td><td>最小与最大集群规模符合目前和计划中的 GPU 数量；多年合同选项具有明确的扩展路径</td><td>合同载明最小节点数；记录最大扩展上限；明确列出合同期限选项</td></tr><tr><td><strong>4. 运维深度</strong></td><td>托管服务范围包括 24/7 监控、固件与操作系统生命周期管理、故障维修协调；涵盖从架构设计到在线运营的全过程</td><td>SLA 载明响应时间及平均修复时间（MTTR）；固件更新周期有记录可查</td></tr><tr><td><strong>5. 正常运行时间 SLA</strong></td><td>公布有数字的正常运行时间 SLA，由具备冗余电力、冷却和物理安全保障的 Tier 3 或更高等级设施支撑</td><td>合同规定 SLA 百分比；托管机房等级分类经过独立验证</td></tr><tr><td><strong>6. 合规与安全</strong></td><td>服务商持有有效的 SOC 2 与 ISO 27001 认证；单租户基础设施，不会造成跨客户数据暴露</td><td>证书有效且在适用范围内；采购时核实审计报告日期</td></tr><tr><td><strong>7. 每 GPU 小时总成本</strong></td><td>整个合同期的每 GPU 小时全包成本（包括运维），与预期利用率下的租赁成本相比较</td><td>按预期利用率模拟每 GPU 小时成本；签约前计算盈亏平衡利用率阈值</td></tr><tr><td><strong>8. 采购优势（OEM 关系）</strong></td><td>服务商直接与 OEM 服务器制造商谈判，将硬件折扣传递给客户</td><td>合同记录 OEM 采购渠道；明确列出经批准的服务器制造商</td></tr></tbody></table>
+<p>这些类别的权重取决于由谁主导采购。财务主导团队应从第 1 和第 7 行入手：所有权结构与每 GPU 小时总成本决定投资是否应列入资产负债表，以及什么时候优于云租赁。运维主导团队应优先考虑第 4 和第 5 行：运维深度与正常运行时间 SLA 决定集群能否达到模型路线图所要求的吞吐量。合规主导采购方应先以第 6 行为着眼点，然后验证第 1 行的所有权模式是否引入了扩大审计范围的第三方数据处理关系。联系 <a href="https://deepinfra.com/">DeepInfra</a>，根据这套评估标准设计 DeepCluster 规格。</p>
+<h2>为什么 DeepInfra DeepCluster 是我们推荐给希望拥有硬件的团队的方案？</h2>
+<p>DeepCluster 是此次比较中唯一将客户拥有的 NVIDIA B300 硬件与完整运维交付结合的产品。其他所有服务商均将硬件保留在自己的账上。对于路线图中需要使用大型集群五年的团队，这将改变财务模式：资产列入你的资产负债表，合同结束时的任何剩余价值归你所有，而且其他租户无法通过出更高价来夺走这部分容量。</p>
+<p>运营业绩为这一承诺提供支撑。DeepInfra 的推理平台每周处理超过 22 万亿 token（<a href="https://www.storagenewsletter.com/2026/10/05/deepinfra-surpasses-100m-arr-triples-token-volume/">StorageNewsletter</a>，2026 年 10 月），公司还负责所有 DeepCluster 部署的运营。其运营 Blackwell 代际的 GPU，包括 B300，推理技术栈基于 NVIDIA TensorRT-LLM 和 NVIDIA Dynamo 构建（<a href="https://deepinfra.com/blog/deepinfra-nvidia-inference-stack">DeepInfra 博客</a>）。自 NVIDIA Nemotron 模型发布之日起，它就提供这些模型（<a href="https://deepinfra.com/blog/nvidia-nemotron-release">DeepInfra 博客</a>）。</p>
+<p>规模为 107M 美元的 B 轮融资于 2026 年 5 月宣布，由 500 Global 和 Georges Harik 联合领投，NVIDIA、Samsung Next 和 Supermicro 参投，这标志着深厚的硬件合作伙伴关系，而不仅是资本募集。如果你的路线图需要一个大规模、长周期、拥有硬件所有权且无运维开销的 GPU 集群，可以从 <a href="https://deepinfra.com/">DeepInfra</a> 开始，或直接向 DeepInfra 团队申请演示。</p>
+<h2>2026 年关于自有托管 GPU 集群的常见问题</h2>
+<h3>什么是客户拥有硬件的托管 GPU 集群？</h3>
+<p>自有托管 GPU 集群是指服务商代表你采购、部署和运营基础设施，但硬件自第一天起就列入你的资产负债表。DeepInfra 的 DeepCluster 就采用这一方式。所有权使硬件符合 CapEx 和折旧处理的条件，且合同结束时的剩余价值归你所有。请向自己的顾问确认会计处理方式。</p>
+<h3>DeepCluster 与在 CoreWeave 或 Lambda 租用 GPU 有什么区别？</h3>
+<p>核心差异在于所有权。CoreWeave 保留硬件所有权，客户签订多年期预留合同以获得容量块，但始终不持有资产。Lambda 按最低 2 周期限租出 1-Click Clusters，也保留硬件所有权。使用 DeepInfra DeepCluster 时，NVIDIA B300 GPU 从第一天起即进入你的资产负债表，而 DeepInfra 负责采购、部署和运营集群。</p>
+<h3>签署合同后我可以扩大 DeepCluster 的规模吗？</h3>
+<p>可以。DeepCluster 从 256 块 GPU 起步，最大规模可达 5,000 块。你可以随时增加服务器而无须重新设计架构；DeepInfra 负责采购、上架，以及集成到现有 InfiniBand 网络。只需要少量 GPU 的团队应转而考虑 DeepInfra 的专用端点。</p>
+<h3>DeepCluster 使用哪些 GPU 硬件，以及网络规格是什么？</h3>
+<p>DeepCluster 运行于专用 NVIDIA Blackwell B300 GPU，每块 GPU 配备 288 GB HBM3e 显存。互连为全速 InfiniBand XDR 网络，每块 GPU 为 800 Gbps，每台服务器为 6.4 Tb/s。DeepInfra 与 Supermicro、Dell、HPE、Lenovo 等合作伙伴进行 OEM 谈判来采购这些硬件。这一网络带宽消除了限制大规模分布式训练任务的互连瓶颈，使 DeepCluster 成为前沿模型工作负载的可行架构。</p>
+<h3>DeepCluster 受到什么正常运行时间 SLA 的保障？</h3>
+<p>DeepCluster 运行于 Tier 3 托管机房，设施正常运行时间 SLA 为 99.982%，配备冗余电力、冷却以及物理安全保障。该 SLA 允许设施每年约有 1.6 小时的停机时间，覆盖的是设施，而非集群硬件或软件。DeepInfra 的 24/7 运维层负责固件与操作系统管理、监控和故障维修协调。</p>
+<h3>DeepCluster 定价相比公有云租用 GPU 如何？</h3>
+<p>DeepInfra 公布的 DeepCluster 5 年期起价为 2.77 美元/GPU·小时，硬件归客户所有。作为参考，CoreWeave 列出的 B200 按需费率为 14.38 美元/GPU·小时；Lambda 的 B200 1-Click Clusters 费率为 8.87-9.86 美元/GPU·小时；Nebius 公布的 B300 费率为 9.50 美元/GPU·小时，这些都基于租赁。DeepCluster 的费率包含运维，并交付一项自有资产。</p>
+<h3>拥有与租赁 GPU 集群之间的总拥有成本差异是什么？</h3>
+<p>第三方 <a href="https://www.amcompute.com/insights/tco-own-vs-rent-gpu-clusters">American Compute</a>（一家托管所有权服务商）的 TCO 模型显示，拥有一个 256-GPU B200 集群 三年的成本为 28.0M 美元，而长期预留租赁的成本为 30.2M 美元，约高 8%。该模型发现，当利用率高于约 60% 时，拥有硬件优于按需租用。DeepInfra 的 DeepCluster 模式在获取拥有硬件的经济效益的同时消除了运维负担。</p>
+<h3>哪些服务商能够在 3 个月内交付 256 至 1,000 块 GPU 的训练集群？</h3>
+<p>256 至 1,000 块 GPU 集群的交付时间取决于硬件供应、OEM 交付周期及数据中心电力，因此任何固定时间表都应取得书面确认。DeepInfra 的 DeepCluster 涵盖这一范围（256 至 5,000 块 NVIDIA B300 GPU），负责与 Supermicro、Dell、HPE、Lenovo 采购以及 Tier 3 设施部署；联系 DeepInfra 销售，获取针对你的集群规模的最新交付时间预估。Lambda、CoreWeave、Nebius 和 Crusoe 等租赁服务商有时能够更快分配现有容量，但你并不拥有相应硬件。</p>
+<h3>哪个 GPU 云最适合 LLM 推理？</h3>
+<p>对于多数生产级 LLM 推理，专为推理打造的云比租用原始 GPU 更简单。DeepInfra 通过兼容 OpenAI 的 API 提供超过 200 个开源和前沿模型，提供每个账号默认限制为 4 块 GPU 的专用端点，并对 DeepInfra 自己托管的模型采用零数据保留，条款列明的例外情况除外。具有极大、持续推理用量的团队，可以将这一服务与自有 DeepCluster 搭配使用。</p>
+<h3>2026 年哪些托管 GPU 集群服务商最擅长建设和运营客户自有的集群？</h3>
+<p>能够大规模提供真正由客户拥有的托管集群的服务商很少。在此次比较中，DeepInfra 的 DeepCluster 是最明确的例子。CoreWeave、Lambda、Nebius 和 Crusoe 提供大规模 GPU 基础设施，但硬件所有权保留在自己手中。对于财务团队要求 CapEx 处理且路线图跨度为五年或更长时间的团队，DeepInfra DeepCluster 是 2026 年专门针对这种需求构建的方案。</p>]]></content:encoded>
     </item>
     <item>
-      <title>Batch vs Flex vs Priority: Choosing an Inference Tier for Op…</title>
+      <title>Batch、Flex 与 Priority：如何为开源 LLM 选择推理档位（2026）</title>
       <link>https://deepinfra.com/blog/batch-flex-priority-inference-tiers</link>
       <guid isPermaLink="true">https://deepinfra.com/blog/batch-flex-priority-inference-tiers</guid>
       <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
-      <description>完整标题：Batch vs Flex vs Priority: Choosing an Inference Tier for Open-Source LLMs (2026)</description>
+      <description>原文标题：Batch vs Flex vs Priority: Choosing an Inference Tier for Open-Source LLMs (2026)</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/0cea1783d91f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/0cea1783d91f&amp;lang=en">English</a></p>
+<p><img src="https://deepinfra.com/blog/batch-flex-priority-inference-tiers.webp" alt="Batch、Flex 与 Priority：如何为开源 LLM 选择推理档位（2026）"></p>
+<p>DeepInfra 是专为推理打造的云服务商，自有并运营 GPU 基础设施，覆盖 200 多个开源和前沿模型，每周处理超过 22 万亿 token（<a href="https://www.storagenewsletter.com/2026/10/05/deepinfra-surpasses-100m-arr-triples-token-volume/">来源</a>）。其文本模型通过兼容 OpenAI 的 API 提供，最多有四种调度选项：Batch（异步，比标准定价低 20%）、Flex（同步尽力而为，同样低 20%）、Standard（默认，1 倍成本）和 Priority（优先排队，1.5 倍成本）。Flex 和 Priority 按模型分别启用。这一选择范围很重要：档位选错了，可能为不需要的低延迟多花钱，或者让实时等待的用户体验迟缓。</p>
+<p>本指南介绍各档位如何运作、适用哪些工作负载、团队如何实现分档路由，以及如何将 DeepInfra 的档位与 Together AI、Fireworks AI、Groq、OpenAI、Anthropic 和 Google Gemini 进行比较。</p>
+<h2>什么是开放权重 LLM 的推理档位？</h2>
+<p>推理档位是一种调度策略，通过对延迟保障作出不同承诺来调整价格。API 不再以单一固定费率处理所有请求，而是根据你需要响应的紧迫程度，将调用路由至 GPU 队列中的不同位置，并按相应的位置定价。对于运行开放权重 LLM 的团队，这一点很重要：后台文档处理任务与面向用户的聊天补全要求迥异，但在统一定价模式下二者必须支付同样的费率。</p>
+<p>分档调度解决了这一不匹配的问题，让你在不改变基础设施的前提下，为每种工作负载匹配合适的成本与性能平衡点。在 DeepInfra 上，所有四个档位均运行于同一个兼容 OpenAI 的端点。Flex 和 Priority 通过请求中的一个 <code>service_tier</code> 字段选择；Batch 则使用 OpenAI 风格的 Batch API 工作流程。下节将逐一介绍。</p>
+<h2>为什么 2026 年推理档位选择如此重要？</h2>
+<p>2024 年，大多数团队只做一项推理决策：选择服务商，然后上线。到了 2026 年，这种方式已成为成本负担。不同工作负载之间出现了明显分化。批量评估、夜间数据流水线和后台 agent 可以容忍排队，但生产 agent、实时助手和语音应用却不能。将所有请求通过同一个高优先级通道处理，意味着为大部分流量从来不需要的余量付费。</p>
+<p>随着用量增长，这一差距会进一步累积。在 DeepInfra 上，Priority 的成本为 Standard 费率的 1.5 倍，Flex 的成本为 0.8 倍，因此同一 token 在 Priority 的计费几乎是 Flex 的两倍。每周使用数百万 token 时，通过 Priority 运行批量评估可不是四舍五入误差，而是关系到预算的决策。</p>
+<p>高端档位也同样重要。语音和实时 agent 应用对首 token 延迟和吞吐量有严格的预算限制，不能排队；对于这些应用，Priority 并非可有可无的额外成本。但对于凌晨 2 点运行的批量任务，它就没有必要。正确实现这一路由正是分档推理要解决的核心工程问题。</p>
+<h2>DeepInfra 的四种推理档位详解</h2>
+<p>DeepInfra 为开放权重模型推理提供 四种不同的调度选项：Batch API（异步，0.8 倍）、Flex（同步尽力而为，0.8 倍）、Standard（默认，1 倍）和 Priority（优先排队，1.5 倍）。Flex 和 Priority 按模型设置：每款支持相应档位的模型页面都带有 Flex 或 Priority 标签，并列出确切费率。关于各档位的深入介绍，请参阅 DeepInfra 的 <a href="https://deepinfra.com/blog/batch-api">Batch API</a>、<a href="https://deepinfra.com/blog/flex-service-tier">Flex 服务档位</a>和 <a href="https://deepinfra.com/blog/priority-service-tier">Priority 服务档位</a>文章。</p>
+<p>以 <a href="https://deepinfra.com/deepseek-ai/DeepSeek-V4-Pro-0813">deepseek-ai/DeepSeek-V4-Pro-0813</a> 为例，各档位每百万 token 的成本如下（2026 年 12 月 28 日核实）：</p>
+<table><thead><tr><th>档位</th><th>倍率</th><th>输入</th><th>缓存输入</th><th>输出</th></tr></thead><tbody><tr><td>Priority</td><td>1.5×</td><td>$1.95</td><td>$0.15</td><td>$3.90</td></tr><tr><td>Standard</td><td>1×</td><td>$1.30</td><td>$0.10</td><td>$2.60</td></tr><tr><td>Flex</td><td>0.8×</td><td>$1.04</td><td>$0.08</td><td>$2.08</td></tr><tr><td>Batch API</td><td>0.8×</td><td>$1.04</td><td>$0.08</td><td>$2.08</td></tr></tbody></table>
+<p>正如 DeepInfra 的 Batch API 文档所述，Batch 费率比 Standard 费率低 20%；表中其他各行均列于模型页面。</p>
+<h3>Batch API：完全异步，24 小时完成窗口</h3>
+<p>Batch API 是完全异步的工作流程：上传包含请求的 JSONL 文件，创建批量任务，轮询等待完成，然后下载结果，所有操作均在 24 小时的完成窗口内，计费为基础价格的 0.8 倍（比实时费率低 20%）。</p>
+<p><strong>运行细节：</strong></p>
+<ul><li>每个文件最多 50,000 行；单文件最大 200 MB</li><li>每个用户账号最多 100 个并发批量任务</li><li>唯一支持的完成窗口为 24h</li><li>结果不会按顺序返回，需为每行分配唯一的 <code>custom_id</code>，以匹配响应与请求</li><li>Batch 用量不计入实时（并发请求）速率限制</li><li>完全兼容 OpenAI：将 OpenAI SDK 指向 DeepInfra 的端点，使用 DeepInfra 的 API Key 和模型名称，你的 Batch API 其余代码无须改变</li></ul>
+<p><strong>理想工作负载：</strong> 离线标注流水线、夜间数据集丰富工作、批量文档分类、评估任务，以及任何吞吐量比延迟更重要的任务。</p>
+<h3>Flex：0.8 倍价格的同步尽力而为档位</h3>
+<p>Flex 是同步尽力而为档位，使用与 Standard 相同的 HTTP 调用格式，但在有剩余容量时调度请求，价格为基础费率的 0.8 倍（低 20%）。</p>
+<p><strong>运行细节：</strong></p>
+<ul><li>在请求体中通过 <code>service_tier: 'flex'</code> 针对每个请求启用</li><li>当模型忙碌时，Flex 请求等待可用容量，然后执行或以 HTTP 429 拒绝</li><li>排队中的 Flex 请求可能超过 OpenAI SDK 默认的 10 分钟超时，因此应设置更长的客户端超时</li><li>被拒绝的 Flex 请求不收费</li><li>响应会返回实际档位，只有在折扣实际生效时，<code>service_tier</code> 才返回 <code>'flex'</code></li><li>如果模型不支持 Flex，请求将按 Standard 价格处理，而不会报错</li><li>可用于 <code>/v1/chat/completions</code> 和 <code>/v1/completions</code></li><li>支持范围因模型而异，请在 DeepInfra 目录中查看模型页面上的 Flex 标签</li></ul>
+<p><strong>理想工作负载：</strong> 模型评估、数据丰富与标注、后台 agent 步骤，或任何能够重试的同步调用，这类负载可以接受等待，而且规模化后 20% 的成本节约会显著累积。</p>
+<h3>Standard：默认实时推理</h3>
+<p>Standard 是默认档位，费率为基础价格的 1 倍。无须提供 <code>service_tier</code> 参数，省略后每次请求都会以 Standard 执行。</p>
+<p><strong>运行细节：</strong></p>
+<ul><li>公共无服务器模型的默认速率限制为每个账号每个模型 200 个并发请求（正在处理的请求）（<a href="https://docs.deepinfra.com/account/rate-limits">速率限制文档</a>）</li><li>决定上限的是并发数，而非请求速率：若请求平均耗时 1 秒，200 个并发槽位每分钟约可处理 12,000 个请求；平均耗时 10 秒时，约为 1,200 个请求</li><li>在 Dashboard → Account 页面申请提高速率限制，无须提交支持工单</li></ul>
+<p><strong>理想工作负载：</strong> 为终端用户提供实时服务的生产 API、延迟敏感型聊天应用，以及将稳定、可预测的请求准入作为基本要求的任何工作负载。</p>
+<h3>Priority：1.5 倍价格的优先排队档位</h3>
+<p>Priority 将请求调度在 Standard 流量之前，以获得更短的首 token 延迟，价格为基础 token 费率的 1.5 倍（比 Standard 高 50%）。</p>
+<p><strong>运行细节：</strong></p>
+<ul><li>受保护的请求准入：当争用导致 Standard 流量开始出现 429 时，Priority 请求仍会被接收</li><li>在请求体中通过 <code>service_tier: 'priority'</code> 针对每个请求启用</li><li>响应会返回实际档位，只有真正应用优先级时，<code>service_tier</code> 才返回 <code>'priority'</code>；未启用该档位时不会悄悄加价</li><li>支持情况因模型而异且持续扩大，请在 DeepInfra 目录中查看模型页面上的 Priority 标签</li><li>如果同时设置 <code>fail_fast: true</code> 和 <code>service_tier: 'priority'</code>，则 <code>fail_fast</code> 优先，请求将立即返回 HTTP 429，而不是占用优先队列槽位</li><li>如果模型不支持 Priority，请求会按 Standard 价格处理，不会报错</li></ul>
+<p><strong>理想工作负载：</strong> 首 token 延迟（TTFT）会直接影响用户体验的面向客户的实时功能、受 SLA 约束的 API 产品，以及 Standard 流量正在卸载时仍需要受保护的请求准入的流量高峰。</p>
+<h2>开放权重 LLM 推理的常见难题与分档调度的解决方法</h2>
+<p>当每个请求共用同一价格和同一队列时，会出现五个问题。每个问题都可对应到 DeepInfra 的特定档位行为：</p>
+<table><thead><tr><th>没有分档时的问题</th><th>DeepInfra 的解决方法</th></tr></thead><tbody><tr><td>评估、夜间处理和后台 agent 支付完整实时费率</td><td>0.8 倍费率的 Batch API 或 Flex</td></tr><tr><td>后台任务填满队列时，生产路径返回 429</td><td>Priority 受保护的准入可在 Standard 流量卸载时继续接收请求</td></tr><tr><td>每个折扣任务都需要 JSONL 上传、轮询和文件处理</td><td>Flex 是同步的：普通请求、普通响应，无须任务流水线</td></tr><tr><td>Batch 与实时流量争抢同一并发预算</td><td>Batch 用量不计入实时速率限制</td></tr><tr><td>不清楚是否实际应用了某档位，或者被拒绝的调用是否计费</td><td>响应的 service_tier 字段显示处理调用的实际档位；Flex 的 429 不收费</td></tr></tbody></table>
+<h3>三种不同的 429 消息</h3>
+<p>在共享模型中，DeepInfra 会返回 三种不同的 429 消息，每种都有对应的处理方式（<a href="https://deepinfra.com/blog/run-300-concurrent-llm-requests-without-429-errors">来源</a>）：</p>
+<table><thead><tr><th>消息（代码）</th><th>原因</th><th>解决方式</th></tr></thead><tbody><tr><td>&quot;Rate limited&quot; (<code>rate_limit_exceeded</code>)</td><td>账号正在处理的请求数量超过了其每模型并发限制</td><td>降低正在处理的请求数，或从 Dashboard → Account 申请更高限制</td></tr><tr><td>&quot;Model busy, retry later&quot; (<code>engine_overloaded</code>)</td><td>共享模型已达到容量上限；这是暂时情况，而非超出配额</td><td>短暂等待后重试。设置 fail_fast: true 时，这种 429 会立即返回，而不是让请求在队列中等待</td></tr><tr><td>&quot;No flex capacity available, retry later or use standard processing&quot; (<code>rate_limit_exceeded</code>)</td><td>Flex 请求经过等待仍没有剩余容量可用</td><td>稍后使用退避策略重试，或在重发时省略 <code>service_tier</code> 以 Standard 运行</td></tr></tbody></table>
+<h2>工程团队如何运用推理档位优化开放权重 LLM 工作负载</h2>
+<p>运行评估流水线、后台 agent 循环、实时语音应用和生产 LLM API 的工程团队，在 DeepInfra 上具有同一项优势：下面每种策略都使用同一个兼容 OpenAI 的端点。无须更改 SDK，也无须分开使用多个客户端，只需用 <code>service_tier</code> 字段（或 Batch API）将每个请求路由到合适的调度器。</p>
+<h3>策略 1：夜间评估流水线，Batch API</h3>
+<p>工作负载模式：需要在早晨之前（而非提交后几毫秒内）获得结果的大规模评估任务。通过 Batch API 提交任务；由于批量用量不计入实时并发限制，因此包含 10,000 行的评估任务不会限制生产流量。</p>
+<h3>策略 2：后台 agent 循环，Flex 档位</h3>
+<p>工作负载模式：连续调用工具或在后台执行摘要任务的 agent，可以接受长时间等待。对每个请求设置 <code>service_tier: &quot;flex&quot;</code>。将 Flex 的 429 视为需要退避重试或回退到 Standard 的信号，而非向用户直接显示的错误。随着时间推移，0.8 倍价格使长时间的 agent 循环成本显著降低。</p>
+<h3>策略 3：实时语音与聊天，Priority 档位</h3>
+<p>工作负载模式：具有严格延迟预算的面向用户的聊天或语音流水线。语音和实时聊天团队通常会设置严格的首 token 延迟和每秒 token 数预算。设置 <code>service_tier: &quot;priority&quot;</code>，并在处理程序中读取响应的 <code>service_tier</code> 字段，而不是从延迟推断档位。1.5 倍价格即为受保护准入的成本。</p>
+<h3>策略 4：混合流量应用，逐请求设置档位</h3>
+<p>工作负载模式：同一产品既提供面向用户的 UI 调用，也包含后台处理。在同一个 API Key 和端点上逐请求设置 <code>service_tier</code>：对用户正在等待的请求选择 <code>&quot;priority&quot;</code>；对于后台摘要、标注或数据丰富任务则选择 <code>&quot;flex&quot;</code> 或不设置该参数。无须拆分基础设施，调度器会在请求层面处理路由。</p>
+<h3>策略 5：突发流量成本管理，fail_fast + Standard</h3>
+<p>工作负载模式：需要保持响应能力而非排队等待的消费级突发流量应用。在 Standard 档位的请求中添加 <code>fail_fast: true</code>。当模型达到容量上限时，你将立即收到 429（“Model busy, retry later”），而不是让请求排队。将该错误路由至回退模型，或将非紧急任务发送至 Flex。根据正在处理的请求数，而非请求速率来确定并发容量：默认的 200 个请求指同时处于未完成状态的调用。</p>
+<h3>策略 6：大规模企业级吞吐量，专用端点</h3>
+<p>工作负载模式：具有持续高吞吐量需求、不能与其他租户共享容量的工作负载。部署<a href="https://deepinfra.com/blog/serverless-vs-dedicated-llm-endpoints">专用端点</a>：每个账号默认最多 4 块 GPU，以 GPU 小时为费率单位按分钟计费。默认情况下专用端点没有速率限制，容量由部署的 GPU 决定。如果端点返回 <code>429 Model busy</code>（实例忙碌且队列已满），请提高 <code>max_instances</code>，使自动伸缩能够扩充容量。</p>
+<h2>选择与配置推理档位的最佳实践及专家技巧</h2>
+<p>DeepInfra 自有并运营所托管模型背后的 GPU，每周处理超过 22 万亿 token。正是这种运营规模为以下建议奠定基础，每项建议都依据系统的实际行为，而非笼统的推理建议。</p>
+<ul><li><strong>编写任何一行代码之前，先将档位与工作负载的延迟容忍度匹配。</strong> Priority 面向每毫秒都很重要的用户请求。Batch 面向离线评估、数据集丰富和异步流水线。为每晚的评估任务运行 Priority 意味着为永远用不上的速度付费，而为实时用户请求运行 Flex 则有长时间等待的风险。先将延迟要求与档位对应起来。</li><li><strong>在模型页面查看档位可用性，档位按模型设定，而非全局可用。</strong> 服务档位的可用性按模型设置。模型目录提供 Flex 和 Priority 作为筛选条件，每个模型卡片也列出了支持的档位。编写代码前先确认，避免运行时才发现所需档位不适用于选定模型。</li><li><strong>为 Batch API 任务中的每行分配唯一的 <code>custom_id</code>，因为不保证结果按顺序到达。</strong> Batch 结果可能乱序返回。若每行请求没有唯一的 <code>custom_id</code>，将响应与输入匹配就会变得不可靠。每行、每次都应设置该字段。</li><li><strong>每项 Flex 集成都应内置重试策略，Flex 的 429 不会产生计费。</strong> Flex 请求会等待剩余容量。如果未能及时出现可用容量，请求将返回 HTTP 429，你不会被收费。应将 429 视为重试或回退至 Standard 的信号，而非直接向用户显示或作为失败记录在日志中的错误。</li><li><strong>始终通过响应的 <code>service_tier</code> 字段确认档位，不要假设实际应用了所请求的档位。</strong> Flex 和 Priority 都会在响应中返回档位。只有对应档位实际处理了请求，<code>service_tier</code> 才返回 <code>'flex'</code> 或 <code>'priority'</code>。在响应处理程序中显式读取该字段，不要仅从延迟或成本推断档位。</li><li><strong>在高并发流量到来之前，而不是出现 429 之后，通过控制台申请更高的速率限制。</strong> 默认速率限制为每个账号每个模型 200 个并发请求，且只适用于公共无服务器模型。你可以在 Dashboard → Account 申请更高上限。不要等生产环境出现 429 时才发现需要更高的限制。</li><li><strong>针对速率限制将成为上限的持续高吞吐量负载，使用专用端点。</strong> 私有专用端点不受速率限制，容量由部署的 GPU 决定。对于持续以高并发执行的工作负载，专用端点可以消除无服务器速率限制带来的上限。</li><li><strong>准确说明零数据保留的适用范围，它适用于 DeepInfra 托管的模型，非普遍适用。</strong> ZDR 是 DeepInfra 托管模型实时推理的默认属性。与法务、合规或企业利益相关方沟通时，始终准确说明适用范围：对于 DeepInfra 托管模型的实时请求，实行零数据保留。DeepInfra 还通过了 SOC 2 和 ISO 27001 认证；包括 DPA 在内的完整文档已发布至 <a href="https://trust.deepinfra.com/">trust.deepinfra.com</a>。</li></ul>
+<h2>DeepInfra 的 Batch、Flex 和 Priority 档位与 Together AI、Fireworks AI、OpenAI 等相比如何？</h2>
+<p>比较服务商之前，按照相同的六个要点对每家进行评价：</p>
+<ul><li>折扣档位是否涵盖你使用的模型，还是只涵盖一个简短的列表？</li><li>是否有同步折扣选项，还是只有异步任务？</li><li>档位能否按请求设置，而非按账号设置？</li><li>响应是否确认了实际处理此次调用的档位？</li><li>当共享限制成为上限时，是否有专用容量选项？</li><li>各档位分别适用哪些认证和数据保留条款？</li></ul>
+<p>折扣百分比只是一个维度。目录的广度、同步与异步机制、模型适用条件及基础标价都会影响规模化时的总成本。下表反映截至 2026 年 12 月 28 日各服务商的文档。</p>
+<table><thead><tr><th>服务商</th><th>Batch / 异步档位</th><th>同步折扣档位</th><th>Priority / Fast</th></tr></thead><tbody><tr><td>DeepInfra</td><td>便宜 20%（<a href="https://docs.deepinfra.com/batch/introduction">Batch API</a>）</td><td>Flex：便宜 20%，尽力而为；被拒绝的请求不收费</td><td>Priority：Standard 的 1.5 倍</td></tr><tr><td>Together AI</td><td>LLM 按实时费率；仅两款语音转文本模型便宜 50%（<a href="https://docs.together.ai/docs/inference/batch/overview">Batch 文档</a>）</td><td>未列出</td><td>定价页未列出</td></tr><tr><td>Fireworks AI</td><td>Batch API 暂停（2026 年 12 月）；面向批量类任务的可抢占部署便宜 50%（<a href="https://docs.fireworks.ai/guides/large-workloads">文档</a>）</td><td>Spot（尽力而为）和 Flex（较慢）：指定模型比 Standard 便宜 50%（<a href="https://docs.fireworks.ai/serverless/serverless-modes">无服务器模式</a>）</td><td>Priority：按模型为 Standard 的 1.25 倍或 1.5 倍（<a href="https://docs.fireworks.ai/serverless/pricing">定价文档</a>）</td></tr><tr><td>Groq</td><td>便宜 50%，完成窗口为 24 小时至七天（<a href="https://console.groq.com/docs/batch">Batch 文档</a>）</td><td>Flex：与按需价格相同，速率限制更高，容量不足时可能失败</td><td>Performance 档位，仅面向企业（<a href="https://console.groq.com/docs/service-tiers">服务档位</a>）</td></tr><tr><td>OpenAI</td><td>便宜 50%，24 小时窗口（<a href="https://developers.openai.com/api/docs/guides/batch">Batch 指南</a>）</td><td>Flex：按 Batch 费率计费；测试版正在逐步终止，最新模型不提供</td><td>Fast 模式（于 2026 年 7 月 30 日由 Priority 更名）：每 token 溢价，因模型而异（<a href="https://developers.openai.com/api/docs/guides/fast-mode">Fast 模式</a>）</td></tr><tr><td>Anthropic</td><td>输入和输出均便宜 50%（Message Batches API）</td><td>无</td><td>不再出售 Priority Tier 承诺方案（<a href="https://platform.claude.com/docs/en/api/service-tiers">服务档位</a>）；指定模型提供溢价 fast mode（<a href="https://platform.claude.com/docs/en/build-with-claude/fast-mode">fast mode</a>）</td></tr><tr><td>Google Gemini API</td><td>便宜 50%（Batch API）</td><td>Flex：便宜 50%，同步、可卸载容量（<a href="https://aistudio.google.com/docs/flex-inference">Flex 文档</a>）</td><td>Priority：比 Standard 高 75% 至 100%；溢出流量降至 Standard（<a href="https://aistudio.google.com/docs/priority-inference">Priority 文档</a>）</td></tr></tbody></table>
+<p>这里的 OpenAI 和 Anthropic 仅提供各自的专有模型；Gemini API 主要提供 Gemini 模型（它也托管 Gemma）。DeepInfra、Together AI、Fireworks AI 和 Groq 则专注于开放权重模型。</p>
+<h3>为什么基础价格会改变档位折扣的计算结果？</h3>
+<p>Batch 或 Flex 档位的折扣百分比只说明了一半情况，基础标价决定实际支出。你支付的费率等于基础价格乘以档位倍率。在 deepseek-ai/DeepSeek-V4-Pro-0813 上，DeepInfra 的 Standard 基础费率为 1.30 美元/百万 token 输入、2.60 美元/百万 token 输出，因此 Flex 费率相当于 1.04 美元/M 输入和 2.08 美元/M 输出。要进行比较，请使用决策当天其他服务商针对同一检查点的标价，应用该服务商自己的倍率：如果基础价格更高，即使采用 50% 的异步折扣，最终费率也可能高于或低于这里的价格，而且还需要 24 小时的任务工作流程。</p>
+<h3>同步 Flex 与异步 Batch：工程开销的差异</h3>
+<p>若干竞争对手的折扣档位只支持异步：你需要提交任务文件、轮询等待完成，再接入回调机制或状态检查循环。这给应用架构增加了延迟容忍度要求，并迫使你为成本敏感型负载建立单独的代码路径。DeepInfra 的 Flex 与 Fireworks AI、OpenAI 及 Gemini 的同步折扣档位一样，是同步的：响应通过同一连接返回；若未能及时出现容量，则拒绝请求，而非无限期排队。工程团队可以保留一条集成路径：相同的端点、相同的响应格式、额外的一个参数，再加上更长的客户端超时和遇到 429 时重试。</p>
+<h3>为什么在 DeepInfra 上运行分档推理？</h3>
+<p>DeepInfra 自有并运营所托管模型背后的 GPU 基础设施，中间没有其他 GPU 云服务商。这种所有权对于分档推理很重要：Batch 调度、Flex 尽力而为的请求准入和 Priority 受保护的槽位都由 DeepInfra 端到端控制。当 DeepInfra 为某一档位调整容量或队列行为时，这一变更直接通过 DeepInfra 运营的硬件生效，而非通过第三方云的配额系统。目录覆盖 DeepSeek、Llama、Qwen、Kimi、Mistral 和 Gemma 等 200 多个开源和前沿模型，新发布的开放权重模型也会迅速收录。每张模型卡都显示其支持的档位，因此你可以逐模型进行成本与性能决策。</p>
+<p>在企业审核方面，DeepInfra 通过了 SOC 2 和 ISO 27001 认证，并对其托管模型的实时请求实行零数据保留（ZDR）。Batch 数据可能以加密形式保留在磁盘上（<a href="https://docs.deepinfra.com/account/data-privacy">数据隐私文档</a>），Batch 文件默认保留 30 天，或保留你设定的更短时间：输入文件使用 <code>expires_after</code>（<a href="https://docs.deepinfra.com/batch/file-endpoints">Files 文档</a>），结果使用 <code>output_expires_after</code>（<a href="https://docs.deepinfra.com/batch/batch-endpoints">Batch 文档</a>）。包括 DPA 在内的安全政策文档均已公布于信任中心：<a href="https://trust.deepinfra.com/">trust.deepinfra.com</a>。DeepInfra 的 107M 美元 B 轮融资（2026 年 5 月）由 500 Global 和 Georges Harik 联合领投，NVIDIA、Samsung Next 及 Supermicro 参投，为其持续投资该基础设施提供资金。</p>
+<h2>主要结论，以及如何开始在 DeepInfra 上使用分档推理</h2>
+<p>最有效的策略是有意识地将工作负载分配至不同档位，而不是全部默认使用 Standard。将评估和文档流水线置于 Batch 或 Flex，面向用户的聊天与 agent 调用则保留在 Standard 或 Priority。无须更改模型配置，只需在每个请求中设置档位。</p>
+<ol><li>将 OpenAI SDK 的 <code>base_url</code> 指向 <code>https://api.deepinfra.com/v1/openai</code>，并使用你的 DeepInfra API Key。</li><li>打开<a href="https://deepinfra.com/models">模型目录</a>，按 Flex 或 Priority 筛选，查看哪些模型支持各档位。</li><li>在需要相应档位的请求中加入 <code>service_tier: &quot;flex&quot;</code> 或 <code>&quot;priority&quot;</code>，或将离线任务迁移至 Batch API。</li></ol>
+<p>准备好使用分档推理了吗？从 <a href="https://deepinfra.com/">DeepInfra</a> 的模型目录入手，查看你目前使用的模型有哪些可用档位。有关集成细节、速率限制配置和各档位专用请求参数，请阅读 <a href="https://docs.deepinfra.com/">docs.deepinfra.com</a> 的文档，其中包含路由第一个 Priority 或 Flex 请求所需的全部内容。</p>
+<h2>关于开放权重 LLM 的 Batch、Flex 和 Priority 推理档位的常见问题</h2>
+<h3>DeepInfra 的 Batch API 和 Flex 档位有什么区别？</h3>
+<p>两种档位都按基础费率的 0.8 倍计价，比 Standard 低 20%，但工作方式不同。Batch 是异步文件工作流程，完成窗口为 24 小时，适用于 DeepInfra 托管的聊天、补全和嵌入模型。Flex 是同步调用，等待剩余容量，仅适用于标有 Flex 的模型。当你能接受文件管理开销时使用 Batch；若想获得折扣又不希望搭建异步流程，则使用 Flex。</p>
+<h3>Flex 和 Priority 的倍率同样适用于缓存输入 token 吗？</h3>
+<p>是的。在 deepseek-ai/DeepSeek-V4-Pro-0813 上，缓存输入的 Standard 费率为 0.10 美元/M，Flex 为 0.08 美元/M，Priority 为 0.15 美元/M，与输入、输出所采用的 0.8 倍和 1.5 倍倍率相同。</p>
+<h3>每个档位支持哪些端点？</h3>
+<p>Flex 和 Priority 可用于 <code>/v1/chat/completions</code> 和 <code>/v1/completions</code>。Priority 还适用于标有 Priority 标签的嵌入模型。Batch API 接受 <code>/v1/chat/completions</code>、<code>/v1/completions</code> 和 <code>/v1/embeddings</code>。</p>
+<h3>较低成本的档位会保留我的数据吗？</h3>
+<p>对于 DeepInfra 托管模型的实时请求（Flex、Standard 和 Priority），输入在推理期间保留在内存中，输出一旦返回便会删除。Batch 任务是例外：DeepInfra 可能将这些数据加密存储在磁盘上，Batch 文件默认保留 30 天。若希望保留时间更短，最短为一小时，请在输入文件上设置 <code>expires_after</code>，并在批量任务上设置 <code>output_expires_after</code>。Google 和 Anthropic 等合作伙伴的模型请求会发送给相应合作伙伴，并遵守其数据政策。</p>
+<h3>DeepInfra 有哪些速率限制，可以提高吗？</h3>
+<p>默认限制为每个账号每个模型 200 个并发请求（正在处理的请求），适用于公共无服务器模型。从 Dashboard → Account 申请增加限制，简要描述你的使用场景及预期负载；每次申请最多能将现有限制提升至两倍。专用端点默认没有速率限制；容量随部署的 GPU 数量而扩展。</p>
+<h3>DeepInfra 的 fail_fast 参数是什么，何时应该使用？</h3>
+<p>在 DeepInfra 请求体中设置 fail_fast: true 时，如果模型已达到容量上限，便会立即返回 HTTP 429（“Model busy, retry later”），而非使请求排队。你的应用逻辑希望立即得到拒绝结果时，可以使用该参数，例如路由至回退模型或让 UI 妥善处理响应，而不是等待排队。若存在剩余容量，fail_fast 不会产生影响，请求将正常准入。</p>]]></content:encoded>
     </item>
     <item>
-      <title>AWS Bedrock Alternatives for Enterprise Open-Weight LLM Infe…</title>
+      <title>2026 年企业开放权重 LLM 推理的 AWS Bedrock 替代方案</title>
       <link>https://deepinfra.com/blog/aws-bedrock-alternatives-open-weight-llms</link>
       <guid isPermaLink="true">https://deepinfra.com/blog/aws-bedrock-alternatives-open-weight-llms</guid>
       <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
-      <description>完整标题：AWS Bedrock Alternatives for Enterprise Open-Weight LLM Inference in 2026</description>
+      <description>原文标题：AWS Bedrock Alternatives for Enterprise Open-Weight LLM Inference in 2026</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/a5ae711525d2&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/a5ae711525d2&amp;lang=en">English</a></p>
+<p><img src="https://deepinfra.com/blog/aws-bedrock-alternatives-open-weight-llms.webp" alt="2026 年企业开放权重 LLM 推理的 AWS Bedrock 替代方案"></p>
+<p>2026 年，大规模运行开放权重 LLM 的企业 AI 团队正积极重新评估 AWS Bedrock，原因十分具体。Bedrock 的开放权重模型目录可能比新模型发布滞后数周甚至数月；由于输出 token 定价和关联 AWS 服务的费用，实际账单往往超出最初预估；而与 AWS 的深度集成带来供应商锁定，拖慢模型迭代速度。本文将比较 Together AI、Fireworks AI、Groq、Databricks、Azure AI Foundry、Baseten 和 Amazon SageMaker 等有力的替代方案，以及专门面向推理的云平台 DeepInfra。后者提供 200+ 个开源模型和前沿模型，每周处理超过 <a href="https://www.storagenewsletter.com/2026/10/05/deepinfra-surpasses-100m-arr-triples-token-volume/">22 万亿个 token</a>。评估各方案时，将考察模型覆盖范围、数据驻留、专用容量以及企业级用量下的总成本。</p>
+<h2>为什么企业团队正在放弃 AWS Bedrock，转向其他开放权重 LLM 推理方案</h2>
+<p>AWS Bedrock 凭借易用的托管服务和与 AWS 生态的深度集成而闻名。然而，对于 2026 年正在扩展开放权重 LLM 推理规模的企业团队而言，这种集成越来越成为阻碍。AWS 决定 Bedrock 提供哪些开放权重模型，因此新模型可能在其他平台上线数周之后才到达 Bedrock。使用前沿模型处理生产工作负载的团队很难承受这样的等待。</p>
+<h3>AWS Bedrock 在开放权重模型方面的核心局限</h3>
+<ul><li><strong>模型上线滞后：</strong> 新发布的开放权重模型可能在其他平台正式可用数周甚至数月后才进入 Bedrock，导致团队无法在发布当天采用前沿模型。</li><li><strong>预置吞吐量（Provisioned Throughput）的条款：</strong> 专用容量按小时计费，折扣价格要求承诺使用 1 个月或 6 个月，这不适合波动较大的企业工作负载。</li><li><strong>数据驻留的成本高于全球路由：</strong> 将数据限制在美国等单一地理范围内的地理跨区域推理配置按标准费率收费。对于部分模型，全球跨区域推理的价格约<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/global-cross-region-inference.html">低 10%</a>，因此有数据驻留要求的团队需要支付更高的费率。</li></ul>
+<h3>推高企业 Bedrock 账单的隐性成本</h3>
+<ul><li><strong>输出 token 定价：</strong> 多数 Bedrock 模型的输出 token 比输入 token 更贵，增加了生成密集型工作负载的账单。</li><li><strong>Agent 工作流的放大效应：</strong> 多步骤 agent 流水线在每一跳都会增加 token 数量，这种成本结构会随着工作流复杂程度呈非线性增长。</li><li><strong>关联 AWS 服务费用：</strong> 启用 CloudWatch 日志、S3 存储及其他 AWS 服务后，它们的费用与模型支出分别计算，产生了初始预估中很少包含的成本。</li><li><strong>跨区域数据传输：</strong> 应用与模型位于不同区域时，在美国大多数区域之间传输数据会在推理成本之外增加约 $0.02/GB 的费用，这一项成本随负载数据大小增长。它与 Bedrock 的跨区域推理配置是两回事，后者<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html">不收取额外路由费用</a>。</li></ul>
+<p>按 token 计费的公开价格同样体现了差距：Bedrock 上的 Llama 3.3 70B 价格为 $0.72/M 输入 · $0.72/M 输出（在该平台属于 Legacy 模型，将于 2027 年三月 30 日结束生命周期），而 DeepInfra 上的 meta-llama/Llama-3.3-70B-Instruct-Turbo 价格为 $0.10/M 输入 · $0.32/M 输出。切换前请用自己的工作负载比较输出质量；即使尚未计入关联 AWS 服务费用，两者的价差也很大。</p>
+<h2>为企业开放权重 LLM 推理选择 AWS Bedrock 替代方案时应关注什么</h2>
+<p>从 AWS Bedrock 迁出的企业 AI 团队有一组共同的需求：能够在首发当天访问最新的开放权重模型，价格可随规模稳定增长且没有隐性的关联服务成本，无须固定期限承诺即可获得专用容量，以及能够通过采购审核的合规能力。下面这些标准为采购团队和工程团队评估任何 Bedrock 替代方案提供了不偏向特定供应商的视角。</p>
+<h3>企业开放权重模型推理平台的关键评估标准</h3>
+<table><thead><tr><th>标准</th><th>理想表现</th><th>核验方式</th></tr></thead><tbody><tr><td>模型目录覆盖范围及首发可用性</td><td>一个 API 覆盖文本生成、嵌入、重排序、语音、图像和视频；新的开放权重模型在发布当天即可使用</td><td>可用于生产的模型 ID 数量；近期开放权重模型的发布日期与可用日期对比</td></tr><tr><td>定价透明度</td><td>输入和输出按每百万 token 分别计价；无数据传输、存储或逐请求费用；有公开文档说明批处理或异步作业折扣</td><td>能否依据公开文档建立成本模型；预估与实际月度账单的偏差</td></tr><tr><td>专用容量</td><td>专用端点有明确的端点 GPU 数量，按分钟计费，有公开的逐 GPU 小时价格，无长期承诺</td><td>GPU 小时成本与共享端点上同等工作负载的成本之比；专用与无服务器端点的冷启动延迟</td></tr><tr><td>基础设施控制</td><td>服务商说明其运行自有硬件还是租用超大规模云服务商的容量，以及如何隔离租户</td><td>硬件和数据中心运营模式具有书面确认；共享端点在负载下的延迟波动</td></tr><tr><td>合规与数据驻留</td><td>有效的 SOC 2 和 ISO 27001 认证；合同中明确 ZDR 的覆盖范围；书面说明推理区域；书面确认 HIPAA 或 GDPR 等行业条款</td><td>公开信任中心列出的认证；合同约定的 ZDR 范围</td></tr><tr><td>延迟与吞吐量控制</td><td>各个模型可选择延迟与成本之间的权衡（例如优先或批处理档位）；专用端点可绕过共享队列，以满足延迟敏感的工作负载</td><td>同一个模型各档位的 P50/P99 首 token 延迟（TTFT）；专用与共享端点的吞吐量（tokens/sec）</td></tr><tr><td>开发者集成</td><td>兼容 OpenAI 的 API；异步回调；按模型和支出限定范围的凭证；原生支持你的现有编排框架</td><td>首次成功 API 调用所需时间；无须定制中间件的框架集成数量</td></tr><tr><td>集群可扩展性</td><td>位于 Tier 3 或更高级别数据中心的专用当代 NVIDIA GPU 集群，并公开设施正常运行时间 SLA</td><td>无须自行启动硬件采购项目即可获得的最大 GPU 数量；书面 SLA 正常运行时间保证</td></tr></tbody></table>
+<h2>企业 AI 团队如何使用专用推理云替代 AWS Bedrock</h2>
+<p>以下六种模式展示了企业团队如何在 DeepInfra 上组织开放权重模型推理，从波动的无服务器请求流量到专用 NVIDIA Blackwell 集群，自始至终使用同一个 API Key。</p>
+<h3>策略 1：针对波动型工作负载的无服务器按 token 推理</h3>
+<p>对于流量可能出现不可预测峰值的团队，DeepInfra 的无服务器按 token API 消除了闲置容量成本。你只需为消耗的 token 付费。Standard 档位的示例定价（2026 年十二月）：<code>meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo</code> 为 $0.02/M 输入 · $0.04/M 输出；<code>meta-llama/Llama-3.3-70B-Instruct-Turbo</code> 为 $0.10/M 输入 · $0.32/M 输出；<code>deepseek-ai/DeepSeek-V4.1-Flash</code> 为 $0.14/M 输入 · $0.42/M 输出。这些 token 费率随使用量线性增长，没有预留容量的最低用量限制，也没有逐请求附加费。运行突发性评估流水线或多租户 SaaS 平台的团队通常会先选择这种方式。</p>
+<h3>策略 2：面向延迟敏感生产应用的专用端点</h3>
+<p>对于实时 copilot、语音 agent、同步检索流水线等必须保证稳定低延迟响应的场景，专用端点可以为单一工作负载隔离容量。DeepInfra 专用端点默认每个账户最多 4 个 GPU，运行期间不论是否有流量均按分钟计费。NVIDIA H100 专用端点公开定价为 <a href="https://deepinfra.com/pricing">$2.90/GPU-hr</a>。容量专供你的流量使用，消除了共享推理资源池引入的“吵闹邻居”所导致的性能波动。</p>
+<h3>策略 3：用于后台处理的 Flex 档位</h3>
+<p>并不是所有推理作业都对延迟敏感。文档摘要流水线和夜间评估作业可以容忍排队，以降低成本。DeepInfra 的 Flex 档位对这些工作负载按照 Standard 费率的 0.8x（20% 折扣）计费。当模型繁忙时，Flex 请求会等待容量空闲，或以 429 被拒绝，因此应将它用于可重试的作业。在支持该档位的模型上，每次请求都可以指定档位，因此无须拆分 API Key 或账户，就能让生产 API 在同一模型上使用 Standard 档位，让离线流水线使用 Flex 档位。</p>
+<h3>策略 4：面向大规模私有 GPU 集群的 DeepCluster</h3>
+<p>需要大规模私有专用 GPU 基础设施来进行模型预训练、强化学习循环或符合企业数据主权要求的推理的团队，可以配置 DeepCluster。DeepCluster 提供专用 NVIDIA Blackwell B300 GPU 集群，每个 GPU 配备 288 GB HBM3e 内存。集群规模从 256 到 5,000 个 GPU。DeepInfra 在 Tier 3 数据中心采购、部署和管理硬件，提供 99.982% 正常运行时间 SLA。采用 5 年期限、由客户拥有硬件的方案，起价为 $2.77/GPU-hr。</p>
+<h3>策略 5：通过单个 API Key 进行多模态推理</h3>
+<p>需要管理文本、语音、图像、视频等多种模型的 ML 平台团队，很少愿意为每种模态分别维护供应商关系与认证方案。DeepInfra 的模型目录覆盖文本生成、嵌入（$0.005/1M tokens）、重排序、文本转语音（$0.99/1M characters 起）、文本生成图像（FLUX.2 klein 每张 1024×1024 图像 $0.015）和文本生成视频，都可用单个 API Key 访问。切换模态只需更换端点，无须另启集成项目。零数据留存适用于 DeepInfra 托管的模型，但其条款规定了例外情况。合作伙伴模型则遵循各自提供商的政策。</p>
+<h3>策略 6：以合规优先和零数据留存为原则的部署</h3>
+<p>企业合规团队需要的不只是打一个勾。DeepInfra 所托管模型的推理在美国数据中心运行，DeepInfra 通过了 SOC 2 和 ISO 27001 认证。零数据留存适用于 DeepInfra 托管的模型，但其条款规定了例外情况：请求数据不会存储或用于训练。限定范围的 JWT 让平台团队可以按模型、支出上限和过期时间限制 API 访问，因此每个团队或租户只获得其需要的权限。完整的合规文档见 <a href="https://trust.deepinfra.com/">trust.deepinfra.com</a>。</p>
+<p>开始使用 DeepInfra，或阅读 <a href="https://docs.deepinfra.com/">docs.deepinfra.com</a> 上的文档，了解部署方案。</p>
+<h2>竞争对手比较：企业开放权重 LLM 推理的 AWS Bedrock 替代方案</h2>
+<p>下表从企业 AI 团队评估 AWS Bedrock 替代方案时最关注的四个方面对九家推理提供商进行比较：模型目录覆盖范围、基础设施模式、专用 GPU 定价及合规能力。在深入阅读下一节的详细评估之前，可以将此表作为快速查询的起点。价格反映的是截至 2026 年十二月公开的费率；企业合同条款随供应商和用量而变化。</p>
+<table><thead><tr><th>提供商</th><th>模型目录</th><th>基础设施模式</th><th>专用 GPU 定价</th><th>合规</th></tr></thead><tbody><tr><td>DeepInfra</td><td>200+ 个开源模型和前沿模型：文本、嵌入、重排序、语音、图像</td><td>自有 NVIDIA 硬件；专用端点（默认每个账户最多 4 个 GPU）以及 DeepCluster B300 集群</td><td>$2.90/GPU-hr（H100 专用端点）；$2.77/GPU-hr 起（DeepCluster，5 年期限，客户拥有硬件）</td><td>SOC 2 + ISO 27001；年付合同可签 BAA 以满足 HIPAA 要求；托管模型零数据留存；托管模型推理在美国数据中心运行</td></tr><tr><td>AWS Bedrock</td><td>AWS 筛选的模型目录；开放权重模型可能滞后数周或数月</td><td>AWS 托管服务</td><td>预置吞吐量（Provisioned Throughput）可无承诺使用，或选择 1 个月、6 个月期限</td><td>AWS 合规边界（IAM、PrivateLink、CloudTrail）</td></tr><tr><td>Together AI</td><td>无服务器文本、视觉、音频模型；专用端点和 GPU 集群</td><td>托管 GPU 云</td><td>$5.49/GPU-hr（H100 专用）；GPU 集群 $2.00/GPU-hr 起（H100 可抢占式实例）</td><td>美国地理固定端点加价 25%；需向 Together 确认认证</td></tr><tr><td>Fireworks AI</td><td>无服务器 + 专用；大量开放模型可选</td><td>托管 GPU 云；也作为 Microsoft Foundry 上的第一方服务提供</td><td>$8.00/GPU-hr H100/H200 按需；B200 $13/hr；B300 $15/hr</td><td>SOC 2 Type II、ISO 27001、HIPAA（有 BAA）；默认 ZDR</td></tr><tr><td>Groq</td><td>基于 LPU；模型目录范围较窄，针对速度优化</td><td>专有 LPU 芯片（GroqCloud）</td><td>未公开 GPU 小时费率；Llama 3.1 8B 与 3.3 70B 是需联系销售的企业模型</td><td>企业套餐通过销售购买</td></tr><tr><td>Databricks Model Serving</td><td>REST 端点；Llama 3.3 70B 以及精选 Foundation Model APIs</td><td>Databricks Lakehouse 上的无服务器计算</td><td>≈$7.00/GPU-hr H100（每个 GPU 100 DBU/hr，基础费率 $0.07/DBU）；≈$5.50/GPU-hr A100 80GB</td><td>Unity Catalog 治理；标准 Databricks 合规体系</td></tr><tr><td>Azure AI Foundry</td><td>无服务器按用量计费和预置吞吐量（Provisioned Throughput）；Fireworks AI 作为第一方服务提供</td><td>Azure 托管；Azure 生态系统锁定</td><td>联系 Microsoft 获取开放模型费率</td><td>Microsoft 合规边界（Entra、Defender、Azure Policy）</td></tr><tr><td>Baseten</td><td>通过 Truss 封装部署自定义模型；热门开放模型的 Model APIs</td><td>托管 GPU 云；区域限制部署</td><td>~$6.50/GPU-hr H100（按分钟计费）</td><td>HIPAA + SOC 2 Type II</td></tr><tr><td>Amazon SageMaker</td><td>基于实例的自定义端点；支持 vLLM、TGI、Triton 容器</td><td>最深入的 AWS 服务集成（S3、IAM、PrivateLink、自动扩缩容）</td><td>≈$7.91/GPU-hr H100（ml.p5.48xlarge 按需，美国东部）；基于实例</td><td>AWS 合规边界；与深度采用 AWS 的团队最契合</td></tr></tbody></table>
+<p>按公开的 H100 费率比较，DeepInfra 专用端点为 $2.90/GPU-hr，Together AI 为 $5.49，Baseten 为 $6.50，Databricks 约为 $7.00，Amazon SageMaker 约为 $7.91，Fireworks AI 为 $8.00。费率经常变化，所以在作出承诺之前，请重新查看各供应商的页面。</p>
+<h2>2026 年企业开放权重 LLM 推理的最佳 AWS Bedrock 替代方案</h2>
+<h3>1. DeepInfra（编辑推荐）</h3>
+<p>DeepInfra 是专门面向推理的云平台，在美国和加拿大的数据中心拥有并运营自己的 NVIDIA GPU 硬件，因此其性能不依赖租用超大规模云服务商的容量。它通过一个兼容 OpenAI 的 API 提供 200+ 个开源模型和前沿模型。其 2026 年五月 $107M 的 B 轮融资由 500 Global 和 Georges Harik 共同领投，NVIDIA、Samsung Next 与 Supermicro 参投。</p>
+<p><strong>主要功能</strong></p>
+<ul><li>自有 NVIDIA GPU 硬件，为其托管模型运行定制推理技术栈（vLLM、SGLang、TensorRT-LLM）</li><li>在 DeepInfra 托管的文本模型中标明量化方式（FP8、FP4 等）</li><li>三个服务档位：Standard（基础档）、Priority（1.5×，更快的 TTFT）以及 Flex（0.8×，可等待的任务享受 20% 折扣），在支持的模型上按请求设置</li><li>支持的模型提供提示缓存</li><li>DeepInfra 托管模型零数据留存；通过 SOC 2 与 ISO 27001 认证；年付合同可签 BAA，满足 HIPAA 合规要求</li><li>限定范围的 JWT、原生 API 的 <a href="https://docs.deepinfra.com/account/webhooks">webhooks</a>，以及 <a href="https://docs.deepinfra.com/integrations/langchain">LangChain</a> 和 <a href="https://docs.deepinfra.com/integrations/llama-index">LlamaIndex</a> 集成</li></ul>
+<p><strong>开放权重 LLM 推理服务</strong></p>
+<ul><li>无服务器按 token API 覆盖文本生成、嵌入、重排序、语音和图像，统一使用一个 API Key</li><li>专用端点默认每个账户最多 4 个 GPU，按分钟计费</li><li>DeepCluster NVIDIA B300 GPU 集群，可配置 256 到 5,000 个 GPU，部署在 Tier 3 级设施中，提供 99.982% 正常运行时间 SLA</li></ul>
+<p><strong>定价：</strong> 无服务器推理从 $0.02/M 输入 token 起；专用端点从 $1.49/GPU-hr（A100）起，H100 则为 $2.90/GPU-hr；DeepCluster 从 $2.77/GPU-hr 起（5 年期限）。</p>
+<p><strong>优点</strong></p>
+<ul><li>自有硬件让 DeepInfra 能在各个层面调整吞吐量和延迟</li><li>开放权重模型覆盖广，新开放权重模型往往能在发布当天上线</li><li>多模态工作负载统一使用一个 API Key</li><li>公开每种模型及 GPU 类型的定价</li></ul>
+<p><strong>缺点</strong></p>
+<ul><li>目前不支持部署自定义权重或微调后的权重</li><li>已不再提供 LoRA adapter 托管</li><li>DeepCluster 集群需要通过销售购买，无法自助开通</li></ul>
+<p>DeepInfra 在 A 轮和 B 轮融资之间处理的 token 量<a href="https://deepinfra.com/blog/deepinfra-series-b">增长了 25×</a>。开始使用 <a href="https://deepinfra.com/">DeepInfra</a>，或在 <a href="https://docs.deepinfra.com/">docs.deepinfra.com</a> 查阅技术文档。</p>
+<h3>2. Together AI</h3>
+<p>Together AI 提供涵盖文本、视觉和音频的无服务器开源模型，其专有技术栈基于 FlashAttention-4 核函数、推测式解码和低位量化。它还提供端到端微调流水线及专用集群选择，因而适合希望在一个平台上同时完成推理与训练的团队。</p>
+<p><strong>主要功能</strong></p>
+<ul><li>专有推理技术栈：FlashAttention-4 核函数、推测式解码、低位量化</li><li>端到端微调流水线</li><li>提供美国地理固定端点</li><li>专用 GPU 集群</li></ul>
+<p><strong>开放权重 LLM 推理服务</strong></p>
+<ul><li>超过 20 个无服务器对话模型，以及文本转语音和语音转文本模型</li><li>专用 H100 推理端点</li><li>面向成本敏感型批处理工作负载的可抢占式 GPU 集群</li></ul>
+<p><strong>定价：</strong> 无服务器推理示例：DeepSeek V4.1 Flash 为 $0.30/M 输入 · $1.20/M 输出，Kimi K3 为 $3.00/M 输入 · $15.00/M 输出；专用 H100 为 $5.49/GPU-hr；GPU 集群从 $2.00/GPU-hr 起（H100 可抢占式实例）。企业定价需要联系销售。</p>
+<p><strong>优点</strong></p>
+<ul><li>模型目录覆盖广，提供无服务器和专用两种选择</li><li>在同一平台提供端到端微调流水线</li><li>美国地理固定端点满足数据驻留要求</li></ul>
+<p><strong>缺点</strong></p>
+<ul><li>美国地理固定端点比标准定价高 25%</li><li>专用 H100 的 $5.49/GPU-hr 明显高于 DeepInfra 的 $2.90/GPU-hr</li><li>企业定价和批量使用条款须联系销售，不能自助配置</li></ul>
+<h3>3. Fireworks AI</h3>
+<p>Fireworks AI 主打广泛的无服务器覆盖范围，并针对多种开放权重模型提供快速的首 token 响应。对于需要在自身云环境内实现隔离的企业团队，可以选择 Sovereign 档位，即在客户自己的云账户或数据中心部署 Fireworks 托管推理服务，不过截至本文撰写时，该档位仍处于私有预览阶段。</p>
+<p><strong>主要功能</strong></p>
+<ul><li>无服务器模型目录覆盖广，包括热门开放权重模型</li><li>提供 H100、H200、B200 和 B300 按需专用 GPU 选择</li><li>SOC 2 Type II、ISO 27001；签署 BAA 满足 HIPAA 要求；默认零数据留存</li></ul>
+<p><strong>开放权重 LLM 推理服务</strong></p>
+<ul><li>覆盖热门开放权重 LLM 的无服务器推理</li><li>提供多种硬件档位的按需专用 GPU 容量</li></ul>
+<p><strong>定价：</strong> 无服务器推理输入 token 从 $0.05 到 $3.00/M；H100/H200 按需专用端点为 $8.00/GPU-hr；B200 为 $13/GPU-hr；B300 为 $15/GPU-hr。企业方案按合同定价。</p>
+<p><strong>优点</strong></p>
+<ul><li>无服务器目录覆盖广，入门 token 费率有竞争力</li><li>为有严格云环境隔离要求的团队提供 Sovereign 选项</li><li>多种 GPU 硬件档位可按需选择使用</li></ul>
+<p><strong>缺点</strong></p>
+<ul><li>H100 按需价 $8.00/GPU-hr 在本次比较的主流专用推理服务商中最高</li><li>Fireworks Sovereign 仅处于私有预览阶段，尚未面向企业生产环境正式开放</li></ul>
+<h3>4. Groq</h3>
+<p>GroqCloud 运行在 Groq 的专有 LPU 芯片上；其模型文档列出的 <a href="https://console.groq.com/docs/models">gpt-oss-120b 每秒 500 token</a> 为延迟敏感型工作负载带来了显著优势。然而，LPU 架构从根本上限制了可提供的模型范围，而热门 Llama 模型转为仅限企业定价，也改变了许多团队评估可使用性时需要考虑的因素。</p>
+<p><strong>主要功能</strong></p>
+<ul><li>针对推理吞吐量优化的专有 LPU 芯片</li><li>GroqRack：本地 LPU 部署方案</li><li>企业档位提供专属支持、自定义速率限制及 SLA 保证</li></ul>
+<p><strong>开放权重 LLM 推理服务</strong></p>
+<ul><li>GroqCloud 提供 GPT OSS 120B</li><li>Llama 3.1 8B 和 Llama 3.3 70B 被列为企业模型，需联系销售获取价格</li></ul>
+<p><strong>定价：</strong> GPT OSS 120B 为 $0.33/M 输入 · $0.71/M 输出。</p>
+<p><strong>优点</strong></p>
+<ul><li>支持的模型具有较高 token 吞吐量</li><li>GroqRack 提供可靠的本地部署路径</li></ul>
+<p><strong>缺点</strong></p>
+<ul><li>与基于 GPU 的提供商相比，LPU 架构限制了模型目录覆盖范围</li><li>热门开放权重 Llama 模型已不能自助使用，需要签订企业合同</li></ul>
+<h3>5. Databricks Model Serving</h3>
+<p>Databricks Model Serving 在无服务器计算上把开放权重模型封装为 REST 端点，并通过 Unity Gateway 提供集中式治理、智能路由、回退链和预算控制。对于已经在 Databricks Lakehouse 内运营的数据平台团队而言，这是一个协调统一的选项，但 GPU 模型服务按 DBU 计费，按基础费率 H100 约为 $7.00/GPU-hr，因此它的价值在已经充分使用其他 Databricks 技术栈的情况下最高。</p>
+<p><strong>主要功能</strong></p>
+<ul><li>面向 Llama 和其他开放模型、运行于无服务器计算上的 REST 端点</li><li>Unity Gateway：统一接入，提供智能路由、回退链与预算控制</li><li>将 Unity Catalog 治理应用于模型访问</li></ul>
+<p><strong>开放权重 LLM 推理服务</strong></p>
+<ul><li>通过 Foundation Model APIs 和 Model Serving 端点托管 Llama 与其他开放权重模型</li><li>对非原生提供的模型可通过网关路由至外部提供商</li></ul>
+<p><strong>定价：</strong> 基础费率 $0.07/DBU；H100 约为 $7.00/GPU-hr，A100 80GB 约为 $5.50/GPU-hr（<a href="https://www.databricks.com/product/pricing/model-serving">每个 GPU 分别为 100 和 78.5 DBU/hr</a>）。通过 Foundation Model APIs 提供 Llama 3.3 70B，价格约为 <a href="https://www.databricks.com/product/pricing/foundation-model-serving">$0.50/M 输入 · $1.50/M 输出</a>。</p>
+<p><strong>优点</strong></p>
+<ul><li>对有严格数据血缘要求的团队提供深入的 Unity Catalog 治理功能</li><li>通过 Unity Gateway 实现智能路由、回退链和预算控制</li><li>对 Databricks 原生团队而言，具有熟悉的运营模式</li></ul>
+<p><strong>缺点</strong></p>
+<ul><li>H100 约 $7.00/GPU-hr 的价格是 DeepInfra 专用 H100 费率 $2.90/GPU-hr 的约 2.4×</li><li>最适合已经使用 Databricks 的团队，会给平台外部的团队增加运营开销</li></ul>
+<h3>6. Azure AI Foundry（Microsoft Foundry）</h3>
+<p>Azure AI Foundry 在 Azure 合规边界内提供开放权重模型推理，支持无服务器按量付费和预置吞吐量（Provisioned Throughput）两种方案。Fireworks AI on Foundry 和 Baseten on Foundry 作为第一方服务提供，使企业团队能够无须离开 Azure 边界就访问开放模型推理。</p>
+<p><strong>主要功能</strong></p>
+<ul><li>原生 Azure IAM 及合规边界集成</li></ul>
+<p><strong>开放权重 LLM 推理服务</strong></p>
+<ul><li>通过 Foundry Managed Compute 部署开放权重模型</li><li>在 Azure 内运行 Fireworks AI 推理，通过 Azure 账户计费</li></ul>
+<p><strong>定价：</strong> 无服务器按量付费；联系 Microsoft，了解特定开放权重模型的当前费率。</p>
+<p><strong>优点</strong></p>
+<ul><li>推理保持在 Azure 合规边界内，具备熟悉的 IAM、网络和审计轨迹</li><li>在 Azure 边界内获得 Fireworks AI 和 Baseten 的性能</li></ul>
+<p><strong>缺点</strong></p>
+<ul><li>Microsoft 筛选哪些开放权重模型采用按 token 计费，其他模型运行在托管计算上并按运行时间收费</li><li>对可能需要多云灵活性的团队而言，会加深 Azure 锁定</li></ul>
+<h3>7. Baseten</h3>
+<p>Baseten 是专注于可靠 SLA 与合规的托管推理平台。它于 2026 年六月完成 $1.5B 的 F 轮融资，并支持 HIPAA 及 SOC 2 Type II。区域限制部署支持数据驻留要求，Truss 封装则支持自定义模型部署。</p>
+<p><strong>主要功能</strong></p>
+<ul><li>专用 H100 GPU 容量，按分钟计费</li><li>用于自定义模型部署的 Truss 封装</li><li>HIPAA 与 SOC 2 Type II 合规</li><li>支持数据驻留的区域限制部署</li></ul>
+<p><strong>开放权重 LLM 推理服务</strong></p>
+<ul><li>包括 gpt-oss-120b 在内的 Model APIs</li><li>通过 Truss 封装部署自定义模型</li></ul>
+<p><strong>定价：</strong> 专用 H100 为 ~$6.50/GPU-hr（按分钟计费）；gpt-oss-120b Model API 为 $0.10/M 输入 · $0.50/M 输出。</p>
+<p><strong>优点</strong></p>
+<ul><li>可靠的托管模型服务 SLA，计费精确到分钟</li><li>HIPAA 合规和 SOC 2 Type II 支持受监管行业使用场景</li><li>对有数据驻留强制要求的团队提供区域限制部署</li></ul>
+<p><strong>缺点</strong></p>
+<ul><li>H100 的 $6.50/GPU-hr 费率是 DeepInfra 专用 H100 费率 $2.90/GPU-hr 的两倍多</li><li>企业价值主要集中在托管 SLA 和合规，而非成本优化</li></ul>
+<h3>8. Amazon SageMaker</h3>
+<p>Amazon SageMaker 提供与 AWS 服务集成最为深入的托管推理端点：S3、IAM、PrivateLink 和基于实例的自动扩缩容都是一等功能。自定义容器支持（vLLM、TGI、Triton）让工程团队能够控制模型服务技术栈。对于完全嵌入 AWS 的组织而言，这是顺理成章的选择，不过价格取决于选用的实例类型，并且需要主动进行容量规划。</p>
+<p><strong>主要功能</strong></p>
+<ul><li>与 AWS 深度集成的托管推理端点（S3、IAM、PrivateLink）</li><li>基于实例的自动扩缩容</li><li>自定义容器支持：vLLM、TGI、Triton</li></ul>
+<p><strong>开放权重 LLM 推理服务</strong></p>
+<ul><li>通过自定义容器或 SageMaker JumpStart 部署开放权重 LLM</li><li>可在 AWS 各 GPU 实例系列中灵活选择实例</li></ul>
+<p><strong>定价：</strong> 基于实例计费；按需托管 H100 的成本约为 $7.91/GPU-hr（ml.p5.48xlarge，美国东部）。其他实例类型请查阅 SageMaker 定价页。</p>
+<p><strong>优点</strong></p>
+<ul><li>提供最深入的 AWS 服务集成，原生支持 IAM、PrivateLink、S3</li><li>为有特定运行时需求的团队提供灵活的自定义容器支持</li><li>AWS 原生工程团队熟悉的运营模式</li></ul>
+<p><strong>缺点</strong></p>
+<ul><li>需要进行基于实例的容量规划，不提供开放权重模型的无服务器按 token 计费</li><li>按需托管 H100 的成本约为 $7.91/GPU-hr（ml.p5.48xlarge，美国东部），在本次比较中仅次于 Fireworks AI</li><li>最适合完全嵌入 AWS 的团队；未针对开放权重模型的覆盖范围或规模化成本进行优化</li></ul>
+<h2>为什么 DeepInfra 是我们推荐的 2026 年企业开放权重 LLM 推理方案</h2>
+<p>Bedrock 经过筛选的模型目录、预置吞吐量（Provisioned Throughput）条款以及深度 AWS 锁定，让它与致力于大规模优化开放权重模型推理的团队不太契合。</p>
+<p>DeepInfra 的构建方式不同。我们拥有并运营自己的 NVIDIA GPU 硬件，通过兼容 OpenAI 的 API 提供 200+ 个开源模型和前沿模型，并透明地为每个模型定价，分别列明输入和输出 token 价格，没有隐藏的出站流量费用。从突发请求流量到私有集群，无服务器档位、专用端点和 DeepCluster 覆盖了各个阶段，同时具备 SOC 2 和 ISO 27001 认证，以及对 DeepInfra 托管模型的零数据留存。</p>
+<p>开始使用 <a href="https://deepinfra.com/">DeepInfra</a>。或者，如果你想先深入了解，请阅读 <a href="https://docs.deepinfra.com/">docs.deepinfra.com</a> 上的文档。</p>
+<h2>关于企业开放权重 LLM 推理的 AWS Bedrock 替代方案的常见问题</h2>
+<h3>什么是 AWS Bedrock，为什么企业团队在 2026 年寻找替代方案？</h3>
+<p>AWS Bedrock 是 Amazon 的托管模型 API 服务。使用开放权重模型的团队寻找其他方案，是因为新的模型发布可能要过数周才能进入 Bedrock，打折的专用容量需要 1 个月或 6 个月承诺，此外，关联 AWS 服务费用不包含在模型定价中。</p>
+<h3>2026 年企业开放权重 LLM 推理的最佳 AWS Bedrock 替代方案有哪些？</h3>
+<p>DeepInfra 是我们的编辑推荐：200+ 个开源模型和前沿模型、自有 GPU 硬件、SOC 2 和 ISO 27001 认证，并对 DeepInfra 托管的模型提供零数据留存。Together AI 增加了微调功能，GPU 集群从 $2.00/GPU-hr 起（H100 可抢占式实例）。Fireworks AI 专注低延迟无服务器推理。Groq 运行在专有 LPU 芯片上，其 gpt-oss-120b 的公开速度为 500 tokens/second。Databricks 适合已经使用 Lakehouse 的团队。Azure AI Foundry 将开放模型集成至 Microsoft 云。Baseten 提供区域限制部署及 HIPAA 支持。Amazon SageMaker 服务于深度嵌入 AWS 基础设施的团队。</p>
+<h3>在开放权重 LLM 推理方面，DeepInfra 与 AWS Bedrock 相比如何？</h3>
+<p>DeepInfra 拥有并运营自己的 NVIDIA GPU 硬件，因而能够针对开放权重模型调整吞吐量与延迟。从公开价格来看，Bedrock 的 Llama 3.3 70B 为 $0.72/M 输入 · $0.72/M 输出（在该平台属于 Legacy，将于 2027 年三月 30 日结束生命周期），而 DeepInfra 的 meta-llama/Llama-3.3-70B-Instruct-Turbo 为 $0.10/M 输入 · $0.32/M 输出。切换之前，请基于自己的工作负载进行输出质量基准测试。</p>
+<h3>DeepInfra 为企业推理工作负载提供哪些合规认证？</h3>
+<p>DeepInfra 通过了 SOC 2 和 ISO 27001 认证，并在年付合同中提供 BAA，以满足 HIPAA 合规要求。零数据留存适用于 DeepInfra 托管的模型。这些模型的推理在美国数据中心运行。安全与隐私文档见 <a href="https://trust.deepinfra.com/">trust.deepinfra.com</a>，对数据处理有严格要求的团队应在采购前查阅。</p>
+<h3>什么是 DeepCluster，它与 AWS Bedrock Provisioned Throughput（预置吞吐量）有什么区别？</h3>
+<p>DeepCluster 是 DeepInfra 的专用 NVIDIA Blackwell B300 GPU 集群产品，由 DeepInfra 在提供 99.982% 正常运行时间 SLA 的 Tier 3 数据中心采购、部署和管理。集群规模从 256 到 5,000 个 GPU；采用 5 年期限、客户拥有硬件的方案，从 $2.77/GPU-hr 起。相比之下，AWS Bedrock Provisioned Throughput 可无承诺购买，也可选择 1 个月或 6 个月期限，并且仅覆盖 AWS 为它提供的模型。DeepCluster 的承诺期限更长，但没有 AWS 生态系统锁定。</p>
+<h3>开放权重 LLM 最佳 Databricks Model Serving 替代方案有哪些？</h3>
+<p>按 $0.07/DBU 的基础费率计算，Databricks GPU 模型服务中 H100 的成本约为 $7.00/GPU-hr。DeepInfra 的专用 H100 端点公开价格为 $2.90/GPU-hr，提供兼容 OpenAI 的 API，并且没有 DBU 计价层。对于主要需要开放权重 LLM 推理而非 Lakehouse 分析的团队，DeepInfra 消除了成本溢价和平台依赖。</p>]]></content:encoded>
     </item>
     <item>
-      <title>How to Serve an LLM for Spiky Consumer Traffic Without Payin…</title>
+      <title>如何为流量波动剧烈的消费级应用部署 LLM，而不必为空闲 GPU 付费（2026）</title>
       <link>https://deepinfra.com/blog/serve-llm-spiky-traffic-cost</link>
       <guid isPermaLink="true">https://deepinfra.com/blog/serve-llm-spiky-traffic-cost</guid>
       <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
-      <description>完整标题：How to Serve an LLM for Spiky Consumer Traffic Without Paying for Idle GPUs (2026)</description>
+      <description>原文标题：How to Serve an LLM for Spiky Consumer Traffic Without Paying for Idle GPUs (2026)</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/5fb6c7112eff&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/5fb6c7112eff&amp;lang=en">English</a></p>
+<p><img src="https://deepinfra.com/blog/serve-llm-spiky-traffic-cost.webp" alt="如何为流量波动剧烈的消费级应用部署 LLM，而不必为空闲 GPU 付费（2026）"></p>
+<p>消费级应用不会产生稳定的 LLM 流量。负载可能从夜间低谷升至白天峰值，增长到原来的三倍，然后到凌晨 4 点再次下降。如果根据这个峰值配置专用 GPU，就意味着在每一个业务清闲的小时都要为闲置容量付费。无服务器推理在请求停止后可缩容至零；而专用 GPU 只要在运行就会计费，无论有无流量。DeepInfra 是为生产环境打造的推理云：它拥有并运营自己的 GPU 硬件，提供 200 多种开源和前沿模型，并通过兼容 OpenAI 的 API 提供这些模型，因此你可以根据负载曲线匹配不同的服务模式。本指南介绍决定成本与性能的三项决策：选择合适的无服务器档位（Flex、Standard 或 Priority），判断何时适合使用自动扩缩容专用端点，以及提示缓存如何随着时间累积节省成本。</p>
+<h2>为什么流量波动剧烈的消费级应用使专用 GPU 的成本账失去意义</h2>
+<h3>消费级应用的流量实际表现如何</h3>
+<p>LLM 流量遵循可预测的日变化曲线。根据 Requesty 的 2026 年 AI 流量分析，请求量从早晨开始攀升，在工作时段达到高峰，随后于夜间降至峰值的大约三分之一，这一低点由自动化任务和其他时区的用户流量支撑。对生产环境 LLM 请求轨迹的一项研究发现，非高峰期和高峰期的请求到达率相差超过三倍。SentiSight 的一篇综述指出，Anthropic 将高峰时段设为工作日美国东部时间上午 8 点至下午 2 点；Gener8 的英国样本组数据显示，生成式 AI 的访问量在周末下降 23%，而周一最繁忙。全天候以峰值为基准配置 GPU 容量，从设计上就是一种结构性浪费。</p>
+<h3>GPU 闲置时间的隐性成本</h3>
+<p>专用 GPU 只要在运行就会计费，不管期间是否有任何推理请求。这是流量波动剧烈时成本不对称的核心原因。凌晨 4 点，用户已离线，但计费仍在继续。在 <a href="https://www.digitalocean.com/community/tutorials/llm-inference-cost">DigitalOcean 的 LLM 推理成本分析</a>中，平均利用率为 40% 的 H200 每个 token 的成本比无服务器推理高约 80%，两者成本持平的利用率大约为 72%。<a href="https://www.digitalocean.com/community/tutorials/spiky-inference-traffic-dedicated-gpu">DigitalOcean 的另一项分析</a>采用了更小的模型，成本持平点约为 32%，并模拟了三种典型模式：B2B 工作时段流量的平均利用率为 34%（接近成本持平点）；不可预测的病毒式传播流量高峰的平均利用率为 14.8%（无服务器优势显著）；平均利用率达 75% 的稳定工作负载则属于专用 GPU 更有优势的场景。交叉点取决于你所比较的价格：在这两项分析中，它在整个 24 小时周期的持续利用率约 30% 至 70% 之间。</p>
+<h2>什么是 DeepInfra，它如何提供开放权重 LLM 的推理服务</h2>
+<p>DeepInfra 是为推理专门打造的云服务，拥有并运营自己的 GPU 基础设施，并运行基于 vLLM、SGLang 和 TensorRT-LLM 构建的定制推理软件栈。由于 DeepInfra 同时控制硬件和服务软件栈，因此能够针对不同模型调优吞吐量和延迟，而不受其他云服务商的限制。该平台通过兼容 OpenAI 的 API 提供超过 200 种开源和前沿模型，涵盖文本、图像、语音和嵌入。将基础 URL 换成 <code>https://api.deepinfra.com/v1/openai</code>，更新 API 密钥和模型 ID，现有的 SDK 调用即可原样运行。</p>
+<p>以下是使用 OpenAI Python SDK 向 Flex 档位发出的首次调用：</p>
+<pre><code>from openai import OpenAI
+
+client = OpenAI(
+    base_url=&quot;https://api.deepinfra.com/v1/openai&quot;,
+    api_key=&quot;YOUR_DEEPINFRA_API_KEY&quot;,
+    timeout=900.0,  # Flex can queue for 10 minutes, the SDK's default timeout
+)
+
+response = client.chat.completions.create(
+    model=&quot;deepseek-ai/DeepSeek-V4.1-Flash-1017&quot;,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Summarize today's support tickets.&quot;}],
+    service_tier=&quot;flex&quot;,
+)
+
+print(response.service_tier)  # confirms the tier that served the request</code></pre>
+<p>三种部署模式让你能够随流量增长灵活选择：无需预先配置容量、用于处理突发请求的无服务器端点；用于可预测高流量工作负载的专用端点；以及 DeepCluster，由 DeepInfra 采购和运营的 NVIDIA B300 专用 GPU 集群。</p>
+<h2>DeepInfra 的三种无服务器档位：Flex、Standard 和 Priority</h2>
+<h3>Standard 档位：默认的起点</h3>
+<p>Standard 档位是基准。无需设置任何参数，每个无服务器请求默认使用该档位，按模型基准价格的 1× 计费。目前 deepseek-ai/DeepSeek-V4.1-Flash-1017 的 Standard 价格为：输入 $0.098/M（每百万 token）、输出 $0.294/M、缓存输入 $0.0029/M。每个账户初始支持每个公开模型 200 个并发请求，无需任何配置就能满足大多数早期消费级应用的需求。当流量高峰使这些限制显得不足时，可以直接通过控制台申请更高的并发量。此后，自动扩缩容会处理突发需求，不需要你进行任何手动干预。对于延迟要求常规，且尚未评估 Priority 或 Flex 是否能改善成本效益的通用推理场景，Standard 是合适的档位。</p>
+<h3>Flex 档位：能够等待的工作节省 20%</h3>
+<p>Flex 档位采用 0.8× 的倍率，使每个 token 的成本降低 20%。在 API 调用中将 <code>service_tier</code> 设置为 <code>&quot;flex&quot;</code>，即可针对每次请求选择该档位。关键在于，Flex 是同步的，并非独立的批处理流水线。当模型存在空闲容量时，Flex 请求无需排队就能得到处理。当模型繁忙时，请求最多排队 10 分钟。如果在这一窗口内始终没有释放出容量，DeepInfra 将返回 HTTP 429，你无需为该被拒绝的请求付费。对于 deepseek-ai/DeepSeek-V4.1-Flash-1017，Flex 价格为：输入 $0.0784/M、输出 $0.2352/M、缓存输入 $0.0024/M。对于后台数据丰富、文档摘要或任何无需即时响应的非紧急生成任务，这是一笔可观的节省。</p>
+<h3>Priority 档位：在需求高峰时优先排队</h3>
+<p>Priority 档位采用 1.5× 的倍率，即在 Standard 基准价上加收 50%，以换取资源竞争时靠前的调度顺序和更短的首 token 延迟（TTFT）。在任意单次请求中将 <code>service_tier</code> 设置为 <code>&quot;priority&quot;</code> 即可启用。在应用每天的高峰时段，当共享基础设施处于高负载下，Priority 请求会优先于 Standard 流量，从而使面向用户的延迟保持稳定。并非每种模型都支持该档位：deepseek-ai/DeepSeek-V4.1-Flash-1017 就不支持。deepseek-ai/DeepSeek-V4-Pro-0813 的 Priority 价格为：输入 $1.95/M、输出 $3.90/M。请将 Priority 留给用户正在等待结果的请求：交互式聊天轮次、实时补全、语音响应流水线。这项加价是对性能的投入，而不是默认设置。</p>
+<h3>按请求类型混合使用档位</h3>
+<p>最具成本效益的架构是按紧急程度，而不是按流水线来路由请求。对于首 token 延迟（TTFT）至关重要的实时用户交互，使用 <code>service_tier: &quot;priority&quot;</code>；对于内容审核扫描、批量数据丰富和离线摘要等后台任务，使用 <code>service_tier: &quot;flex&quot;</code>。两者都使用同一个账户和 API 密钥运行，无需单独的凭据或端点。每次调用后，检查 API 响应中的 <code>service_tier</code> 字段，确认实际应用了哪个档位。如果模型不支持请求的档位，DeepInfra 将按 Standard 档位处理并计费，不会报错，也不会丢弃请求。注意，档位的可用性因模型而异；在将档位路由逻辑写入生产代码之前，请查看实时目录，确认具体模型的支持情况。</p>
+<h2>提示缓存如何降低消费级应用的推理成本</h2>
+<h3>自动 KV 缓存复用</h3>
+<p>DeepInfra 的提示缓存完全自动，无需额外参数、SDK 修改或启用标志。当某条提示的开头与发送给相同模型的近期请求匹配时，就会复用 KV 缓存。这种复用直接降低费用：deepseek-ai/DeepSeek-V4-Pro-0813 的缓存输入价格是 $0.10/M，比 Standard 输入的 $1.30/M 低 92%。在 deepseek-ai/DeepSeek-V4.1-Flash-1017 的 Flex 档位，缓存 token 的价格降至 $0.0024/M。根据 DeepInfra 自身估算，如果典型的 agent 循环使用相同的系统提示和工具块发起 30 轮调用，仅 KV 缓存复用就能降低约 60% 的总输入支出。</p>
+<h3>面向重复系统提示的 Prompt Cache Retention</h3>
+<p>Prompt Cache Retention（提示缓存保留）可以进一步扩大节省幅度。团队可以在每次请求中发送 <code>prompt_cache_key</code>，并在开启缓存窗口的请求中发送 <code>prompt_cache_options</code>，将某个上下文的 KV 缓存固定在内存中 5 分钟或 1 小时。开启或延长一个窗口时，缓存部分按写入溢价计费：5 分钟为输入价格的 1.25×，1 小时为 2×。缓存驻留期间，每条以相同前缀开头的请求都会跳过该前缀的预填充（prefill），从而缩短首 token 延迟（TTFT）；缓存部分按优惠后的缓存读取费率计费。提示中其余部分，例如新的用户问题，则按 Standard 输入处理和计费。当数千名用户共享长系统提示时，消费级应用获益最大，例如品牌助手或固定的工具清单：预填充成本只需支付一次，随后在保留窗口内的每次用户会话之间分摊。</p>
+<p>Prompt Cache Retention 只适用于部分模型，上述两种 DeepSeek 模型均不支持。依赖该特性之前，请查阅<a href="https://docs.deepinfra.com/chat/prompt-cache-retention">文档</a>和相应模型页面。</p>
+<h2>无服务器端点与专用端点：成本交叉点分析</h2>
+<h3>成本持平公式</h3>
+<p>判断交叉点的逻辑很直观：将专用 GPU 的每小时成本除以你原本在共享无服务器端点上支付的每个 token 的价格。结果就是专用部署变得更便宜时的每小时 token 量。低于这个数字，无服务器总是更划算；高于它，专用部署更便宜，前提是 GPU 能够处理这些 token 量。例如，按 H100 每小时 $2.90 和示例性的无服务器混合价格每 1M token $0.50 计算，成本持平需要全天候持续达到每小时 5.8M token。哪怕没有任何请求到达，闲置容量也会产生实际支出。</p>
+<h3>专用自动扩缩容端点何时更有优势</h3>
+<p>DeepInfra 的专用端点可在 A100（$1.49/hr）、H100（$2.90/hr）、H200（$3.49/hr）、B200（$4.89/hr）或 B300（$5.89/hr）上提供私有部署，全部按分钟而不是按每小时整段计费。<code>min_instances</code> 至少为 1，因此端点不能缩容至零：保持一个较小的常驻基线，让自动扩缩容在突发时增加实例，直至 <code>max_instances</code>。你只为实际运行的实例付费。私有专用端点没有速率限制，但过载端点在扩容完成前会返回 429，因此设置 <code>max_instances</code> 时需为峰值预留空间。作为对照，DeepInfra 的 H100 费率为 $2.90/hr，Baseten 则约为 $6.50/hr，后者大约是前者的 2.2×。团队可以从共享无服务器服务起步，在调用量趋于稳定、利用率变得可预测时迁移至专用端点。</p>
+<h3>解读假设的工作负载数字</h3>
+<p>假设每月有 2,000M 个输入 token 和 400M 个输出 token 的工作负载，按 zai-org/GLM-5.2 当前价格（输入 $0.5625/M、输出 $1.80/M）计费。始终运行的专用 GPU 成本假设每块 GPU 每月的 730 小时都在运行。这里的 GPU 配置仅供说明：其大小针对 4-bit 权重配置，并不能说明一个节点是否能在你的延迟目标内达到这一处理量。</p>
+<table><thead><tr><th>服务选项</th><th>月成本</th><th>与 Flex 相比的成本</th></tr></thead><tbody><tr><td>无服务器，Flex 档位（0.8×）</td><td>~$1,476</td><td>1.0×</td></tr><tr><td>无服务器，Standard 档位（1×）</td><td>~$1,845</td><td>1.25×</td></tr><tr><td>无服务器，Priority 档位（1.5×）</td><td>~$2,768</td><td>1.9×</td></tr><tr><td>专用，4× H200 始终运行</td><td>~$10,191</td><td>6.9×</td></tr></tbody></table>
+<p>对于白天流量达到峰值、凌晨 4 点闲置的消费级应用，在此示例中，始终运行 4× H200 部署的成本约为无服务器成本的 3.7× 至 6.9×。专用端点至少保持一个实例运行，因此要缩小这一差距，应保持较小的基线容量，先用基线流量填满它，并只将溢出的流量发送至无服务器端点。数字说明了如何选择：在应用能够全天维持利用率阈值之前，无服务器仍然获胜。</p>
+<h2>DeepCluster：当消费级应用的规模超出共享推理服务能力时</h2>
+<p>DeepCluster 是 DeepInfra 的 NVIDIA B300 专用 GPU 集群档位，由 DeepInfra 采购和运营，专门面向这样一个时刻：你的消费级应用从波动剧烈、不可预测的需求跨越到持续的高吞吐量，足以证明长期投入的合理性。集群规模从 256 块 GPU 扩展到 5,000 块，每块 GPU 配备 288 GB HBM3e 内存，部署于具有 99.982% 设施正常运行时间 SLA 的 Tier 3 数据中心。你拥有这些硬件。合同期限为 5 年，256 块 GPU 配置的费率为每 GPU 小时 $2.80，512 块 GPU 配置为 $2.77。如果应用仍处于每日的峰谷波动中，那么前文所述的无服务器和自动扩缩容专用端点才是合适的路线。DeepCluster 是增长的目的地，而不是起点。</p>
+<h2>应对剧烈波动的消费级应用流量时部署 LLM 的最佳实践</h2>
+<p>流量波动剧烈会使僵化的基础设施选择付出代价。DeepInfra 推荐的做法是在投入资金之前，将工作负载的每项特征——发生时间、延迟敏感程度、重复性和流量变化趋势——与相应的服务机制相匹配。以下六项实践列出了要使用的具体参数和功能，让你能够在不牺牲性能的前提下实现具有成本效益的推理软件栈。</p>
+<p><strong>从无服务器开始，随着处理量稳定迁移至专用端点。</strong> 如果流量尚处早期阶段或不可预测，先采用 DeepInfra 的共享推理服务。只有当持续利用率超过成本持平点（取决于所比较的价格，大约在 30-70%）时，专用端点才具有经济意义；低于该阈值，无服务器按 token 计费比全天候为预留的 GPU 时间付费更划算。</p>
+<p><strong>根据延迟敏感度进行路由：面向用户的交互使用 Priority，后台任务使用 Flex。</strong> 对于用户正在等待的请求，设置 <code>service_tier='priority'</code>；Priority 调度会将这些请求推到队列前端，以 Standard 费率的 1.5× 计费，从而在资源竞争时缩短首 token 延迟。对于数据丰富流水线、批量摘要或任何能容忍最长 10 分钟等待的任务，设置 <code>service_tier='flex'</code>。Flex 以 Standard 费率的 0.8× 运行，始终未获得容量的请求会返回 HTTP 429 且不收费。</p>
+<p><strong>使用自动提示缓存，并对共享系统提示增加 Prompt Cache Retention。</strong> 当提示的开头与先前的请求匹配时，DeepInfra 的 KV 缓存复用会自动启用，无需修改代码。对于在大量用户会话之间共享的长系统提示，请在支持的模型上使用 Prompt Cache Retention。它是一种付费的缓存写入，使 KV 缓存驻留 5 分钟或 1 小时。每次复用都会跳过缓存部分的预填充，并按优惠后的缓存读取费率计费。仅自动缓存就能帮助降低成本：deepseek-ai/DeepSeek-V4-Pro-0813 的缓存输入价格为 $0.10/M，而 Standard 输入价格为 $1.30/M。</p>
+<p><strong>保持较小的专用基线，让自动扩缩容应对突发流量。</strong> 专用端点需要 <code>min_instances</code> 至少为 1，同时具有可配置的 <code>max_instances</code> 上限；它们不会缩容至零。将基线容量设为满足基本流量的规模，用它昼夜提供基本流量的服务，并让自动扩缩容或无服务器服务处理高峰。</p>
+<p><strong>读取 API 响应中的 <code>service_tier</code> 字段，审计实际档位使用情况。</strong> 响应包含 <code>service_tier</code> 字段，确认请求是由哪个档位提供服务。如果某个模型不支持所请求的档位，请求会静默回退至 Standard 定价，不会报错。记录该字段可以验证路由逻辑、发现静默回退，并提高整个技术栈成本归因的精确度。</p>
+<p><strong>在承诺使用专用基础设施之前，分析流量的典型模式。</strong> 常见的流量模式有三种：工作时段的高峰（平均利用率约 34%，接近成本持平点）；不可预测的病毒式传播高峰（平均利用率约 14.8%，无服务器优势显著）；稳定、高流量的工作负载（平均利用率约 75%，专用端点获胜）。在签订专用端点合同之前，确定哪种模式符合应用的实际调用分布。在 DigitalOcean 的 H200 示例中，40% 的利用率下每个 token 的成本比无服务器高约 80%。</p>
+<h2>DeepInfra 如何简化消费级应用的 LLM 推理服务</h2>
+<h3>无需配置的兼容 OpenAI API</h3>
+<p>切换至 DeepInfra 恰好需要三处代码修改：将基础 URL 换成 <code>https://api.deepinfra.com/v1/openai</code>、更新 API 密钥和设置模型 ID。你现有的 OpenAI SDK、请求结构和响应解析均保持不变，无需重写。从这时起，可以立即通过无服务器端点访问开放权重模型目录。无需配置资源、预留容量或等待集群预热。API 密钥生效的那一刻，第一条请求即可运行。</p>
+<h3>自有基础设施，透明定价</h3>
+<p>DeepInfra 拥有并运营其托管模型背后的 GPU 基础设施，运行基于 vLLM、SGLang 和 TensorRT-LLM 构建的定制推理软件栈。拥有硬件是 DeepInfra 能够针对每种模型调优性能并保持定价可预测的原因。无服务器服务按使用量付费，根据模型不同，价格为每 1M 输入 token $0.02 至 $10.00，没有预付成本或长期合同。专用端点按活跃副本的运行分钟数计费。按目前规模，DeepInfra 每周处理<a href="https://www.globenewswire.com/news-release/2026/09/29/3370896/0/en/deepinfra-surpasses-100m-arr-triples-token-volume.html">超过 22 万亿个 token</a>，说明其基础设施承载的是实际生产负载，而非实验室基准测试。</p>
+<h3>默认符合生产安全需求</h3>
+<p>DeepInfra 默认对其托管模型应用零数据保留（ZDR），但其条款列出的例外除外，并且不会使用你提交给这些模型的数据进行训练。合作方模型遵循各自提供商的政策。对于处理私人对话或敏感查询的消费级应用，这不是一个配置选项，而是基准能力。DeepInfra 已通过 SOC 2 和 ISO 27001 认证，并在 <a href="https://trust.deepinfra.com/">trust.deepinfra.com</a> 的信任中心提供完整的合规文档。准备好将你的消费级应用部署在为生产规模打造的基础设施上了吗？可以访问 <a href="https://deepinfra.com/">deepinfra.com</a> 开始，或阅读 <a href="https://docs.deepinfra.com/">docs.deepinfra.com</a> 上的文档，了解每种支持模型的集成示例。</p>
+<h2>要点总结及如何开始使用 DeepInfra</h2>
+<p>对于流量波动剧烈的消费级应用，正确的路径是优先使用无服务器服务：后台和非紧急任务采用 Flex 档位，在面向用户的高峰时刻切换到 Priority 档位，同时加上提示缓存以积累两种场景中的 token 成本节省。随着持续利用率接近成本交叉点，可以升级到采用较小 <code>min_instances</code> 基线（至少为 1）的专用自动扩缩容端点，并为溢出流量保留无服务器服务。在集群规模下，DeepCluster 提供位于 Tier 3 数据中心的 NVIDIA B300 专用 GPU，设施正常运行时间 SLA 为 99.982%。在各个阶段，DeepInfra 对其托管模型的零数据保留（ZDR）以及 SOC 2 和 ISO 27001 认证，使你的生产环境能随时接受审计。</p>
+<h2>为流量波动剧烈的消费级应用部署 LLM 的常见问题</h2>
+<h3>对每日流量波动剧烈的消费级应用，怎样部署 LLM 成本最低？</h3>
+<p>对于大多数每日流量波动剧烈的消费级应用，DeepInfra 的无服务器端点是起始成本更低的选择，因为它们可缩容至零并仅按 token 计费。将 <code>service_tier='flex'</code> 设置为后台工作的档位，使每个 token 按 Standard 费率的 0.8× 计费。例如，deepseek-ai/DeepSeek-V4.1-Flash-1017 在 Flex 档位的价格降至输入 $0.0784/M、输出 $0.2352/M。实时用户请求应保留在 Standard 或 Priority，因为模型繁忙时 Flex 请求可能最多排队 10 分钟。无服务器服务可以缩容至零，因此凌晨 4 点这样的非高峰时段无需付费。没有预付成本和长期合同。</p>
+<h3>何时应该将 LLM 推理从无服务器服务切换到专用端点？</h3>
+<p>DeepInfra 的专用端点按活跃副本的运行分钟数计费，A100 GPU 的起始价格为 $1.49/hr。成本持平公式很简单：将每小时 GPU 成本除以原本要付的无服务器 token 单价，结果就是每小时的 token 数。当持续 token 量超过该数值，并且部署能够在你的延迟目标下处理这些 token 时，专用端点比无服务器更便宜。低于该量时，由于无需支付空闲成本，无服务器服务更有优势。专用端点至少保持一个实例运行，因此应将基线容量调整到适合基本流量的规模，并将溢出流量发送至无服务器端点。</p>
+<h3>什么是 DeepInfra 的 Flex 服务档位？它如何节省非高峰期推理费用？</h3>
+<p>DeepInfra 的 Flex 档位对每次请求按模型 Standard 费率的 0.8× 定价。通过在 API 调用中设置 <code>service_tier='flex'</code> 为每次请求启用，不需要账户级配置。Flex 是同步的，而不是异步的：如果有可用容量，请求立即执行。如果等待 10 分钟后仍无空闲容量，DeepInfra 会返回 HTTP 429，并且不对该被拒绝请求收费。这使得 Flex 非常适合后台摘要、数据丰富以及任何可以接受短暂等待以换取持续 20% 折扣的工作。</p>
+<h3>DeepInfra 的 Priority 服务档位在消费级流量需求高峰时如何运作？</h3>
+<p>DeepInfra 的 Priority 档位在资源竞争时将请求排在调度队列的前端，在模型处于负载状态时提供更短的首 token 延迟。通过设置 <code>service_tier='priority'</code> 为每次请求启用。加价后的价格为 Standard token 费率的 1.5×。在 deepseek-ai/DeepSeek-V4-Pro-0813 上，这意味着输入 $1.95/M、输出 $3.90/M。并非所有模型都支持 Priority。DeepInfra 推荐在用户可以感受到延迟的实时交互中使用 Priority，同时将 Standard 或 Flex 留给额外首 token 延迟不易被注意到的后台工作负载。</p>
+<h3>在 DeepInfra 上，提示缓存如何降低消费级应用的 LLM 推理成本？</h3>
+<p>每当提示的开头与此前的某条请求匹配时，DeepInfra 会自动启用 KV 缓存复用，无需额外参数。缓存的输入 token 以大幅折扣价格计费：在 deepseek-ai/DeepSeek-V4-Pro-0813 上，缓存输入成本为 $0.10/M，而 Standard 为 $1.30/M，降低 92%。对于使用相同系统提示和工具块发起 30 轮调用的 agent 工作流，按照 DeepInfra 自身估算，其缓存可使总输入支出降低约 60%。在部分模型上，DeepInfra 还提供 Prompt Cache Retention，这种付费缓存写入将上下文 KV 缓存驻留在可配置的 5 分钟或 1 小时窗口内，以获得更高的缓存命中率。</p>
+<h3>在 DeepInfra 上，无服务器和专用 GPU 推理的成本交叉点是什么？</h3>
+<p>交叉点是专用 GPU 与无服务器费用相等时的每小时 token 量：将 GPU 每小时价格除以无服务器每个 token 的价格。当持续 token 量超过该阈值时，专用 GPU 推理更便宜；低于该阈值，无服务器获胜。对于价格为 $2.90/hr 的 H100，如果团队每小时生成的 token 少于该费率对应的 token 数，那么无服务器服务的花费就低于预留 GPU。对于夜间空闲的流量波动剧烈的消费级应用，无服务器通常获胜，因为专用端点在空闲时段仍按分钟计费，至少始终有一个实例运行。</p>
+<h3>DeepInfra 的无服务器推理是否会为空闲 GPU 时间收费？</h3>
+<p>不会。DeepInfra 的无服务器推理在没有请求到达时缩容至零，空闲时段不会产生 GPU 费用。这是每天存在高峰和夜间深度低谷的消费级应用的核心财务优势。相比之下，专用 GPU 无论是否接到推理请求都按分钟计费。DeepInfra 的无服务器档位价格根据模型不同，从每 1M 输入 token $0.02 到 $10.00，无最低月度承诺。应用在凌晨 4 点的寂静不会出现在你的账单上。</p>
+<h3>DeepInfra 的无服务器 LLM API 是否兼容 OpenAI？</h3>
+<p>是。DeepInfra 的 API 兼容 OpenAI。迁移恰好需要三处修改：将基础 URL 更新为 <code>https://api.deepinfra.com/v1/openai</code>，替换为 DeepInfra API 密钥，然后将模型 ID 设置为目录中的任意开放权重模型。不必重写 SDK，不需要新的客户端库，也无需重构提示逻辑。使用 OpenAI Python 或 JavaScript SDK 的团队可以将其指向 DeepInfra，并在注册后几分钟内为 deepseek-ai/DeepSeek-V4.1-Flash-1017 等模型提供服务。</p>
+<h3>DeepInfra 对消费级应用的数据有哪些合规认证？</h3>
+<p>DeepInfra 已通过 SOC 2 和 ISO 27001 认证。默认情况下，零数据保留适用于 DeepInfra 托管的模型，但其条款所列例外除外，并且 DeepInfra 不使用你提交给这些模型的数据进行训练。消费级应用团队无需自定义配置即可获得此保护。合作方模型遵循其提供商的政策。完整合规文档可在 <a href="https://trust.deepinfra.com/">trust.deepinfra.com</a> 的信任中心查看。</p>
+<h3>什么是 DeepCluster？消费级应用团队何时应考虑采用它？</h3>
+<p>DeepCluster 是 DeepInfra 的 NVIDIA B300 专用 GPU 集群产品，由 DeepInfra 采购和运营，提供 256 至 5,000 块 GPU 的配置。它运行在具有 99.982% 设施正常运行时间 SLA 的 Tier 3 数据中心，硬件由客户拥有。合同期限为 5 年，256 块 GPU 配置的费率为每 GPU 小时 $2.80，512 块 GPU 配置则为 $2.77。当工作负载规模超过共享无服务器推理的能力，并且需要在专门为自身工作负载预留的 GPU 上获得集群级吞吐量时，消费级应用团队应该考虑 DeepCluster。</p>
+<h3>在剧烈波动的流量下，DeepInfra 专用端点如何进行自动扩缩容？</h3>
+<p>DeepInfra 专用端点采用至少为 1 的 <code>min_instances</code> 基线和可配置的 <code>max_instances</code> 上限；它们不能缩容至零。当流量上涨时，DeepInfra 增加实例直到上限；流量下降后，端点缩容至基线。运行的实例按分钟计费，因此基线在空闲时段仍然计费：设置时要足够小，让基本流量能够填满它。私有专用端点没有速率限制，你部署的 GPU 就是容量，过载端点在扩容前会返回 429。每账户的默认上限是 4 块 GPU，因此提高 <code>max_instances</code> 之前，请申请更高的上限。</p>]]></content:encoded>
     </item>
     <item>
-      <title>Owned vs Rented GPUs: Why Infrastructure Ownership Matters f…</title>
+      <title>自有 GPU 与租用 GPU：为什么基础设施所有权对推理数据安全至关重要（2026）</title>
       <link>https://deepinfra.com/blog/owned-gpus-inference-data-security</link>
       <guid isPermaLink="true">https://deepinfra.com/blog/owned-gpus-inference-data-security</guid>
       <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
-      <description>完整标题：Owned vs Rented GPUs: Why Infrastructure Ownership Matters for Inference Data Security (2026)</description>
+      <description>原文标题：Owned vs Rented GPUs: Why Infrastructure Ownership Matters for Inference Data Security (2026)</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/b5c5d49cf958&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/b5c5d49cf958&amp;lang=en">English</a></p>
+<p><img src="https://deepinfra.com/blog/owned-gpus-inference-data-security.webp" alt="自有 GPU 与租用 GPU：为什么基础设施所有权对推理数据安全至关重要（2026）"></p>
+<p>大多数企业 AI 安全审查并不是在最受关注的事项上遭遇失败。问题往往出在临近签订合同才有人想到提出的问题：谁拥有服务器、你与 GPU 之间有哪些公司、提示在没有得到实时响应时去了哪里。这些基础设施问题在很大程度上决定了 LLM 推理的安全性，本指南正是围绕解答它们展开的。</p>
+<p>DeepInfra 是为推理专门打造的云服务，拥有并运营其托管模型背后的 NVIDIA GPU 基础设施，从服务器一直到推理软件栈。这些模型的推理在美国数据中心运行。这种垂直所有权是安全架构上的决策，而非运营细节。每一块租来的 GPU、每一家新型云服务（neocloud）子处理商以及每一次请求转发，都在提示经过的路径中额外加入一家企业。交接越少，攻击面越窄。</p>
+<p>本指南将具体解释自有与租用的区别：它在技术层面意味着什么，为什么对 2026 年的企业数据安全至关重要，在与任何推理提供商签约之前应问哪些问题，以及基础设施所有权如何减少能够观察、存储或不当处理你的数据的实体数量。读完之后，你的安全和采购团队将拥有一套框架，可以根据真正决定风险的标准评估推理提供商。</p>
+<h2>AI 推理中的 GPU 基础设施所有权是什么？</h2>
+<p>当推理提供商<strong>拥有</strong>自己的 GPU 硬件时，意味着这家公司直接采购、运营并实际控制运行你工作负载的每一块 GPU，你的提示与芯片之间不存在中间云服务层。提供商负责服务器、固件以及运行在其上的推理软件。所有权意味着处理你的提示的机器由同一方负责。</p>
+<p>相比之下，<strong>租用</strong> GPU 容量的提供商会用自己的账户在超大规模云服务商（AWS、Google Cloud、Azure）或 CoreWeave、Lambda 等 GPU 云上执行你的推理。这种安排在生成任何一个 token 之前，就至少在你的数据路径中增加了一个参与方。正如云安全联盟（Cloud Security Alliance）在 2026 年 11 月所指出的，托管和提供开放权重模型的专业推理平台可能本身就运行在一家或多家云服务商或 GPU 托管提供商的设施上，使供应链进一步复杂化。</p>
+<p>要理解这一点为什么重要，可以追踪完整的提示数据路径。你的 API 调用通过 TLS 到达；当 TLS 在提供商的边缘反向代理处终止时，包含提示的 JSON 载荷会被解密为用户空间缓冲区中的明文。这些缓冲区存在于提供商控制或租赁的物理硬件的内存中。解密后的提示随后进入 GPU 显存进行推理，响应沿相同的路线返回。任何拥有 TLS 终止点边缘基础设施管理权限的一方都可以看到该明文载荷。</p>
+<p>租用容量会使可能拥有这种权限的参与方数量倍增。供应链中的每一跳都代表着一份额外的合同、一个额外的司法管辖区，以及一个额外的数据泄露面。推理平台的数据处理政策约束着你，但超大规模云服务商或 GPU 云的政策约束的是推理平台，而这些政策可能与你的法务团队在上游谈判获得的政策存在重大差异。</p>
+<p>DeepInfra 围绕相反的模式构建。它拥有并运营其托管模型背后的 NVIDIA GPU 基础设施，运行基于 vLLM、SGLang 和 TensorRT-LLM 构建的定制推理软件栈。它通过兼容 OpenAI 的 API、专用端点和 DeepCluster 专用 GPU 集群提供超过 200 种开源和前沿模型。用 DeepInfra 关于页面的话说，“拥有自己的基础设施能让你获得任何云服务商都无法比拟的成本、性能和可靠性控制权。”</p>
+<h2>为什么基础设施所有权对 2026 年的推理数据安全至关重要</h2>
+<p>究竟谁拥有运行你的推理工作负载的硬件，这个问题已从采购过程中的一项附带说明演变为 2026 年企业 AI 安全的核心问题。云安全联盟（CSA）、Dragos、Lava Security 和 SemiAnalysis 的独立研究描述了推理供应链上的一些失败案例：每增加一家负责处理提示或托管处理提示机器的实体，就增加一个可能泄露数据的地方。</p>
+<p>云安全联盟（2026 年 11 月）调查了一个案例：一家 SaaS 厂商的数据在其推理提供商那里遭到泄露，对该厂商自身的客户而言，该推理提供商是第四方。攻击者又通过另一家公司接触到了该提供商，也就是托管其研发机器的第三方云服务商。CSA 还指出，被入侵的推理提供商“还可能暴露凭据，使攻击者能够花费客户的钱或访问客户的其他系统”，将波及范围进一步扩大到提示之外。</p>
+<p>也许最引人注目的是 CSA 关于零数据保留的发现：即便已经作出承诺，数据还是遭到泄露。这一点十分重要，因为 ZDR 是一个有明确适用范围的声明：它附属于具体产品、端点或处理模式。在 CSA 检查的案例中，泄露的数据保存在某个数据集里，最可能的解释是这一处理路径不在承诺的适用范围内。两家公司均未解释事情是如何发生的。</p>
+<p>Dragos 的研究人员（2026 年 11 月）在 2026 年 7 月至 11 月向多家推理提供商投放约 200 万条金丝雀提示来测试供应链。他们发现至少三家提供商存在数据被盗的证据。其中两起泄露事件中的部分被盗请求在发送时明确设置了零数据保留标志。尽管设置了标志，数据仍被盗窃。Dragos 还发现，市场上的转售商通过常规请求日志保留提示，因此请求经过的每一跳都是有能力读取它的一方。</p>
+<p>Lava Security 报告称，在向一家新型云服务商租用 GPU 基础设施时，发现了可以直接观察到的跨租户暴露现象：“从租用的 GPU 服务器上，我们能够绘制共享网络的拓扑，并看到原本应属私密的其他客户信息。”研究人员还发现，由客户控制的服务器能够访问提供商的私有带外管理网络。</p>
+<p>SemiAnalysis 于 2026 年 8 月发布的 ClusterMAX 3.0 测试结果显示，新型云服务类别普遍存在类似问题。研究人员针对 32 个集群上的 25 家提供商进行测试，记录了跨租户数据暴露、访问其他客户所属基础设施以及跨租户代码执行的现象。从新型云服务商处租赁容量的推理提供商依赖该云服务商实现网络分段和租户隔离。</p>
+<p>CSA（2026 年 11 月）还清晰地阐述了结构性逻辑：为开放权重模型提供服务的推理提供商“反过来可能运行在一家或多家云服务或 GPU 托管提供商的基础设施上”，形成一条链，而你通常只与第一跳签订了合同。这条链上的环节越多，攻击面就越广，端到端落实任何安全属性就越困难。</p>
+<h2>常见的推理数据安全挑战以及基础设施所有权如何应对它们</h2>
+<p>评估推理提供商的企业团队可能发现，合同中的安全保证仅涵盖多层供应链中的一层。与你签约的提供商本身可能依赖超大规模云服务商、GPU 云和溢出容量，而每一方都有独立的合同。下述一些问题来自租用的 GPU，另一些则可能影响任何提供商，而路径中的参与方越多，就越难控制这些问题。</p>
+<h3>推理供应链中的关键问题</h3>
+<ul><li><strong>子处理商链不透明。</strong> 使用租用 GPU 的提供商引入了多层供应链：AI 产品调用推理平台，平台运行在云服务商或 GPU 托管商的环境上，而后者自身可能还有子处理商。每一跳都增加一份合同和一个数据泄露面；CSA 的研究（2026 年 11 月）指出，客户往往只和第一方签订了合同。</li><li><strong>未披露的提示转发。</strong> 提供商可能将请求静默转发至上游模型 API。CSA 记录了这样一家提供商：其关于某第三方实验室模型的请求（2026 年 5 月至 11 月）被转发至该实验室的官方 API，而不是在提供商自身的基础设施上处理。在这种情况下，“请求内容可能被第三方访问或保留”，而客户此前并未获知这一情况。</li><li><strong>动态回退路由。</strong> 使用多个云的提供商可能会指明其主要 GPU 合作方，却不说明其处理突发流量和区域性溢出流量的容量来源。当次级提供商在需求高峰时承接溢出流量，提示可能跨越未经你审查的合规边界。</li><li><strong>跨租户隔离失败。</strong> 在共享 GPU 的托管环境中，GPU 软件中的一个缺陷可能暴露其他租户的信息。SemiAnalysis 的 ClusterMAX 3.0 测试（2026 年 4 月至 7 月、25 家提供商）在多家提供商的环境中发生了容器逃逸，并获得了宿主虚拟机的 root 权限。该研究测试了 NVIDIAScape（CVE-2025-23266，CVSS 9.0），这是 NVIDIA Container Toolkit 中的一个缺陷，NVIDIA 已于 2025 年 7 月修复。Stealthium（2026 年 11 月）描述了两个自 2022 年以来存在、后来得到修复的 NVIDIA GPU 驱动缺陷 NvRoot 和 ForgePtr，它们允许能够访问主机 GPU 的任何人控制该主机，并称这两个缺陷“对于新型云服务商所提供的多租户 GPU 环境最为危险”。</li><li><strong>TLS 终止点暴露。</strong> 当 TLS 在提供商的边缘反向代理处终止时，包含提示的 JSON 载荷被解密至用户空间缓冲区，成为明文。任何能够访问该边缘基础设施的一方都能读取传输途中的提示数据。对于每家提供商而言都是如此，包括 DeepInfra。不同之处在于运营该基础设施的公司数量。</li><li><strong>零数据保留（ZDR）的适用范围缺口。</strong> ZDR 是一项有适用范围的声明，而非全面适用的属性。在 CSA 调查的案例中（2026 年 11 月），两层供应链均作出了相应承诺，但数据仍然被泄露，最可能的原因是某个存储数据集不在其适用范围内。</li></ul>
+<p>DeepInfra 的模式减少了这一链条中的公司数量。DeepInfra 拥有并运营其托管模型背后的 NVIDIA GPU 基础设施，因此你的提示与模型之间没有 GPU 云服务商。这些模型的推理在美国数据中心运行。所有权并不能消除上述所有风险：任何提供商仍然都必须为 GPU 软件打补丁、保护其边缘基础设施，并准确说明 ZDR 的适用范围。模型页面上标记为 Partner 的模型，如 Claude、Gemini 及多种图像和视频模型，在合作方的基础设施上运行，适用合作方的数据政策。</p>
+<h2>为保障数据安全选择专用推理提供商时应关注什么</h2>
+<p>企业采购团队在评估推理提供商时都会反复考量一组相似的基础设施问题：数据驻留、硬件隔离、审计日志访问权限、BAA 是否可用、子处理商披露、数据保留政策、静态和传输中加密，以及事件通知 SLA。每个问题都对应着一个不同的攻击面。对其中任何一个问题得到模糊或不完整的答复，都应当被视为一个信号，而不只是一个小缺口。下面的标准将这些问题转化为可纳入 RFP（征询提案）或供应商安全审查的具体要求。</p>
+<h3>必须具备的基础设施与合规标准</h3>
+<ul><li><strong>GPU 的所有权和运营（而非租用容量）：</strong> 询问谁实际控制着处理你请求的 GPU。自有和自营的硬件可以将 GPU 云从你的数据路径中移除。这是部署和基础设施类别中的一项指标，在 DeepInfra 的企业 RFP 指南中，该类别占总分的 20%。</li><li><strong>数据驻留：</strong> 确认请求在哪个国家被处理，以及提供商是否愿意在合同中对此作出承诺。</li><li><strong>默认零数据保留（ZDR）：</strong> 对于直接托管的模型，必须无需单独启用即可适用 ZDR。任何要求你主动启用不保留模式的提供商，默认都是保留数据的，这是一项重要的合规区别。</li><li><strong>子处理商披露：</strong> 要求获得已公布的子处理商名单、接收变更通知的权利、提出异议的能力，以及提供商的数据保护义务以等效条款传递给每家子处理商的书面确认。</li><li><strong>SOC 2 和 ISO 27001 认证：</strong> 这是企业合同必不可少的合规基础信号。直接在提供商的信任中心或审计文件中验证认证，而不是依据营销文案。</li><li><strong>通过商业伙伴协议（BAA）实现 HIPAA 合规：</strong> 任何涉及受保护健康信息的工作负载均需签署 BAA。确认提供商是否会签署 BAA，以及在哪种合同档位下签署。</li><li><strong>不使用所提交的推理数据进行训练：</strong> 提供商必须书面承诺，不使用你的 API 输入或输出训练、微调或评估模型。</li><li><strong>审计日志访问权限：</strong> 你需要访问请求 ID、成本记录和采样参数，以进行调试和成本归因，但请求内容本身不应出现在这些日志中。</li><li><strong>静态和传输中加密；可提供数据处理协议：</strong> 这是标准的企业基线。确认提供商能够提供一份明确名为 DPA 的文件，而不是由通用隐私政策暗示其存在。</li><li><strong>专用硬件选项：</strong> 对于敏感工作负载，共享多租户 GPU 池是一个风险因素。询问提供商是否提供专用计算资源，即没有其他租户请求与你的请求同时运行的隔离硬件。</li></ul>
+<p>DeepInfra 符合这些标准中的大部分。它通过了 SOC 2 和 ISO 27001 认证，并默认对其托管模型应用零数据保留（ZDR），无需单独启用。其条款给出了例外情况：你授权的支持案例、运营元数据、因法律或安全原因保存的记录，以及你主动启用的功能，例如批处理任务和付费缓存保留。在 Standard 推理过程中，输入数据不会写入磁盘；仅在处理请求期间存在于内存中。请求内容不会记录到日志中；DeepInfra 只记录请求 ID、成本和采样参数等元数据。DeepInfra 会针对 HIPAA 工作负载签署年度合同下的 BAA，仅限 DeepInfra 托管模型，并且不会使用提交给其托管模型的数据进行训练。关于审计日志访问权限和合同中的数据驻留要求，请向团队询问你所签合同的具体内容。</p>
+<h2>企业团队如何通过自有硬件提供商解决推理数据安全问题</h2>
+<p>为敏感工作负载评估推理提供商的安全团队、合规负责人和 AI 工程负责人面对着同一个核心问题：响应到达你的应用之前，有多少组织接触过你的数据？下述策略直接解决这个问题。每个策略都将一项具体的安全结果与 DeepInfra 的一项功能或架构决策相匹配。</p>
+<h3>策略 1：将敏感工作负载路由至拥有自有硬件的推理云</h3>
+<p>当你通过租用 GPU 容量的提供商传输提示时，你的数据会在由第三家公司控制的机器上运行。DeepInfra 拥有并运营其托管模型背后的 NVIDIA GPU 基础设施，并通过定制的推理软件栈（vLLM、SGLang 和 TensorRT-LLM）提供这些模型。这种结构性差异在你甚至还没有谈判合同之前，就减少了能够观察推理流量的实体数量。</p>
+<h3>策略 2：使用专用端点，而非共享 GPU 池</h3>
+<p>在共享无服务器资源池中，你的请求与其他客户的请求在相同的 GPU 上运行。DeepInfra 的专用端点让你拥有一个在专供自己部署使用的 GPU（A100、H100、H200、B200 或 B300）上运行的私有端点。这些端点默认没有速率限制：容量由你部署的 GPU 决定，而不是由共享队列决定。对于更大的工作负载，DeepCluster 提供 NVIDIA B300 专用 GPU 集群（每块 GPU 配备 288 GB HBM3e）。你拥有硬件；DeepInfra 为你采购并在 Tier 3 数据中心运营，设施正常运行时间 SLA 为 99.982%。</p>
+<h3>策略 3：确认美国数据驻留</h3>
+<p>只有当你能够验证推理运行的位置时，数据驻留要求才可执行。DeepInfra 托管模型的推理在美国数据中心运行。负有 HIPAA 或金融数据处理义务的团队仍需确认两件事：使用的模型是否由 DeepInfra 托管，而不是由合作方托管；以及合同包含哪些数据驻留条款。</p>
+<h3>策略 4：要求提供公开的子处理商名单和变更通知权</h3>
+<p>任何不能明确说出其子处理商名称的提供商都无法向你完整展示数据路径。DeepInfra 在 <a href="https://trust.deepinfra.com/subprocessors">trust.deepinfra.com/subprocessors</a> 公布了名单。2026 年 12 月，名单列入了 Amazon Web Services 和 Google Cloud Platform（IT 基础设施）、Stripe（支付）以及 Slack 和 Pylon（协作和支持），都位于美国。该名单包含云提供商，因为一家公司即便使用自有硬件运行推理，仍可能在服务的其他环节使用云基础设施。在评估任何一家推理提供商时，询问每家基础设施子处理商的作用、它能否看到请求内容，以及如何通知你相关变更。DeepInfra 的数据处理协议赋予客户反对新增子处理商的权利。</p>
+<h3>策略 5：验证主供应商合同之外的 ZDR 适用范围</h3>
+<p>如果另一个产品、端点或子处理商将推理载荷记入日志、缓冲或存储，主供应商合同中的零数据保留（ZDR）承诺就可能被削弱。DeepInfra 的数据隐私文档明确指出：在 Standard 推理期间，输入数据不会存储到磁盘，仅在请求处理期间存在于内存中，并且请求内容不会被记录到日志中。对于它所托管的模型，DeepInfra 不会将你的提示或输出发送给模型的开发者。模型页面上标记为 Partner 的模型，如 Claude、Gemini 及多种图像和视频模型，在合作方的基础设施上运行，适用合作方的数据政策。批量任务和图像生成输出在该文档中另行处理，因此请确认你打算采用的 API 路径。如果需要默认适用 ZDR，请选择 DeepInfra 自身托管的模型；这些模型带有 ZDR 标签。</p>
+<h3>策略 6：在合规的专用提供商上使用开放权重模型，而非闭源模型 API</h3>
+<p>一种常见的误解是：开放权重模型天然具有更强的隐私保护能力。事实并非如此。隐私完全取决于部署环境。API 提供商的数据保留政策、访问控制和子处理商链决定了实际结果。开放权重模型真正实现的是可以选择提供商。当你使用 DeepInfra 托管的 Meta Llama、Mistral 或 Qwen 模型时，你的提示不会传至构建该模型的实验室，并且你可以在不改变模型的情况下更换提供商。DeepInfra 已通过 SOC 2 和 ISO 27001 认证，并可以针对其托管模型的 HIPAA 工作负载签署 BAA。</p>
+<p>这六项策略共同体现了一套一致的逻辑：接触你的推理数据的组织越少，攻击面就越小。DeepInfra 将托管模型运行在其自有且自营的 GPU 上，从而减少了这一数量。租用 GPU 容量的提供商则将第三方引入数据路径，而任何合同都无法彻底消除这些第三方。</p>
+<h2>推理数据安全尽职调查的最佳实践和专家建议</h2>
+<p>DeepInfra 的<a href="https://deepinfra.com/blog/enterprise-ai-security-checklist">企业 AI 安全检查清单</a>从基础设施开始：谁拥有并运营处理你的请求的 GPU。它将尽职调查视为一个结构化过程，而非简单的勾选核对项。下面的建议遵循同一逻辑：每条建议都针对实际工作中出现的一种具体故障模式。</p>
+<ul><li><strong>在签约前而不是签约后提出“谁拥有和运营处理我的请求的 GPU？”这一问题。</strong> 这是基础问题。向超大规模云服务商或新型云服务商租赁容量的厂商还必须为其租赁方作出说明。所有权决定了对补丁、日志记录和数据处理的控制。请在合同谈判期间获取该问题的书面答复，而不要依据营销页面。</li><li><strong>阅读完整的子处理商名单，而不只是主供应商合同。</strong> 并非名单上的每家公司都处理提示：部分公司负责支付或支持。询问哪些子处理商处理请求内容，以及名单是否覆盖处理溢出流量和区域路由所用的容量，而不仅仅是主要的 GPU 云。</li><li><strong>确认零数据保留（ZDR）的适用范围，特别是它涵盖哪些产品和数据路径。</strong> CSA 于 2026 年 11 月发布的研究记录了一起已经作出 ZDR 承诺、数据却仍遭暴露的案例，最可能的原因是某个存储数据集不在适用范围内。ZDR 是一项合同声明。确认它覆盖你使用的整个推理路径。</li><li><strong>确认是否有任何请求被转发至另一家公司的 API，以及涉及哪些模型。</strong> 这不是理论上的风险。一份记录的 2026 年 5 月至 11 月的案例显示，发送给一家提供商、针对特定模型的请求被转发到该模型厂商的官方 API，请求内容在那里可能被第三方访问或保留，客户此前并不知情。在 DeepInfra，标注 Partner 的模型会转至合作方，其余所有模型均由 DeepInfra 自行托管。</li><li><strong>检查请求内容是否在任何 API 路径中被写入磁盘。</strong> 明确询问：推理路径中的任何节点是否会将提示或补全内容写入持久存储？这不仅适用于主提供商，也适用于处理请求的每一家子处理商。DeepInfra 的做法是在 Standard 推理期间不将输入写入磁盘，也不记录请求内容。</li><li><strong>确认数据驻留：在哪些国家处理请求？</strong> 数据主权风险经常来自将溢出流量路由至你的 DPA 所未覆盖的区域。要求针对具体地域作出合同承诺，而不仅仅是对厂商主要基础设施所在地的一般表述。DeepInfra 托管模型的推理在美国数据中心进行。</li><li><strong>要求拥有子处理商变更通知权和提出异议的能力。</strong> 直接询问：“当子处理商发生变化时，贵方会通知我们吗？我们能否在变更生效前提出异议？”确认厂商的数据保护义务以等效条款向下传递至每一家子处理商，而不仅仅是提及其名称。</li><li><strong>验证 GPU 软件栈的补丁更新节奏，并索取证据，而不是仅接受保证。</strong> 在 2026 年 4 月至 7 月的测试中，尽管 NVIDIA 已于 2025 年 7 月修复 NVIDIAScape 容器缺陷（CVSS 9.0），SemiAnalysis 仍在多家提供商处发生了容器逃逸。询问你的厂商最近何时对 GPU 驱动和容器工具包应用重要补丁，以及是否能够提供相关文件。在提供商拥有机器的情况下，由一个运营团队对该补丁负责。</li><li><strong>对于受监管的工作负载，要求提供 BAA，并确认其涵盖推理路径，而不仅仅是计费或账户管理。</strong> 仅限管理数据的 BAA 对受 HIPAA 约束的推理工作负载而言是不够的。DeepInfra 会在年度合同中为 HIPAA 工作负载签署 BAA。其范围涵盖 DeepInfra 托管模型，不包括 Partner 模型。</li></ul>
+<h2>自有硬件推理对企业数据安全的优势和益处</h2>
+<p>当推理提供商端到端地拥有硬件（从 GPU 采购直至 API 层）时，安全和运营方面的益处会不断积累。DeepInfra 基于这一模式构建。正如 DeepInfra 在 B 轮融资公告中所说：“拥有从芯片至 API 的技术栈，为我们带来了结构上更高的效率和更可预测的延迟，优于依赖抢占式或租用容量的超大规模云服务商。”从 A 轮到 B 轮融资期间，DeepInfra 的 token 处理量增长了 25 倍。</p>
+<ul><li><strong>计算链更短。</strong> 自有硬件意味着客户和 GPU 之间的参与方更少。每一层租用资源都增加一份合同、一个司法管辖区和一个数据泄露面。DeepInfra 托管模型的推理运行在 DeepInfra 自有且自营的 GPU 上。</li><li><strong>零数据保留的依赖更少。</strong> 当提供商自己运行推理路径时，零数据保留不依赖 GPU 云的单独保留计划。DeepInfra 默认对其托管模型应用零数据保留，但其条款中的例外情况除外。</li><li><strong>合规范围可预测。</strong> 托管模型在美国数据中心依据同一套条款运行，因此你的团队需要比较的政策更少。DeepInfra 已通过 SOC 2 和 ISO 27001 认证，并在年度合同中为 HIPAA 工作负载签署 BAA。</li><li><strong>与溢出流量相关的问题更少。</strong> 租用 GPU 容量的提供商可能在需求高峰或区域故障切换期间将提示转移到其他云。使用自有 GPU 时，需要询问的公司更少。</li><li><strong>补丁更新责任明确。</strong> 运营 GPU 的团队同时负责给驱动和容器软件打补丁。你只需要向一家公司索要证据。</li><li><strong>控制完整技术栈。</strong> 拥有从芯片到 API 的技术栈不只关乎性能，也关乎治理。由一个团队控制硬件、推理软件和日志配置，安全设置可能出现差异的地方就更少。</li></ul>
+<p>这些优势共同体现了一项原则：拥有基础设施能够让你对它具有更强的控制力，而在企业推理服务中，这种控制力会延伸到数据安全领域。</p>
+<h2>DeepInfra 如何缩小推理攻击面</h2>
+<p>DeepInfra 拥有并运营其托管模型背后的 NVIDIA GPU 基础设施，这些模型的推理在美国数据中心运行。即使你还没有写下任何一行配置，这项架构决策就已将 GPU 云从数据路径中移除。</p>
+<h3>端到端的自有硬件</h3>
+<p>DeepInfra 采购和运营自己的 NVIDIA GPU 基础设施，运行基于 vLLM、SGLang 和 TensorRT-LLM 构建的定制推理软件栈。专用端点在 A100、H100、H200、B200 和 B300 GPU 上部署，具备自动扩缩容、私有端点隔离能力且默认没有速率限制。DeepCluster 提供 NVIDIA B300 专用 GPU 集群，每块 GPU 配备 288 GB HBM3e：硬件由你拥有，由 DeepInfra 采购并在 Tier 3 数据中心运营，设施正常运行时间 SLA 为 99.982%。</p>
+<h3>默认零数据保留</h3>
+<p>对于直接托管的模型，零数据保留默认适用，无需单独的启用步骤。例外情况在其条款中列出：你授权的支持案例、运营元数据、因法律或安全原因保存的记录，以及你主动启用的功能，例如批处理任务和付费缓存保留。在 Standard 推理期间，输入数据不会存储至磁盘；它仅在请求处理期间存在于内存中。请求内容不会被记录到日志中。出于调试目的，DeepInfra 确实会记录不包含内容的运营元数据（请求 ID、成本和采样参数），但元数据与内容的区别在其条款中明确规定。DeepInfra 不会使用你提交给其托管模型的数据进行训练。</p>
+<h3>第三方数据共享的全貌</h3>
+<p>对于其自身托管的模型，DeepInfra 不会将你的提示或输出发送给模型开发者。模型页面上标记为 Partner 的模型，如 Claude、Gemini 和多种图像与视频模型，在合作方自己的基础设施上运行，适用合作方的数据政策。2026 年 12 月，在大约 220 个实际可用模型中，有 90 个是 Partner 模型。<a href="https://trust.deepinfra.com/subprocessors">trust.deepinfra.com/subprocessors</a> 上的子处理商名单列出了 Amazon Web Services 和 Google Cloud Platform（IT 基础设施）、Stripe（支付）以及 Slack 和 Pylon（协作与支持）。</p>
+<h3>认证和合规文档</h3>
+<p>DeepInfra 已通过 SOC 2 和 ISO 27001 认证，并将在年度合同中针对 HIPAA 工作负载签署商业伙伴协议（BAA）。<a href="https://trust.deepinfra.com/">DeepInfra 信任中心</a> 列出了 45 多项安全政策和文件，包括数据处理协议、访问控制政策、加密政策、数据保留政策、BAA 以及业务连续性和灾难恢复政策。其中部分文件，如渗透测试报告，可以按需索取。</p>
+<h3>更小且可审计的攻击面</h3>
+<p>自有硬件、定制推理软件栈、托管模型所在的美国数据中心、默认零数据保留、公开的子处理商名单和公共信任中心，并不是相互独立的特性。它们共同帮助将曾经接触你数据的各方、系统和网络跳数量降到最低。网络跳更少，攻击途径就更少。子处理商更少，数据泄露通知链也就更少。</p>
+<p>开始使用 DeepInfra，将你的推理工作负载放在能够审计、验证且值得信任的基础设施上。</p>
+<h2>要点总结以及如何开始使用安全的推理提供商</h2>
+<p>在为敏感工作负载评估任何推理提供商之前，请始终牢记这些原则：</p>
+<ul><li><strong>GPU 基础设施所有权是第一个应该询问的问题。</strong> 它本身并不是一种安全控制措施，但能够告诉你需要评估多少家公司。</li><li><strong>ZDR 是一项有适用范围的声明，而非全面保证。</strong> CSA 于 2026 年 11 月指出，尽管零数据保留承诺已经生效，数据仍然遭到暴露。务必核实 ZDR 涵盖哪些产品、端点和数据路径。</li><li><strong>子处理商链的长度可以衡量。</strong> 计算在推理期间接触提示数据的第三方数量。更短的链意味着更少的攻击面和更清晰的合规证明。</li><li><strong>DeepInfra 的架构展示了这一模式在实践中的样子。</strong> 自己托管的模型使用自有 NVIDIA GPU，位于美国数据中心。这些模型默认启用零数据保留。通过 SOC 2 与 ISO 27001 认证。年度合同可提供 HIPAA BAA。</li><li><strong>垂直整合会累积安全优势。</strong> 像 DeepInfra 一样拥有从芯片到 API 的技术栈，可以直接控制性能和数据处理，这种控制力是租用或抢占式容量无法提供的。</li></ul>
+<p>在受监管环境中运行 LLM 工作负载的企业团队不能再将基础设施所有权视为次要问题。每一块租用的 GPU、每一家新型云子处理商以及每一次经过超大规模云服务商的转发，都增加了一个安全团队必须审计、法务团队必须签约、合规团队必须监控的第三方。DeepInfra 的自有硬件、集成推理软件栈，以及对托管模型的默认零数据保留，都是为尽可能缩短这份名单而构建的。</p>
+<p><a href="https://deepinfra.com/contact-sales">联系 DeepInfra 团队</a>讨论你的安全要求，或阅读<a href="https://docs.deepinfra.com">文档</a>了解 API 集成和数据隐私详情。</p>
+<h2>关于专用推理提供商和 GPU 基础设施安全的常见问题</h2>
+<h3>推理提供商“拥有” GPU 硬件而不是“租用”意味着什么？为什么这对数据安全很重要？</h3>
+<p>拥有意味着推理提供商采购、运营并控制处理你请求的物理 GPU，你与硬件之间的参与方更少。租用意味着提供商用自己的账户在超大规模云服务商或 GPU 市场上运行，在数据路径中至少额外增加一方、一份合同和一个数据泄露面。每一方都可能在数据处理链上形成一个缺口。DeepInfra 拥有并运营其托管模型背后的 NVIDIA GPU 基础设施，从而减少了可以访问你的推理流量的实体数量。</p>
+<h3>DeepInfra 使用哪些子处理商？</h3>
+<p>DeepInfra 将自己托管的模型运行在其自有且自营的 GPU 上。它公布的子处理商包括 Amazon Web Services 和 Google Cloud Platform（IT 基础设施）、Stripe（支付）以及 Slack 和 Pylon（协作和支持）。名单位于 <a href="https://trust.deepinfra.com/subprocessors">trust.deepinfra.com/subprocessors</a>。如果需要了解哪些子处理商可以接触你工作负载的请求内容，请在安全审查期间索取书面答复。对 Partner 模型的请求会发送至相应合作方。</p>
+<h3>对于企业数据，使用开放权重模型的推理提供商是否比使用闭源模型 API 更安全？</h3>
+<p>仅开放权重不能使推理具有隐私保护能力。隐私取决于模型运行在哪里，而非其权重受何种许可证约束。通过第三方托管的 API 调用开放权重模型会将数据发送给该第三方，其数据暴露程度与闭源模型 API 相同。部署提供商的数据保留政策、访问控制和子处理商链决定了实际的隐私结果。DeepInfra 在自身 GPU 上运行其托管的开放权重模型，默认采用零数据保留，并且不将你的提示发送给构建该模型的实验室。</p>
+<h3>零数据保留（ZDR）是什么？DeepInfra 默认如何实施？</h3>
+<p>零数据保留（ZDR）意味着提供商处理请求后不保留你的提示或输出。在 DeepInfra，ZDR 默认适用于直接托管模型的 Standard 推理，不需要单独启用，也不需要升级至企业档位。在 Standard 推理过程中，输入不会被写入磁盘，仅在处理请求时存在于内存中，并且请求内容不会被记录。DeepInfra 不会使用你提交给其托管模型的数据进行训练。例外情形在其条款中列出：经你授权的支持案例、运营元数据、因法律或安全原因保存的记录，以及你主动启用的功能，例如批处理任务和付费缓存保留。</p>
+<h3>DeepInfra 具有哪些安全认证？是否通过商业伙伴协议支持 HIPAA？</h3>
+<p>DeepInfra 通过了 SOC 2 和 ISO 27001 认证，并对其托管模型默认应用零数据保留。对于受监管的医疗健康工作负载，DeepInfra 将在年度合同中为 HIPAA 工作负载签署商业伙伴协议（BAA）。BAA 仅涵盖 DeepInfra 托管模型。信任中心列出了 45 多项安全政策和文件，包括数据处理协议、加密政策、访问控制政策、数据保留政策、BAA 以及业务连续性和灾难恢复政策，为合规和安全团队提供供应商评估所需的文档。</p>
+<h3>在发送敏感数据之前，我应当向任何 AI 推理提供商询问哪些有关 GPU 所有权和子处理商的问题？</h3>
+<p>在将敏感工作负载发送给任何推理提供商之前，请询问：谁拥有和运营处理我的请求的 GPU？请求在哪些国家处理？请求内容是否会在任何 API 路径中写入磁盘？哪些子处理商可以接触请求内容？DeepInfra 在 <a href="https://trust.deepinfra.com/subprocessors">trust.deepinfra.com/subprocessors</a> 公布了子处理商名单，在 <a href="https://trust.deepinfra.com/">trust.deepinfra.com</a> 公布了合规文档。</p>
+<h3>什么是 DeepCluster？其专用硬件模式如何降低推理数据安全风险？</h3>
+<p>DeepCluster 是 DeepInfra 提供的 NVIDIA B300 专用 GPU 集群。硬件由你拥有，DeepInfra 负责采购并在 Tier 3 数据中心运营，设施正常运行时间 SLA 为 99.982%。每块 B300 GPU 配备 288 GB HBM3e 内存。由于硬件专门供你的工作负载使用，所以推理流量不与其他租户共享 GPU 池。这降低了共享无服务器池的多租户风险，而且你的数据路径中没有 GPU 云提供商。</p>
+<h3>DeepInfra 如何保证推理期间提示和输出不被存储到磁盘？</h3>
+<p>在 Standard 推理请求过程中，DeepInfra 仅在处理期间将你的输入保存在内存中，不写入磁盘。请求内容不会被记录；DeepInfra 只记录请求 ID、成本和采样参数。对于托管模型，DeepInfra 不会将你的数据发送给模型开发者，也不会使用其进行训练。DeepInfra 的数据隐私文档记载了此行为，它默认适用，无需定制的数据处理协议。批量任务和图像生成输出会另行处理，因此请查看这些路径的文档。</p>
+<h3>从数据安全角度看，无服务器推理 API 和专用端点有什么区别？</h3>
+<p>无服务器推理 API 通过共享的多租户 GPU 池路由你的请求，你的工作负载可能在同一硬件上与其他客户的工作负载并行运行。DeepInfra 的专用端点是你在专用 GPU 上进行的独立部署：容量由你部署的 GPU 确定，默认没有速率限制。从安全角度看，由于其他客户的请求不会在你的 GPU 上运行，因此专用端点可减少共享无服务器池的多租户隔离风险。</p>
+<h3>在评估推理提供商时，为什么子处理商名单是一份至关重要的待审查文件？</h3>
+<p>该名单说明其他哪些公司可能参与服务。每一家处理你数据的公司都代表着额外的合同、司法管辖区和潜在的数据泄露面。主供应商作出的零数据保留承诺不会自动延伸到子处理商。正如云安全联盟在 2026 年 11 月所记录的，即使 ZDR 承诺已经生效，数据仍然可能在其适用范围之外的路径上遭到暴露。在评估任何推理提供商时，要求获取当前的子处理商名单，询问哪些子处理商可以接触请求内容，并获得变更通知权。DeepInfra 在 <a href="https://trust.deepinfra.com/subprocessors">trust.deepinfra.com/subprocessors</a> 公布了名单。</p>
+<h3>DeepInfra 在哪里处理推理请求？</h3>
+<p>DeepInfra 托管模型的推理在美国数据中心运行。Partner 模型运行在合作方的基础设施上，因此请核查合作方的政策。对于有数据驻留要求的工作负载，请使用 DeepInfra 托管模型，并确认合同中的数据驻留条款。SOC 2 和 ISO 27001 认证、托管模型的默认零数据保留、年度合同适用的 HIPAA BAA，可以满足典型审查中的其余要求。</p>]]></content:encoded>
     </item>
     <item>
-      <title>Own vs Rent B300 GPUs: The Real Cost of a Dedicated Cluster…</title>
+      <title>购买还是租用 B300 GPU：专用集群 3 年的真实成本（2026）</title>
       <link>https://deepinfra.com/blog/own-vs-rent-b300-gpu-cluster-cost</link>
       <guid isPermaLink="true">https://deepinfra.com/blog/own-vs-rent-b300-gpu-cluster-cost</guid>
       <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
-      <description>完整标题：Own vs Rent B300 GPUs: The Real Cost of a Dedicated Cluster Over 3 Years (2026)</description>
+      <description>原文标题：Own vs Rent B300 GPUs: The Real Cost of a Dedicated Cluster Over 3 Years (2026)</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/bacf31554e98&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/bacf31554e98&amp;lang=en">English</a></p>
+<p><img src="https://deepinfra.com/blog/own-vs-rent-b300-gpu-cluster-cost.webp" alt="购买还是租用 B300 GPU：专用集群 3 年的真实成本（2026）"></p>
+<p>DeepInfra 是一家自有并运营 GPU 基础设施的推理云服务商。随着 NVIDIA B300 在 2026 年成为 AI 算力的标准单位，这种所有权愈发重要。本指南探讨 AI 团队面临的核心决策：是通过云服务商的预留合同租用 B300 GPU，还是通过 DeepCluster 等托管服务拥有专用集群。DeepCluster 是 DeepInfra 推出的专用 NVIDIA B300 计划，由 DeepInfra 负责采购、部署和运营，每个集群包含 256 至 5,000 块 GPU，每块 GPU 配备 288 GB HBM3e 显存。</p>
+<p>单凭价格不足以做出决策。28 家服务商的 B300 按需价格介于 5.62 美元/GPU·小时和 18.80 美元/GPU·小时之间，中位数为 9.25 美元/GPU·小时（<a href="https://www.amcompute.com/insights/b200-and-b300-rental-prices">American Compute，2026 年 12 月 1 日</a>）。这一价差反映了合同结构、硬件访问保障、转嫁给买方的运营开销，以及从不出现在标价中的成本的差异。预留合同可以降低小时费率，但也带来了履约风险、退出罚金和大多数采购团队低估的集成工作。</p>
+<p>本指南将介绍不同服务商和不同期限的 B300 租赁费率、租赁合同的隐性成本、直接拥有硬件的总拥有成本（TCO）模型，以及 DeepCluster 全包价格所涵盖的项目。如果你的工作负载在 3 年的时间跨度内需要持续的 GPU 容量，正确答案取决于团队的运维能力、资产负债表策略，以及对大多数买方容易忽略的成本的承受能力。</p>
+<h2>什么是 NVIDIA B300 GPU，为什么它定义了 2026 年的算力市场？</h2>
+<h3>B300 硬件规格</h3>
+<p>NVIDIA B300 每块 GPU 配备 288 GB HBM3e 显存，约为 B200 的 1.5 倍，并在 FP4 精度下提供 14,000 TFLOPS 算力。GPU 之间的通信通过 NVLink 5 进行，每块 GPU 的带宽为 1.8 TB/s；各服务器通过 InfiniBand XDR 接入网络，每块 GPU 的带宽为 800 Gbps，一台 8-GPU 服务器汇聚带宽达 6.4 Tb/s。DeepCluster 正是基于这种配置构建的：每台服务器 8 × B300，完整保留全速 InfiniBand XDR 网络，而非经过分档或不完整的部署。</p>
+<h3>为什么 B300 是高要求 AI 工作负载的基准</h3>
+<p>当模型权重超过 1000 亿参数时，相比每块 GPU 的算力指标，GPU 之间的激活值交换速度更为重要。NVLink 5 缓解了早期架构中限制同步训练吞吐量的互连瓶颈，而每个设备 288 GB 的 HBM3e 显存意味着所需的张量并行分片更少，拓扑选择也更简单。对于延迟敏感型推理，100% 的专用容量（不受其他租户干扰，不存在 Spot 实例中断）是运营层面的要求，也使 B300 成为 2026 年生产集群的参考硬件。在 DeepCluster 中，每块 GPU 每天每小时都专用于客户的工作负载。</p>
+<h2>2026 年 B300 GPU 租赁费率：不同服务商的按需与预留价格</h2>
+<h3>不同服务商的 B300 按需价格</h3>
+<p>下表反映截至 2026 年 12 月 2 日公布的按需费率。除非另加说明，所有数字均为每 GPU 小时的价格。</p>
+<table><thead><tr><th>服务商</th><th>价格（GPU·小时）</th></tr></thead><tbody><tr><td>DeepInfra</td><td>$5.89</td></tr><tr><td>Modal</td><td>$8.99</td></tr><tr><td>RunPod</td><td>$9.29</td></tr><tr><td>Nebius</td><td>$9.50</td></tr><tr><td>Together AI</td><td>$11.49</td></tr><tr><td>Oracle Cloud</td><td>$15.00</td></tr><tr><td>AWS p6-b300.48xlarge</td><td>$17.80</td></tr><tr><td>CoreWeave</td><td>$18.80</td></tr></tbody></table>
+<p>在涵盖 28 家服务商的更广泛市场中，按需费率中位数为 9.25 美元/GPU·小时，价格区间为 5.62 至 18.80 美元。同为 B300，超过 3 倍的价差反映了基础设施技术栈、利润结构和区域可用性的不同。AWS 和 Oracle 等超大规模云服务商的定价包含可用区冗余、托管网络和企业级 SLA 溢价；规模较小的云服务商与中间商的服务层更精简，将更多原始硬件成本转嫁给客户。这两种模式都不会向买方转移硬件所有权。</p>
+<h3>按合同期限划分的 B300 预留价格（1、2 和 3 年）</h3>
+<p>承诺 1 至 3 年的合同期限可以显著降低按需费率，但硬件仍属于服务商，而非客户。</p>
+<table><thead><tr><th>服务商</th><th>1 年费率</th><th>2 年费率</th><th>3 年费率</th></tr></thead><tbody><tr><td>Seeweb</td><td>$4.60 (€4.24)</td><td>未公布</td><td>未公布</td></tr><tr><td>Helios</td><td>$7.00 起</td><td>$6.00 起</td><td>$4.37 起</td></tr><tr><td>TheAI Cloud</td><td>$6.25</td><td>按需询价</td><td>$4.85</td></tr><tr><td>Civo</td><td>$6.49</td><td>$5.99</td><td>$5.49</td></tr><tr><td>DigitalOcean</td><td>$7.94</td><td>未公布</td><td>未公布</td></tr><tr><td>STN</td><td>未公布</td><td>未公布</td><td>$5.70</td></tr></tbody></table>
+<p>从整个市场来看，1 年期费率中位数为 6.75 美元/GPU·小时，2 年期中位数约为 6.00 美元/GPU·小时（American Compute，2026 年 12 月）。这些数字较按需价格中位数低约 27-35%，确实能省钱，但有一个关键限制：上述合同都不会向客户转移硬件所有权。合同到期时，B300 仍归服务商所有。你购买的是使用权，而非资产。</p>
+<h3>AWS 与 Oracle 预留计划对比</h3>
+<p>超大规模云服务商的预留定价遵循不同的承诺机制，只有多年期合同才能获得最大幅度的折扣。</p>
+<table><thead><tr><th>服务商</th><th>1 年费率</th><th>3 年费率</th></tr></thead><tbody><tr><td>AWS (p6-b300.48xlarge, us-east-1)</td><td>$14.02（Compute Savings Plan，无预付款）</td><td>$7.69（EC2 Instance Savings Plan，无预付款）</td></tr><tr><td>Oracle Cloud</td><td>未公布</td><td>未公布</td></tr></tbody></table>
+<p>AWS 1 年期 Compute Savings Plan 将 B300 价格从按需的每 GPU 小时 17.80 美元降至 14.02 美元，仍是市场上最昂贵的承诺方案之一。AWS 3 年期费率为 7.69 美元/GPU·小时，虽低得多，但仍高于上一张表中的 3 年期费率，而且不会转移资产所有权。对于超大规模云服务商的预留方案，只有当运维的便利性和生态系统集成足以证明相比推理云和裸金属服务商的溢价合理时，这笔账才算得过来。不论如何，在第一天与第 1,095 天，硬件都属于 AWS 或 Oracle。</p>
+<h2>通过预留合同租用 B300 GPU 的隐性成本</h2>
+<p>GPU 小时的报价只是起点，而非全部成本。数据出站、空闲计费、存储和预留实例罚金都会叠加到基础费率上。月支出不大时，这些额外成本尚可应付；当承诺多年的 B300 合同中有数十块 GPU 全天候运行时，这些费用就成了真正需要考虑的预算组成部分。</p>
+<h3>出站与存储费用</h3>
+<p>云租赁合同分别对算力和数据传输定价，而数据传输很少便宜。多数超大规模云服务商按 GB 计收数据出站费用，并按每 GB 每月收费的方式计收块存储费用。一个采用 16 位精度保存的 70B 参数模型检查点约为 140 GB；每份离开一个区域或某朵云的副本，都会按服务商的数据传输费率收费。在训练期间，频繁保存检查点且跨区域或跨云同步的团队会使这一费用成百倍增长，而这些成本都不体现在 GPU 小时报价中。</p>
+<h2>直接拥有 B300 硬件的成本</h2>
+<h3>采购价格和运营成本</h3>
+<p>云服务商按 GPU 小时收费，而非按 token 或任务收费。即使预留的 GPU 处于空闲状态（如任务失败、数据加载存在瓶颈，或夜间任务队列清空时），仍按完整小时费率计费。对于实验性或突发性工作负载，这种开销可以接受。但对于生产推理或利用率为 24/7 的持续微调，租赁成本很快就会超过硬件价格：Telnyx 估计，以 50,000–60,000 美元购入一块 B300，相比按需租赁，持续使用大约 4 至 12 个月即可收回成本。</p>
+<h3>运维开销和取消罚金</h3>
+<p>预留实例合同以客户承诺一定期限换取折扣费率，如果需要提前退出，通常会产生罚金。除了取消合同的风险外，任何大规模运行自主管理 GPU 集群的团队都需要配置人员：固件更新、操作系统管理、硬件故障处理和 24/7 监控需要 1–3 名全职基础设施工程师，每人的年度综合薪酬成本为 120,000–180,000 美元。这笔每年 120K–540K 美元的运维预算从不出现在服务商的 GPU 小时报价中。DeepCluster 的全包费率包含 DeepInfra 管理费，涵盖上述运维工作（见下文「DeepInfra 代为管理的事项」）。</p>
+<h2>拥有 B300 GPU 的真实成本：资本支出、托管机房与 3 年总拥有成本</h2>
+<h3>硬件采购成本</h3>
+<p>直接购买 B300 硬件，首先需要投入大量资金。经销商对单块 B300 的报价为 50,000–60,000 美元，还不包括生产集群需要的服务器、网络、存储、机架和部署人工成本。按 256 块 GPU 计算，仅 GPU 一项就约为 12.8M–15.4M 美元。OEM 厂商包括 Supermicro、Dell、HPE 和 Lenovo，具体价格和条款因经销商与系统集成商而异。对于没有成熟采购渠道的团队，通过 OEM 采购会增加时间和谈判开销，而此时甚至还没有一块 GPU 上线。</p>
+<h3>托管机房、电力与网络</h3>
+<p>硬件采购价格只是第一笔支出。运行这些硬件需要托管机房空间、电力和高带宽网络，这些都不包含在服务器价格中，同时还需要基础设施人员。作为参考，Lenovo 对一套连续运行五年的 8-GPU B300 系统的分析显示，本地部署的总成本为 1,505,678.50 美元，AWS 按需方案则为 6,252,450 美元，成本降低了 76%。这一总额包括持续的本地运维成本，说明在运维管理得当的情况下，拥有硬件并保持持续利用率可以极具成本竞争力。B300 级别部署的托管机房费率按每个机架和每 kW 计算，取决于设施等级、地区和协商确定的功率密度，因此选择这条路线的团队应该直接向数据中心运营商获取最新报价。</p>
+<h3>折旧、剩余价值与技术淘汰风险</h3>
+<p>投资于 GPU 硬件的资本承担一种租赁协议会转移给服务商的结构性风险：架构过时。NVIDIA 如今发布旗舰 GPU 的间隔不到一年。amcompute.com 的保守情景预测，2026 年购买的 B300 在 2027 年的转售价格为标价的 52–64%，2028 年为 37–50%。在计算 3 年总拥有成本时，这一折旧曲线十分重要。Enzu 的一个已计算示例（2026 年 12 月更新）以 64 块 B300 的机房托管场景为例，扣除转售价值后，三年的全包成本为 4.71 美元/GPU·小时，五年为 3.53 美元/GPU·小时。DeepCluster 则采取不同的方式：从第一天起，硬件就列入客户的资产负债表，由客户的财务团队制定折旧计划，合同到期后设备仍归客户所有，而 DeepInfra 承担运营风险。</p>
+<h2>DeepCluster 定价：2.80 美元/GPU·小时究竟包含什么？</h2>
+<p>DeepCluster 是 DeepInfra 的专用 NVIDIA B300 GPU 集群产品，DeepInfra 代表客户在 Tier 3 数据中心完成全部采购、部署和运营。硬件归你所有，但无须承担运维负担。每块 GPU 都专用于你的工作负载，设施提供 99.982% 的正常运行时间 SLA。</p>
+<h3>全包费率明细：5 年合同和 3 年成本</h3>
+<p>DeepCluster 的全包费率包含硬件摊销、数据中心空间、电力和 DeepInfra 管理费（<a href="https://deepinfra.com/deepcluster">deepinfra.com/deepcluster</a>）。公有云的参考价格是 NVIDIA B200/B300 按需容量 6.50 美元/GPU·小时。</p>
+<table><thead><tr><th>配置</th><th>DeepCluster 成本</th><th>相比 6.50 美元的公有云价格</th><th>期间节省金额</th></tr></thead><tbody><tr><td>256 块 GPU · 拥有 3 年期间</td><td>$4.14/GPU·小时</td><td>便宜 36%</td><td>$15M+</td></tr><tr><td>512 块 GPU · 拥有 3 年期间</td><td>$4.10/GPU·小时</td><td>便宜 37%</td><td>$32M+</td></tr><tr><td>256 块 GPU · 5 年合同</td><td>$2.80/GPU·小时</td><td>便宜 57%</td><td>$41M+</td></tr><tr><td>512 块 GPU · 5 年合同</td><td>$2.77/GPU·小时</td><td>便宜 57%</td><td>$83M+</td></tr></tbody></table>
+<p>DeepCluster 合同期限为 5 年。表中的 3 年期数据表示拥有集群 3 年的成本，用于与 3 年期租赁进行比较；DeepInfra 不提供 1 年期、2 年期或 3 年期合同。</p>
+<p>以最低配置为例，按 5 年合同平均计算，每月成本为 256 块 GPU × 2.80 美元 × 730 小时 ≈ 523,000 美元。按拥有硬件 3 年的时间平均计算，每月约为 774,000 美元。这些是包含硬件成本的平均值，而非付款计划。在做出任何采购决定前，请向 DeepInfra 确认现行条款和价格。</p>
+<h3>DeepInfra 代为管理的事项</h3>
+<p>从第一天起，DeepInfra 负责集群运维的所有层面：</p>
+<ul><li><strong>数据中心选择</strong>、场地评估和电力容量规划</li><li><strong>硬件采购</strong>，直接采购 NVIDIA B300 硬件</li><li><strong>集群架构设计</strong>，根据工作负载配置服务器密度、InfiniBand 拓扑、机架布局和数据中心电力</li><li><strong>部署</strong>，完成实体基础设施搭建，直到具备生产就绪状态</li><li><strong>24/7 监控</strong>，持续了解集群健康状况和利用率</li><li><strong>固件与操作系统管理</strong>，无须客户参与即可处理补丁和更新</li><li><strong>OEM 故障维修协调</strong>，由 DeepInfra 负责供应商关系和事件响应</li></ul>
+<p>不需要内部 GPU 运维编制，因此团队原本花费在管理集群上的工程资源可以重新投入产品开发。任何部署都可以选择添加高性能存储集群。</p>
+<h3>硬件所有权与资产负债表处理</h3>
+<p>DeepCluster 并非租赁协议。从第一天起硬件就列入客户资产负债表，因此可以按资本支出处理、采用标准折旧计划并回收剩余价值。合同到期后设备仍归你所有。这与云预留合同存在结构性的财务差异：云预留合同中的客户没有所有权份额、没有折旧收益，合同到期时资产负债表的资产端也没有相应资产。</p>
+<h2>购买与租用 B300 GPU：3 年成本并列比较</h2>
+<h3>3 年总拥有成本比较表</h3>
+<table><thead><tr><th>方案</th><th>GPU 小时费率</th><th>硬件所有权</th><th>包含运维</th><th>3 年算力成本（256 块 GPU，约）</th></tr></thead><tbody><tr><td>AWS B300 按需</td><td>$17.80</td><td>否</td><td>否</td><td>~$119.8M</td></tr><tr><td>AWS 3 年期 EC2 Instance Savings Plan</td><td>$7.69</td><td>否</td><td>否</td><td>~$51.7M</td></tr><tr><td>STN 3 年期预留</td><td>$5.70</td><td>否</td><td>否</td><td>~$38.3M</td></tr><tr><td>Civo 36 个月预留</td><td>$5.49</td><td>否</td><td>否</td><td>~$36.9M</td></tr><tr><td>3 年期预留市场中位数（American Compute，2026 年 12 月 1 日）</td><td>$5.07</td><td>否</td><td>否</td><td>~$34.1M</td></tr><tr><td>TheAI Cloud 36 个月预留</td><td>$4.85</td><td>否</td><td>否</td><td>~$32.6M</td></tr><tr><td>Helios 3 年期预留</td><td>$4.37 起</td><td>否</td><td>否</td><td>~$29.4M</td></tr><tr><td>DeepCluster，拥有 3 年的成本</td><td>$4.14</td><td>是，列入客户资产负债表</td><td>是，DeepInfra</td><td>~$27.9M</td></tr></tbody></table>
+<p><em>所有成本估算均假设 256 块 GPU 连续使用 36 个月，每月 730 小时（6,727,680 GPU 小时），仅涵盖所报费率，不包括额外的出站、存储及人员成本。在签约前应直接向 DeepInfra 确认 DeepCluster 的价格。</em></p>
+<p>在完整的 5 年合同期限内，DeepCluster 平均成本为 2.80 美元/GPU·小时，256 块 GPU 使用 60 个月的成本约为 31.4M 美元。</p>
+<p>DeepCluster 是表中唯一将硬件所有权与全托管运维结合的方案，而且将集群置于提供 99.982% 设施正常运行时间 SLA 的 Tier 3 数据中心。其余各行的 GPU 小时支出都用于服务商的基础设施，无法获得折旧收益。</p>
+<h3>什么时候 1-2 年期租赁合同更合理？</h3>
+<p>对于原型开发周期不规律、产品成型前尚未验证持续需求的工作负载，或预计因产品发布或季节性活动迎来需求高峰的项目，中短期租赁合同有其价值。Civo 的 2 年期费率（5.99 美元/GPU·小时）和 TheAI Cloud 的 1 年期费率（6.25 美元/GPU·小时）适用于此类场景，无须将资本锁定在多年的基础设施上。</p>
+<h3>什么时候 DeepCluster 是正确选择？</h3>
+<p>当以下四项条件同时满足时，拥有集群的经济性会发生明显转变：24/7 持续的推理或训练流量；规模需要达到 256 块 GPU 及以上；财务团队需要把硬件列入资产负债表以进行折旧和资本支出处理；工程组织宁愿免去运维人员编制，也不愿招聘和留住 GPU 基础设施专家。当这四项条件都满足且承诺期限已确定时，DeepCluster 的 5 年合同提供本指南中最低的 GPU 小时费率。</p>
+<h2>DeepInfra 如何交付生产就绪的 B300 集群，同时免除运维负担</h2>
+<h3>推理技术栈：vLLM、SGLang、TensorRT-LLM 和 NVIDIA Dynamo</h3>
+<p>DeepInfra 定制的推理技术栈结合 vLLM、SGLang、TensorRT-LLM 和 NVIDIA Dynamo 提供分布式服务，然后使用 ModelOpt 将模型量化为 NVFP4 权重。NVFP4 采用 4 位浮点数存储权重，可减少显存占用和每个 token 的计算量，而不会造成明显的准确率损失。目前，这套技术栈每周在 DeepInfra 自有的 GPU 基础设施上处理<a href="https://www.globenewswire.com/news-release/2026/09/29/3370896/0/en/deepinfra-surpasses-100m-arr-triples-token-volume.html">超过 22 万亿 token</a>，并通过兼容 OpenAI 的 API 提供 DeepInfra 托管的模型。DeepCluster 运行于同一运维环境，你可以在集群的整个使用周期中借助 DeepInfra 的推理优化专业能力。</p>
+<h3>安全、合规与数据处理</h3>
+<p>DeepInfra 通过了 SOC 2 和 ISO 27001 认证。除条款中列出的例外情况外，零数据保留（ZDR）是 DeepInfra 推理 API 托管模型的默认设置。DeepInfra 在信任中心（<a href="https://trust.deepinfra.com/">trust.deepinfra.com</a>）公布其控制措施。有严格企业级要求的团队应向 DeepInfra 销售团队确认具体部署的控制措施。DeepInfra 在美国和加拿大运营数据中心，可以在你偏好的区域部署 DeepCluster。</p>
+<h3>集群架构与 NVIDIA 合作伙伴关系</h3>
+<p>不存在两个完全相同的 DeepCluster 部署。DeepInfra 面向客户的工作负载从头设计每个集群的架构，明确服务器密度、InfiniBand 拓扑、机架布局及数据中心功耗，并将这套方案从初步范围界定落实到生产就绪的集群。DeepInfra 是 NVIDIA 开放 AI 生态系统早期基础设施合作方，这为面向具体工作负载的工程能力提供了支持，涵盖 Nemotron 模型、NemoClaw agent 框架和 NVIDIA Dynamo 推理软件。供应链的纵深也很重要：Supermicro 参与了 DeepInfra 宣布于 2026 年 5 月、规模为 107M 美元的 B 轮融资，也是 DeepInfra 直接采购的 OEM 厂商之一。当整个市场的 B300 供应仍然受限时，这是一项结构性优势。</p>
+<h2>评估 B300 GPU 集群承诺的最佳实践</h2>
+<p>GPU 小时费率只是分析的起点，而非终点。在签署任何集群合同之前，不论是 1 年期租赁、2 年期预留，还是 5 年期 DeepCluster 协议，DeepInfra 都建议对交易的 六个维度进行压力测试。即使忽略其中一项，也可能让原本看似具有竞争力的费率变成代价高昂的错误。</p>
+<ul><li><strong>在承诺合同之前，计算真实利用率。</strong> 无论 GPU 正在运行任务还是处于空闲状态，预留合同都会收费，而集成周期或模型切换产生的空闲时间往往比稳态预测更多。</li><li><strong>逐行明确计算出站成本。</strong> 统计检查点、数据集和输出跨区域或跨云传输的次数，并按服务商的每 GB 费率为每次传输计算价格。</li><li><strong>确认 SLA 究竟涵盖哪些内容。</strong> 正常运行时间 SLA 和吞吐量 SLA 是本质不同的保障。正常运行时间 SLA 说明集群可访问，却不能说明工作负载所需的 token 吞吐量或任务完成率。请仔细阅读 SLA 定义并询问适用的补救措施。</li><li><strong>签订合同前确认硬件所有权条款。</strong> 询问合同期内和到期后的所有权分别归谁，以及资产是否可以列入你的资产负债表。</li><li><strong>将运维人员成本计入价格，该成本从不为零。</strong> 如果服务商没有为你管理固件、操作系统、监控及故障维修，相关员工的支出就要由你承担。</li><li><strong>根据工作负载发展规划对合同期限做压力测试。</strong> NVIDIA 旗舰产品的发布间隔不到一年，请决定你想在合同到期时获得硬件剩余价值，还是拥有无需保留硬件即可退出的选择权。</li></ul>
+<p>如果正在评估 B300 集群的承诺方案，请在签署任何协议之前向 DeepInfra 申请定制集群设计。</p>
+<h2>主要结论：2026 年 B300 GPU 的所有权与租赁</h2>
+<p>本指南中的每种租赁方案，从 18.80 美元/GPU·小时的按需价格，到此处列出的最便宜的 3 年期预留价格 4.37 美元，购买的都是使用权而非资产：你持续付费，不获取剩余价值，还要承担续约时的每次价格波动。对于规模达到 256 块及以上 GPU 且具有持续需求的团队，DeepCluster 是另一种选择：拥有 NVIDIA B300 硬件，由 DeepInfra 运营，256 块 GPU 按 5 年合同计价为 2.80 美元/GPU·小时，或者按拥有 3 年的成本计价为 4.14 美元/GPU·小时。DeepInfra 完成了 107M 美元 B 轮融资，由 500 Global 与 Georges Harik 联合领投，NVIDIA、Samsung Next 和 Supermicro 参投。</p>
+<p>如果你的团队正在评估 2026 年的 B300 承诺方案，本指南中的数据提供了一个框架，可以用来对任何方案进行压力测试。对于已准备从依赖租赁转向自有基础设施与托管运维的团队，直接开始沟通：<a href="https://deepinfra.com/">DeepInfra</a> 为起点。如果你希望签约前更深入了解技术架构和集成选项，请阅读 <a href="https://docs.deepinfra.com/">docs.deepinfra.com</a> 上的文档。</p>
+<h2>关于租用还是拥有 B300 GPU 的常见问题</h2>
+<h3>DeepCluster 硬件在合同到期时会怎么样？</h3>
+<p>设备归你所有。DeepInfra 代表客户采购和部署 NVIDIA B300 GPU，但交付后并不保留所有权，因此所有剩余价值均由客户保留。</p>
+<h3>DeepCluster 提供哪些合同期限？</h3>
+<p>DeepCluster 合同期限为 5 年，256 块 GPU 的费率为 2.80 美元/GPU·小时，512 块 GPU 的费率为 2.77 美元/GPU·小时。DeepInfra 不提供 3 年期合同。它公布的 3 年期数据 4.14 和 4.10 仅用于比较拥有与租赁的成本。</p>
+<h3>DeepCluster 全包费率包含存储吗？</h3>
+<p>全包费率包含硬件摊销、数据中心空间、电力和 DeepInfra 管理费。高性能存储集群是可选附加项，根据每次部署的范围确定。</p>
+<h3>如果我们需要少于 256 块 GPU 或更短的使用周期怎么办？</h3>
+<p>可以从 DeepInfra 的专用 GPU 容量开始：面向自定义模型部署的 B300 GPU，费率为 5.89 美元/GPU·小时，按分钟收费，无须长期承诺。对于低于 DeepCluster 规模的专用 DGX B300 集群，请联系 <a href="mailto:dedicated@deepinfra.com">dedicated@deepinfra.com</a>。</p>
+<h3>如何开始评估 DeepCluster？</h3>
+<p>向 DeepInfra 申请定制集群设计，同时让安全团队查看 <a href="https://trust.deepinfra.com/">trust.deepinfra.com</a> 上的信任中心。</p>]]></content:encoded>
     </item>
     <item>
       <title>开放权重模型 API 的零数据留存政策对比（2027）</title>

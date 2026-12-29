@@ -9,7 +9,7 @@
 
 ## 全部文章（共 216 篇，按日期倒序；无日期条目列于最后）
 
-1. [Gemini API release notes — December 22, 2026](https://aistudio.google.com/docs/changelog#12-22-2026)（2026-12-22）
+1. [Gemini API 发布说明（2026 年 12 月 22 日）](https://aistudio.google.com/docs/changelog#12-22-2026)（2026-12-22） <!--orig:Gemini API release notes — December 22, 2026-->
 2. [Gemini Helium（gemini-helium）正式开放使用（GA）：在 Google AI Studio 和 Gemini API（包括 Interactions API…）的免费和付费套餐中发布 Gemini Helium（gemini-helium）](https://aistudio.google.com/docs/changelog#12-18-2026)（2026-12-18） <!--orig:Gemini Helium (gemini-helium) generally available (GA): Released Gemini Helium (gemini-helium) on both the free and paid tiers in Google AI Studio and the Gemini API (across both the Interactions API…-->
 3. [Gemini Live 1（gemini-live-1）正式开放使用（GA）：发布 Gemini Live 1，这是我们的生产级实时对话音频和视频模型，面向免费和付费用户提供。该模型在 Live… 上提供。](https://aistudio.google.com/docs/changelog#12-16-2026)（2026-12-16） <!--orig:Gemini Live 1 (gemini-live-1) generally available (GA): Released Gemini Live 1, our production real-time conversational audio and video model on both the Free and Paid tiers. Serves on both the Live…-->
 4. [Gemini 4 Argon deprecation: gemini-4-argon is deprecated and is no longer available to select in Google AI Studio. Effective December 15, 2026, API requests to gemini-4-argon from existing projects a…](https://aistudio.google.com/docs/changelog#12-15-2026)（2026-12-15） <!--orig:Gemini 4 Argon deprecation: gemini-4-argon is deprecated and is no longer available to select in Google AI Studio. Effective December 15, 2026, API requests to gemini-4-argon from existing projects a…-->

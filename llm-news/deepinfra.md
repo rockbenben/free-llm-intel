@@ -9,13 +9,13 @@
 
 ## 全部文章（共 88 篇，按日期倒序；无日期条目列于最后）
 
-1. [US Data Residency for LLM Inference: Keeping Prompts on US Soil in 2026](https://deepinfra.com/blog/us-data-residency-llm-inference)（2026-12-29）
-2. [Best Managed GPU Cluster Providers That Build and Run Clusters You Own (2026)](https://deepinfra.com/blog/managed-gpu-cluster-providers-you-own)（2026-12-29）
-3. [Batch vs Flex vs Priority: Choosing an Inference Tier for Open-Source LLMs (2026)](https://deepinfra.com/blog/batch-flex-priority-inference-tiers)（2026-12-29）
-4. [AWS Bedrock Alternatives for Enterprise Open-Weight LLM Inference in 2026](https://deepinfra.com/blog/aws-bedrock-alternatives-open-weight-llms)（2026-12-29）
-5. [How to Serve an LLM for Spiky Consumer Traffic Without Paying for Idle GPUs (2026)](https://deepinfra.com/blog/serve-llm-spiky-traffic-cost)（2026-12-28）
-6. [Owned vs Rented GPUs: Why Infrastructure Ownership Matters for Inference Data Security (2026)](https://deepinfra.com/blog/owned-gpus-inference-data-security)（2026-12-28）
-7. [Own vs Rent B300 GPUs: The Real Cost of a Dedicated Cluster Over 3 Years (2026)](https://deepinfra.com/blog/own-vs-rent-b300-gpu-cluster-cost)（2026-12-28）
+1. [LLM 推理的美国数据驻留：2026 年如何让提示词留在美国境内](https://deepinfra.com/blog/us-data-residency-llm-inference)（2026-12-29） <!--orig:US Data Residency for LLM Inference: Keeping Prompts on US Soil in 2026-->
+2. [2026 年为客户建设及运营自有 GPU 集群的最佳托管服务商](https://deepinfra.com/blog/managed-gpu-cluster-providers-you-own)（2026-12-29） <!--orig:Best Managed GPU Cluster Providers That Build and Run Clusters You Own (2026)-->
+3. [Batch、Flex 与 Priority：如何为开源 LLM 选择推理档位（2026）](https://deepinfra.com/blog/batch-flex-priority-inference-tiers)（2026-12-29） <!--orig:Batch vs Flex vs Priority: Choosing an Inference Tier for Open-Source LLMs (2026)-->
+4. [2026 年企业开放权重 LLM 推理的 AWS Bedrock 替代方案](https://deepinfra.com/blog/aws-bedrock-alternatives-open-weight-llms)（2026-12-29） <!--orig:AWS Bedrock Alternatives for Enterprise Open-Weight LLM Inference in 2026-->
+5. [如何为流量波动剧烈的消费级应用部署 LLM，而不必为空闲 GPU 付费（2026）](https://deepinfra.com/blog/serve-llm-spiky-traffic-cost)（2026-12-28） <!--orig:How to Serve an LLM for Spiky Consumer Traffic Without Paying for Idle GPUs (2026)-->
+6. [自有 GPU 与租用 GPU：为什么基础设施所有权对推理数据安全至关重要（2026）](https://deepinfra.com/blog/owned-gpus-inference-data-security)（2026-12-28） <!--orig:Owned vs Rented GPUs: Why Infrastructure Ownership Matters for Inference Data Security (2026)-->
+7. [购买还是租用 B300 GPU：专用集群 3 年的真实成本（2026）](https://deepinfra.com/blog/own-vs-rent-b300-gpu-cluster-cost)（2026-12-28） <!--orig:Own vs Rent B300 GPUs: The Real Cost of a Dedicated Cluster Over 3 Years (2026)-->
 8. [开放权重模型 API 的零数据留存政策对比（2027）](https://deepinfra.com/blog/open-source-api-providers-zero-data-retention)（2026-12-22） <!--orig:Best Zero Data Retention LLM Providers for Open Models (2027)-->
 9. [为每位客户分配独立沙箱：在 DeepInfra 上构建 CRM 智能体](https://deepinfra.com/blog/build-ai-agent-sandbox-per-customer)（2026-12-22） <!--orig:Build an AI Agent With a Sandbox per Customer: A CRM Agent on DeepInfra-->
 10. [DeepInfra API 上的后量子 TLS（X25519MLKEM768）](https://deepinfra.com/blog/post-quantum-tls-deepinfra-api)（2026-12-19） <!--orig:Post-Quantum TLS on the DeepInfra API (X25519MLKEM768)-->

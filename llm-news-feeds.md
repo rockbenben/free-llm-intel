@@ -4,7 +4,7 @@
 
 ## 厂商博客 / 更新动态订阅源
 
-> 由 `crawler_llm_intel.py` 自动整理，最近整理：**2026-12-29 06:16:13**。
+> 由 `crawler_llm_intel.py` 自动整理，最近整理：**2026-12-29 08:57:56**。
 >
 > 各厂商的官方博客、工程文章、更新日志**单独维护在此**，不混入 README 的免费额度情报；
 > 每个厂商下方列出从官方 RSS / 博客页**实际抓取的最新文章**（标题自动汉化、附发布日期与原文链接）。
@@ -53,7 +53,7 @@
   - 🔌 官方未提供 RSS/Atom 订阅源，条目取自官方数据接口
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-google_gemini.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-google_gemini.xml)
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [Gemini API release notes — December 22, 2026](https://aistudio.google.com/docs/changelog#12-22-2026)（2026-12-22）
+  1. [Gemini API 发布说明（2026 年 12 月 22 日）](https://aistudio.google.com/docs/changelog#12-22-2026)（2026-12-22）
   2. [Gemini Helium（gemini-helium）正式开放使用（GA）：在 Google AI Studio 和 Gemini API（包括 Interactions API…）的免费和付费套餐中发布 Gemini Helium（gemini-helium）](https://aistudio.google.com/docs/changelog#12-18-2026)（2026-12-18）
   3. [Gemini Live 1（gemini-live-1）正式开放使用（GA）：发布 Gemini Live 1，这是我们的生产级实时对话音频和视频模型，面向免费和付费用户提供。该模型在 Live… 上提供。](https://aistudio.google.com/docs/changelog#12-16-2026)（2026-12-16）
   4. [Gemini 4 Argon deprecation: gemini-4-argon is deprecated and is no longer available to select in Google AI Studio. Effective December 15, 2026, API requests to gemini-4-argon from existing projects a…](https://aistudio.google.com/docs/changelog#12-15-2026)（2026-12-15）
@@ -312,9 +312,9 @@
 ### Amazon Bedrock (aws_bedrock)
 - 📡 [官方 RSS](https://aws.amazon.com/blogs/machine-learning/category/artificial-intelligence/amazon-machine-learning/amazon-bedrock/feed/)：`https://aws.amazon.com/cn/blogs/machine-learning/category/artificial-intelligence/amazon-machine-learning/amazon-bedrock/feed/`
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore](https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/)（2026-12-28）
-  2. [Introducing Amazon Bedrock Managed Agents for OpenAI (preview)](https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/)（2026-12-28）
-  3. [Design for fast-changing models: Managing foundation model end-of-life on Amazon Bedrock](https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/)（2026-12-28）
+  1. [WEX 如何借助 Amazon Bedrock AgentCore 构建适用于人员和 agent 的共享身份感知 MCP Gateway](https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/)（2026-12-28）
+  2. [Amazon Bedrock Managed Agents for OpenAI 现已推出（预览版）](https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/)（2026-12-28）
+  3. [为快速迭代的模型做好设计：Amazon Bedrock 基础模型生命周期终止管理](https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/)（2026-12-28）
   4. [在 Amazon Bedrock AgentCore 中为您的 AI 代理引入第三方护栏](https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/)（2026-12-24）
   5. [Zuora 关闭了代理优化循环：使用 Amazon Bedrock AgentCore 和 Amazon SageMaker AI 转变代理 RL 的生产跟踪](https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/)（2026-12-22）
   - 📄 完整文章归档（共 920 篇）：[aws_bedrock.md](llm-news/aws_bedrock.md)
@@ -358,17 +358,17 @@
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-deepinfra.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-deepinfra.xml)
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [US Data Residency for LLM Inference: Keeping Prompts on US Soil in 2026](https://deepinfra.com/blog/us-data-residency-llm-inference)（2026-12-29）
-  2. [Best Managed GPU Cluster Providers That Build and Run Clusters You Own (2026)](https://deepinfra.com/blog/managed-gpu-cluster-providers-you-own)（2026-12-29）
-  3. [Batch vs Flex vs Priority: Choosing an Inference Tier for Open-Source LLMs (2026)](https://deepinfra.com/blog/batch-flex-priority-inference-tiers)（2026-12-29）
-  4. [AWS Bedrock Alternatives for Enterprise Open-Weight LLM Inference in 2026](https://deepinfra.com/blog/aws-bedrock-alternatives-open-weight-llms)（2026-12-29）
-  5. [How to Serve an LLM for Spiky Consumer Traffic Without Paying for Idle GPUs (2026)](https://deepinfra.com/blog/serve-llm-spiky-traffic-cost)（2026-12-28）
+  1. [LLM 推理的美国数据驻留：2026 年如何让提示词留在美国境内](https://deepinfra.com/blog/us-data-residency-llm-inference)（2026-12-29）
+  2. [2026 年为客户建设及运营自有 GPU 集群的最佳托管服务商](https://deepinfra.com/blog/managed-gpu-cluster-providers-you-own)（2026-12-29）
+  3. [Batch、Flex 与 Priority：如何为开源 LLM 选择推理档位（2026）](https://deepinfra.com/blog/batch-flex-priority-inference-tiers)（2026-12-29）
+  4. [2026 年企业开放权重 LLM 推理的 AWS Bedrock 替代方案](https://deepinfra.com/blog/aws-bedrock-alternatives-open-weight-llms)（2026-12-29）
+  5. [如何为流量波动剧烈的消费级应用部署 LLM，而不必为空闲 GPU 付费（2026）](https://deepinfra.com/blog/serve-llm-spiky-traffic-cost)（2026-12-28）
   - 📄 完整文章归档（共 88 篇）：[deepinfra.md](llm-news/deepinfra.md)
 
 ### Modular (modular_cloud)
 - 📡 [官方 RSS](https://www.modular.com/blog/rss.xml)：`https://www.modular.com/blog/rss.xml`
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [Modular: Mojo Language Design: The Case for enum and union](https://www.modular.com/blog/mojo-language-design-the-case-for-enum-and-union)（2026-12-28）
+  1. [Mojo 语言设计：为何采用 enum 和 union](https://www.modular.com/blog/mojo-language-design-the-case-for-enum-and-union)（2026-12-28）
   2. [Modular：Modular 云上的一个提示、四个开放权重模型](https://www.modular.com/blog/one-prompt-four-open-weight-models-on-modular-cloud)（2026-12-21）
   3. [Modular：ai&签署意向书，加入由 Modular 主导的联盟计划，以加速异构 AI 计算](https://www.modular.com/blog/ai-signs-letter-of-intent-to-join-alliance-program-led-by-modular-to-accelerate-heterogeneous-ai-compute)（2026-12-18）
   4. [Modular：MAX 26.8：覆盖 13 种架构的 20 个新模型，以及 Mojo 1.3：求和类型](https://www.modular.com/blog/max-26-8-20-new-models-across-13-architectures-and-mojo-1-3-sum-types)（2026-12-17）

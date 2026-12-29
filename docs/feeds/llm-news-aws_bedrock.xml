@@ -9,25 +9,356 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-aws_bedrock.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>How WEX built a shared, identity-aware MCP Gateway for peopl…</title>
+      <title>WEX 如何借助 Amazon Bedrock AgentCore 构建适用于人员和 agent 的共享身份感知 MCP…</title>
       <link>https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/</link>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/</guid>
       <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
-      <description>完整标题：How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore</description>
+      <description>完整标题：WEX 如何借助 Amazon Bedrock AgentCore 构建适用于人员和 agent 的共享身份感知 MCP Gateway | 原文标题：How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/9d21573280f4&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/9d21573280f4&amp;lang=en">English</a></p>
+<h1>WEX 如何借助 Amazon Bedrock AgentCore 构建适用于人员和 agent 的共享身份感知 MCP Gateway</h1>
+<p><em>本文由 WEX 的 Dan DeLauro 共同撰写。</em></p>
+<p>当 AI agent 创建 Jira 工单、搜索共享驱动器或运行 Splunk 查询时，安全团队需要知道调用使用了谁的身份，以及该身份是如何得到验证的。对于受监管的金融科技企业，共享服务账户并不是一个可以接受的答案。</p>
+<p>WEX 是智能支付解决方案领域的全球领导者，为出行、企业支付和福利行业提供服务。如今，近 6,500 名团队成员以及越来越多的 AI agent，通过一项基于 Amazon Bedrock AgentCore 构建的共享模型上下文协议（MCP）服务访问企业系统。AgentCore 是一项使用任意框架或模型大规模构建、连接和优化 agent 的服务。该服务旨在使请求携带 WEX 企业身份提供商 Okta 签发的身份；代表某个人执行的调用使用该人员本身的权限运行。</p>
+<p>本文分享 WEX 和 AWS Professional Services 如何在 Amazon Bedrock AgentCore 的 AgentCore gateway 与 AgentCore identity 能力基础上构建 WEX MCP Gateway。我们将介绍其架构、一次受治理的工具调用、WEX 如何接入新服务，以及生产环境中的结果和经验。</p>
+<h2>挑战：从助手到 agent</h2>
+<p>WEX 在生成式 AI 探索的早期阶段便采用了 Amazon Bedrock。两个内部助手是这项工作的核心：ChatGTS 支持技术运营，Finn 支持员工生产力。在 AWS re:Invent 2025 上，WEX 展示了将生成式 AI 引入这些运营和生产力工作流的方法。</p>
+<p>随着这些助手及其开发团队从回答问题转向在企业系统中执行操作，三类问题浮现出来：</p>
+<ul><li><strong>重复的集成工作——</strong> 各团队自行建立与 Jira、GitHub、Google Workspace 和内部服务的连接，身份验证方式不一致，个人访问 token 还保存在笔记本电脑上。</li><li><strong>多种调用方——</strong> 请求来自 IDE 中的开发者、Web 应用和助手中的用户，以及 agent。有些 agent 代表已登录的用户执行操作，另一些则响应事件或按计划以自身身份执行操作。</li><li><strong>WEX 未集中控制的 agent——</strong> 各团队在自己的平台上构建和运行 agent，因此治理必须位于共享控制点，而不是每个 agent 内部。</li></ul>
+<p>WEX 需要一个统一位置，对所有调用方进行身份验证，决定它能做什么，取得正确的下游凭证，并记录结果。</p>
+<h2>与 AWS Professional Services 合作</h2>
+<p>WEX 作为 Amazon Bedrock AgentCore 的早期采用者，与 AWS Professional Services 开展合作。团队首先针对 WEX 助手、企业系统和身份要求开展需求调研和架构规划，从一开始就把身份验证和授权视为首要事项。在构建共享服务之前，团队验证了两种会以不同方式考验解决方案的 agent 工作模式。</p>
+<h3>模式 1：自动处理告警</h3>
+<p>第一种模式是一种确定性工作流：预定义的任务图作为单个非对话式流程运行。Amazon Elastic Compute Cloud（Amazon EC2）的维护告警触发 agent，agent 获取相关运行手册、评估严重性、通过 AWS Systems Manager 连接实例、修复问题（例如扩展 Amazon Elastic Block Store 卷）、验证修复结果并记录事件。这表明，agent 可以在策略约束下执行运营工作流，并具备受监管环境所要求的审计能力。</p>
+<h3>模式 2：加速 agent 构建</h3>
+<p>第二种模式是传播用户身份的非确定性、多 agent 工作流。协调 agent 优化需求，规格 agent 通过 MCP 服务器与源代码管理和问题跟踪系统交互，开发 agent 生成可运行的代码。由于这些 agent 在多个系统中代表开发者行动，该模式让身份要求变得具体：每个下游调用都必须以发起请求的人员身份运行。</p>
+<p>这两种模式共同表明，棘手的问题并不在某个 agent 本身，而在于如何以安全团队能够追溯的身份，治理对多个系统的访问。这催生了 WEX MCP Gateway。</p>
+<p>此次合作还带来了反向反馈。作为早期采用者，WEX 分享了企业级要求：网关和目标之间的私有连通性、agent 和工具的中央注册表、向下游系统传播身份。这些要求为 AWS 提供了早期验证，涉及如今已向所有客户开放的 AgentCore 能力，例如 <a href="https://aws.amazon.com/about-aws/whats-new/2026/08/aws-agent-registry-generally-available/">AWS Agent Registry（Amazon Bedrock AgentCore 的一项能力）</a> 和 <a href="https://aws.amazon.com/about-aws/whats-new/2026/04/amazon-bedrock-agentcore/">AgentCore identity 中代表用户进行的 token 交换</a>。</p>
+<h2>WEX 为什么选择 AgentCore gateway</h2>
+<p>AgentCore gateway 为 WEX 的这个控制点提供托管能力，无需自行运营 MCP 基础设施：</p>
+<ul><li>自定义 JSON Web Token（JWT）授权，使 Okta 成为人员和 agent 统一的入站信任锚点。</li><li>灵活的目标：MCP 服务器（包括运行于 AgentCore runtime 的服务器）、以 OpenAPI 描述的 REST API，以及通过 Amazon VPC Lattice 访问的私有资源。</li><li>请求和响应拦截器，即用于身份映射和同意授权处理的 AWS Lambda 函数。</li><li>AgentCore identity，提供 OAuth 2.0 凭证提供商和按用户划分的 token 保管库。</li><li>AgentCore policy，在 agent 代码之外针对每次工具调用评估 Cedar 策略。</li><li>为每个 AgentCore gateway、目标和工具内置 Amazon CloudWatch 指标。</li></ul>
+<h2>解决方案概览</h2>
+<p>WEX MCP AgentCore gateway 是一项共享服务：WEX 各团队将自己的 MCP 客户端和 agent 连接到它，解决方案团队以代码形式运营网关、身份配置和目标。下图展示了该架构。</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/24/ML-20428-1-1.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/24/ML-20428-1-1.png" alt="Amazon Bedrock AgentCore 上的 WEX MCP Gateway 架构"></a></p>
+<p>图 1：Amazon Bedrock AgentCore 上的 WEX MCP Gateway 架构</p>
+<ol><li><strong>取得 token——</strong> 人员通过 OpenID Connect（OIDC）和代码交换证明密钥（PKCE）登录 Okta。Agent 使用自己的 Okta 身份，或者采用 OAuth 2.0 token 交换代表用户行动。</li><li><strong>发送请求——</strong> MCP 客户端通过受 AWS WAF 保护的 Amazon CloudFront 调用特定服务的主机名。</li><li><strong>路由——</strong> 每个环境对应一个 CloudFront 分配，将各个主机名路由至相应服务的网关。Lambda@Edge 提供 OAuth 元数据，使客户端自动发现 Okta。</li><li><strong>验证和授权——</strong> 网关验证 token、运行可选的拦截器并评估 Cedar 策略。</li><li><strong>获取凭证——</strong> AgentCore identity 返回作用域限定为调用方的凭证。</li><li><strong>调用目标——</strong> 目标包括 AgentCore runtime 上的 FastMCP 服务器、供应商托管的 MCP 服务器、OpenAPI 目标及通过 Amazon VPC Lattice 访问的私有服务。</li><li><strong>调用系统——</strong> 目标使用该凭证调用 Jira、GitHub、Google Workspace 或内部服务。</li><li><strong>实现可观测性——</strong> 指标流入 CloudWatch，再传至 Grafana Cloud，供仪表板和告警使用。</li></ol>
+<h3>关键设计决策</h3>
+<p><strong>每个服务域一个网关——</strong> 为 Atlassian、GitHub、Google Workspace、Splunk 等配置独立网关，可以隔离故障和策略变动，保持工具列表聚焦，使各领域独立部署。每个环境一个 CloudFront 分配和一个 Okta 受众，使客户端配置简化为每个服务一个 URL、一次登录。</p>
+<p><strong>将入站身份与下游凭证分离——</strong> 网关接受的 token 并不是 Jira 或 GitHub 接受的凭证。Okta 证明调用者是谁，AgentCore identity 提供下游凭证。通过这种分离，同一模式可以服务于开发者、Web 应用和 agent。</p>
+<p><strong>将凭证模式与系统相匹配——</strong> 如果操作必须归属于某个具体人员，例如在 Atlassian、GitHub、Google Workspace、Workday、Snowflake 和 Splunk 中，每个用户只需同意授权一次，调用便以该用户的权限运行。可观测性和目录查询等只读解决方案服务则使用 AWS Secrets Manager 中限定作用域的、由解决方案管理的凭证；调用者的 Okta 身份依然得到验证和记录。</p>
+<p><strong>一切皆代码——</strong> 网关、凭证提供商、目标、拦截器及 Cedar 策略都作为 Terraform 模块保存在同一个仓库中。策略与其所治理的目标放在一起，新工具及其策略因而在同一个 pull request 中交付。</p>
+<h2>过程演示：单次受治理的工具调用</h2>
+<p>下图追踪从登录到下游系统的单次工具调用。</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/24/ML-20428-2-1.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/24/ML-20428-2-1.png" alt="通过 WEX MCP Gateway 的单次受治理工具调用的时序"></a></p>
+<p>图 2：通过 AgentCore gateway 和 AgentCore identity 进行的单次受治理工具调用</p>
+<ol><li><strong>身份验证——</strong> 人员通过 OIDC 和 PKCE 登录。代表该人员行动的 agent 将用户 token 交换为作用域限定于 MCP 受众的 token，以自身身份运行的 agent 则使用自己的 Okta 身份。各自获得有效期较短的 JWT。</li><li><strong>调用工具——</strong> MCP 客户端发送带有 JWT 的 tools/call 请求。</li><li><strong>路由——</strong> CloudFront 将请求转发至该服务域的 AgentCore gateway。</li><li><strong>验证——</strong> 在执行任何工具逻辑之前，网关检查 JWT 的签名、签发方、受众及客户端。</li><li><strong>转换（可选）——</strong> REQUEST 拦截器将已验证的声明（例如 Okta 主体）映射为可信的请求头，并丢弃客户端提供的身份请求头。</li><li><strong>授权——</strong> 网关针对主体、工具及输入评估 Cedar 策略。WEX 当前以仅记录日志的模式运行这些策略，并逐个服务域启用强制执行。</li><li><strong>获取凭证——</strong> 首次使用时，AgentCore identity 返回同意授权 URL，由 RESPONSE 拦截器将其交给客户端。用户只需授权一次，token 随后存入保管库并自动刷新。</li><li><strong>调用——</strong> 网关使用下游凭证调用目标。</li><li><strong>执行并记录——</strong> 企业系统将用户或 agent 视为操作主体，调用被记录到 CloudWatch。</li></ol>
+<p>Jira 或 GitHub 中的操作会以触发它的具体人员姓名显示，不需要共享 bot 账户，也无需在笔记本电脑上保存个人访问 token。</p>
+<h2>添加新服务</h2>
+<p>由于身份、路由和可观测性是共享的，接入一个系统主要就是完成配置：创建 AgentCore identity 凭证提供商、通过共享 Terraform 模块部署网关、注册其目标、添加主机名路由以及烟雾测试。WEX 还将这份核对清单打包成 coding agent 的 skill，使工程师能够通过一个提示词搭建一致的网关框架。</p>
+<p>例如，接入 WEX Copilot Engagement Dashboard 时，只需创建一个让 Okta 用户逐一同意授权的凭证提供商、一个通过 VPC Lattice 指向仪表板现有 MCP 服务器的目标，以及一条路由。仪表板团队无需编写身份验证代码。</p>
+<h2>结果</h2>
+<ul><li><strong>广泛采用——</strong> 近 6,500 名团队成员，加上 WEX 各团队构建的 agent，正在使用该网关；既有代表用户的调用，也有以 agent 自己的身份发起的调用。</li><li><strong>使用量增长——</strong> 生产环境 AgentCore gateway 自 2026 年五月开始运行。在截至 2026 年十二月 1 日的 90 天内，生产网关处理了约 14.2 百万条 MCP 请求，其中约 994,000 次为工具调用。这些工具调用中，约有 691,000 次发生在最近 30 天。</li><li><strong>可靠性——</strong> AgentCore gateway 在这一期间未记录任何系统错误。token 过期或输入无效等客户端错误约占请求的 2.6%。</li><li><strong>覆盖范围——</strong> 超过 20 个生产网关覆盖 Atlassian、GitHub、Google Workspace、Splunk、Grafana、Workday、Snowflake、LaunchDarkly 和 WEX 内部服务。最常用的工具——目录查询、Google Chat、Jira 搜索和 Gmail——表明该网关服务于日常工作，而不仅仅是开发者工具。</li><li><strong>可归属的设计——</strong> 用户委托系统内的操作归属于具名人员，并使用该人员本身的权限执行，每个用户对每个提供商只需同意授权一次。</li><li><strong>更快接入——</strong> 过去每个团队都要完成一次定制集成，现在则采用模板化部署。系统负责人批准访问权限和作用域后，新服务可在短短几个小时内上线生产环境。</li></ul>
+<h2>经验总结</h2>
+<p><strong>保持入站身份和下游凭证分离——</strong> 永远不要假设网关接受的 token 在下游也有效。该规则让 WEX 可以增加 agent 身份，而无需改变下游凭证的工作方式。</p>
+<p><strong>尽早按服务域拆分网关——</strong> 故障、策略和工具列表彼此独立带来的收益，超过运营更多网关的成本，尤其是在采用统一的主机名模式和单个 Okta 受众时。</p>
+<p><strong>先以仅记录日志模式推出策略——</strong> 仅记录日志的 Cedar 策略能够在真正阻断操作之前显示强制执行将阻断什么。定义策略所依赖的 Okta 自定义作用域后，WEX 按领域启用强制执行。</p>
+<p><strong>一次性完成同意授权——</strong> 聊天界面或 IDE 内首次运行时的 OAuth 提示很容易被忽略。提前完成一次授权后，所有使用该用户相同 Okta 身份的客户端都可以跳过提示。</p>
+<p><strong>Pull request 只是最后一环，而不是全部工作——</strong> 选择访问路径、作用域、工具和策略，并确定由谁维护服务，都需要与系统负责人协作。将这些决策按模式标准化，才能实现自助接入。</p>
+<h2>下一步：WEX AI Directory</h2>
+<p>网关解决了调用方如何访问系统的问题。接下来的问题是：WEX 有哪些 agent、工具、skill 和 MCP 服务器，谁拥有它们，谁可以找到它们？WEX 正在构建 WEX AI Directory，这是一种发挥注册表之注册表作用的受治理控制平面。</p>
+<p>Directory 并不取代现有的资源注册位置，而是从这些位置接收记录。资源发布到 AWS Agent Registry 后，Amazon EventBridge 事件触发摄取函数，将其提交至 Directory API。Directory 维护一条规范记录，其中保留每项事实的来源，进行资格审查，并让有权查看资源的人员和 agent 可以发现它。局部批准使资源在其构建位置有效，Directory 的资格认定则使其可在整个企业范围内被发现。</p>
+<p>WEX 还计划在各服务域启用 Cedar 强制执行、扩展 agent 身份模式，并针对标准化集成模式提供自助接入服务。</p>
+<h2>结论</h2>
+<p>通过在企业系统前设置统一共享且感知身份的 MCP 层，WEX 使人员和 agent 能够在治理框架下访问所需工具，而无需各团队重新构建身份验证、凭证处理及可观测性功能。Amazon Bedrock AgentCore gateway 和 Amazon Bedrock AgentCore identity 提供托管构件。WEX 在此基础上为每个服务域配置一个网关，采用 Okta 作为唯一的入站信任锚点，在需要明确操作归属的地方使用逐用户凭证，并将一切以代码形式管理。</p>
+<p>要开始使用，请参阅 <a href="https://aws.amazon.com/bedrock/agentcore/">Amazon Bedrock AgentCore</a> 产品页、<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/">Amazon Bedrock AgentCore 开发者指南</a> 和 GitHub 上的 <a href="https://github.com/awslabs/amazon-bedrock-agentcore-samples">Amazon Bedrock AgentCore 示例</a>。</p>
+<h2>关于作者</h2>
+<ul><li>Dan DeLauro</li><li>Vladi Salomon</li><li>Ram Konchada</li></ul>]]></content:encoded>
     </item>
     <item>
-      <title>Introducing Amazon Bedrock Managed Agents for OpenAI (previe…</title>
+      <title>Amazon Bedrock Managed Agents for OpenAI 现已推出（预览版）</title>
       <link>https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/</link>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/</guid>
       <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
-      <description>完整标题：Introducing Amazon Bedrock Managed Agents for OpenAI (preview)</description>
+      <description>原文标题：Introducing Amazon Bedrock Managed Agents for OpenAI (preview)</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/5a65675dce8c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/5a65675dce8c&amp;lang=en">English</a></p>
+<h1>Amazon Bedrock Managed Agents for OpenAI 现已推出（预览版）</h1>
+<p>借助 Amazon Bedrock Managed Agents for OpenAI（BMA），你可以使用 OpenAI 模型构建并运行有状态、长时间运行的 agent。推理和会话状态留在 Amazon Bedrock 中，工具在你自己控制的计算资源上执行，且沿用你现有的身份和权限。</p>
+<p>构建 agent 通常意味着编写并运行 agent 循环、建立安全的代码执行场所，并维护会话存储。BMA 将这一循环作为托管服务，在 Amazon Bedrock 上运行 OpenAI 的 Codex harness（执行框架）。</p>
+<p>本文解释什么是 agent，并通过一个有代表性的示例展示 BMA 的运作方式：一张最初比已批准采购订单高出 15% 的发票。Agent 检查发票，之后供应商更正发票时，它在同一会话中再次检查。随后，我们将带你<a href="https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/#getting-started">启动第一个 agent 和会话</a>。</p>
+<h2>什么是 agent，为什么采用托管方式运行</h2>
+<p>模型回答一个问题。Agent 逐步完成一项任务：向模型询问下一步，借助工具执行该步骤，读取结果，重复这一过程直到任务完成。围绕这个循环，需要以下组成部分来构建你自己的 agent：</p>
+<ul><li>描述任务的指令。</li><li>Skills：当任务需要时，agent 加载的可复用指令。</li><li>模型上下文协议（MCP）服务器公开的工具。</li><li>Agent 运行命令的执行环境。</li><li>限制其可访问范围的 AWS Identity and Access Management（IAM）角色。</li></ul>
+<p>通过 BMA，你可以利用这些要素创建一个 <em>agent</em>，例如发票检查器。每张发票都对应自己的 <em>会话（session）</em>，即持续进行的对话；你发送的每条消息（例如“我们应该支付这张发票吗？”）都会启动一个 <em>轮次（turn）</em>。</p>
+<p>图 1 展示了这些组成部分，以及哪些部分由 BMA 代为运行。</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-22647-1.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-22647-1.png" alt="组成 agent 的各个部分及由 BMA 运行的部分"></a></p>
+<p>图 1：Agent 的组成结构</p>
+<p>自行构建循环所需的工作远不止编写提示词。你还需要编写和托管循环、存储会话、随着历史记录增长精简上下文、安全地运行工具、从中断中恢复，并接入身份验证与审计。团队最终会为每个 agent 重复构建这些基础设施；在 agent 连续运行数小时、与真实系统交互的生产环境中，难度还会增加。</p>
+<p>借助 BMA，agent 循环由 AWS 管理和运行。你可以专注于体现 agent 自身特性、帮助实现业务目标的要素：指令、工具、环境及其限制。</p>
+<h2>何时使用 BMA</h2>
+<p>BMA 非常适合涉及许多步骤的 agent 工作。如果你既希望 AWS 运行执行框架，又希望保持对工具和数据的控制，就可以使用它。</p>
+<ul><li><strong>长时间运行的多步骤任务。</strong> Agent 在数分钟或数小时内执行多次工具调用，例如调查代码库、处理文档或审查合同。会话持久保存，因此即使过了数天，agent 也可以从中断处继续。</li><li><strong>AWS 身份、数据和审计。</strong> 推理和会话状态留在 Amazon Bedrock 中，命令在你控制的环境中、靠近你的文件运行。请求使用 IAM 授权，而不是 API key，并通过 AWS Signature Version 4（SigV4）签名；你可以在 AWS CloudTrail 中记录这些请求。</li><li><strong>熟悉的 API。</strong> API 遵循 OpenAI 的 Agents API，已经使用 OpenAI 开发的团队可以沿用既有方式。</li></ul>
+<h2>BMA 为你管理哪些工作</h2>
+<p>BMA 将 Codex harness（OpenAI Codex 产品背后的 agent 循环）作为 Amazon Bedrock 上的托管能力运行。Harness 是围绕模型、将请求转化为最终完成工作的软件，针对 OpenAI 模型进行推理、管理上下文和使用工具的方式进行了适配。使用 BMA 时，你只需选择模型并提供指令和工具，BMA 负责其余部分，无需自行构建或运营编排系统或会话存储。</p>
+<table><thead><tr><th><strong>Harness 能力</strong></th><th><strong>为你提供的功能</strong></th></tr></thead><tbody><tr><td>Agent 循环</td><td>调用模型、运行模型请求的工具或命令、将结果反馈给模型，重复这一过程直到轮次完成。</td></tr><tr><td>会话状态</td><td>将每次对话保留在服务中，使 agent 能够跨轮次、跨数小时或数天保有上下文。对共享上下文的每个工作单元（例如一张发票或一起支持案例）使用一个会话。无关工作需要启动新会话，因为上下文不会在不同会话间传递。</td></tr><tr><td>上下文压缩</td><td>压缩不断增长的历史记录，使长时间运行的工作仍能容纳在模型的上下文窗口中，即其单次请求能够考虑的信息量。</td></tr><tr><td>子 agent 编排</td><td>将独立任务分配给并行运行的子 agent，再汇总结果。可选：通过 agent 配置中的 <code>multi_agent</code> 启用。</td></tr><tr><td>工具协调</td><td>将每次工具调用路由到你的执行环境、本地 MCP 服务器，或通过 Amazon Bedrock AgentCore 的 AgentCore gateway 能力进行调用，并将结果返回模型。</td></tr><tr><td>Skills</td><td>发现含有 <code>SKILL.md</code> 文件的 skill 目录，在任务需要时应用。</td></tr><tr><td>调整执行方向</td><td>Agent 能在轮次进行过程中接受新指令，而无需重新开始。你也可以取消正在运行的轮次。</td></tr></tbody></table>
+<h2>工作原理</h2>
+<p>BMA 运行 agent 循环、调用模型并存储对话。当 agent 需要运行命令或使用本地工具时，它使用你提供的执行环境。名为 exec server（<code>codex exec-server</code>）的小型进程利用出站连接，将你的环境连接到 BMA，因此无需入站端口。不论是否拥有执行环境，agent 也可以通过 Amazon Bedrock AgentCore gateway 调用远程 MCP 工具。</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-22647-2.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-22647-2.png" alt="一个轮次如何在你的应用、Amazon Bedrock 与执行环境中的 exec server 之间流转"></a></p>
+<p>图 2：BMA 架构，图中编号对应以下轮次步骤</p>
+<p>轮次的运行过程如下：</p>
+<ol><li>你的应用对发往区域性 Amazon Bedrock 端点（<code>bedrock.&lt;region&gt;.amazonaws.com/openai/v1</code>）的请求进行签名，以便创建会话或提交消息。</li><li>BMA 承担会话角色，并调用 Amazon Bedrock 上的 OpenAI 模型。</li><li>当模型要求运行命令或本地工具时，BMA 将其发送至执行环境中的 exec server。远程 MCP 工具则通过 AgentCore gateway 访问，不需要执行环境。</li><li>命令或工具运行并返回输出。BMA 将输出反馈给模型，重复这一过程直到该轮次结束。</li><li>你的应用在轮次运行时以流式方式接收事件，随后读取持久化条目（items）。</li></ol>
+<p>会话与工作区文件拥有各自独立的生命周期。</p>
+<h3>关键概念</h3>
+<p>下表定义了本文其余部分使用的术语。</p>
+<table><thead><tr><th><strong>概念</strong></th><th><strong>含义</strong></th></tr></thead><tbody><tr><td>Agent</td><td>可复用的配置：模型、指令、工具及其所用 IAM 角色。创建一次，然后根据其 ID 启动会话。</td></tr><tr><td>会话</td><td>BMA 存储的与 agent 的对话：包括其轮次、条目及所使用的执行环境（如有）。创建时会复制一份 agent 配置，直到你删除会话才结束。</td></tr><tr><td>轮次</td><td>响应一条消息所完成的工作：推理、工具调用和输出。</td></tr><tr><td>执行环境</td><td>（可选）运行命令和本地工具的计算资源，包含工作区目录。</td></tr><tr><td>Exec server</td><td>在执行环境中运行的进程。它通过 SigV4 签名向 BMA 端点建立出站连接，并运行 BMA 发送的命令和本地工具。</td></tr><tr><td>条目与事件</td><td>条目是会话中发生事项的持久记录（消息、推理摘要、命令执行、MCP 工具调用）。事件在轮次运行时以流式方式提供进度。</td></tr><tr><td>会话角色</td><td>BMA 为调用模型而承担的 IAM 角色。你通过 <code>role_arn</code> 在 agent 上设置它。</td></tr></tbody></table>
+<h3>选择执行环境</h3>
+<p>执行环境是可选项。下表比较了三种选项及各自的适用场景。</p>
+<table><thead><tr><th><strong>环境</strong></th><th><strong>你需要提供什么</strong></th><th><strong>使用场景</strong></th></tr></thead><tbody><tr><td>无（None）</td><td>无</td><td>Agent 只需进行对话、返回结构化输出或处理图像，或者其工具全部为通过 AgentCore gateway 访问的远程 MCP 工具。由于没有工作区，无法执行本地命令或代码。</td></tr><tr><td>自托管（Self-hosted）</td><td>主机、工作区、网络访问和正在运行的 exec server</td><td>希望使用已有的开发者机器、容器或计算集群。</td></tr><tr><td>AgentCore runtime</td><td>包含 exec server 的 AgentCore runtime</td><td>希望在自己的 AWS 账户中使用 AWS 管理的计算和存储资源。AgentCore runtime 会话与 BMA 会话相互独立。</td></tr></tbody></table>
+<p>三者均使用相同的会话 API。你在会话的环境块中选择一种：<code>environment={&quot;type&quot;: &quot;none&quot;}</code>、<code>&quot;self_hosted&quot;</code> 或 <code>&quot;aws_bedrock_agentcore&quot;</code>。</p>
+<h3>会话如何工作，以及 agent 在会话中能使用什么</h3>
+<p><strong>会话。</strong> 数小时或数天后发送新消息，agent 会从中断处继续。多个客户端可以在同一会话中工作。新会话从头开始，上下文不会在会话之间传递。</p>
+<p><strong>证据。</strong> 每个轮次都会留下条目，即会话对所发生事项的持久记录。一个命令执行条目会记录命令、退出码和输出，每个条目都携带产生该条目的轮次的 <code>turn_id</code>。轮次运行时，事件实时呈现相同的工作。事后可以通过条目对照实际输出进行核查。</p>
+<p><strong>Skills。</strong> 把 skill 目录放在 <code>environment.capability_directories</code> 列出的一条路径下。Skills 需要执行环境。</p>
+<p><strong>MCP 工具。</strong> 在执行环境中通过标准输入输出（STDIO）运行本地 MCP 服务器，并且只公开 <code>allowed_tools</code> 中列出的工具。经 AgentCore gateway 访问的远程 MCP 工具则无论是否存在执行环境均可工作。</p>
+<h2>示例：发票检查 agent</h2>
+<p>供应商针对 400 个显示器支架开具了 $18,400 的发票。采购订单约定 400 个支架，每个 $40，合计 $16,000，因此发票多出了 $2,400（15%）。Agent 将发票与采购订单和交付情况进行比对并标记差异，为财务团队提供协助。一旦发现差异，就暂停付款，让发票等待审查。Agent 无法付款。由人员审查发现的问题并决定是否付款。从收到发票到付款，整个过程由同一个会话处理。</p>
+<p>图 3 展示了该示例中的组件，以及发票在各个组件间从财务系统传至 agent、再返回财务系统的过程。</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-22647-3.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-22647-3.png" alt="发票如何从财务系统流转至发票检查 agent 并返回"></a></p>
+<p>图 3：发票检查 agent 的架构</p>
+<p>下表描述了各个组件为 agent 提供的能力。</p>
+<table><thead><tr><th><strong>组件</strong></th><th><strong>提供的能力</strong></th></tr></thead><tbody><tr><td>执行环境（AgentCore runtime）</td><td>含有发票文件的工作区，agent 在其中运行 Python 来检查各项明细和总额</td></tr><tr><td>采购 MCP 服务器</td><td>在环境内运行，通过 <code>allowed_tools</code> 公开 <code>get_order</code> 和 <code>get_delivery</code>。</td></tr><tr><td><code>invoice-policy</code> skill</td><td>以自然语言表述财务团队的规则：发票、订单及交付信息应一致。对任何比订单高出 2% 以上的价格，暂停付款。Skill 用于指导 agent，本身不会强制执行该规则。</td></tr><tr><td>AgentCore gateway 后的财务工具</td><td><code>hold_payment</code> 和 <code>clear_hold</code>。AWS Lambda 函数发起调用，只有该函数从 AWS Secrets Manager 读取 API key。由财务 API（而非 agent 的指令）决定此调用方能够执行哪些操作。</td></tr><tr><td>触发器 Lambda 和 Amazon DynamoDB</td><td>你的应用。发票到达或变更时启动一个轮次，将每张发票映射到对应的会话 ID。</td></tr></tbody></table>
+<h3>第 1 轮：“我们应该支付这张 $18,400 的发票吗？”</h3>
+<p>你的应用发送一条消息。BMA 自行完成轮次剩余工作：借助模型推理、调用工具、在你的环境中运行代码，并返回一个响应。在这里，agent 将发票与订单和交付情况对比，发现多收了 $2,400，进而调用 <code>hold_payment</code>。图 4 展示了它记录的条目。</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-22647-4.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-22647-4.png" alt="第 1 轮的示例性会话记录，列出 agent 的条目和推理摘要"></a></p>
+<p>图 4：第 1 轮的示例性会话记录，推理行均为摘要</p>
+<h3>第 2 轮，同一会话：“对方重新发来一张 $16,000 的发票。现在可以了吗？”</h3>
+<ol><li>你的应用让 agent 能够获取更正后的发票，例如将其放在工作区中，然后只发送新消息。Agent 已经知道第 1 轮中多收了 $2,400。</li><li>它检查更正后的发票：400 个，每个 $40，与订单一致。</li><li>它调用 <code>clear_hold</code>。人员完成付款。你的应用导出财务团队必须保留的条目，然后删除会话。</li></ol>
+<p>图 4 中的每一行都是轮次结束后可以列出的持久条目，包括每条命令的退出码和每次工具调用的结果。财务团队可以在会话仍存在时，或者通过你的应用导出的记录，从这些条目准确了解付款被暂停的原因。</p>
+<p>该示例展示了 BMA 背后的基本模式。这种模式也适用于类似应用，例如理赔处理、访问权限审查和合同检查等。其他许多使用场景同样能从 BMA 中受益。</p>
+<h2>入门</h2>
+<p>要开始使用，请创建一个没有执行环境的会话。这样无需构建容器，也不需要主机，可以先了解 API，随后再添加计算资源。</p>
+<p>你也可以参考 GitHub <a href="https://github.com/openai-on-aws/bedrock-managed-agents">仓库</a>，获取分步说明和各种示例。</p>
+<h3>前置条件</h3>
+<p>运行示例之前，请确保具备以下条件：</p>
+<ul><li>在 BMA 可用区域中的 AWS 账户（参阅<a href="https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/#supported-regions-and-pricing">支持的区域和定价</a>）。</li><li>能访问该区域中受 BMA 支持的 OpenAI 模型。BMA 接受模型的推理配置文件 ID，例如 <code>global.openai.gpt-5.6-luna</code>，而不是基础模型 ID，例如 <code>openai.gpt-5.6-luna</code>。前缀取决于区域。<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-prerequisites.html#bedrock-managed-agents-openai-prerequisites-select-a-model">文档</a>列出了应使用的 ID。</li><li>两个 IAM 身份。你的代码使用 IAM 角色会话中的凭证调用 BMA API；IAM 用户和根用户会被拒绝。BMA 本身承担标有 <code>ManagedAgentsExecutionRole=enabled</code> 的会话角色，你将该角色的 ARN 作为 <code>role_arn</code> 传入。<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-prerequisites.html">设置权限和前置条件</a>说明了如何创建二者。</li><li>Python 3.12 或更高版本、AWS 命令行界面（AWS CLI）第 2 版，以及 <code>openai[bedrock]</code> 和 <code>boto3</code> 软件包。</li></ul>
+<h3>API 一览</h3>
+<p>创建一次 agent 后，每个会话都会经历四个阶段。所有路径都位于 <code>https://bedrock.&lt;region&gt;.amazonaws.com</code>。</p>
+<table><thead><tr><th><strong>步骤</strong></th><th><strong>调用</strong></th><th><strong>功能</strong></th></tr></thead><tbody><tr><td>创建 agent（一次）</td><td><code>POST /openai/v1/agents</code></td><td>存储模型、指令、工具及 IAM 角色。返回 <code>agent_id</code>。</td></tr><tr><td>1. 创建</td><td><code>POST /openai/v1/agents/sessions</code></td><td>根据 <code>agent_id</code> 和可选的执行环境启动会话。可以携带首条消息。</td></tr><tr><td>2. 提交</td><td><code>POST /openai/v1/agents/sessions/{id}/events</code></td><td>发送消息来开始轮次，或者发送取消请求来停止运行中的轮次。调用立即返回，轮次在后台运行。</td></tr><tr><td>3. 观察</td><td><code>GET .../sessions/{id}/events</code> 和 <code>GET .../sessions/{id}/items</code></td><td>通过事件流式传输实时进度。条目是消息、推理、工具调用和命令的持久记录，因此断开连接后应读取这些条目。</td></tr><tr><td>4. 结束</td><td><code>DELETE /openai/v1/agents/sessions/{id}</code></td><td>删除会话。你的 runtime 和工作区文件会一直保留，直到你将其删除。</td></tr></tbody></table>
+<h3>启动你的第一个会话</h3>
+<p>以下示例使用 OpenAI Python SDK 演示这四个阶段。它创建一个 agent、创建携带首条消息的会话、等待该轮次完成，然后发送一条依赖上一轮结果的后续消息。最后读取条目并清理。发送后续消息前，它先打开事件流，以确保不会遗漏任何事件。由于没有执行环境，该示例测试的是会话状态，而不是工具。运行前，将 <code>BMA_ROLE_ARN</code> 设为会话角色的 ARN，并可选择设置 <code>AWS_REGION</code>。</p>
+<p>首先安装包含 Amazon Bedrock provider 的 OpenAI Python SDK：</p>
+<pre><code>pip install 'openai[bedrock]&gt;=3.29.0'</code></pre>
+<p>然后运行以下脚本：</p>
+<pre><code>import os
+import sys
+from openai import OpenAI
+from openai.providers import bedrock
+
+region = os.environ.get(&quot;AWS_REGION&quot;, &quot;us-east-1&quot;)
+role_arn = os.environ.get(&quot;BMA_ROLE_ARN&quot;)
+if not role_arn:
+    sys.exit(&quot;Set BMA_ROLE_ARN to your session role's ARN.&quot;)
+
+# SigV4-signed for the &quot;bedrock&quot; service with your AWS credentials. No OpenAI API key.
+client = OpenAI(provider=bedrock(
+    region=region,
+    endpoint=&quot;runtime&quot;,
+    base_url=f&quot;https://bedrock.{region}.amazonaws.com/openai/v1&quot;,
+))
+
+FAILED = {&quot;agent.session.turn.failed&quot;, &quot;agent.session.turn.cancelled&quot;,
+          &quot;agent.session.failed&quot;, &quot;agent.session.environment.failed&quot;, &quot;error&quot;}
+
+
+def drain(session_id, events):
+    &quot;&quot;&quot;Print the answer and return when the turn ends; raise if it fails.&quot;&quot;&quot;
+    for event in events:
+        if event.type in FAILED:
+            raise RuntimeError(f&quot;{event.type} in session {session_id}&quot;)
+        if event.type == &quot;agent.session.turn.output_text.done&quot;:
+            print(event.to_json())
+        if event.type == &quot;agent.session.turn.completed&quot;:
+            return
+
+
+def wait_turn(session_id):
+    &quot;&quot;&quot;Wait for a turn that is already running (the first one, sent at create time).&quot;&quot;&quot;
+    with client.beta.agents.sessions.events.stream(
+        session_id, extra_query={&quot;stream&quot;: &quot;true&quot;}) as events:
+        drain(session_id, events)
+
+
+def run_turn(session_id, text):
+    &quot;&quot;&quot;Open the event stream, send one message, and wait for the turn to end.&quot;&quot;&quot;
+    with client.beta.agents.sessions.events.stream(session_id) as events:
+        client.beta.agents.sessions.events.create(
+            session_id,
+            events=[{&quot;type&quot;: &quot;agent.session.input.message&quot;,
+                     &quot;input&quot;: [{&quot;role&quot;: &quot;user&quot;,
+                                &quot;content&quot;: [{&quot;type&quot;: &quot;input_text&quot;, &quot;text&quot;: text}]}]}],
+        )
+        drain(session_id, events)
+
+
+# Create an agent once: model, instructions, and the IAM role it runs as.
+agent = client.beta.agents.create(
+    name=&quot;hello-bma&quot;,
+    model=&quot;global.openai.gpt-5.6-luna&quot;,
+    instructions=&quot;You are a concise assistant.&quot;,
+    extra_body={&quot;role_arn&quot;: role_arn},
+)
+
+session = None
+try:
+    # 1. Create a session. Without an execution environment, it must carry the first message.
+    session = client.beta.agents.sessions.create(
+        agent_id=agent.id,
+        environment={&quot;type&quot;: &quot;none&quot;},
+        input=&quot;Remember the number 7. Reply with only OK.&quot;,
+        stream=False,
+    )
+    # 2. Wait for turn 1, then submit turn 2, which depends on it.
+    wait_turn(session.id)
+    run_turn(session.id, &quot;Double the number you remembered. Reply with only the result.&quot;)
+    # 3. Observe the durable record of both turns, in order.
+    for item in client.beta.agents.sessions.items.list(session.id, order=&quot;asc&quot;).data:
+        print(item.type)
+finally:
+    # 4. Finish. Agents and sessions are never deleted automatically.
+    if session:
+        client.beta.agents.sessions.delete(session.id)
+    client.beta.agents.delete(agent.id)</code></pre>
+<p>每一轮都会打印一个 JSON 事件，其中第一轮的响应文本为 <code>OK</code>，第二轮为 <code>14</code>，表明会话在两轮之间保留了这个数字。随后，脚本打印两轮中的条目类型，在结束时删除会话和 agent。在自己的应用中保留 agent，并根据其 ID 启动更多会话即可。</p>
+<h3>为 agent 提供计算资源</h3>
+<p>若要让 agent 运行命令、处理文件，只需更改 <code>environment</code> 参数。在前面的代码中，用下面的值替换 <code>environment={&quot;type&quot;: &quot;none&quot;}</code>，即可在 AgentCore runtime 上运行 agent：</p>
+<pre><code>environment={
+    &quot;type&quot;: &quot;aws_bedrock_agentcore&quot;,
+    &quot;runtime_arn&quot;: &quot;arn:aws:bedrock-agentcore:us-east-1:111122223333:runtime/example-runtime&quot;,
+    &quot;runtime_qualifier&quot;: &quot;DEFAULT&quot;,
+    &quot;workspace_directory&quot;: &quot;/home/app/workspace&quot;,
+    &quot;capability_directories&quot;: [&quot;/opt/bma/plugins&quot;],
+}</code></pre>
+<p>Runtime 必须包含 exec server（<code>codex exec-server</code>）。要构建这样的 Runtime，请参阅 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-bma.html">开始在 AgentCore runtime 上使用 Amazon Bedrock Managed Agents</a>。会话角色还需要对该 Runtime 拥有 <code>bedrock-agentcore:InvokeAgentRuntime</code> 和 <code>bedrock-agentcore:StopRuntimeSession</code> 权限。</p>
+<p>对于自托管环境，使用创建会话时返回的环境 ID，在自己的主机上启动 <code>codex exec-server</code>。</p>
+<h3>BMA 如何与你的环境配合</h3>
+<p>在两种有计算资源的选项中，均由 BMA 运行 agent 循环，exec server 向外连接 BMA 端点，而不会反向连接。不同的是由谁、何时启动 exec server。图 5 和图 6 展示了两种选项各自的轮次。</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-22647-5.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-22647-5.png" alt="使用自托管环境的一个轮次，其中你在自己的主机上运行 exec server"></a></p>
+<p>图 5：使用自托管环境的轮次</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-22647-6.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-22647-6.png" alt="使用 AgentCore runtime 的一个轮次，其中 AWS 在托管计算资源上运行 exec server"></a></p>
+<p>图 6：使用 AgentCore runtime 的轮次</p>
+<h2>安全与治理</h2>
+<p>BMA 使用与其他工作负载相同的 AWS 控制机制。以下章节介绍谁能做什么、如何处理不可信输入、BMA 存储什么，以及如何进行审计。</p>
+<h3>身份与授权</h3>
+<p>BMA 全流程使用 IAM。三种身份分别承担不同职责，各自拥有最小权限：</p>
+<p><strong>调用方</strong>是你的应用。它创建 agent 和会话、发送消息，使用 IAM 角色会话，通过 SigV4 为每个请求签名。IAM 用户和根用户会被拒绝。它还需要将会话角色传递给 BMA 的权限。</p>
+<p><strong>会话角色</strong>是 BMA 为执行 agent 工作而承担的角色：用于调用模型，并在使用 AgentCore runtime 时启动 Runtime。BMA 仅承担标有 <code>ManagedAgentsExecutionRole=enabled</code> 的角色；你可以将其权限限制为 agent 应当使用的模型。</p>
+<p><strong>执行环境身份</strong>是命令和本地工具执行所用的身份：AgentCore runtime 的执行角色；如果使用自托管，则是主机的 IAM 角色和操作系统用户。</p>
+<p>Agent 的命令和本地工具（包括本地 MCP 服务器）能够访问执行环境身份能够访问的所有内容。通过 AgentCore gateway 访问的远程工具不在执行环境中运行，因此应在网关及其后方的工具中对这些工具授权。为执行环境提供专用工作区，并只给予任务需要的文件、凭证、网络目标和工具。不要在 runtime 中存放部署凭证。</p>
+<p>关于策略、信任关系及条件键，请参阅<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-prerequisites.html">设置权限和前置条件</a>。</p>
+<p>Agent 往往依据你无法控制的输入执行操作，例如文档、Web 内容，或者上述示例中的发票。因此，在进入生产环境之前就要做好准备。应将这些内容以及所有工具结果视为不可信的，因为它们可能携带试图改变 agent 行为的指令（提示词注入）。对于存在外部影响的操作，要让人参与其中。考虑你的场景是否还需要内容过滤、敏感信息保护或事实依据核查，例如 Amazon Bedrock Guardrails 提供的相关功能。使用真实场景输入和对抗性输入测试 agent。</p>
+<h3>数据</h3>
+<p>BMA 保留运行会话所需的信息，即对话条目和事件。它们在 Amazon Bedrock 中存储于会话所在区域，直到你删除会话。默认情况下，BMA 使用 AWS 所有的密钥对存储内容进行静态加密。你也可以选择使用自己 AWS 账户中的客户托管 AWS Key Management Service（AWS KMS）密钥加密数据。</p>
+<h3>监控</h3>
+<p>AWS CloudTrail 将 BMA API 的调用记录为 Amazon Bedrock 事件，以 IAM 操作作为事件名，例如 <code>CreateOpenAISession</code>。管理事件会自动记录。发送事件以及读取会话的条目、事件和子 agent 均为数据事件。要记录数据事件，请为 <code>AWS::Bedrock::OpenAISession</code> 资源类型添加高级事件选择器。CloudTrail 数据事件按规定收费。</p>
+<p>关于更多细节，请参阅文档中的<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-security.html">安全与 IAM</a>。</p>
+<h2>支持的区域和定价</h2>
+<p>预览版在部分 AWS 区域可用。完整列表请参阅<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html#bedrock-managed-agents-openai-supported-regions-and-endpoints">支持的区域和端点</a>。</p>
+<p>预览期间使用 BMA 不收取单独费用。你需要按照标准费率支付 OpenAI 模型推理费用，以及 agent 所使用的 AWS 资源的费用。请参阅 <a href="https://aws.amazon.com/bedrock/pricing/">Amazon Bedrock 定价</a> 和 <a href="https://aws.amazon.com/bedrock/agentcore/pricing/">Amazon Bedrock AgentCore 定价</a>。</p>
+<h2>结论</h2>
+<p>借助 Amazon Bedrock Managed Agents for OpenAI，你可以专注于构建自己的特色 agent。你决定 agent 做什么、可以访问哪些工具，而不必自行构建、维护 agent 循环。BMA 运行执行工作的 Codex harness，跨轮次保留各会话历史，编排子 agent，并将每一步记录为可供你检查的条目。推理和会话状态留在 Amazon Bedrock 上，工具运行在你控制的计算资源上。</p>
+<p>我们根据客户分享的生产环境 agent 运行情况构建了 BMA，并持续依据你们的反馈开发。欢迎尝试使用，并通过 AWS re:Post 或你的 AWS 客户团队分享反馈。</p>
+<p>如要继续构建及了解更多详情，请参阅 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html">Amazon Bedrock Managed Agents for OpenAI 文档</a> 和<a href="https://github.com/openai-on-aws/bedrock-managed-agents">示例仓库</a>。</p>
+<h2>关于作者</h2>
+<ul><li>Fahad Ahmed</li><li>Henry Ipince</li></ul>]]></content:encoded>
     </item>
     <item>
-      <title>Design for fast-changing models: Managing foundation model e…</title>
+      <title>为快速迭代的模型做好设计：Amazon Bedrock 基础模型生命周期终止管理</title>
       <link>https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/</link>
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/</guid>
       <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
-      <description>完整标题：Design for fast-changing models: Managing foundation model end-of-life on Amazon Bedrock</description>
+      <description>原文标题：Design for fast-changing models: Managing foundation model end-of-life on Amazon Bedrock</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/fe812e200199&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/fe812e200199&amp;lang=en">English</a></p>
+<h1>为快速迭代的模型做好设计：Amazon Bedrock 基础模型生命周期终止管理</h1>
+<p>设想一个团队正在 Amazon Bedrock 上运行面向客户的对话式 AI 工作负载。它部署在 20 多个 AWS 区域，服务数百万最终用户，自两年多前上线起便固定使用同一个基础模型（FM）。应用正常运行，模型表现符合预期；很长一段时间里，没人有理由去改动模型 ID。</p>
+<p>然后，AWS Health 发来一则弃用通知：工作负载依赖的模型版本将转为 Legacy（旧版）状态，并且会比团队预期更早到达生命周期终止（EOL）。这种计划外迁移可能让工程团队不堪重负，不得不逐区域重定向应用代码。根据主权要求、目标模型可用性和跨区域推理选项，各区域的端点可能不同。有人要求对为什么“没有更提前通知”进行根本原因分析，尽管该模型早已提供两年多，事实上倒计时从那时起就一直在进行。</p>
+<p>近期，我们已经在真实的企业工作负载中见到过这类故事的不同版本，它们具有一个共同点：基础模型被当作固定依赖项，而不是具有生命周期的版本化组件。一个令人不安的事实是，这些变化本不应该令人意外。Amazon Bedrock 上的基础模型有公开的三状态生命周期，其机制与平台团队已经定期据此制定计划的 <a href="https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html">Amazon Elastic Kubernetes Service（Amazon EKS）Kubernetes 版本日历</a> 或 <a href="https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html">Amazon Relational Database Service（Amazon RDS）for PostgreSQL 发布日历</a> 没有实质差别。只是团队还没有像对待集群和数据库那样，将同样的运营管理规范应用于模型。</p>
+<p>本文介绍如何将模型生命周期管理作为一项基础设施管理规范来建立，而不是事后补救。你应该在模型到达 EOL 前做好准备，而不是等收到 Legacy 通知后才作出反应。这种准备必须融入开发生命周期，也就是说，你的工作负载应当能够像进行日常操作一样评估并切换到其他模型；在设计时便作出决定，而非面对紧迫期限再改造系统。</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/09/ML-22267-1.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/09/ML-22267-1.png" alt="基础模型生命周期的三状态示意图：Active、Legacy 和 End-of-Life，准备工作在设计阶段提前安排于 Active 状态。"></a></p>
+<p>图 1：基础模型生命周期的三种状态，在设计阶段的 Active 状态下进行准备工作</p>
+<h2>心智模型：三种状态与已经开始的倒计时</h2>
+<p>Amazon Bedrock 上的每个模型都处于以下三种状态之一，可以在控制台、<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html">模型卡</a>以及 <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetFoundationModel.html">GetFoundationModel</a> 和 <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListFoundationModels.html">ListFoundationModels</a> API 响应的 <code>modelLifecycle</code> 字段中查看：</p>
+<ul><li><strong>Active（正常维护）</strong> – 提供商正在积极维护模型。这是生产依赖项所应处于的状态。</li><li><strong>Legacy（旧版）</strong> – 模型按计划退出服务，且已有公开的 EOL 日期。你仍可以继续调用它，但限制立即生效（见下节说明）。</li><li><strong>End-of-Life（EOL，生命周期终止）</strong> – 某个区域内模型的 EOL 日期到来后，AWS 会在该区域移除模型，发送至该区域模型的请求将失败。EOL 日期可能因区域不同而不同，因此必须检查工作负载运行的每个区域的日期。你必须在日期到来之前更新应用代码。甚至查找元数据也会失败。在 Claude 3 Haiku 于 2026 年十一月达到 EOL 后调用 <code>GetFoundationModel</code>，会返回 <code>ResourceNotFoundException</code>，并显示消息 “This model version has reached the end of its life. Use an active model version instead.” 仍指向该模型 ID 的代码路径也会同样失效。</li></ul>
+<p><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html">Amazon Bedrock 模型生命周期策略</a>中有三个细节会影响你应当如何制定计划。</p>
+<p>首先，通知期是一个下限，且比大多数团队设想的要短。对于 2026 年九月 7 日及之后推出的模型，模型卡会显示一个“最早 EOL 日期”（EOL no sooner than），并注明 Legacy 通知期为 6 个月或 45 天。大多数模型为 6 个月，但有些模型只有 45 天。对于大规模工作负载，45 天的窗口不足以完成评估、重新设计提示词、回归测试、获取配额并跨区域推出新版本。如果你的迁移手册假定始终会有六个月的时间，那就存在潜在的运营风险。2026 年九月 7 日之前推出的模型遵循<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html">早期策略</a>：在 Amazon Bedrock 上至少提供 12 个月，并至少处于 Legacy 状态 6 个月。对于 EOL 日期在 2026 年二月 1 日之后的模型，处于 Legacy 状态至少 3 个月后，会进入公共延长访问阶段（按照提供商设定的较高价格计费）。</p>
+<p>其次，公布 Legacy 状态的那一刻，倒计时开始，你的选项开始收窄。在 Legacy 阶段：</p>
+<ul><li>新客户采用该模型会受到限制。</li><li>现有工作负载如果 15 天不活动，可能失去访问权限。如果你有一个只是偶尔调用的备用模型或灾难恢复模型，这就是一个实际问题。</li><li>无法为该模型新建 Provisioned Throughput（预置吞吐量），且模型自定义（微调）受到限制。</li><li>在公共延长访问阶段，增加配额的请求通常不会被批准，因此不能指望在退出时扩大规模。</li></ul>
+<p>实际影响是，“它仍然能够工作”并不等于“可以安全地依赖它”。当模型处于 Legacy 时，你可以利用的时间已经固定且不断减少，无法再做的事情却越来越多。如果等收到 Legacy 通知后才开始计划，相当于一场竞赛从落后状态起跑。</p>
+<p>第三，生命周期状态按区域划分。同一个模型在不同区域可能具有不同的 Legacy 和 EOL 日期；在某个区域处于 Active 状态的模型，在另一区域可能已安排达到 EOL。对于多区域工作负载，“这个模型什么时候退出服务？”的答案不是一个日期，而是一组日期矩阵。这是一个常见原因：在 <code>us-east-1</code> 中看起来已经完成的迁移，可能在 <code>eu-west-2</code> 或 <code>ap-southeast-1</code> 中引发紧急处置。</p>
+<h2>为什么这是基础设施生命周期问题</h2>
+<p>平台团队已经知道如何完成这类工作。构成工作负载的大多数 AWS 服务都经过版本化管理，AWS 会为每项服务公布生命周期：一个版本或引擎最初是当前版本，随后被弃用并公布支持终止日期，最后退出服务或强制升级。操作系统镜像、容器 runtime、托管数据库引擎、Kubernetes 版本、无服务器函数中的语言运行时以及 API 版本，都遵循某种形式的此类模式。成熟团队不把这些状态变更当作意外；他们记录何处运行何种版本，跟踪公开的支持终止日期，持续保持经过测试的升级路径可用，并按计划执行。</p>
+<p>两个熟悉的例子足以说明这一点。Amazon EKS 发布 Kubernetes 版本支持日历，版本会进入延长支持期，最终被强制升级。Amazon RDS 和 Amazon Aurora 会发布引擎标准支持终止日期，团队据此安排维护窗口。在这两种情况下，相关工作之所以是日常事务，不是因为升级简单，而是因为它已被预期并列入日程。</p>
+<p>所有这些场景遵循同样的管理规范：维护版本化依赖项的清单、跟踪公开的生命周期终止日历、保持经过测试的升级路径可用，然后按计划执行，而不是响应告警才处理。对于管理良好的平台团队，弃用日期不是一个事件，而是路线图中的一个日期。</p>
+<p>Amazon Bedrock 的基础模型也是同类依赖项。它经过版本化管理，有公开的生命周期，并且终将退出服务。唯一缺少的是团队已经应用于其余 AWS 环境的运营管理工作。那些两年前将模型 ID 硬编码后，从未建立清单、日历或升级路径的团队，会受到损害。成功的团队则将模型达到生命周期终止视为任何其他版本化依赖项的弃用：预期之中、按计划进行、平淡无奇。</p>
+<h2>反面模式：等待 Legacy 通知</h2>
+<p>我们希望纠正以下失败模式：把 Legacy 邮件当作工作开始的触发条件。到收到邮件时，你可能仅剩 45 天，而且不同区域的准备时间不同。如果工作负载跨越可用性受限的区域或具有数据驻留要求，你的替换选项可能恰好在最缺少回旋余地的区域受到限制。</p>
+<p>更深层的问题在于，最后一刻的迁移不仅是进度风险，也是 <em>质量</em> 风险。替换基础模型不同于给程序库打补丁。面对相同提示词，较新的模型可能有不同的响应方式、改变输出格式，并影响延迟和 token 消耗特征。妥善开展评估需要时间和真正的测试框架。将其压缩到紧迫的期限内，评估就沦为猜测；在面向客户的关键路径上依赖猜测，很快会损害信任。</p>
+<h2>将模型生命周期准备纳入你的开发生命周期</h2>
+<p>解决办法是将这项工作前移至设计阶段。我们推荐将下列管理规范融入你在 Amazon Bedrock 上的开发方式，使模型达到 EOL 成为日常切换，而不是一个项目。</p>
+<h3>1. 保持一份动态的模型-区域依赖清单</h3>
+<p>无法掌握的情况，就无法制定计划。建立并维护工作负载在各个区域调用的每个模型的清单，映射到依赖该模型的应用和代码路径。以编程方式获取生命周期状态，而不是手工阅览公告。示例如下：</p>
+<pre><code>MODEL=&quot;anthropic.claude-sonnet-5-5&quot;
+QUERY='modelDetails.modelLifecycle.{status:status,legacy:legacyTime,eol:endOfLifeTime}'
+for region in us-east-1 eu-central-1 ap-southeast-2; do
+  echo &quot;== $region ==&quot;
+  aws bedrock get-foundation-model --region &quot;$region&quot; --model-identifier &quot;$MODEL&quot; \
+    --query &quot;$QUERY&quot; --output json
+Done
+
+== us-east-1 ==
+{
+  &quot;status&quot;: &quot;ACTIVE&quot;,
+  &quot;legacy&quot;: null,
+  &quot;eol&quot;: null
+}
+
+== eu-central-1 ==
+{
+  &quot;status&quot;: &quot;ACTIVE&quot;,
+  &quot;legacy&quot;: null,
+  &quot;eol&quot;: null
+}
+
+== ap-southeast-2 ==
+{
+  &quot;status&quot;: &quot;ACTIVE&quot;,
+  &quot;legacy&quot;: null,
+  &quot;eol&quot;: null
+}</code></pre>
+<p>对于 Claude Sonnet 5.5 等当前模型（撰文时较新的模型），<code>status</code> 返回 <code>ACTIVE</code>，且日期字段为空。当模型转为 Legacy 时，<code>status</code> 将变为 <code>LEGACY</code>，并填充 <code>legacyTime</code> 和 <code>endOfLifeTime</code>，这样，各区域制定计划所依据的 EOL 日期便直接来自 API。</p>
+<p>定期运行此检查，将结果与其他依赖清单放在一起存储；当工作负载使用的任意模型切换为 LEGACY 或出现 EOL 日期时发出告警。同时对照 <a href="https://health.aws.amazon.com/health/status">AWS Health Dashboard</a>、控制台告警和模型弃用邮件通知，确保通知发送至受到监控的分发列表，而不是无人值守的根账户邮箱。</p>
+<h3>2. 将模型 ID 视为配置，而非硬编码常量</h3>
+<p>如果模型 ID 被编译进十几个服务的应用代码中，那么每次 EOL 都会变成一次跨服务协同修改代码并部署的工作。将模型 ID（以及推理配置文件）外部化至应用在运行时读取的配置中。目标是：切换模型只需要通过流水线验证的配置改动，而不是跨多个仓库查找源码进行编辑。仅这一步就可以将逐区域的紧急应对变成受控发布。</p>
+<h3>3. 保持常备的评估框架</h3>
+<p>最后一刻迁移之所以危险，是因为你无法快速证明替代模型足够可靠。可以通过保留可复用的评估框架来解决这个问题：为每条关键路径准备一组有代表性的输入<em>黄金集（golden set）</em>、预期输出或评分标准，以及重要的业务指标（任务完成情况、上报升级率、延迟、单次请求成本）。当出现替代候选模型时，运行该框架，你就能在几天而不是几周内得到基于证据的答案。这就相当于模型领域的预发布集群升级测试，即每次版本升级前 EKS 团队都会执行的测试。</p>
+<p>此外，Amazon Bedrock 定期添加新模型，而较新的模型可能在能力、延迟或成本方面更适合你的工作负载。如果你拥有可信的评估框架，甚至可以在 Legacy 公告发布前判断迁移至新模型是否具有商业收益。</p>
+<h3>4. 在设计时预先验证替代模型的适用性</h3>
+<p>这是整个管理规范的核心。在选择模型时，也选好备用模型。对于生产环境中的每一项模型依赖，确定至少一个工作负载能够迁移至的替代模型，对其进行初步验证并记录在设计中。提前完成这些工作还可以在有时间调整设计时识别出下列硬性约束：</p>
+<ul><li><strong>区域可用性——</strong> 你首选的替代模型在工作负载运行的每个区域都可用吗？各区域的 EOL 日期不同，意味着答案往往是“还不可用”。</li><li><strong>数据驻留与主权——</strong> 如果合同规定工作负载必须使用区域内推理，那么跨区域推理就不是有效的备用方案，替代模型必须存在于该区域。</li><li><strong>生命周期独立性——</strong> 确保备用模型不太可能与主模型同时退出服务。优先选用较新的模型；如果模型卡显示“最早 EOL 日期”（EOL no sooner than），则选择该日期晚于主模型的备用模型。</li><li><strong>自托管开放权重模型作为兜底——</strong> 在托管容量受限或不存在区域内的托管替代模型时，可在 Amazon Elastic Compute Cloud（Amazon EC2）、Amazon EKS 或 Amazon SageMaker AI 上自托管开放权重模型（例如 Llama、Mistral、Qwen 或 Gemma），这可能是现实可行的备用方案。这是一项会影响成本与运营的设计决策，应从一开始就纳入架构。注意，闭源权重模型无法自托管；如果主模型的权重不开放，就必须使用评估框架来独立验证开放权重备用模型的适用性。</li></ul>
+<p>备用模型的选择并非永久不变。新模型会推出，备用模型也会随主模型一起老化。每六个月使用评估框架重新验证各备用模型的适用性。当其中任何一个模型转为 Legacy，或你的区域出现新候选模型时，也应立即进行重新验证。</p>
+<p>在设计时确定替代模型，便可以遵守核心原则：你的开发生命周期应当假定模型会发生变化。一个只为单个模型、单一区域配置、一套提示词而构建的工作负载，终究会迎来糟糕的一个月。</p>
+<h3>5. 将模型生命周期列入运营日历</h3>
+<p>最后，要将这一流程常规化。将模型 EOL 跟踪纳入你审查 EKS 版本、RDS 引擎弃用和证书到期的同一周期。每月审查一次模型-区域清单。模型进入 Legacy 时，在第一天而不是第三十天启动迁移工作。如果很少调用的模型（备用模型）进入 Legacy，可通过合成流量使其保持活跃。目标是让团队觉得模型到达 EOL 和 Kubernetes 次版本升级一样，平稳无事。</p>
+<h2>模型生命周期准备核对清单</h2>
+<p>将其用作初始运行手册，并根据实际环境进行调整：</p>
+<ul><li>按区域列出工作负载调用的所有模型，将其映射至所属应用和代码路径。</li><li>定期获取 <code>modelLifecycle</code> 状态，并在模型转为 Legacy 或新公布任何 EOL 日期时发出告警。</li><li>确认弃用通知被路由至受到监控的分发列表，并将 AWS Health Dashboard 接入你的运营工具。</li><li>将每个模型 ID 和推理配置文件外部化为配置。</li><li>为每个关键路径维护一套“<em>黄金集</em>”评估框架。</li><li>针对各个生产模型，记录预先验证适用性的替代方案，并确认其符合区域可用性和数据驻留约束。</li><li>在设计时确定对于受限区域或具有主权要求的区域，自托管开放权重模型是否将作为兜底。</li><li>在与其他 AWS 服务版本规划相同的运营周期内审查清单。</li></ul>
+<h2>成本和安全考虑</h2>
+<p><strong>成本——</strong> 提前规划比临时应对更便宜。在模型的公共延长访问阶段，价格可能上涨至提供商设定的费率，通常不会批准配额增加，因此延迟迁移可能导致成本更高、扩展能力更低。较新的模型经常会改变 token 消耗和延迟特征，因此应基于自己的流量重新测试每次请求的成本，而不是假定相同。任何具体数字都应结合你的工作负载进行验证。自托管开放权重备用模型将成本从按 token 计费的推理转移到由你配置和运营的 GPU 容量，只有提前对此制定计划，它在经济上才可能合理可行。</p>
+<p><strong>安全与合规——</strong> 仓促迁移时，容易遗漏控制措施。在设计阶段预先验证替代模型适用性，意味着备用模型已通过与主模型相同的数据处理、护栏和合规审查。在清单中明确记录数据驻留边界，确保没有任何故障切换路径会将受监管的流量路由到不允许跨越的边界之外。如果自托管备用模型，则必须满足被替换的托管服务所达到的同等安全标准。</p>
+<h2>下一步</h2>
+<p>完成上述基础工作后，还可以考虑以下扩展：</p>
+<ul><li>将 AWS CloudTrail 的 <code>InvokeModel</code>、<code>Converse</code> 和 <code>ConverseStream</code> 事件与你的代码和基础设施即代码仓库建立关联，从而自动维护依赖项清单，使模型-区域映射自行更新。</li><li>将生命周期告警接入你的变更管理系统，使转为 Legacy 状态时自动创建一个可追踪的迁移任务，并以 EOL 日期作为到期日。</li><li>将评估框架构建成共享服务，使每个团队按照一致、可审计的标准验证替代模型的适用性。</li></ul>
+<h2>结论</h2>
+<p>Amazon Bedrock 上的基础模型是具有公开三状态生命周期的版本化基础设施，它们将按可提前查看的时间表达到生命周期终止。那些将模型视为永久不变并等收到 Legacy 通知才行动的团队容易猝不及防。而保持从容的团队则像对待 Amazon EKS 版本升级或 Amazon RDS 引擎弃用一样对待模型 EOL：记录清单、列入日程、进行演练。要在模型达到 EOL 前做好准备，记住 Legacy 公告发布时倒计时立即开始，并设计开发生命周期，使评估及切换至其他模型成为事先规划好的日常操作，而不是临时发现的紧急事件。</p>
+<h2>关于作者</h2>
+<ul><li>Vishal Karlupia</li><li>Justin Marks</li><li>Julio Cesar Chaves Fernandez</li><li>Ritika Mittal</li><li>Kris Schultz</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>在 Amazon Bedrock AgentCore 中为您的 AI 代理引入第三方护栏</title>

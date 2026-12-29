@@ -9,10 +9,16 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-google_gemini.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>Gemini API release notes — December 22, 2026</title>
+      <title>Gemini API 发布说明（2026 年 12 月 22 日）</title>
       <link>https://aistudio.google.com/docs/changelog#12-22-2026</link>
       <guid isPermaLink="true">https://aistudio.google.com/docs/changelog#12-22-2026</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Gemini API release notes — December 22, 2026</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=google_gemini/b66f581ef0fc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=google_gemini/b66f581ef0fc&amp;lang=en">English</a></p>
+<h2>2026 年 12 月 22 日</h2>
+<ul><li><strong>Agent 模板、有状态的托管 Agent 及 <code>base_environment</code> 弃用（2027 年 1 月 15 日生效）</strong>：在</li></ul>
+<p><code>v1beta</code> 中发布了支持版本管理的 <a href="https://aistudio.google.com/docs/custom-agents#agent-templates">Agent 模板</a> （<code>/v1beta/agents/templates</code>）、<code>PATCH /v1beta/agents/{id}</code>，以及由 Agent 持有的持久化环境 （<code>Agent</code> 上的 <code>environment</code> 和 <code>environment_id</code>）。使用 <code>environment</code> 或基于 <code>template</code> 创建的托管 Agent 会配置一个持久化沙箱，并在多次交互中自动复用它 （调用 <code>interactions.create</code> 时省略 <code>environment</code> 即可恢复该环境；删除 Agent 也会删除其持有的环境）。</p>
+<p><code>Agent.base_environment</code> 现已弃用，计划于 <strong>2027 年 1 月 15 日</strong> 移除。现有的 <code>base_environment</code> 调用在过渡期内仍可原样使用，但不能在同一次创建调用中与 <code>environment</code> 或 <code>template</code> 组合使用。切换前请阅读 <a href="https://aistudio.google.com/docs/custom-agents#migrating-from-base-environment">从 <code>base_environment</code> 迁移</a>： 单用户持久化 Agent 可以切换到 <code>environment</code>，多用户或多租户 Agent 则应迁移到 Agent 模板， 以便为每位用户提供独立的环境。</p>]]></content:encoded>
     </item>
     <item>
       <title>Gemini Helium（gemini-helium）正式开放使用（GA）：在 Google AI Studio 和…</title>

@@ -9,7 +9,7 @@
 
 ## 全部文章（共 113 篇，按日期倒序；无日期条目列于最后）
 
-1. [Modular: Mojo Language Design: The Case for enum and union](https://www.modular.com/blog/mojo-language-design-the-case-for-enum-and-union)（2026-12-28）
+1. [Mojo 语言设计：为何采用 enum 和 union](https://www.modular.com/blog/mojo-language-design-the-case-for-enum-and-union)（2026-12-28） <!--orig:Modular: Mojo Language Design: The Case for enum and union-->
 2. [Modular：Modular 云上的一个提示、四个开放权重模型](https://www.modular.com/blog/one-prompt-four-open-weight-models-on-modular-cloud)（2026-12-21） <!--orig:Modular: One prompt, four open-weight models on Modular Cloud-->
 3. [Modular：ai&签署意向书，加入由 Modular 主导的联盟计划，以加速异构 AI 计算](https://www.modular.com/blog/ai-signs-letter-of-intent-to-join-alliance-program-led-by-modular-to-accelerate-heterogeneous-ai-compute)（2026-12-18） <!--orig:Modular: ai& Signs Letter of Intent to Join Alliance Program Led by Modular to Accelerate Heterogeneous AI Compute-->
 4. [Modular：MAX 26.8：覆盖 13 种架构的 20 个新模型，以及 Mojo 1.3：求和类型](https://www.modular.com/blog/max-26-8-20-new-models-across-13-architectures-and-mojo-1-3-sum-types)（2026-12-17） <!--orig:Modular: MAX 26.8: 20 new models across 13 architectures and Mojo 1.3: Sum types-->
