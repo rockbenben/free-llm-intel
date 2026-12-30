@@ -2,7 +2,7 @@
 import json
 import tempfile
 import unittest
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -200,13 +200,23 @@ class TestOfferExpiry(unittest.TestCase):
         self.assertNotIn("lingsante-3.1-flash", str(ant["free_models"]).lower())
         self.assertIn("1,000 Credits", profiles.get_guide_meta("ant_dtmaas", ant_day)["short"])
         self.assertNotIn("LingSante", profiles.get_guide_meta("ant_dtmaas", ant_day)["short"])
-        day = date(2027,1,1)
-        qiniu = c.sanitize_profile_view(profiles.get_provider_profile("qiniu"), day)
+        # Conatus has a vendor-defined end date which can be extended.
+        # Exercise both sides of the actual configured expiry, independently
+        # of the fixed Tencent acquisition cutoff below.
+        end = parse_deadline(profiles.get_guide_meta("qiniu")["tier_deadlines"]["limited"])
+        active_day = end.date() if isinstance(end, datetime) else end
+        expired_day = active_day + timedelta(days=1)
+        active = c.sanitize_profile_view(profiles.get_provider_profile("qiniu"), active_day)
+        self.assertIn("qiniu/conatus-free", str(active["free_models"]))
+        self.assertIn("每日 1 亿", active["free_quota"])
+        self.assertIn("limited", profiles.get_guide_meta("qiniu", active_day)["tiers"])
+        qiniu = c.sanitize_profile_view(profiles.get_provider_profile("qiniu"), expired_day)
         self.assertEqual(len(qiniu["free_models"]), 1)
         self.assertIn("nemotron-3-ultra", qiniu["free_models"][0])
         self.assertNotIn("每日 1 亿", qiniu["free_quota"])
-        self.assertIn("evaluation", profiles.get_guide_meta("qiniu", day)["tiers"])
-        self.assertNotIn("limited", profiles.get_guide_meta("qiniu", day)["tiers"])
+        self.assertIn("evaluation", profiles.get_guide_meta("qiniu", expired_day)["tiers"])
+        self.assertNotIn("limited", profiles.get_guide_meta("qiniu", expired_day)["tiers"])
+        day = date(2027,1,1)
         tencent = c.sanitize_profile_view(profiles.get_provider_profile("tencent_hunyuan"), day)
         self.assertEqual(tencent["free_quota"], "")
         self.assertIn("1 年", tencent["validity"])
