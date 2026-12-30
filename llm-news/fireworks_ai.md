@@ -9,7 +9,7 @@
 
 ## 全部文章（共 52 篇，按日期倒序；无日期条目列于最后）
 
-1. [Kimi K3.2 Flash on Fireworks: Moonshot AI’s first Flash model for professional work](https://fireworks.ai/blog/kimi-k3-2-flash-fireworks/)（2026-12-30）
+1. [Kimi K3.2 Flash 上线 Fireworks：月之暗面首款面向专业工作的 Flash 模型](https://fireworks.ai/blog/kimi-k3-2-flash-fireworks/)（2026-12-30） <!--orig:Kimi K3.2 Flash on Fireworks: Moonshot AI’s first Flash model for professional work-->
 2. [开放模型正在迅速改变构建人工智能代理的经济性](https://fireworks.ai/blog/open-models-are-rapidly-changing-the-economics-of-building-ai-agents/)（2026-12-23） <!--orig:Open models are rapidly changing the economics of building AI agents-->
 3. [隐私设计：Fireworks 应对上下文损坏危险的方法](https://fireworks.ai/research/privacy-by-design-fireworks-approach-to-the-dangers-of-context-corruption/)（2026-12-22） <!--orig:Privacy by design: Fireworks’ approach to the dangers of context corruption-->
 4. [Flex 和 Spot 推理现已全面上市，让始终在线的智能变得经济实惠](https://fireworks.ai/blog/flex-spot-generally-available/)（2026-12-22） <!--orig:Making always-on intelligence affordable with Flex and Spot inference, now generally available-->

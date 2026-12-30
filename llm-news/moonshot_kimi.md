@@ -26,7 +26,7 @@
 15. [Kimi-Audio](https://www.kimi.com/blog/kimi-audio)（2025-04-26）
 16. [Kimina-Prover Preview](https://www.kimi.com/blog/kimina-prover-preview)（2025-04-15）
 17. [Kimi-VL](https://www.kimi.com/blog/kimi-vl)（2025-04-10）
-18. [Muon 可扩展用于 LLM 培训](https://www.kimi.com/blog/moonlight)（2025-02-23） <!--orig:Muon is Scalable for LLM Training-->
+18. [Muon 可扩展用于 LLM 训练](https://www.kimi.com/blog/moonlight)（2025-02-23） <!--orig:Muon is Scalable for LLM Training-->
 19. [MoBA：长上下文 LLM 的块注意力混合](https://www.kimi.com/blog/moba)（2025-02-18） <!--orig:MoBA: Mixture of Block Attention for Long-Context LLMs-->
-20. [Kimi K1.5: Scaling Reinforcement Learning with LLMs](https://www.kimi.com/blog/kimi-k1-5)（2025-01-20）
+20. [Kimi k1.5：扩大大语言模型的强化学习规模](https://www.kimi.com/blog/kimi-k1-5)（2025-01-20） <!--orig:Kimi K1.5: Scaling Reinforcement Learning with LLMs-->
 21. [Mooncake：用于 LLM 服务的以 KVCache 为中心的分解架构](https://www.kimi.com/blog/mooncake)（2024-06-26） <!--orig:Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving-->

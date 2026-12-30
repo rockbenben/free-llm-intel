@@ -370,9 +370,10 @@
         "**Managed Agents（Agent 编排）** —— 赠送 **30 小时运行时长 + 500 次 web_search 工具调用，有效期 2 年**"
       ],
       "tier_caveats": [
-        "免费推理试用按模型分开，仅抵扣符合条件的在线推理；批量推理、插件和缓存存储等费用另计。安心体验模式下，官方现行说明为免费额度用尽后暂停服务，避免产生额外推理费。",
+        "免费推理试用按模型分开，仅抵扣符合条件的在线推理；批量推理、插件、知识库和缓存存储等费用另计。安心体验模式下，官方现行说明为免费额度用尽后暂停服务，避免产生额外推理费。",
         "仅方舟付费 Agent Plan 套餐：glm-5.3 已于 2026-12-22 10:00 停止向该模型的新用户提供服务，计划 2027-01-05 14:00 下线，建议 glm-5.4；kimi-k2.8-preview、deepseek-v4-flash 已于 2026-12-23 10:00 停止向该模型的新用户提供服务，计划 2027-01-06 14:00 下线，分别建议 kimi-k3.1-pro、deepseek-v4.1-flash（均 UTC+8）。此公告不代表普通按量 API 或安心体验模式的模型下线。",
-        "普通按量 Kimi-K3.2-Flash 在线推理缓存写入按成功写入的 token 数与有效期档位计费（5min ¥2/M token、1h ¥4/M token），不按存储时长累计；不等于新增免费额度。"
+        "普通按量 Kimi-K3.2-Flash 在线推理缓存写入按成功写入的 token 数与有效期档位计费（5min ¥2/M token、1h ¥4/M token），不按存储时长累计；不等于新增免费额度。",
+        "付费 Agent Plan Large 及以上新增支持 doubao-seed-audio-1.5，覆盖文生音频、多模态参考生音频、音频分轨和视频翻配；不代表普遍免费 API。"
       ],
       "preconditions": "注册火山引擎账号可领取符合条件的免费试用并创建 API Key；额度耗尽后需实名认证、手动开通后续服务。",
       "promotions": "Agent Plan Small/Medium 付费邀请活动（截止 2026-12-31）：实名邀请者获好友首单实付金额 5% 的套餐券，受邀新客首单 9.5 折，不计入免费推理额度。Small/Medium 前两个月 2.5 折普惠活动（截止 2027-03-31）：Small ¥9.9/月、Medium ¥49.9/月，每账号最多两个月且名额有限。连续包季 9.7 折、包年 9.5 折自动续费首个订阅周期活动（截止 2028-05-19），续费按届时规则。Agent/Coding Plan 指定模型抵扣系数优惠为付费套餐内抵扣，逐模型期限见官方活动公告。协作奖励计划的公开文档仍列授权入口与资源包机制，但旧合作期条款与现行入口并存，当前实际资格及合作期限待核。需实名、开通模型服务、关闭安心模式并明确授权推理数据用于模型优化，不作为普遍可领取免费额度。",
@@ -423,10 +424,9 @@
           "https://ark.volcengine.com/region:cn-beijing/docs/collaboration-reward-program"
         ]
       ],
-      "reviewed": "2026-12-30",
-      "profile_updated": "2026-12-30",
+      "reviewed": "2026-12-31",
+      "profile_updated": "2026-12-31",
       "evidence_urls": [
-        "https://docs.volcengine.com/docs/ark/agent-plan-personal-small-medium-invitation?lang=zh",
         "https://docs.volcengine.com/docs/ark/agent-plan-personal-universal-promotion?lang=zh",
         "https://docs.volcengine.com/docs/ark/agent-plan-personal-annual-quarterly?lang=zh",
         "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-discount.md",
@@ -434,7 +434,9 @@
         "https://ark.volcengine.com/region:cn-beijing/docs/model-pricing.md",
         "https://ark.volcengine.com/region:cn-beijing/docs/collaboration-reward-program.md",
         "https://docs.volcengine.com/docs/ark/free-inference-quota?lang=zh&redirect=1",
-        "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-deprecation-announcement.md"
+        "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-deprecation-announcement.md",
+        "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-feature-release.md",
+        "https://ark.volcengine.com/region:cn-beijing/docs/free-inference-quota.md"
       ]
     },
     {
@@ -1163,15 +1165,15 @@
       "no_card": false,
       "in_guide": false,
       "free_quota": "未见账户级注册赠金；当前免费额度未核实。",
-      "validity": "MOSS-MOVA-1.1 已于公告所述 12 月 28 日 15:00 开始计费，模型页现明确列出 480p ¥0.50/秒、768p ¥0.90/秒；不作为当前免费权益。",
+      "validity": "MOSS-MOVA-1.1 已于公告所述 12 月 28 日 15:00 开始计费，模型页现明确列出 480p ¥0.05/秒、768p ¥0.10/秒；不作为当前免费权益。",
       "free_models": [
         "未核实当前可用的免费模型。",
-        "已付费：MOSS-VL-1.0（输入 ¥1、输出 ¥6/百万 tokens），MOSS-VL-Realtime-1.0（¥0.04/分钟）；MOSS-Live-1.1 语音/视听活跃 ¥0.25/¥0.40、待机 ¥0.05/¥0.08 每分钟；Nex-N2.6 输入 ¥0.80、缓存读 ¥0.23、输出 ¥2.80/百万 tokens。 MOSS-MOVA-1.1 已标价（480p ¥0.50/秒、768p ¥0.90/秒）。"
+        "已付费：MOSS-VL-1.0（输入 ¥1、输出 ¥6/百万 tokens），MOSS-VL-Realtime-1.0（¥0.04/分钟）；MOSS-Live-1.1 语音/视听活跃 ¥0.25/¥0.40、待机 ¥0.05/¥0.08 每分钟；Nex-N2.6 输入 ¥0.80、缓存读 ¥0.23、输出 ¥2.80/百万 tokens。 MOSS-MOVA-1.1 已标价（480p ¥0.05/秒、768p ¥0.10/秒）。"
       ],
       "tier_caveats": [
         "MOSS-MOVA-1.1 使用视频生成协议，不适用 Chat Completions；VL 与 Live 使用各自 Responses/实时协议。",
         "Nex-N2.6 是付费推理模型，需留足输出 token 预算。",
-        "MOSS-MOVA-1.1 已开始计费，模型页明确列出 480p ¥0.50/秒（10 积分/秒）、768p ¥0.90/秒（18 积分/秒）；不再视为免费。",
+        "MOSS-MOVA-1.1 已开始计费，模型页明确列出 480p ¥0.05/秒（1 积分/秒）、768p ¥0.10/秒（2 积分/秒）；不再视为免费。",
         "MOSS-VL-Realtime-1.0 计划于 2027-01-04 下线；官方未公布具体时刻或时区，提前安排迁移。"
       ],
       "preconditions": "注册 MOSS 开放平台账号并创建 API Key（`sk-` 开头），控制台获取；调用带 `Authorization: Bearer <key>`",
@@ -1213,8 +1215,8 @@
           "https://platform.moss.cn/docs/errors-and-limits/limits"
         ]
       ],
-      "reviewed": "2026-12-29",
-      "profile_updated": "2026-12-29",
+      "reviewed": "2026-12-31",
+      "profile_updated": "2026-12-31",
       "evidence_urls": [
         "https://platform.moss.cn/docs/models",
         "https://platform.moss.cn/ja/docs/models",
@@ -1236,14 +1238,14 @@
         "limited"
       ],
       "model_api": true,
-      "summary": "Nemotron 免费评估模型，额度待核。Conatus 限免截至 2026-12-31，实名用户每日 1 亿 Token",
-      "summary_en": "Nemotron free evaluation model, quota unverified. Conatus free until December 31, 2026: 100 million tokens/day for identity-verified users",
+      "summary": "Nemotron 免费评估模型，额度待核。Conatus 限免至 2027-01-31，实名用户每日 1 亿 Token",
+      "summary_en": "Nemotron free evaluation model, quota unverified. Conatus free until January 31, 2027: 100 million tokens/day for identity-verified users.",
       "no_card": true,
       "in_guide": true,
-      "free_quota": "Conatus 活动截至 2026-12-31：已实名认证用户每日 1 亿 Token，任意一笔大于 100 元且已到账的充值（多笔不累计）后每日 10 亿 Token，每日 00:00 重置，当日未用不结转，按输入+输出 Token 计量（缓存命中输入也计入），不扣减账户余额/资源包/订阅额度/积分。独立 Nemotron 免费版本未公布固定截止日或额度数字；不能套用 Conatus 的活动上限。",
-      "validity": "Conatus 活动截至 2026-12-31，结束后停止调用，不自动转付费。Nemotron 免费版本未公布固定到期日。",
+      "free_quota": "Conatus 活动截至 2027-01-31：已实名认证用户每日 1 亿 Token，任意一笔大于 100 元且已到账的充值（多笔不累计）后每日 10 亿 Token，每日 00:00 重置，当日未用不结转，按输入+输出 Token 计量（缓存命中输入也计入），不扣减账户余额/资源包/订阅额度/积分。独立 Nemotron 免费版本未公布固定截止日或额度数字；不能套用 Conatus 的活动上限。",
+      "validity": "Conatus 活动截至 2027-01-31，结束后停止调用，不自动转付费。Nemotron 免费版本未公布固定到期日。",
       "free_models": [
-        "**qiniu/conatus-free** —— 聚合多种顶级模型的统一入口（活动期对外只展示这一模型标识）；1M 上下文 / 128K 最大输出；支持工具调用、深度思考、图像理解、结构化输出（限时活动截至 2026-12-31）",
+        "**qiniu/conatus-free** —— 聚合多种顶级模型的统一入口（活动期对外只展示这一模型标识）；1M 上下文 / 128K 最大输出；支持工具调用、深度思考、图像理解、结构化输出（限时活动截至 2027-01-31）",
         "`nvidia/nemotron-3-ultra-550b-a55b0-free` —— 独立免费版本，配额和限速以平台实际配置为准，仅非生产用途，不承诺稳定性。"
       ],
       "tier_caveats": [
@@ -1251,8 +1253,8 @@
         "Conatus 活动期用尽后拒绝请求，不自动扣费，活动结束后停止调用。",
         "Nemotron 免费版本不是 Conatus 额度，不能用于生产，独立限速以平台配置为准。"
       ],
-      "preconditions": "七牛云账号登录并实名认证。Conatus 大额活动档另有充值条件（活动截止 2026-12-31）。",
-      "promotions": "Conatus 1024 程序员节限时活动截至 2026-12-31。",
+      "preconditions": "七牛云账号登录并实名认证。Conatus 大额活动档另有充值条件（活动截止 2027-01-31）。",
+      "promotions": "Conatus 1024 程序员节限时活动截至 2027-01-31。",
       "openai_compat": {
         "api_key_label": "七牛云 API Key",
         "api_key_url": "https://portal.qiniu.com/",
@@ -1274,8 +1276,8 @@
           "https://portal.qiniu.com/"
         ]
       ],
-      "reviewed": "2026-12-30",
-      "profile_updated": "2026-12-28",
+      "reviewed": "2026-12-31",
+      "profile_updated": "2026-12-31",
       "evidence_urls": [
         "https://www.qiniu.com/ai/free-models/conatus-2026",
         "https://www.qiniu.com/ai",
@@ -1385,7 +1387,7 @@
           "https://www.teleai.com.cn/docOverview"
         ]
       ],
-      "reviewed": "2026-12-30",
+      "reviewed": "2026-12-31",
       "profile_updated": "2026-12-28",
       "evidence_urls": [
         "https://www.ctyun.cn/act/AI/zhuanxiang",
@@ -1785,8 +1787,8 @@
           "https://aistudio.google.com/docs/whats-new-gemini-3.6#migrate-to-gemini-3-5-flash-lite"
         ]
       ],
-      "reviewed": "2026-12-30",
-      "profile_updated": "2026-12-29",
+      "reviewed": "2026-12-31",
+      "profile_updated": "2026-12-31",
       "evidence_urls": [
         "https://aistudio.google.com/docs/rate-limits.md",
         "https://aistudio.google.com/docs/pricing.md",
@@ -2456,11 +2458,11 @@
           "https://www.together.ai/pricing"
         ]
       ],
-      "reviewed": "2026-12-27",
-      "profile_updated": "2026-12-26",
+      "reviewed": "2026-12-31",
+      "profile_updated": "2026-12-31",
       "evidence_urls": [
-        "https://docs.together.ai/docs/billing-credits",
         "https://www.together.ai/pricing",
+        "https://docs.together.ai/docs/billing-credits",
         "https://docs.together.ai/docs/administration/credits",
         "https://docs.together.ai/docs/serverless/models",
         "https://docs.together.ai/docs/deprecations"
@@ -2516,8 +2518,8 @@
           "https://fireworks.ai/blog/train-inkling-2-small-and-glm-5.3-flash-for-free"
         ]
       ],
-      "reviewed": "2026-12-30",
-      "profile_updated": "2026-12-28",
+      "reviewed": "2026-12-31",
+      "profile_updated": "2026-12-31",
       "evidence_urls": [
         "https://fireworks.ai/pricing",
         "https://docs.fireworks.ai/serverless/pricing",
@@ -2565,7 +2567,7 @@
           "https://docs.deepinfra.com/"
         ]
       ],
-      "reviewed": "2026-12-30",
+      "reviewed": "2026-12-31",
       "profile_updated": "2026-12-30",
       "evidence_urls": [
         "https://deepinfra.com/pricing"
@@ -3166,8 +3168,8 @@
           "https://inference.net/"
         ]
       ],
-      "reviewed": "2026-12-29",
-      "profile_updated": "2026-12-29",
+      "reviewed": "2026-12-31",
+      "profile_updated": "2026-12-31",
       "evidence_urls": [
         "https://inference.net/subscription/",
         "https://inference.net/docs/billing/"
@@ -3328,7 +3330,7 @@
           "https://blogs.novita.ai/apodex-1-1-mini-on-novita-ai-api-quickstart-pricing/"
         ]
       ],
-      "reviewed": "2026-12-30",
+      "reviewed": "2026-12-31",
       "profile_updated": "2026-12-30",
       "evidence_urls": [
         "https://novita.ai/pricing"
@@ -3533,7 +3535,7 @@
           "https://cloud.infini-ai.com/pricing"
         ]
       ],
-      "reviewed": "2026-12-27",
+      "reviewed": "2026-12-31",
       "profile_updated": "2026-12-27",
       "evidence_urls": [
         "https://docs.infini-ai.com/gen-studio/api/usage-and-billing/billing.html"
@@ -3856,8 +3858,8 @@
           "https://modal.com/"
         ]
       ],
-      "reviewed": "2026-12-27",
-      "profile_updated": "2026-12-28",
+      "reviewed": "2026-12-31",
+      "profile_updated": "2026-12-31",
       "evidence_urls": [
         "https://modal.com/pricing",
         "https://modal.com/resources/best-free-llm-apis-open-weight-models"
@@ -4679,7 +4681,7 @@
           "https://cloud.dify.ai/"
         ]
       ],
-      "reviewed": "2026-12-27",
+      "reviewed": "2026-12-31",
       "profile_updated": "2026-12-18",
       "evidence_urls": [
         "https://dify.ai/pricing"

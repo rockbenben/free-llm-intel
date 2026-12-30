@@ -4,7 +4,7 @@
 
 ## 厂商博客 / 更新动态订阅源
 
-> 由 `crawler_llm_intel.py` 自动整理，最近整理：**2026-12-31 06:13:39**。
+> 由 `crawler_llm_intel.py` 自动整理，最近整理：**2026-12-31 06:24:09**。
 >
 > 各厂商的官方博客、工程文章、更新日志**单独维护在此**，不混入 README 的免费额度情报；
 > 每个厂商下方列出从官方 RSS / 博客页**实际抓取的最新文章**（标题自动汉化、附发布日期与原文链接）。
@@ -346,7 +346,7 @@
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-fireworks_ai.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-fireworks_ai.xml)
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [Kimi K3.2 Flash on Fireworks: Moonshot AI’s first Flash model for professional work](https://fireworks.ai/blog/kimi-k3-2-flash-fireworks/)（2026-12-30）
+  1. [Kimi K3.2 Flash 上线 Fireworks：月之暗面首款面向专业工作的 Flash 模型](https://fireworks.ai/blog/kimi-k3-2-flash-fireworks/)（2026-12-30）
   2. [开放模型正在迅速改变构建人工智能代理的经济性](https://fireworks.ai/blog/open-models-are-rapidly-changing-the-economics-of-building-ai-agents/)（2026-12-23）
   3. [隐私设计：Fireworks 应对上下文损坏危险的方法](https://fireworks.ai/research/privacy-by-design-fireworks-approach-to-the-dangers-of-context-corruption/)（2026-12-22）
   4. [Flex 和 Spot 推理现已全面上市，让始终在线的智能变得经济实惠](https://fireworks.ai/blog/flex-spot-generally-available/)（2026-12-22）

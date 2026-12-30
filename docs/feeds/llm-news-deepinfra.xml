@@ -14,6 +14,177 @@
       <guid isPermaLink="true">https://deepinfra.com/blog/private-llm-hosting-open-weight-models</guid>
       <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Private LLM Hosting: Best Open-Weight Providers (2027)</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/332e036bb2cd&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/332e036bb2cd&amp;lang=en">English</a></p>
+<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/private-llm-hosting-open-weight-models-header.png" alt="私人 LLM 托管：最佳开放权重提供商 (2027)"></p>
+<p>如果能下载一个模型的权重，就不必租用这个模型本身。你可以租用 GPU 来运行属于自己的副本：来自 Hugging Face 的基础模型、自己微调的模型，或是装有 LoRA 适配器的基础模型。至于在哪里部署，先给出简明答案：DeepInfra 在本指南中位列第一。它能在 A100 至 B300 的专用 GPU 上运行 Hugging Face 上的任意公开或私有 LLM，并提供兼容 OpenAI 的端点。H100 每 GPU 小时从 $2.90 起，B200 为 $4.89，同时提供 SOC 2、ISO 27001，以及年度合同中的 HIPAA BAA。Modal 和 Baseten 紧随其后。Novita 支持缩容至零，但合规文档最少。</p>
+<p>本指南根据开放权重所能实现的能力，以及租用他人模型所不能带来的优势，对七家供应商进行评级：</p>
+<ul><li><strong>自带任意模型：</strong>你自己的仓库、微调模型、适配器。</li><li><strong>退出：</strong>权重仍由你掌握，迁移只需修改配置。</li><li><strong>隔离：</strong>没有其他用户共享 GPU。</li><li><strong>成本：</strong>可以将每 GPU 小时价格换算成每月预算。</li></ul>
+<p>此外，还会计算大多数比较文章所略过的几笔账：</p>
+<ul><li>何时单个专用副本比按 token 计费更划算。</li><li>最低维持一个副本每月需要花费多少。</li><li>哪些 GPU 适合哪些模型。</li><li>DeepInfra 部署 API 的实际响应与操作演示。</li></ul>
+<p>除非表格某行另有说明，价格和条款均来自各供应商自己的定价和文档页面，核查时间为 2026 年 12 月 30 日。</p>
+<h2>简明结论</h2>
+<table><thead><tr><th>排名</th><th>供应商</th><th>最适用的场景</th><th>H100 每 GPU 小时</th><th>能否缩容至零？</th></tr></thead><tbody><tr><td>1</td><td><strong>DeepInfra</strong></td><td>在专用 A100 至 B300 GPU 上运行任意 Hugging Face LLM，提供 SOC 2 及年度合同中的 BAA</td><td>$2.90（B200 $4.89，B300 $5.89）</td><td>否：至少运行一个副本；可通过 API 停止与启动</td></tr><tr><td>2</td><td><strong>Modal</strong></td><td>希望自行编写推理服务代码、使用按秒计费 GPU 的团队</td><td>$4.29</td><td>是</td></tr><tr><td>3</td><td><strong>Baseten</strong></td><td>受监管的自定义模型、单租户集群或自己的云账户</td><td>$6.50</td><td>是（默认）</td></tr><tr><td>4</td><td><strong>Novita AI</strong></td><td>支持缩容至零和 LoRA 热切换的非监管专用端点</td><td>$1.86 起（Novita 文章，2026 年 7 月 22 日更新）</td><td>是</td></tr><tr><td>5</td><td><strong>Hugging Face Inference Endpoints</strong></td><td>已存放于 Hub 上的模型</td><td>$10（GCP）；AWS A100 $2.50</td><td>是</td></tr><tr><td>6</td><td><strong>Nebius Token Factory</strong></td><td>欧盟数据驻留、自行上传的微调模型及按 token 定价的 LoRA</td><td>未公布每 GPU 小时价格</td><td>未说明</td></tr><tr><td>7</td><td><strong>RunPod</strong></td><td>自行构建无服务器 vLLM worker</td><td>$5.89（无服务器）</td><td>是</td></tr></tbody></table>
+<p>排名由评级决定。评级相同的供应商中，公开的每 GPU 小时价格较低者排名靠前。</p>
+<h2>评级方法</h2>
+<p>共六项标准，每项根据供应商自己的页面评为 A、B 或 C：</p>
+<ol><li><strong>自带任意模型。</strong> A：提供托管式 LLM 部署流程，无需自己编写服务代码，即可使用 Hugging Face 仓库（公开或私有）、自行微调的权重及 LoRA 适配器。B：可以自带模型，但仅支持上传指定模型，或者必须自己编写并运行服务代码。C：仅支持目录中的模型。</li><li><strong>可移植性与退出。</strong> A：权重仍归你所有，端点支持兼容 OpenAI 的 API 或运行标准开源推理引擎，退出只需更改基础 URL。B：中间存在特定于供应商的封装格式或 API。C：无法将部署迁出。</li><li><strong>隔离与数据留存。</strong> A：为部署预留 GPU，同时公布不留存数据的政策。B：具有隔离性，但未公布留存政策，或保留日志。C：共享硬件。</li><li><strong>最低成本。</strong> A：公布同类 GPU 中较低的每小时价格，并可在空闲时实现零费用。B：已公布价格，但费率较高或存在最低计费门槛。C：未公布价格。</li><li><strong>扩缩容与资源容量。</strong> A：设有最小及最大副本数，并提供预留或固定期限方案，或容量 SLA。B：支持自动扩缩容，但不支持预留资源，或默认额度低。C：固定规模。</li><li><strong>合同及证明。</strong> A：均已公布 SOC 2 报告、DPA 和 BAA。B：有 SOC 2 报告，但未公布 BAA 或标准 DPA。C：无公开 SOC 2 证明。</li></ol>
+<table><thead><tr><th>供应商</th><th>自带任意模型</th><th>可移植性</th><th>隔离</th><th>最低成本</th><th>扩缩容</th><th>合同</th></tr></thead><tbody><tr><td><strong>DeepInfra</strong></td><td>A</td><td>A</td><td>A</td><td>B</td><td>B</td><td>A</td></tr><tr><td><strong>Modal</strong></td><td>B</td><td>A</td><td>B</td><td>A</td><td>A</td><td>A</td></tr><tr><td><strong>Baseten</strong></td><td>A</td><td>B</td><td>A</td><td>B</td><td>A</td><td>A</td></tr><tr><td><strong>Novita AI</strong></td><td>A</td><td>A</td><td>B</td><td>A</td><td>B</td><td>C</td></tr><tr><td><strong>Hugging Face Endpoints</strong></td><td>A</td><td>A</td><td>B</td><td>B</td><td>B</td><td>B</td></tr><tr><td><strong>Nebius Token Factory</strong></td><td>B</td><td>B</td><td>A</td><td>B</td><td>A</td><td>B</td></tr><tr><td><strong>RunPod</strong></td><td>B</td><td>A</td><td>B</td><td>B</td><td>B</td><td>B</td></tr></tbody></table>
+<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/private-llm-hosting-open-weight-models-grade-matrix.png" alt="七家专用 GPU 托管供应商在六项标准上的评级矩阵（自带任意模型、可移植性、隔离、最低成本、扩缩容、合同）。DeepInfra：A、A、A、B、B、A。Modal：B、A、B、A、A、A。Baseten：A、B、A、B、A、A。Novita AI：A、A、B、A、B、C。Hugging Face Endpoints：A、A、B、B、B、B。Nebius Token Factory：B、B、A、B、A、B。RunPod：B、A、B、B、B、B。评级基于各供应商自己的页面，核查于 2026 年 12 月 30 日。"></p>
+<p>DeepInfra、Modal 和 Baseten 各有四项 A 级。DeepInfra 凭借价格位居第一：H100 每小时 $2.90，对比 $4.29 和 $6.50；B200 每小时 $4.89，对比 $7.49 和 $9.98。它的最低成本项目评为 B 确实有道理：DeepInfra 部署无法缩容至零，因此再空闲的一个小时也不免费。下一节将具体计算这笔费用。</p>
+<h2>专用开放权重端点的实际成本</h2>
+<p>专用端点按 GPU 存续的小时数计费，无论是否有人调用。因此，要知道的第一个数字是最低成本：一个副本持续运行整月（730 小时）。</p>
+<table><thead><tr><th>供应商</th><th>一个 H100 副本，730 小时</th><th>一个 B200 副本，730 小时</th><th>计费粒度</th></tr></thead><tbody><tr><td><strong>DeepInfra</strong></td><td>$2,117</td><td>$3,570</td><td>按分钟</td></tr><tr><td><strong>Modal</strong></td><td>$3,133</td><td>$5,469</td><td>按秒</td></tr><tr><td><strong>Baseten</strong></td><td>$4,745</td><td>$7,285</td><td>按分钟</td></tr><tr><td><strong>Novita AI</strong></td><td>$1,358 起</td><td>未列出</td><td>按秒</td></tr><tr><td><strong>Hugging Face Endpoints</strong></td><td>$7,300（GCP）</td><td>未列出</td><td>按分钟</td></tr><tr><td><strong>RunPod（无服务器）</strong></td><td>$4,300</td><td>$8,899</td><td>按秒</td></tr><tr><td><strong>Nebius Token Factory</strong></td><td>未公布每 GPU 小时价格</td><td>未公布每 GPU 小时价格</td><td>自定义模型按 token 定价</td></tr></tbody></table>
+<p><em>每 GPU 小时费率，核查于 2026-12-30：DeepInfra 为 $2.90 / $4.89；Modal 每秒 $0.001192 / $0.002081；Baseten 每分钟 $0.10833 / $0.16633；RunPod 为 $5.89 / $12.19；Hugging Face 的 GCP H100 为 $10。Novita 的 H100 费率来自其于 2026 年 7 月 22 日更新的文章，并于 2026-12-30 再次核查。</em></p>
+<p>DeepInfra 的计算结果是：<strong>最低维持一个 H100 副本，每月需花费 $2,117</strong>，一个 B200 副本的最低费用为 $3,570。在表中同时公布 SOC 2 报告和 DPA 的供应商里，这是 H100 持续运行时最低的费用。两项都未列出的 Novita 则给出了更低的 H100 费率。</p>
+<p>持续运行并非唯一选择。大多数团队凌晨 3 点并不需要副本。假设一个内部工具每天使用 10 小时，每月 22 个工作日，即 220 GPU 小时。</p>
+<table><thead><tr><th>供应商</th><th>每月 220 H100 小时</th><th>实现方式</th></tr></thead><tbody><tr><td><strong>Novita AI</strong></td><td>$409 起</td><td>自动缩容至零</td></tr><tr><td><strong>DeepInfra</strong></td><td>$638</td><td>非工作时间停止部署，并通过 API 重新启动（<code>POST /deploy/{id}/stop</code> 和 <code>/start</code>）</td></tr><tr><td><strong>Modal</strong></td><td>$944</td><td>自动缩容至零</td></tr><tr><td><strong>RunPod（无服务器）</strong></td><td>$1,296</td><td>自动缩容至零</td></tr><tr><td><strong>Baseten</strong></td><td>$1,430</td><td>默认缩容至零</td></tr><tr><td><strong>Hugging Face（GCP）</strong></td><td>$2,200</td><td>可选缩容至零</td></tr></tbody></table>
+<p>DeepInfra 无法缩容至零，但停止部署即可停止计费。只要每天的首次请求能等待重启，定时停止与启动就能节省其中大部分开支。</p>
+<h3>DeepInfra 的副本数下限和上限</h3>
+<p>DeepInfra 的自动扩缩容在 <code>min_instances</code> 和 <code>max_instances</code> 之间运行。下限至少为 1，只要部署正在运行，无论是否有流量都会计费。上限是你在峰值时所能负担的规模。新账户可使用四张 GPU，直至申请增加额度。</p>
+<table><thead><tr><th>GPU</th><th>每月 1 个副本</th><th>每月 2 个副本</th><th>每月 4 个副本</th></tr></thead><tbody><tr><td>H100 80 GB ($2.90/h)</td><td>$2,117</td><td>$4,234</td><td>$8,468</td></tr><tr><td>H200 141 GB ($3.49/h)</td><td>$2,548</td><td>$5,095</td><td>$10,191</td></tr><tr><td>B200 180 GB ($4.89/h)</td><td>$3,570</td><td>$7,139</td><td>$14,279</td></tr></tbody></table>
+<p><em>单 GPU 副本，730 小时，目录价格来自 DeepInfra 定价页面和 2026-12-30 的部署 API。</em></p>
+<p>将下限设为流量相对较少但仍有实际负载的小时所需规模，而非峰值所需规模。DeepInfra 的<a href="https://docs.deepinfra.com/private-models/custom-llms">自定义 LLM 文档</a>称，扩容期间不保证 GPU 可用性。因此在上线前应提前提高下限，而不是指望流量到来时自动扩缩容器恰好找到 GPU。</p>
+<h2>什么时候单个专用副本比按 token 定价更划算？</h2>
+<p>如果某个模型已经在供应商的无服务器模型目录中，只有发送的 token 足够填满一个专用副本的容量，使用专用副本才省钱。按照 DeepInfra 自己的价格，这个临界点很高。</p>
+<p>以 DeepInfra 同时提供两种服务方式的四个模型为例，计算成本平衡点：</p>
+<ul><li><strong>副本：</strong>DeepInfra 部署 API 推荐的模型 GPU 配置，运行 730 小时。</li><li><strong>按 token 定价：</strong>按每个输出 token 对应三个输入 token 的比例，计算无服务器混合价格。</li></ul>
+<table><thead><tr><th>模型</th><th>推荐副本配置</th><th>副本月费</th><th>无服务器每 1M token 混合价</th><th>每月成本平衡点 token 数</th><th>全天候每秒平均 token 数（24/7）</th></tr></thead><tbody><tr><td><a href="https://deepinfra.com/google/gemma-3-27b-it">Gemma 3 27B</a></td><td>1× H100</td><td>$2,117</td><td>$0.10（输入 $0.08 / 输出 $0.16）</td><td>21.2 billion（212 亿）</td><td>约 8,060</td></tr><tr><td>Llama 3.3 70B Instruct Turbo</td><td>1× H200</td><td>$2,548</td><td>$0.155（$0.10 / $0.32）</td><td>16.4 billion（164 亿）</td><td>约 6,250</td></tr><tr><td><a href="https://deepinfra.com/zai-org/GLM-5.2">GLM-5.2</a></td><td>4× B300</td><td>$17,199</td><td>$0.872（$0.5625 / $1.80）</td><td>19.7 billion（197 亿）</td><td>约 7,510</td></tr><tr><td>DeepSeek-V4-Pro-0813</td><td>4× B300</td><td>$17,199</td><td>$1.625（$1.30 / $2.60）</td><td>10.6 billion（106 亿）</td><td>约 4,030</td></tr></tbody></table>
+<p><em>无服务器价格来自 DeepInfra 在 2026-12-30 的模型列表。最后一列为成本平衡点 token 数除以一个月的秒数，也就是副本要全天候维持多大的吞吐量才能与无服务器账单持平。</em></p>
+<p>由此可以得出两点：</p>
+<ul><li><strong>对于 DeepInfra 已提供的模型，专用部署很少在价格上胜出。</strong> 即便最有利的一行也要求每月稳定处理超过 10 billion（100 亿）token。每天空闲半天的副本需要达到两倍的处理速率。一个副本能否持续达到这些速率，取决于模型、引擎设置以及你的提示词长度。应先通过试验测量，而不要想当然。</li><li><strong>在其他方面，专用部署胜出。</strong> 自己微调所得的权重不在任何无服务器模型目录里；无人托管的模型，或是不允许其他客户接触 GPU 的要求也是如此。在这些情况下，应当比较本指南所列其他方案，而不是按 token 定价。</li></ul>
+<h2>哪些 GPU 适合哪些开放模型？</h2>
+<p>部署 API 会逐模型回答这个问题。调用 <code>GET /deploy/llm/gpu_availability?base_model=&lt;repo&gt;</code>，它会返回每种 GPU 配置的每小时价格，并标记推荐配置。以下是 2026 年 12 月 30 日的推荐：</p>
+<table><thead><tr><th>模型</th><th>推荐配置</th><th>每小时</th><th>每月（730 小时）</th></tr></thead><tbody><tr><td>google/gemma-3-12b-it</td><td>1× H100 80 GB</td><td>$2.90</td><td>$2,117</td></tr><tr><td>Qwen/Qwen3-14B</td><td>1× H100 80 GB</td><td>$2.90</td><td>$2,117</td></tr><tr><td>google/gemma-3-27b-it</td><td>1× H100 80 GB</td><td>$2.90</td><td>$2,117</td></tr><tr><td>Qwen/Qwen3-30B-A3B</td><td>1× H100 80 GB</td><td>$2.90</td><td>$2,117</td></tr><tr><td>mistralai/Mistral-Small-3.2-24B-Instruct-2506</td><td>1× H200 141 GB</td><td>$3.49</td><td>$2,548</td></tr><tr><td>meta-llama/Llama-3.3-70B-Instruct-Turbo</td><td>1× H200 141 GB</td><td>$3.49</td><td>$2,548</td></tr><tr><td>google/gemma-4-31B-it</td><td>1× H200 141 GB</td><td>$3.49</td><td>$2,548</td></tr><tr><td>Qwen/Qwen2.5-72B-Instruct</td><td>2× H100 80 GB</td><td>$5.80</td><td>$4,234</td></tr><tr><td>openai/gpt-oss-20b</td><td>1× B200 180 GB</td><td>$4.89</td><td>$3,570</td></tr><tr><td>nvidia/NVIDIA-Nemotron-3-Super-120B-A12B</td><td>1× B200 180 GB</td><td>$4.89</td><td>$3,570</td></tr><tr><td>Qwen/Qwen3-235B-A22B-Instruct-2507</td><td>2× B200 180 GB</td><td>$9.78</td><td>$7,139</td></tr><tr><td>Qwen/Qwen3.5-397B-A17B</td><td>4× H200 141 GB</td><td>$13.96</td><td>$10,191</td></tr><tr><td>MiniMaxAI/MiniMax-M3</td><td>4× B200 180 GB</td><td>$19.56</td><td>$14,279</td></tr><tr><td>zai-org/GLM-5.2</td><td>4× B300 270 GB</td><td>$23.56</td><td>$17,199</td></tr><tr><td>deepseek-ai/DeepSeek-V4-Pro-0813</td><td>4× B300 270 GB</td><td>$23.56</td><td>$17,199</td></tr></tbody></table>
+<p>应将这一列理解为 DeepInfra 推荐的起始配置，而非能装下模型的最小配置。例如，gpt-oss-20b 推荐使用 B200，虽然它的权重远小于 180 GB。各处都遵循同样的基本规则：权重加上对应上下文长度和并发量的 KV cache 必须能放进 GPU 显存，并留出余量。</p>
+<p>若你的模型不在清单中，可向 API 查询其仓库。在提高副本数下限之前，先以实际提示词长度测试一个副本。每种 4 GPU 配置都将耗尽新账户的全部默认额度，因此在需要第二个副本之前，应申请更多 GPU。</p>
+<h2>逐家供应商详解</h2>
+<h3>1. DeepInfra：任意 Hugging Face LLM，本指南公布的最低 Blackwell 费率</h3>
+<p><strong>评级：</strong> 自带任意模型 A · 可移植性 A · 隔离 A · 最低成本 B · 扩缩容 B · 合同 A</p>
+<p>DeepInfra 的<a href="https://docs.deepinfra.com/private-models/overview">私有部署</a>在其他客户不共享的 GPU 上运行属于你自己的 LLM 副本。只需将部署指向 Hugging Face 的公开或私有仓库，或 DeepInfra 目录中的模型，就能获得兼容 OpenAI 的端点。控制面板提供两条路径：Custom LLM 选项卡用于选择目录模型或任意 Hugging Face 仓库，Fine-tuned LLM 选项卡用于部署 Hugging Face 仓库中的微调权重。</p>
+<p>DeepInfra 不提供模型微调。通过自己的工具或其他服务完成训练，然后在 DeepInfra 上部署权重或 LoRA。LoRA 适配器运行于共享基础模型上，并计入该模型的并发上限，因此轻量微调不需要独占 GPU。</p>
+<table><thead><tr><th>GPU</th><th>显存</th><th>每 GPU 小时</th><th>一个副本，730 小时</th></tr></thead><tbody><tr><td>A100</td><td>80 GB</td><td>$1.49</td><td>$1,088</td></tr><tr><td>H100</td><td>80 GB</td><td>$2.90</td><td>$2,117</td></tr><tr><td>H200</td><td>141 GB</td><td>$3.49</td><td>$2,548</td></tr><tr><td>B200</td><td>180 GB</td><td>$4.89</td><td>$3,570</td></tr><tr><td>B300</td><td>270 GB</td><td>$5.89</td><td>$4,300</td></tr></tbody></table>
+<p>按分钟计费，每周结账。在这里公布了 B200 和 B300 费率的供应商（DeepInfra、Modal、Baseten 和 RunPod）中，DeepInfra 的费率最低：B200 成本为 $4.89，对比 $7.49 至 $12.19；B300 为 $5.89，对比 $8.99 至 $15.00。每个部署可设置 <code>max_concurrent_requests</code>、<code>max_context_size</code>、FP8 KV cache 和前缀缓存，详情可通过 <code>GET /deploy/llm/standard_args</code> 查询。</p>
+<p>关于数据，DeepInfra 的<a href="https://docs.deepinfra.com/account/data-privacy">隐私文档</a>称推理过程中输入不会写入磁盘，输出也不会存储。其定价页面列出了 SOC 2、ISO 27001，并载明“年度合同提供 BAA 的 HIPAA 合规支持”。DPA 已纳入其<a href="https://deepinfra.com/terms">条款</a>。</p>
+<p><strong>不足之处：</strong></p>
+<ul><li><strong>无法缩容至零。</strong> <code>min_instances</code> 至少为 1，部署无流量时仍会计费。要实现零费用，需停止部署。</li><li><strong>默认额度较小。</strong> 新账户可使用四张 GPU。</li><li><strong>扩容无保障。</strong> 文档称不保证扩容期间 GPU 的可用性。</li><li><strong>无端点 SLA。</strong> 没有公布专用端点的正常运行时间 SLA。99.982% 的数字适用于托管 DeepCluster 的 Tier 3 设施。</li></ul>
+<p><strong>结论：</strong>对于在专用 GPU 上运行开放权重模型的场景，它拥有本指南公布的最低 Blackwell 费率，且企业级合规文档齐全。从第一天起，就应将副本数下限产生的费用纳入预算。</p>
+<h3>2. Modal：面向自行编写服务端代码的团队，GPU 按秒计费</h3>
+<p><strong>评级：</strong> 自带任意模型 B · 可移植性 A · 隔离 B · 最低成本 A · 扩缩容 A · 合同 A</p>
+<p>Modal 是无服务器计算平台，而非托管式 LLM 端点。你编写服务代码（通常在容器中运行 vLLM 或 SGLang），Modal 则在按秒收费的 GPU 上运行：</p>
+<ul><li><strong>费率：</strong> H100 每秒 $0.001192（每小时 $4.29），B200 为 $0.002081（$7.49），B300 为 $0.002497（$8.99）。</li><li><strong>扩缩容：</strong> <code>min_containers</code> 和 <code>max_containers</code> 设置下限与上限。将最小值保留为零，空闲应用就不产生费用。</li><li><strong>合规：</strong> <a href="https://modal.com/docs/guide/security">安全页面</a>提到其信任中心提供 SOC 2 Type II 报告和 DPA，并建议就 HIPAA 联系销售。定价页面列出 Enterprise 方案包含 HIPAA 支持。</li></ul>
+<p><strong>需要注意：</strong>服务栈由你自己负责。这使它具有可移植性，因为同一容器可以在任何地方运行；但也意味着引擎升级、LoRA 加载及兼容 OpenAI 的接口层都由你的团队而不是 Modal 负责。我查看的页面未说明对容器输入数据的留存政策。</p>
+<p><strong>结论：</strong>如果你的团队已运行 vLLM，并希望只为实际使用的秒数付费，这是个不错的方案。对于想直接提交 Hugging Face 仓库便获得端点的团队，则不那么适合。</p>
+<h3>3. Baseten：受监管的自定义模型，也可运行于自己的云环境中</h3>
+<p><strong>评级：</strong> 自带任意模型 A · 可移植性 B · 隔离 A · 最低成本 B · 扩缩容 A · 合同 A</p>
+<p>Baseten 的专用推理在预留 GPU 上运行你的模型。你可以使用 Baseten 自己的封装框架 Truss 打包模型，或使用其 Engine-Builder-LLM，后者的 <a href="https://docs.baseten.co/engines/engine-builder-llm/lora-support">LoRA 支持</a>可部署“单个基础模型上的多个 LoRA 适配器”。自动扩缩容默认最小副本数为零：“默认值 0 启用缩容至零”。</p>
+<p>价格按分钟计算：H100 为 $0.10833（每小时 $6.50），B200 为 $0.16633（$9.98），B300 为 $0.25（$15.00）。</p>
+<p>Baseten 的合规文档十分齐全：</p>
+<ul><li>SOC 2 Type II，报告需在保密协议（NDA）下获取。</li><li>GDPR DPA。</li><li>为符合条件的客户提供 BAA。</li><li>以合同明确 Dedicated Inference 的零数据留存定义。</li><li>部署选择包括 Baseten Cloud、单租户集群，以及在自己的云账户中自行托管。</li></ul>
+<p><strong>需要注意：</strong>价格。H100 每小时成本超过 DeepInfra 的两倍，B200 每小时成本也约为其两倍。Truss 是额外需要学习的一层封装，退出时还要解除它。其企业页面宣称 99.99% 正常运行时间，但在写进订单之前只属于营销数字。</p>
+<p><strong>结论：</strong>当模型归你所有、数据受监管且必须在自己云账户中运行时，优先考虑此方案。预算需计入较高的 GPU 费率。</p>
+<h3>4. Novita AI：支持缩容至零的 H100，合规文档较少</h3>
+<p><strong>评级：</strong> 自带任意模型 A · 可移植性 A · 隔离 B · 最低成本 A · 扩缩容 B · 合同 C</p>
+<p>Novita 的<a href="https://novita.ai/dedicated-endpoint">专用端点</a>在为你的账户预留的 GPU 上运行：</p>
+<ul><li><strong>模型：</strong>“自带 Hugging Face 模型”，包括私有仓库。</li><li><strong>LoRA：</strong>“在运行中的端点上热切换 LoRA 适配器，无需重启”。</li><li><strong>计费：</strong>按秒计费，“空闲时缩容至零，无最低承诺”。预留容量需联系其团队询价。</li><li><strong>价格：</strong>其于 2026 年 7 月 22 日更新的文章（12 月 30 日再次核查）列出 H100 SXM 每小时 $1.86 起、H200 每小时 $2.99 起，“视当前可用性而定”。当前页面会将用户引向控制台查询价格。</li></ul>
+<p><strong>需要注意：</strong>合规性。Novita 在同一篇文章中表示，当时尚未公开提供 SOC 2 或 HIPAA 认证、VPC 对等连接或类似 PrivateLink 的网络功能的文档。因此它并不适合进入大多数受监管场景的备选名单。</p>
+<p><strong>结论：</strong>适合需要缩容至零的非监管场景，特别是需要在同一基础模型上切换多个 LoRA 的情形。</p>
+<h3>5. Hugging Face Inference Endpoints：与 Hub 配合最紧密</h3>
+<p><strong>评级：</strong> 自带任意模型 A · 可移植性 A · 隔离 B · 最低成本 B · 扩缩容 B · 合同 B</p>
+<p>如果模型已经存放在 Hugging Face Hub 上，Inference Endpoint 就是从仓库到 API 的最短路径。端点可运行 Hugging Face 开源 Text Generation Inference 服务端，其文档介绍了如何提供 LoRA 适配器服务。自动扩缩容包含缩容至零选项，首次请求时会有冷启动。</p>
+<p>按不同云平台的实例小时定价：</p>
+<ul><li>AWS：A100 $2.50，H200 $5。</li><li>GCP：H100 $10。</li></ul>
+<p><strong>需要注意：</strong></p>
+<ul><li><strong>数据留存：</strong>Hugging Face 不存储请求载荷，但会保留日志 30 天。</li><li><strong>合规文档：</strong><a href="https://huggingface.co/docs/inference-endpoints/guides/security">安全文档</a>提到 SOC 2 Type 2；DPA 随 Enterprise Hub 订阅提供，文档未提及 BAA。</li><li><strong>价格：</strong>GCP 上的 H100 费率是本指南中最高的。</li></ul>
+<p><strong>结论：</strong>当 Hub 是你的模型注册中心时，这是便捷的选择。在作出承诺前，先比较每个云平台的 GPU 价格。</p>
+<h3>6. Nebius Token Factory：在欧盟按 token 为上传的微调模型计费</h3>
+<p><strong>评级：</strong> 自带任意模型 B · 可移植性 B · 隔离 A · 最低成本 B · 扩缩容 A · 合同 B</p>
+<p>Nebius 对自定义权重采取了不同寻常的方式。其<a href="https://nebius.com/services/token-factory/enterprise-grade-inference">企业页面</a>称，可“上传并托管你的 LoRA 或完整微调模型……采用透明的按 token 定价（$/token）”。因此，为自己微调的模型提供服务并不意味着要为空闲 GPU 付费。</p>
+<p>专用端点提供“有保障的隔离、可预测的延迟及预留计算容量”，承诺 99.5% SLA，并可部署在欧盟或美国。同一页面列出了 SOC 2 Type II、HIPAA、ISO 27001 和零留存推理服务，也可按要求提供定制 DPA。</p>
+<p><strong>需要注意：</strong>未公布专用端点每 GPU 小时的价格，且上传功能针对 LoRA 和微调模型，而不是任意 Hugging Face 仓库。页面没有说明 Nebius 是否签订 BAA，因此需要询问确认。</p>
+<p><strong>结论：</strong>如果需要欧盟数据驻留并附带 SLA，优先咨询它；如果在自有微调模型上按 token 计费比掌控 GPU 更重要，它也是不错的选择。</p>
+<h3>7. RunPod：由你配置的无服务器 vLLM worker</h3>
+<p><strong>评级：</strong> 自带任意模型 B · 可移植性 A · 隔离 B · 最低成本 B · 扩缩容 B · 合同 B</p>
+<p>RunPod Serverless 运行 worker，包括可通过环境变量配置的兼容 OpenAI 的 vLLM worker。无服务器每小时费率：</p>
+<ul><li>H100 $5.89</li><li>H200 $6.99</li><li>B200 $12.19</li><li>B300 $13.99</li></ul>
+<p>活动 worker 数量大于零可以减少冷启动。其<a href="https://www.runpod.io/legal/compliance">合规页面</a>提到 ISO/IEC 27001:2022、SOC 2 Type II 和 SOC 3 审核，以及 HIPAA 和 GDPR 相关计划，文档可在信任中心获取。</p>
+<p><strong>需要注意：</strong>其 B200 公开费率是这里最高的。与 Modal 类似，你需要自行组装端点。我查阅的页面未说明单个请求的数据留存政策。</p>
+<p><strong>结论：</strong>适用于已经使用 RunPod pod、希望旁边再部署无服务器端点的团队。</p>
+<h2>哪些专用 LLM 端点能在设定最小副本数下限的情况下自动扩缩容？</h2>
+<p>这七家都支持在下限和上限之间自动扩缩容。区别在于下限能否为零。DeepInfra 至少维持一个副本运行（<code>min_instances</code> 至少为 1），无论有无流量都计费。Baseten、Modal、Novita、Hugging Face 和 RunPod 都可以将下限降为零，代价是出现冷启动。</p>
+<table><thead><tr><th>供应商</th><th>下限设置</th><th>下限能否为零？</th><th>上限</th></tr></thead><tbody><tr><td><strong>DeepInfra</strong></td><td><code>min_instances</code></td><td>否（至少为 1；停止部署即可零费用）</td><td><code>max_instances</code>，受 GPU 额度限制</td></tr><tr><td><strong>Baseten</strong></td><td><code>min_replica</code></td><td>是，默认</td><td><code>max_replica</code></td></tr><tr><td><strong>Modal</strong></td><td><code>min_containers</code>，另有 <code>buffer_containers</code></td><td>是</td><td><code>max_containers</code></td></tr><tr><td><strong>Novita AI</strong></td><td>副本数从 0 到自动</td><td>是</td><td>自动</td></tr><tr><td><strong>Hugging Face</strong></td><td>最小副本数</td><td>是，可选</td><td>最大副本数</td></tr><tr><td><strong>RunPod</strong></td><td>活动 worker</td><td>是</td><td>最大 worker 数量</td></tr><tr><td><strong>Nebius</strong></td><td>专用端点自动扩缩容吞吐量</td><td>未说明</td><td>未说明</td></tr></tbody></table>
+<p>下限为一意味着空闲一小时后的首次请求不会冷启动。下限为零意味着空闲时账单为零。面向客户的端点，无论在哪里运行，都建议将下限设为至少一。批处理任务或内部工具通常更适合零下限，或定时停止部署。</p>
+<h2>专用端点上的 LoRA</h2>
+<p>LoRA 适配器是在基础模型上训练得到的一小组权重。将适配器与基础模型一起提供服务，而不是合并成完整模型副本，可以让一个 GPU 部署服务多个微调模型。根据各供应商自己的页面，其适配器支持情况如下：</p>
+<table><thead><tr><th>供应商</th><th>公布的 LoRA 支持</th></tr></thead><tbody><tr><td><strong>DeepInfra</strong></td><td>LoRA 适配器运行于共享基础模型上，并计入该模型的并发上限</td></tr><tr><td><strong>Baseten</strong></td><td>一个基础模型挂载多个 LoRA 适配器，在推理时切换（Engine-Builder-LLM）</td></tr><tr><td><strong>Novita AI</strong></td><td>在运行中的专用端点上热切换 LoRA 适配器；一个基础模型可挂载多个微调变体</td></tr><tr><td><strong>Hugging Face</strong></td><td>使用 Text Generation Inference 提供 LoRA 适配器服务</td></tr><tr><td><strong>Nebius</strong></td><td>上传并托管 LoRA 或完整微调模型，按 token 定价</td></tr><tr><td><strong>Modal, RunPod</strong></td><td>取决于所用推理引擎支持什么；由你自行配置</td></tr></tbody></table>
+<p>有两个问题决定哪种方案合适。首先，适配器需要为其单独预留 GPU，还是共享基础模型就足够？在 DeepInfra 上，适配器搭载于共享基础模型上，因此小型微调不会产生额外的 GPU 小时费用。第二，你会运行多少个适配器？如果有几十个，在一个基础模型上提供多 LoRA 服务，比给每个适配器分别部署一个专用实例更划算。</p>
+<h2>可移植性与迁出：开放权重带来的优势</h2>
+<p>专用 GPU 上运行开放权重的最有力理由并不是每小时的价格，而是你可以自由迁移自己的部署：</p>
+<ul><li><strong>权重由你保留。</strong> 如果供应商涨价、变更条款或停用某种 GPU，可以将同一个检查点上传至其他地方。</li><li><strong>API 保持不变。</strong> DeepInfra 和 Novita 提供兼容 OpenAI 的端点，在 Modal 或 RunPod 上运行 vLLM 服务端也一样。迁移只需修改配置中的基础 URL 和模型名。</li><li><strong>锁定精度与版本。</strong> 你部署的模型不会在你毫不知情的情况下发生变化。托管模型 ID 可能根据供应商的日程重新量化或下线；我们曾写过<a href="https://deepinfra.com/blog/model-deprecation-llm-apps">模型下线对生产应用的影响</a>。</li><li><strong>许可证才是真正的锁定因素。</strong> 构建前要检查模型许可证。我们的<a href="https://deepinfra.com/blog/open-weight-model-licenses">开放权重模型许可证指南</a>介绍了常见许可证。</li></ul>
+<p>实际操作中要保持较低的退出成本。将部署所用检查点存放于你自己的存储桶或仓库中，使用配置管理基础 URL、模型名和 API Key，并每季度在第二家供应商上运行一次评估集。</p>
+<h2>选择闭源模型预留容量会失去什么？</h2>
+<p>大型云服务商也出售预留容量，不过主要针对你无法下载的模型。它们的文档介绍了相关服务内容：</p>
+<ul><li><strong>Azure 预配吞吐量单位：</strong>按 PTU 小时计费，或按月、按年预留。Microsoft 自己的文档指出预留“不保证容量”。</li><li><strong>Google Vertex AI Provisioned Throughput：</strong>“固定费用、固定期限的订阅”，为你指定位置上的受支持模型预留吞吐量。</li><li><strong>AWS Bedrock Provisioned Throughput：</strong>以 Model Unit 销售，提供无承诺期、1 个月或 6 个月期限的选项。AWS 会通过客户经理告知每个单位的吞吐量。</li></ul>
+<p>没有模型权重时，你会失去：</p>
+<ul><li>无法将模型带到另一家托管平台。</li><li>无法锁定其精度或版本。</li><li>无法检查 GPU 上实际运行的内容。</li><li>当供应商下线模型时，你的预留容量也随之失效。</li></ul>
+<p>AWS 确实提供开放权重方案。Bedrock Custom Model Import 可以导入自定义开源模型，在美国地区按 Custom Model Unit 每单位每分钟 $0.05718 计费。AWS 自己给出的参考是 Llama 3.1 70B 模型需要 8 个单位，相当于运行期间每小时约 $27.45。DeepInfra 的部署 API 则为 Llama 3.3 70B 推荐单张 H200，每小时 $3.49。Custom Model Import 也仅支持列出的架构和地区。</p>
+<h2>分步操作：将模型迁移到 DeepInfra 专用端点</h2>
+<p>下面的操作演示使用 DeepInfra 的部署 API。两个只读调用运行于 2026 年 12 月 30 日，响应为摘录。涉及创建或修改部署的调用仅作展示，没有运行，因为它们会开始计费。</p>
+<p><strong>1. 查询模型可选的 GPU 配置和价格。</strong></p>
+<pre><code>curl -s &quot;https://api.deepinfra.com/deploy/llm/gpu_availability?base_model=meta-llama/Llama-3.3-70B-Instruct&quot; \
+  -H &quot;Authorization: Bearer $DEEPINFRA_API_KEY&quot;</code></pre>
+<pre><code>{&quot;gpus&quot;: [
+  {&quot;gpu_config&quot;: &quot;4xA100-80GB&quot;, &quot;usd_per_hour&quot;: 5.96000016, &quot;available&quot;: false, &quot;recommended&quot;: true},
+  {&quot;gpu_config&quot;: &quot;1xH100-80GB&quot;, &quot;usd_per_hour&quot;: 2.90000016, &quot;available&quot;: false, &quot;recommended&quot;: false},
+  {&quot;gpu_config&quot;: &quot;1xH200-141GB&quot;, &quot;usd_per_hour&quot;: 3.4899998400000003, &quot;available&quot;: false, &quot;recommended&quot;: false},
+  {&quot;gpu_config&quot;: &quot;1xB200-180GB&quot;, &quot;usd_per_hour&quot;: 4.88999988, &quot;available&quot;: false, &quot;recommended&quot;: false}
+  …
+], &quot;fixed_config&quot;: false}</code></pre>
+<p>响应列出每种 GPU 从一张到八张的所有配置、相应的每小时价格，并标记其中一项为推荐配置。在这里，基础 Llama 3.3 70B 仓库的推荐配置为四张 A100。DeepInfra 目录中的 FP8 “Turbo” 变体推荐使用单张 H200。在我们的账户上，各个配置的 <code>available</code> 均为 false。应将它视为实时容量信号，上线前向销售咨询，不应以该标志作为有或没有容量的承诺。</p>
+<p><strong>2. 查看可以调节的引擎设置。</strong></p>
+<pre><code>curl -s &quot;https://api.deepinfra.com/deploy/llm/standard_args&quot; \
+  -H &quot;Authorization: Bearer $DEEPINFRA_API_KEY&quot;</code></pre>
+<p>Schema 列出：</p>
+<ul><li><code>max_context_size</code>（最高 10,000,000）</li><li><code>max_concurrent_requests</code>（每个副本最高 1,024）</li><li><code>gpu_memory_fraction</code>（0.5 至 0.97）</li><li><code>max_prefill_tokens</code></li><li><code>kv_cache_dtype</code>（“auto” 或 “fp8”；schema 指出 FP8 “约使 KV 容量翻倍”）</li><li><code>enable_prefix_caching</code>。</li></ul>
+<p><strong>3. 创建部署</strong>（未运行，会开始计费）：</p>
+<pre><code>curl -X POST https://api.deepinfra.com/deploy/llm \
+  -H &quot;Authorization: Bearer $DEEPINFRA_API_KEY&quot; -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;model_name&quot;: &quot;my-llama-70b&quot;, &quot;gpu&quot;: &quot;H200-141GB&quot;, &quot;num_gpus&quot;: 1,
+       &quot;hf&quot;: {&quot;repo&quot;: &quot;your-org/your-fine-tuned-llama&quot;},
+       &quot;settings&quot;: {&quot;min_instances&quot;: 1, &quot;max_instances&quot;: 2}}'</code></pre>
+<p>对于目录内模型，使用 <code>base_model</code>；对于自己的权重，使用 Hugging Face 仓库。模型的完整名称为你的用户名加上 <code>model_name</code>。</p>
+<p><strong>4. 将现有客户端指向新端点。</strong></p>
+<pre><code>import os
+from openai import OpenAI
+client = OpenAI(base_url=&quot;https://api.deepinfra.com/v1/openai&quot;, api_key=os.environ[&quot;DEEPINFRA_API_KEY&quot;])
+client.chat.completions.create(model=&quot;your-username/my-llama-70b&quot;,
+                               messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hello&quot;}])</code></pre>
+<p><strong>5. 调整下限和上限，或在非工作时间停止部署。</strong></p>
+<pre><code>curl -X PUT https://api.deepinfra.com/deploy/DEPLOY_ID -H &quot;Authorization: Bearer $DEEPINFRA_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; -d '{&quot;settings&quot;: {&quot;min_instances&quot;: 2, &quot;max_instances&quot;: 4}}'
+curl -X POST https://api.deepinfra.com/deploy/DEPLOY_ID/stop -H &quot;Authorization: Bearer $DEEPINFRA_API_KEY&quot;</code></pre>
+<p><code>GET /deploy/list</code> 显示每个部署及其状态，控制面板上也可查看同样的信息。开始之前，请在计费设置中设置支出上限。DeepInfra 的文档分析了一个经典错误：周末忘记停止一个 2 GPU 部署。</p>
+<h2>选择专用端点还是整个集群？</h2>
+<p>专用端点按分钟租用 GPU，服务于单个模型，由 DeepInfra 运行推理服务栈。如果需要整台服务器，DeepInfra 也可按询价出租带 SSH 的 8 GPU 节点。这适用于训练、自己的推理服务栈，或者多年计划下的数百张 GPU。它还构建 DeepCluster，即由你拥有的、由 256 至 5,000 张 GPU 组成的 B300 集群，在 5 年期合同中包含所有成本的每 GPU 小时费用从 $2.77 起。我们的<a href="https://deepinfra.com/blog/best-bare-metal-gpu-providers">裸金属 GPU 供应商比较</a>介绍了这方面的内容。</p>
+<h2>哪些推理服务商向企业出租 H100？</h2>
+<p>这七家供应商都提供 H100 容量，其中五家公布了当前每小时费率：</p>
+<table><thead><tr><th>供应商</th><th>H100 费率</th></tr></thead><tbody><tr><td>DeepInfra</td><td>$2.90</td></tr><tr><td>Modal</td><td>$4.29</td></tr><tr><td>RunPod 无服务器</td><td>$5.89</td></tr><tr><td>Baseten</td><td>$6.50</td></tr><tr><td>Hugging Face（GCP）</td><td>$10</td></tr></tbody></table>
+<p>Novita 于 2026 年 7 月 22 日更新的文章列出 H100 价格从 $1.86 起。对于企业条款，决定性因素通常是 SOC 2 报告、BAA 和预留条款，而非每小时费率。我们的<a href="https://deepinfra.com/blog/best-ai-inference-providers-enterprise">企业推理供应商指南</a>比较了九家供应商的这些条件，<a href="https://deepinfra.com/blog/fp8-dedicated-inference-endpoints">FP8 和专用端点指南</a>则涵盖了推理精度和容量。</p>
+<h2>Baseten 的最佳替代方案有哪些？</h2>
+<p>这取决于你希望替换 Baseten 的哪个方面：</p>
+<ul><li><strong>GPU 价格更低，同时具备合规文档：</strong>DeepInfra。H100 每小时 $2.90 对比 $6.50，B200 每小时 $4.89 对比 $9.98，具备 SOC 2、DPA 及年度合同中的 BAA。它与 Baseten 一样，可在专用 GPU 上运行任意 Hugging Face LLM；不同的是，它不能缩容至零或在你自己的云账户中运行。</li><li><strong>按秒计费并完全控制服务代码：</strong>Modal。</li><li><strong>非监管场景中的 LoRA 热切换和缩容至零：</strong>Novita。</li><li><strong>模型已在 Hub 上：</strong>Hugging Face Inference Endpoints。</li><li><strong>欧盟数据驻留，并为微调模型按 token 计费：</strong>Nebius。</li></ul>
+<h2>常见问题</h2>
+<h3>哪些供应商能够为我的公司私有化部署开源 LLM？</h3>
+<p>本指南中七家供应商都能在为你预留的容量上运行开放权重模型。DeepInfra、Baseten、Novita 和 Hugging Face 可直接从 Hugging Face 仓库部署，包括私有仓库。Nebius 托管上传的微调模型和 LoRA。Modal 和 RunPod 运行你提供的服务代码。</p>
+<h3>哪些 LLM 供应商提供单租户部署？</h3>
+<p>这里所有供应商都会为你的部署预留 GPU。Baseten 更进一步，支持单租户集群及在自己的云账户中自行托管。如果需要整台服务器或自有集群，可以考虑 DeepInfra 的节点租赁和 DeepCluster，我们的裸金属 GPU 指南对此已有介绍。</p>
+<h3>DeepInfra 是否提供模型微调？</h3>
+<p>不提供。使用自己的工具或其他服务进行微调，然后将权重部署到专用端点，或在 DeepInfra 上运行 LoRA 适配器。适配器运行于共享基础模型上，并计入该模型的并发上限。</p>
+<h3>专用部署是否会留存数据？</h3>
+<p>在 DeepInfra 上，推理过程中输入不会写入磁盘，输出也不会存储，但其隐私文档中列出的 Google 和 Anthropic 模型除外。Baseten 在 Dedicated Inference 合同中写明零数据留存。Hugging Face 将保留日志 30 天。有关各供应商的逐项评级，请参阅我们的<a href="https://deepinfra.com/blog/open-source-api-providers-zero-data-retention">零数据留存 LLM 提供商指南</a>。</p>
+<h3>私有化托管一个 70B 模型需要花多少钱？</h3>
+<p>在 DeepInfra 上，部署 API 为 Llama 3.3 70B Instruct Turbo 推荐单张 H200，每小时 $3.49，持续运行每月 $2,548。Llama 3.3 70B 基础模型仓库推荐四张 A100，每小时 $5.96。在 Bedrock Custom Model Import 中，按照 AWS 自己给出的 Llama 3.1 70B 需要 8 个单位的参考值，运行期间每小时约为 $27.45。</p>
+<h2>开始使用</h2>
+<p>通过部署 API 检查你的模型需要哪些 GPU，或在 DeepInfra 控制面板中打开 <strong>New deployment</strong>。价格见<a href="https://deepinfra.com/pricing">定价页面</a>。如需要超出默认四张 GPU 的容量、租用节点，或在年度合同中获得 BAA，请<a href="https://deepinfra.com/contact-sales">联系销售</a>。</p>]]></content:encoded>
     </item>
     <item>
       <title>2026 年适用于文档处理智能体的最佳视觉、OCR 与嵌入 API</title>

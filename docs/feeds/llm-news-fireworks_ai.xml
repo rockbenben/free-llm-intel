@@ -9,11 +9,48 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-fireworks_ai.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>Kimi K3.2 Flash on Fireworks: Moonshot AI’s first Flash mode…</title>
+      <title>Kimi K3.2 Flash 上线 Fireworks：月之暗面首款面向专业工作的 Flash 模型</title>
       <link>https://fireworks.ai/blog/kimi-k3-2-flash-fireworks/</link>
       <guid isPermaLink="true">https://fireworks.ai/blog/kimi-k3-2-flash-fireworks/</guid>
       <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
-      <description>完整标题：Kimi K3.2 Flash on Fireworks: Moonshot AI’s first Flash model for professional work</description>
+      <description>原文标题：Kimi K3.2 Flash on Fireworks: Moonshot AI’s first Flash model for professional work</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=fireworks_ai/65d06d92f0a0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=fireworks_ai/65d06d92f0a0&amp;lang=en">English</a></p>
+<p>模型发布</p>
+<p>2026 年 12 月 30 日</p>
+<h1>Kimi K3.2 Flash 上线 Fireworks：月之暗面首款面向专业工作的 Flash 模型</h1>
+<p>月之暗面的 Kimi K3.2 Flash 已在 Fireworks 上线。在 Harvey 的 LAB: Contracts 中，它在 29 款模型中位列第一；我们运行的 9 项基准测试中，有 4 项位于成本前沿。</p>
+<p><a href="https://app.fireworks.ai/models/fireworks/kimi-k3p2-flash">在 Fireworks 上试用 Kimi K3.2 Flash</a></p>
+<p><img src="https://cdn.sanity.io/images/pv37i0yn/horizon/f87a7c771d042fc2ececa8ce3c427d7010eb2ac3-1600x900.png?auto=format" alt="Kimi K3.2 Flash 与 Kimi K3 在 Specialized Intelligence Index 九项基准测试中的对比：K3.2 Flash 在 9 项中的 8 项得分更高，且在全部九项测试中每项任务的成本仅为后者的 1/2.1 至 1/11.9"></p>
+<p>Kimi K3.2 Flash 是<a href="https://www.kimi.com/en/blog/kimi-k3-2-flash">月之暗面首款 Flash 模型</a>，现已在 Fireworks 无服务器平台上线。它能在 1M token 的上下文窗口中同时读取文本与屏幕截图，并调用工具。月之暗面为文档处理、实时助手与浏览器操作而打造了这款模型。它还可以在编程任务中与 Kimi K3.1 Pro 搭配使用：由 Flash 探索代码库、运行测试，Pro 则负责规划和审查变更。</p>
+<p>我们运行的九项 <a href="https://fireworks.ai/specialized-intelligence-index/">Specialized Intelligence Index</a> 基准测试中，Kimi K3.2 Flash 在四项中处于得分与成本的帕累托前沿。在这些排行榜上，没有模型能以更低的成本获得更高的得分。Harvey 的 LAB: Contracts 是最鲜明的例子，它位列第一，略高于 Gemini 4 Carbon，每次尝试的成本却不到后者的四分之一（$1.02 对比 $4.68）。在 Sierra 的 τ³-Banking 中，Flash 与 Kimi K3.1 Pro 的差距在 0.9 个百分点以内，每次试验的成本则约为 Pro 的五分之一（$0.20 对比 $0.95）。它还在九项基准测试中的八项得分高于 Kimi K3，在全部九项测试中的成本都更低，其中六项的成本不到 Kimi K3 的五分之一。</p>
+<p>在 Standard 档位下，Kimi K3.2 Flash 每百万未缓存输入 token 的价格为 $0.30、每百万已缓存输入 token 为 $0.006，每百万输出 token 为 $1.20。Priority 档位也已开放。</p>
+<h2>Kimi K3.2 Flash 在合同任务中位列第一，在银行任务中位列第二</h2>
+<p>对于 LAB: Contracts，我们使用 Harvey 的评估框架，对 50 项任务各进行三次尝试，并取两位评审的评分平均值。在 Redline Bench 和 τ³-Banking 中，我们以最高推理强度运行模型，并按 Fireworks Standard 费率计算每次运行所用 token 的成本。</p>
+<ul><li>在 <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/legal/lab-contracts"><strong>Harvey 的 LAB: Contracts</strong></a> 中位列 29 款模型的第一名。Agent 起草并修订合同，以满足一组要求。Flash 通过了 89.6% 的单项检查，全部通过率为 14.7%，略高于 Gemini 4 Carbon（14.0%）。Flash 每次尝试的成本为 $1.02，而 Carbon 为 $4.68。</li><li>在 <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/legal/redline-bench"><strong>Crosby 的 Redline Bench</strong></a> 中位列 27 款模型的第四名。Agent 在四轮修订痕迹和批注中进行合同谈判。Flash 得分为 57.7%，每项任务成本为 $0.57，排在它之前的所有模型成本都更高。它还超过了 Kimi K3.1 Pro（49.4%，成本 $1.42）。结果涵盖 140 项任务中的 139 项。</li><li>在 <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/customer-support/tau3-banking"><strong>Sierra 的 τ³-Banking</strong></a> 中位列 34 款模型的第二名，仅次于 Kimi K3.1 Pro。Agent 在遵循银行政策的同时，使用工具解决客户请求。在 388 次试验中，Flash 得分为 62.4%，每次试验成本为 $0.20，而 Pro 为 63.3%，成本为 $0.95。</li></ul>
+<p>在 <a href="https://fireworks.ai/specialized-intelligence-index/benchmarks/legal/epiq-laer-corporatebench">Epiq 的 CorporateBench</a> 中，Kimi K3.1 Pro 保持了更大的领先优势。这项基准测试要求 agent 结合企业电子邮件、日历和会议记录回答问题。Pro 得分为 78.4%，而 Flash 为 72.6%。Flash 在 128 项任务中的 30 项触及了 30 分钟的时限，每项均得零分。</p>
+<p><img src="https://cdn.sanity.io/images/pv37i0yn/horizon/dd2f7da227976559c7c368cc1bb28dbae527cd56-1600x900.png?auto=format" alt="三项基准测试中每次尝试、任务或试验的成本：LAB: Contracts 中 Kimi K3.2 Flash 为 $1.02、Gemini 4 Carbon 为 $4.68；Redline Bench 中 Flash 为 $0.57、Kimi K3.1 Pro 为 $1.42；τ³-Banking 中 Flash 为 $0.20、Kimi K3.1 Pro 为 $0.95"></p>
+<p><em>结果来自截至 2026 年 12 月 29 日 Fireworks 在其无服务器部署的 Kimi K3.2 Flash 上进行的 <a href="https://fireworks.ai/specialized-intelligence-index/">Specialized Intelligence Index</a> 测试。</em></p>
+<h2>与月之暗面的参考得分交叉验证</h2>
+<p>我们在自己的平台上针对发布时公布的五项基准测试各运行了三次。五项平均分与月之暗面参考得分的差距均在 0.6 个百分点以内。</p>
+<table><thead><tr><th>基准测试</th><th>Fireworks 上的 Kimi K3.2 Flash</th><th>月之暗面参考得分</th></tr></thead><tbody><tr><td>MMMU Pro</td><td>83.60%</td><td>83.60%</td></tr><tr><td>OCRBench</td><td>86.80%</td><td>87.10%</td></tr><tr><td>ToolCall</td><td>98.57%</td><td>98.00%</td></tr><tr><td>BEAM 1M</td><td>42.83%</td><td>42.68%</td></tr><tr><td>DeepSWE</td><td>78.89%</td><td>79.1–79.4%</td></tr></tbody></table>
+<h2>今天就开始构建</h2>
+<p><a href="https://docs.fireworks.ai/getting-started/quickstart">快速入门</a>，通过 Fireworks 无服务器平台使用 Kimi K3.2 Flash。请使用模型 ID <code>accounts/fireworks/models/kimi-k3p2-flash</code>。</p>
+<p>Fireworks 上的 Kimi K3.2 Flash 已通过零数据留存（ZDR）认证。这款模型也已在 <a href="https://fireworks.ai/product/nexus">Nexus</a> 上提供，你的团队可以在 Claude Code、Codex 等工具中使用它，并按用户设置预算、按模型追踪支出。Kimi K3.2 Flash 的 Ultra-fast 档位即将推出。</p>
+<p>查看 <a href="https://fireworks.ai/pricing">Fireworks 定价</a>，了解当前 Standard 和 Priority 档位的费率。</p>
+<h2>相关资源</h2>
+<h3>MiniMax M4 为 Fireworks 带来高性价比的专业工作能力</h3>
+<p>2026 年 12 月 16 日　模型发布</p>
+<p><img src="https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2F4fae7f32e7c9f57cb790a03a066ad04f86fd0acd-1600x901.png%3Fauto%3Dformat&amp;w=3840&amp;q=75" alt="MiniMax M4 已在 Fireworks 上线"></p>
+<h3>Hy4 flash 上线 Fireworks：腾讯面向高性价比专业工作的开放模型</h3>
+<p>2026 年 11 月 25 日　模型发布</p>
+<p><img src="https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2Ff17d89cddc8121fb25eec99646dc89bcae6abad8-1600x900.png%3Fauto%3Dformat&amp;w=3840&amp;q=75" alt="Hy4 flash 现已上线，展示其与 Claude Opus 5.5 的 CorporateBench 得分和单项任务成本对比"></p>
+<h3>你是否应该让自己的 agent 改用 Kimi K3.1 Pro？</h3>
+<p>2026 年 11 月 18 日　模型发布</p>
+<p><img src="https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2Feb4da59527084554ad29d5ab688d6a71d71ac7ad-1600x900.png%3Fauto%3Dformat&amp;w=3840&amp;q=75" alt="是否应该让你的 agent 改用 Kimi K3.1 Pro？GPT-6 Astra、Claude Opus 5.5 与 GPT-6.1 Sol 单独使用以及分别与 Kimi K3.1 Pro 搭配时的总模型成本"></p>
+<p><a href="https://fireworks.ai/blog/kimi-k3-2-flash-fireworks?rp=2#related-posts">下一页</a></p>
+<h2>开拓属于自己的前沿。</h2>
+<p>几分钟内就能开始运行开放模型。随后组合、训练，并不断攀登，构建其他人无法租用的智能。</p>
+<p>联系专家</p>]]></content:encoded>
     </item>
     <item>
       <title>开放模型正在迅速改变构建人工智能代理的经济性</title>

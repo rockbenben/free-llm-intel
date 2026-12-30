@@ -7,7 +7,69 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-intel-changes.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>额度变化 · Fireworks AI：Serverless 价目新增 Kimi K3.2 Flash、Muse Spark Open Ultra-fast Preview、Nemotron 3.5 Super VL；均为付费。</title>
+      <link>https://github.com/rockbenben/free-llm-intel#41-fireworks-ai</link>
+      <description>notes：现行 serverless 价目表中已无 Llama 聊天模型单列（未列名模型按尺寸档位计费）。 → 现行 serverless 价目表中已无 Llama 聊天模型单列（未列名模型按尺寸档位计费）。 新列 Standard 费率（输入/缓存/输出，美元/百万 tokens）：Kimi K3.2 Flash $0.30/$0.006/$1.20；Muse Spark Open Ultra-fast (Preview) $3.125/$0.375/$10.625；NVIDIA Nemotron 3.5 Super VL $0.20/$0.04/$0.50。标准 Muse Spark Open 仅美国容量且免 50% US-only 附加费，Ultra-fast Preview 不限于美国容量。</description>
+      <guid isPermaLink="false">changelog-2026-12-31-fireworks_ai</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>额度变化 · Google Gemini：Gemini 付费层搜索 grounding 的免费查询及超额计费单位为 search query，默认每日上限按 grounded API 请求计，不能混用。</title>
+      <link>https://github.com/rockbenben/free-llm-intel#29-google-gemini-google-ai-studio</link>
+      <description>notes：自 2026 年 12 月 1 日起，发往 `gemini-2.5-flash` 的 API 请求自动转到 `gemini-3.5-flash-lite`，并适用后者的费率。**2026 年 3 月起，$300 Google Cloud 试用金不能用于支付 Gemini API / AI Studio 费用**。旧“Gemini 1.5 Flash/Pro、Gemma 2、15 RPM/1500 RPD”等型号与数字均已换代或下架。 新账号或项目实际免费资格以控制台为准；额外项目或账户异常可能要求设备验证，无法完成时不能将免费定价等同实际可用。 → 自 2026 年 12 月 1 日起，发往 `gemini-2.5-flash` 的 API 请求自动转到 `gemini-3.5-flash-lite`，并适用后者的费率。**2026 年 3 月起，$300 Google Cloud 试用金不能用于支付 Gemini API / AI Studio 费用**。旧“Gemini 1.5 Flash/Pro、Gemma 2、15 RPM/1500 RPD”等型号与数字均已换代或下架。 新账号或项目实际免费资格以控制台为准；额外项目或账户异常可能要求设备验证，无法完成时不能将免费定价等同实际可用。 Google Search grounding（Gemini 3 及更新型号）付费层每月共享 5,000 次搜索查询，超额 $14/千次搜索查询；默认每日上限为每项目 1,500 次带 grounding 的 API 请求，太平洋时间午夜重置。一次 API 请求可能含多个搜索查询，计费口径与限流口径不同。</description>
+      <guid isPermaLink="false">changelog-2026-12-31-google_gemini</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>额度变化 · Inference.net：DeepSeek V4.1 Flash 1214 输出定价从 $0.22 降至 $0.154/M tokens。</title>
+      <link>https://github.com/rockbenben/free-llm-intel#54-inferencenet</link>
+      <description>notes：平台已从早期的 Gateway 观测平台转型为托管 Serverless LLM API 平台。提供 OpenAI 兼容端点（`/v1/chat/completions`、`/v1/responses`）以及 Anthropic 原生端点（`/v1/messages`），支持 Prompt Caching，默认开启零数据留存（ZDR）。 广告支持模型涉及向广告合作伙伴分享请求与响应，不等同免费推理。 GLM-5.3 按量价目（每百万 token）为 $0.336 输入 / $0.089 缓存 / $1.96 输出。 → 平台已从早期的 Gateway 观测平台转型为托管 Serverless LLM API 平台。提供 OpenAI 兼容端点（`/v1/chat/completions`、`/v1/responses`）以及 Anthropic 原生端点（`/v1/messages`），支持 Prompt Caching，默认开启零数据留存（ZDR）。 广告支持模型涉及向广告合作伙伴分享请求与响应，不等同免费推理。 GLM-5.3 按量价目（每百万 token）为 $0.336 输入 / $0.089 缓存 / $1.96 输出。 DeepSeek V4.1 Flash 1214 当前价目（每百万 tokens）：$0.14 输入、$0.006 缓存、$0.154 输出。</description>
+      <guid isPermaLink="false">changelog-2026-12-31-inference_net</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>额度变化 · Modal：Modal Model APIs 价目新增 Kimi K3.2 Flash，现成模型 API 仍从首次请求计费。</title>
+      <link>https://github.com/rockbenben/free-llm-intel#69-modal-serverless-ai-云平台</link>
+      <description>notes：免费额度可抵扣适用 GPU/CPU 资源，超出后按量计费；Model APIs 自首次请求起按 token 收费。 → 免费额度可抵扣适用 GPU/CPU 资源，超出后按量计费；Model APIs 自首次请求起按 token 收费。 Model APIs 价目现列 Kimi K3.2 Flash（每百万 tokens：$0.30 输入、$0.006 缓存、$1.20 输出）。</description>
+      <guid isPermaLink="false">changelog-2026-12-31-modal</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>额度变化 · 复旦 MOSS (MOSI)：MOSS-MOVA-1.1 480p/768p 视频生成付费价格下调至 ¥0.05/¥0.10 每秒；不是免费。</title>
+      <link>https://github.com/rockbenben/free-llm-intel#19-复旦-moss-mosi</link>
+      <description>validity：MOSS-MOVA-1.1 已于公告所述 12 月 28 日 15:00 开始计费，模型页现明确列出 480p ¥0.50/秒、768p ¥0.90/秒；不作为当前免费权益。 → MOSS-MOVA-1.1 已于公告所述 12 月 28 日 15:00 开始计费，模型页现明确列出 480p ¥0.05/秒、768p ¥0.10/秒；不作为当前免费权益。
+free_models：未核实当前可用的免费模型。、已付费：MOSS-VL-1.0（输入 ¥1、输出 ¥6/百万 tokens），MOSS-VL-Realtime-1.0（¥0.04/分钟）；MOSS-Live-1.1 语音/视听活跃 ¥0.25/¥0.40、待机 ¥0.05/¥0.08 每分钟；Nex-N2.6 输入 ¥0.80、缓存读 ¥0.23、输出 ¥2.80/百万 tokens。 MOSS-MOVA-1.1 已标价（480p ¥0.50/秒、768p ¥0.90/秒）。 → 未核实当前可用的免费模型。、已付费：MOSS-VL-1.0（输入 ¥1、输出 ¥6/百万 tokens），MOSS-VL-Realtime-1.0（¥0.04/分钟）；MOSS-Live-1.1 语音/视听活跃 ¥0.25/¥0.40、待机 ¥0.05/¥0.08 每分钟；Nex-N2.6 输入 ¥0.80、缓存读 ¥0.23、输出 ¥2.80/百万 tokens。 MOSS-MOVA-1.1 已标价（480p ¥0.05/秒、768p ¥0.10/秒）。
+tier_caveats：MOSS-MOVA-1.1 使用视频生成协议，不适用 Chat Completions；VL 与 Live 使用各自 Responses/实时协议。、Nex-N2.6 是付费推理模型，需留足输出 token 预算。、MOSS-MOVA-1.1 已开始计费，模型页明确列出 480p ¥0.50/秒（10 积分/秒）、768p ¥0.90/秒（18 积分/秒）；不再视为免费。、MOSS-VL-Realtime-1.0 计划于 2027-01-04 下线；官方未公布具体时刻或时区，提前安排迁移。 → MOSS-MOVA-1.1 使用视频生成协议，不适用 Chat Completions；VL 与 Live 使用各自 Responses/实时协议。、Nex-N2.6 是付费推理模型，需留足输出 token 预算。、MOSS-MOVA-1.1 已开始计费，模型页明确列出 480p ¥0.05/秒（1 积分/秒）、768p ¥0.10/秒（2 积分/秒）；不再视为免费。、MOSS-VL-Realtime-1.0 计划于 2027-01-04 下线；官方未公布具体时刻或时区，提前安排迁移。</description>
+      <guid isPermaLink="false">changelog-2026-12-31-moss</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>额度变化 · 七牛云 Conatus：Conatus 活动续期至 2027 年 1 月 31 日 23:59 北京时间，原免费档及充值条件不变。</title>
+      <link>https://github.com/rockbenben/free-llm-intel#20-七牛云-conatus</link>
+      <description>free_quota：Conatus 活动截至 2026-12-31：已实名认证用户每日 1 亿 Token，任意一笔大于 100 元且已到账的充值（多笔不累计）后每日 10 亿 Token，每日 00:00 重置，当日未用不结转，按输入+输出 Token 计量（缓存命中输入也计入），不扣减账户余额/资源包/订阅额度/积分。 独立 Nemotron 免费版本未公布固定截止日或额度数字；不能套用 Conatus 的活动上限。 → Conatus 活动截至 2027-01-31：已实名认证用户每日 1 亿 Token，任意一笔大于 100 元且已到账的充值（多笔不累计）后每日 10 亿 Token，每日 00:00 重置，当日未用不结转，按输入+输出 Token 计量（缓存命中输入也计入），不扣减账户余额/资源包/订阅额度/积分。 独立 Nemotron 免费版本未公布固定截止日或额度数字；不能套用 Conatus 的活动上限。
+validity：Conatus 活动截至 2026-12-31，结束后停止调用，不自动转付费。 Nemotron 免费版本未公布固定到期日。 → Conatus 活动截至 2027-01-31，结束后停止调用，不自动转付费。 Nemotron 免费版本未公布固定到期日。
+free_models：**qiniu/conatus-free** —— 聚合多种顶级模型的统一入口（活动期对外只展示这一模型标识）；1M 上下文 / 128K 最大输出；支持工具调用、深度思考、图像理解、结构化输出（限时活动截至 2026-12-31）、`nvidia/nemotron-3-ultra-550b-a55b0-free` —— 独立免费版本，配额和限速以平台实际配置为准，仅非生产用途，不承诺稳定性。 → **qiniu/conatus-free** —— 聚合多种顶级模型的统一入口（活动期对外只展示这一模型标识）；1M 上下文 / 128K 最大输出；支持工具调用、深度思考、图像理解、结构化输出（限时活动截至 2027-01-31）、`nvidia/nemotron-3-ultra-550b-a55b0-free` —— 独立免费版本，配额和限速以平台实际配置为准，仅非生产用途，不承诺稳定性。
+preconditions：七牛云账号登录并实名认证。Conatus 大额活动档另有充值条件（活动截止 2026-12-31）。 → 七牛云账号登录并实名认证。Conatus 大额活动档另有充值条件（活动截止 2027-01-31）。
+promotions：Conatus 1024 程序员节限时活动截至 2026-12-31。 → Conatus 1024 程序员节限时活动截至 2027-01-31。</description>
+      <guid isPermaLink="false">changelog-2026-12-31-qiniu</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>额度变化 · Together AI：DeepSeek V4.1 Flash 1214 Spot 价格调整：输入 $0.075、缓存 $0.0015、输出 $0.30 每百万 tokens。</title>
+      <link>https://github.com/rockbenben/free-llm-intel#40-together-ai</link>
+      <description>notes：旧“注册送 $5（3 个月）”说法与官方计费文档矛盾。 → 旧“注册送 $5（3 个月）”说法与官方计费文档矛盾。 Spot 型号 deepseek-ai/DeepSeek-V4.1-Flash-1214-spot 现价每百万 tokens 输入 $0.075、缓存 $0.0015、输出 $0.30；不同于标准按量 SKU。</description>
+      <guid isPermaLink="false">changelog-2026-12-31-together_ai</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>额度变化 · 豆包大模型：付费 Agent Plan Large 及以上新增语音模型；补明免费在线推理不抵扣知识库费。</title>
+      <link>https://github.com/rockbenben/free-llm-intel#6-火山引擎-火山方舟--豆包</link>
+      <description>tier_caveats：免费推理试用按模型分开，仅抵扣符合条件的在线推理；批量推理、插件和缓存存储等费用另计。安心体验模式下，官方现行说明为免费额度用尽后暂停服务，避免产生额外推理费。、仅方舟付费 Agent Plan 套餐：glm-5.3 已于 2026-12-22 10:00 停止向该模型的新用户提供服务，计划 2027-01-05 14:00 下线，建议 glm-5.4；kimi-k2.8-preview、deepseek-v4-flash 已于 2026-12-23 10:00 停止向该模型的新用户提供服务，计划 2027-01-06 14:00 下线，分别建议 kimi-k3.1-pro、deepseek-v4.1-flash（均 UTC+8）。此公告不代表普通按量 API 或安心体验模式的模型下线。、普通按量 Kimi-K3.2-Flash 在线推理缓存写入按成功写入的 token 数与有效期档位计费（5min ¥2/M token、1h ¥4/M token），不按存储时长累计；不等于新增免费额度。 → 免费推理试用按模型分开，仅抵扣符合条件的在线推理；批量推理、插件、知识库和缓存存储等费用另计。安心体验模式下，官方现行说明为免费额度用尽后暂停服务，避免产生额外推理费。、仅方舟付费 Agent Plan 套餐：glm-5.3 已于 2026-12-22 10:00 停止向该模型的新用户提供服务，计划 2027-01-05 14:00 下线，建议 glm-5.4；kimi-k2.8-preview、deepseek-v4-flash 已于 2026-12-23 10:00 停止向该模型的新用户提供服务，计划 2027-01-06 14:00 下线，分别建议 kimi-k3.1-pro、deepseek-v4.1-flash（均 UTC+8）。此公告不代表普通按量 API 或安心体验模式的模型下线。、普通按量 Kimi-K3.2-Flash 在线推理缓存写入按成功写入的 token 数与有效期档位计费（5min ¥2/M token、1h ¥4/M token），不按存储时长累计；不等于新增免费额度。、付费 Agent Plan Large 及以上新增支持 doubao-seed-audio-1.5，覆盖文生音频、多模态参考生音频、音频分轨和视频翻配；不代表普遍免费 API。</description>
+      <guid isPermaLink="false">changelog-2026-12-31-volcengine_doubao</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
     <item>
       <title>额度变化 · DeepInfra：Qwen4-35B-A3B 官方定价页显示未注明期限的 8 折优惠：每百万输入/缓存输入/输出 token 分别为 $0.048/$0.0024/$0.288；仍是付费推理。</title>
       <link>https://github.com/rockbenben/free-llm-intel#42-deepinfra</link>

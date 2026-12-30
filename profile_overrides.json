@@ -885,10 +885,26 @@
       {
         "quote": "Inkling 2 Small and GLM-5.3-Flash are free to train on Fireworks through January 7.",
         "url": "https://fireworks.ai/blog/train-inkling-2-small-and-glm-5.3-flash-for-free"
+      },
+      {
+        "quote": "Kimi K3.2 Flash\n$0.30 / $0.006 / $1.20\n$0.45 / $0.009 / $1.80",
+        "url": "https://docs.fireworks.ai/serverless/pricing"
+      },
+      {
+        "quote": "Muse Spark Open Ultra-fast (Preview)\n$3.125 / $0.375 / $10.625",
+        "url": "https://docs.fireworks.ai/serverless/pricing"
+      },
+      {
+        "quote": "NVIDIA Nemotron 3.5 Super VL\n$0.20 / $0.04 / $0.50\n$0.30 / $0.06 / $0.75",
+        "url": "https://docs.fireworks.ai/serverless/pricing"
+      },
+      {
+        "quote": "Muse Spark Open runs on US-only capacity. The 50% US-only premium is waived, so the rates in that row are what you pay.",
+        "url": "https://docs.fireworks.ai/serverless/pricing"
       }
     ],
-    "_summary": "补齐当期官方训练活动及明确截止日期，不包含推理。",
-    "_updated": "2026-12-28 07:57:04",
+    "_summary": "Serverless 价目新增 Kimi K3.2 Flash、Muse Spark Open Ultra-fast Preview、Nemotron 3.5 Super VL；均为付费。",
+    "_updated": "2026-12-31 06:22:07",
     "free_models": [
       "`Inkling 2 Small` —— 训练限时免费（截止 2027-01-07）",
       "`GLM-5.3-Flash` —— 训练限时免费（截止 2027-01-07）"
@@ -908,6 +924,7 @@
       ],
       "tip": "训练限时免费（截止 2027-01-07），推理调用另行计费。"
     },
+    "notes": "现行 serverless 价目表中已无 Llama 聊天模型单列（未列名模型按尺寸档位计费）。 新列 Standard 费率（输入/缓存/输出，美元/百万 tokens）：Kimi K3.2 Flash $0.30/$0.006/$1.20；Muse Spark Open Ultra-fast (Preview) $3.125/$0.375/$10.625；NVIDIA Nemotron 3.5 Super VL $0.20/$0.04/$0.50。标准 Muse Spark Open 仅美国容量且免 50% US-only 附加费，Ultra-fast Preview 不限于美国容量。",
     "preconditions": "常规服务采用预付费积分制，使用时扣减额度。官方定价页已移除免费训练「免信用卡」的说明。",
     "promotions": "Inkling 2 Small 与 GLM-5.3-Flash 免费训练活动截止 2027-01-07。Batch 批处理推理按 Serverless 定价的 5 折计费。",
     "tier_caveats": [
@@ -1005,14 +1022,6 @@
   "google_gemini": {
     "_evidence": [
       {
-        "quote": "### Gemini 4 Live rate limits  {% id=\"gemini-4-live\" %}",
-        "url": "https://aistudio.google.com/docs/rate-limits.md"
-      },
-      {
-        "quote": "* Free\n  * Not set\n  * 65,000\n  * Not set",
-        "url": "https://aistudio.google.com/docs/rate-limits.md"
-      },
-      {
         "quote": "### Gemini 4 Live Translate rate limits  {% id=\"gemini-4-live-translate\" %}",
         "url": "https://aistudio.google.com/docs/rate-limits.md"
       },
@@ -1083,10 +1092,18 @@
       {
         "quote": "standard minimum is usually $5 (or the equivalent in your local currency),\nthough higher initial minimums may apply. During the purchase process, the UI\nshows the exact minimum required for your region, payment method, and account",
         "url": "https://aistudio.google.com/docs/billing.md"
+      },
+      {
+        "quote": "API, Grounding with Google Search on Gemini 3 and newer models is billed per\n    search query (see [Counting billed search\n    queries](/docs/google-search#counting-billed-search-queries)) and is subject\n    to a default daily rate limit of 1,500 grounded API requests per day (RPD)\n    per project across all paid tiers, resetting daily at midnight Pacific Time.",
+        "url": "https://aistudio.google.com/docs/pricing.md"
+      },
+      {
+        "quote": "5,000 free search queries per month (shared across all Gemini 3 and newer models),\nthen $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).",
+        "url": "https://aistudio.google.com/docs/pricing.md"
       }
     ],
-    "_summary": "官方目录确认 Gemini Live 1 和 Gemini Live Duplex 1 均支持免费层，并厘清 Live 1 并发限制、Duplex 非持续在线用途及 Prepay 最低充值通常为 $5、首次可能更高的条件。",
-    "_updated": "2026-12-29 09:01:06",
+    "_summary": "Gemini 付费层搜索 grounding 的免费查询及超额计费单位为 search query，默认每日上限按 grounded API 请求计，不能混用。",
+    "_updated": "2026-12-31 06:22:07",
     "free_models": [
       "`Gemini 3.x Flash`、`Gemma 4`、Gemini Embedding 系列 —— **免费层可用**，多数模型官方不公开逐模型限额，调用前以 AI Studio 的 Rate Limit 页为准",
       "`Gemini Decision 1` —— **免费层可用**：200 RPM / 50,000 TPM / 10,000 RPD（Decisions API；不支持 Batch API）",
@@ -1100,7 +1117,7 @@
       "`Lyria 4`（`lyria-4`）—— **无免费层**（rate-limits 页 Free 档 RPM / TPM / RPD 均为 Not supported）"
     ],
     "free_quota": "符合免费资格的 Google AI Studio 账号可使用常设免费层，无需绑卡；部分免费项目或账号需手机设备验证。2026 年 3 月起 $300 Google Cloud 试用金不能支付 Gemini API / AI Studio 费用；付费层需关联结算账户。",
-    "notes": "自 2026 年 12 月 1 日起，发往 `gemini-2.5-flash` 的 API 请求自动转到 `gemini-3.5-flash-lite`，并适用后者的费率。**2026 年 3 月起，$300 Google Cloud 试用金不能用于支付 Gemini API / AI Studio 费用**。旧“Gemini 1.5 Flash/Pro、Gemma 2、15 RPM/1500 RPD”等型号与数字均已换代或下架。 新账号或项目实际免费资格以控制台为准；额外项目或账户异常可能要求设备验证，无法完成时不能将免费定价等同实际可用。",
+    "notes": "自 2026 年 12 月 1 日起，发往 `gemini-2.5-flash` 的 API 请求自动转到 `gemini-3.5-flash-lite`，并适用后者的费率。**2026 年 3 月起，$300 Google Cloud 试用金不能用于支付 Gemini API / AI Studio 费用**。旧“Gemini 1.5 Flash/Pro、Gemma 2、15 RPM/1500 RPD”等型号与数字均已换代或下架。 新账号或项目实际免费资格以控制台为准；额外项目或账户异常可能要求设备验证，无法完成时不能将免费定价等同实际可用。 Google Search grounding（Gemini 3 及更新型号）付费层每月共享 5,000 次搜索查询，超额 $14/千次搜索查询；默认每日上限为每项目 1,500 次带 grounding 的 API 请求，太平洋时间午夜重置。一次 API 请求可能含多个搜索查询，计费口径与限流口径不同。",
     "preconditions": "Google 账号即可申请 API Key，免费层免绑卡；部分免费项目或账号需手机扫码验证，免费层数据可能用于产品改进。",
     "promotions": "付费层 Prepay 标准最低充值通常 $5（或本币等值金额），首次可能更高；与 Google Gemini Enterprise Agent Platform（原 Vertex AI）深度集成。 Contributor Tier 仅邀请制：参与模型的 Standard token 费率优惠 50%，换取 Google 可使用提示和回复改进产品；不是免费额度。",
     "tier_caveats": [
@@ -1435,10 +1452,14 @@
       {
         "quote": "MODEL / 1M TOKENSINPUTCACHEDOUTPUT\nDeepSeek V4.1 Flash 1214$0.14$0.006$0.22\nKimi K3.1 Pro$1.41$0.141$7.09\nGLM-5.3$0.336$0.089$1.96",
         "url": "https://inference.net/subscription/"
+      },
+      {
+        "quote": "DeepSeek V4.1 Flash 1214$0.14$0.006$0.154",
+        "url": "https://inference.net/subscription/"
       }
     ],
-    "_summary": "Inference.net 按量 GLM-5.3 每百万 token 输入/缓存/输出分别由 $0.32/$0.085/$2.80 调整为 $0.336/$0.089/$1.96；一次性赠额条款本轮无新证据变化。",
-    "_updated": "2026-12-29 08:55:16",
+    "_summary": "DeepSeek V4.1 Flash 1214 输出定价从 $0.22 降至 $0.154/M tokens。",
+    "_updated": "2026-12-31 06:22:07",
     "free_models": [
       "未核实无需付费的免费推理模型；Inference Pass 是付费订阅。"
     ],
@@ -1451,7 +1472,7 @@
         "onetime"
       ]
     },
-    "notes": "平台已从早期的 Gateway 观测平台转型为托管 Serverless LLM API 平台。提供 OpenAI 兼容端点（`/v1/chat/completions`、`/v1/responses`）以及 Anthropic 原生端点（`/v1/messages`），支持 Prompt Caching，默认开启零数据留存（ZDR）。 广告支持模型涉及向广告合作伙伴分享请求与响应，不等同免费推理。 GLM-5.3 按量价目（每百万 token）为 $0.336 输入 / $0.089 缓存 / $1.96 输出。",
+    "notes": "平台已从早期的 Gateway 观测平台转型为托管 Serverless LLM API 平台。提供 OpenAI 兼容端点（`/v1/chat/completions`、`/v1/responses`）以及 Anthropic 原生端点（`/v1/messages`），支持 Prompt Caching，默认开启零数据留存（ZDR）。 广告支持模型涉及向广告合作伙伴分享请求与响应，不等同免费推理。 GLM-5.3 按量价目（每百万 token）为 $0.336 输入 / $0.089 缓存 / $1.96 输出。 DeepSeek V4.1 Flash 1214 当前价目（每百万 tokens）：$0.14 输入、$0.006 缓存、$0.154 输出。",
     "preconditions": "注册账号，只有出现 Credits banner 且团队符合资格才可领手机号验证赠额；其他账户须充值或订阅。",
     "promotions": "首次符合资格的付款赠 $5；Inference Pass Starter $20/月、Pro $100/月、Fleet $200/月，均为付费订阅。",
     "tier_caveats": [
@@ -1748,15 +1769,19 @@
       {
         "quote": "valid payment method",
         "url": "https://modal.com/resources/best-free-llm-apis-open-weight-models"
+      },
+      {
+        "quote": "Kimi K3.2 Flash $0.30 / Mtok $0.006 / Mtok $1.20 / Mtok Try model",
+        "url": "https://modal.com/pricing"
       }
     ],
-    "_summary": "免费算力并非模型 API；GPU 使用需有效付款方式。",
-    "_updated": "2026-12-28 20:40:00",
+    "_summary": "Modal Model APIs 价目新增 Kimi K3.2 Flash，现成模型 API 仍从首次请求计费。",
+    "_updated": "2026-12-31 06:22:07",
     "free_models": [
       "通用 Serverless GPU/CPU 平台，可自行部署应用、LLM 推理及其他容器化工作负载 —— Starter 每月 $30 compute 额度，可用于 Functions 和 Sandboxes 的 CPU、内存、GPU 使用；Model APIs 不包含在内，token 从首次请求起计费"
     ],
     "free_quota": "Starter 无月费，每月包含 $30 compute（GPU、CPU、内存）额度；不适用于 Model APIs，模型 API 从首次请求起按 token 计费。",
-    "notes": "免费额度可抵扣适用 GPU/CPU 资源，超出后按量计费；Model APIs 自首次请求起按 token 收费。",
+    "notes": "免费额度可抵扣适用 GPU/CPU 资源，超出后按量计费；Model APIs 自首次请求起按 token 收费。 Model APIs 价目现列 Kimi K3.2 Flash（每百万 tokens：$0.30 输入、$0.006 缓存、$1.20 输出）。",
     "preconditions": "GitHub/Google/SSO 注册；GPU 使用需有效付款方式，$30/月算力仅抵扣 Functions/Sandboxes。"
   },
   "modelscope": {
@@ -2089,13 +2114,21 @@
       {
         "quote": "MOSS-VL-Realtime-1.0Betasnapshot: moss-vl-realtime-1.0-2026-09-09实时视频理解模型，Beta · 连续图片帧 + 文本 → 增量文本WebSocket /v1/realtime¥0.04 / 分钟0.8 积分 / 分钟",
         "url": "https://platform.moss.cn/docs/models"
+      },
+      {
+        "quote": "MOSS-MOVA-1.1 降价，480p 每秒 ¥0.05，768p 每秒 ¥0.10。",
+        "url": "https://platform.moss.cn/docs/models"
+      },
+      {
+        "quote": "480p · ¥0.05 / 秒1 积分 / 秒768p · ¥0.10 / 秒2 积分 / 秒",
+        "url": "https://platform.moss.cn/docs/models"
       }
     ],
-    "_summary": "MOSS-MOVA-1.1 计费价目明确；MOSS-VL-Realtime-1.0 计划 2027-01-04 下线。",
-    "_updated": "2026-12-29 08:55:16",
+    "_summary": "MOSS-MOVA-1.1 480p/768p 视频生成付费价格下调至 ¥0.05/¥0.10 每秒；不是免费。",
+    "_updated": "2026-12-31 06:22:07",
     "free_models": [
       "未核实当前可用的免费模型。",
-      "已付费：MOSS-VL-1.0（输入 ¥1、输出 ¥6/百万 tokens），MOSS-VL-Realtime-1.0（¥0.04/分钟）；MOSS-Live-1.1 语音/视听活跃 ¥0.25/¥0.40、待机 ¥0.05/¥0.08 每分钟；Nex-N2.6 输入 ¥0.80、缓存读 ¥0.23、输出 ¥2.80/百万 tokens。 MOSS-MOVA-1.1 已标价（480p ¥0.50/秒、768p ¥0.90/秒）。"
+      "已付费：MOSS-VL-1.0（输入 ¥1、输出 ¥6/百万 tokens），MOSS-VL-Realtime-1.0（¥0.04/分钟）；MOSS-Live-1.1 语音/视听活跃 ¥0.25/¥0.40、待机 ¥0.05/¥0.08 每分钟；Nex-N2.6 输入 ¥0.80、缓存读 ¥0.23、输出 ¥2.80/百万 tokens。 MOSS-MOVA-1.1 已标价（480p ¥0.05/秒、768p ¥0.10/秒）。"
     ],
     "free_quota": "未见账户级注册赠金；当前免费额度未核实。",
     "guide_meta": {
@@ -2108,7 +2141,7 @@
         "limited": "2026-12-28T15:00:00+08:00"
       },
       "tiers": [],
-      "tip": "MOSS-MOVA-1.1 480p ¥0.50/秒、768p ¥0.90/秒；MOSS-VL-Realtime-1.0 计划 2027-01-04 下线。"
+      "tip": "MOSS-MOVA-1.1 480p ¥0.05/秒、768p ¥0.10/秒；MOSS-VL-Realtime-1.0 计划 2027-01-04 下线。"
     },
     "notes": "控制台为 platform.moss.cn；HTTP API origin 已迁移至 https://api.moss.cn，OpenAI 兼容 base_url 为 https://api.moss.cn/v1，旧地址在兼容期内仍可使用，建议尽早切换。",
     "openai_compat": {
@@ -2122,10 +2155,10 @@
     "tier_caveats": [
       "MOSS-MOVA-1.1 使用视频生成协议，不适用 Chat Completions；VL 与 Live 使用各自 Responses/实时协议。",
       "Nex-N2.6 是付费推理模型，需留足输出 token 预算。",
-      "MOSS-MOVA-1.1 已开始计费，模型页明确列出 480p ¥0.50/秒（10 积分/秒）、768p ¥0.90/秒（18 积分/秒）；不再视为免费。",
+      "MOSS-MOVA-1.1 已开始计费，模型页明确列出 480p ¥0.05/秒（1 积分/秒）、768p ¥0.10/秒（2 积分/秒）；不再视为免费。",
       "MOSS-VL-Realtime-1.0 计划于 2027-01-04 下线；官方未公布具体时刻或时区，提前安排迁移。"
     ],
-    "validity": "MOSS-MOVA-1.1 已于公告所述 12 月 28 日 15:00 开始计费，模型页现明确列出 480p ¥0.50/秒、768p ¥0.90/秒；不作为当前免费权益。"
+    "validity": "MOSS-MOVA-1.1 已于公告所述 12 月 28 日 15:00 开始计费，模型页现明确列出 480p ¥0.05/秒、768p ¥0.10/秒；不作为当前免费权益。"
   },
   "munito_ai": {
     "_evidence": [
@@ -2601,28 +2634,36 @@
       {
         "quote": "具体配额与限速以平台实际配置为准。",
         "url": "https://www.qiniu.com/ai/model/nvidia/nemotron-3-ultra-550b-a55b0-free"
+      },
+      {
+        "quote": "不能。本期活动于 2027 年 1 月 31 日 23:59（北京时间）结束，届时停止调用服务，不自动转为付费模型或切换至其他模型。",
+        "url": "https://www.qiniu.com/ai/free-models/conatus-2026"
+      },
+      {
+        "quote": "已认证用户默认为每日 1 亿 Token；任意一笔大于 100 元且已到账的充值（多笔不累计）后提升至每日 10 亿 Token，具体额度以活动实际配置为准。",
+        "url": "https://www.qiniu.com/ai/free-models/conatus-2026"
       }
     ],
-    "_summary": "Conatus 活动与另有的 Nemotron 免费研究模型分开。",
-    "_updated": "2026-12-28 20:41:00",
+    "_summary": "Conatus 活动续期至 2027 年 1 月 31 日 23:59 北京时间，原免费档及充值条件不变。",
+    "_updated": "2026-12-31 06:22:07",
     "free_models": [
-      "**qiniu/conatus-free** —— 聚合多种顶级模型的统一入口（活动期对外只展示这一模型标识）；1M 上下文 / 128K 最大输出；支持工具调用、深度思考、图像理解、结构化输出（限时活动截至 2026-12-31）",
+      "**qiniu/conatus-free** —— 聚合多种顶级模型的统一入口（活动期对外只展示这一模型标识）；1M 上下文 / 128K 最大输出；支持工具调用、深度思考、图像理解、结构化输出（限时活动截至 2027-01-31）",
       "`nvidia/nemotron-3-ultra-550b-a55b0-free` —— 独立免费版本，配额和限速以平台实际配置为准，仅非生产用途，不承诺稳定性。"
     ],
-    "free_quota": "Conatus 活动截至 2026-12-31：已实名认证用户每日 1 亿 Token，任意一笔大于 100 元且已到账的充值（多笔不累计）后每日 10 亿 Token，每日 00:00 重置，当日未用不结转，按输入+输出 Token 计量（缓存命中输入也计入），不扣减账户余额/资源包/订阅额度/积分。 独立 Nemotron 免费版本未公布固定截止日或额度数字；不能套用 Conatus 的活动上限。",
+    "free_quota": "Conatus 活动截至 2027-01-31：已实名认证用户每日 1 亿 Token，任意一笔大于 100 元且已到账的充值（多笔不累计）后每日 10 亿 Token，每日 00:00 重置，当日未用不结转，按输入+输出 Token 计量（缓存命中输入也计入），不扣减账户余额/资源包/订阅额度/积分。 独立 Nemotron 免费版本未公布固定截止日或额度数字；不能套用 Conatus 的活动上限。",
     "guide_meta": {
       "scenarios": [
         "code"
       ],
-      "short": "Nemotron 免费评估模型，额度待核。Conatus 限免截至 2026-12-31，实名用户每日 1 亿 Token",
+      "short": "Nemotron 免费评估模型，额度待核。Conatus 限免至 2027-01-31，实名用户每日 1 亿 Token",
       "tier_deadlines": {
-        "limited": "2026-12-31"
+        "limited": "2027-01-31T23:59:00+08:00"
       },
       "tiers": [
         "evaluation",
         "limited"
       ],
-      "tip": "Conatus 活动截至 2026-12-31，单笔充值大于 100 元才可提升至每日 10 亿 Token，活动结束后停止调用。"
+      "tip": "Conatus 活动截至 2027-01-31 23:59 北京时间，单笔充值大于 100 元才可提升至每日 10 亿 Token，活动结束后停止调用。"
     },
     "notes": "主页另列注册 300 万 Token 和企业认证再领 1200 万 Token，未公开具体适用模型、到账及有效期；与 Conatus 每日活动额度分开，不按已验证模型权益统计。",
     "openai_compat": {
@@ -2632,14 +2673,14 @@
       "models": "nvidia/nemotron-3-ultra-550b-a55b0-free",
       "summary": "独立 Nemotron 免费非生产评估端点，额度以平台配置为准"
     },
-    "preconditions": "七牛云账号登录并实名认证。Conatus 大额活动档另有充值条件（活动截止 2026-12-31）。",
-    "promotions": "Conatus 1024 程序员节限时活动截至 2026-12-31。",
+    "preconditions": "七牛云账号登录并实名认证。Conatus 大额活动档另有充值条件（活动截止 2027-01-31）。",
+    "promotions": "Conatus 1024 程序员节限时活动截至 2027-01-31。",
     "tier_caveats": [
       "Conatus 活动期额度按账号发放，每日 00:00 重置，不结转。",
       "Conatus 活动期用尽后拒绝请求，不自动扣费，活动结束后停止调用。",
       "Nemotron 免费版本不是 Conatus 额度，不能用于生产，独立限速以平台配置为准。"
     ],
-    "validity": "Conatus 活动截至 2026-12-31，结束后停止调用，不自动转付费。 Nemotron 免费版本未公布固定到期日。"
+    "validity": "Conatus 活动截至 2027-01-31，结束后停止调用，不自动转付费。 Nemotron 免费版本未公布固定到期日。"
   },
   "qoder": {
     "_evidence": [
@@ -3029,10 +3070,6 @@
   "together_ai": {
     "_evidence": [
       {
-        "quote": "Together AI does not currently offer free trials. Access to the Together platform requires a minimum $5 credit purchase.",
-        "url": "https://docs.together.ai/docs/billing-credits"
-      },
-      {
         "quote": "Tev1 4B Experimental\n$0.04\nFree",
         "url": "https://www.together.ai/pricing"
       },
@@ -3107,16 +3144,21 @@
       {
         "quote": "Free credits don’t lift the Limited tier. Buy credits worth at least $15.",
         "url": "https://docs.together.ai/docs/administration/credits"
+      },
+      {
+        "quote": "deepseek-ai/DeepSeek-V4.1-Flash-1214-spot\n1048576\n$0.075\n$0.0015\n$0.30",
+        "url": "https://docs.together.ai/docs/serverless/models"
       }
     ],
-    "_summary": "官方模型目录确认 Ternary Bonsai 27B 输入和输出价格为 0，但首充 $15 门槛仍在；Tev1-4B-experimental 自 12 月 9 日下线。",
-    "_updated": "2026-12-26 06:47:29",
+    "_summary": "DeepSeek V4.1 Flash 1214 Spot 价格调整：输入 $0.075、缓存 $0.0015、输出 $0.30 每百万 tokens。",
+    "_updated": "2026-12-31 06:22:07",
     "free_models": [
       "`Prism-ML/Ternary-Bonsai-27B`（Ternary Bonsai 27B）—— Serverless 定价输入、输出均为 Free；仍需达到组织首充 $15 门槛，不能视为免付款免费 API。",
       "`together/Tev1-4B-experimental` 已于 2026-12-09 从 Serverless 下线，且不支持按需专用端点，旧免费输出价格不再适用。",
       "**平台调用限制**：首次充值至少 $15 后方能解除 Limited 档；免费赠额不计入门槛。"
     ],
     "free_quota": "**无免费试用 / 无赠送**：官方计费文档明确“Together AI doesn’t currently offer free trials. To use the platform, you must purchase at least $15 of credits. Free credits on your balance don’t count toward this minimum.”——首次充值最低额为 $15（后续充值最低 $5），赠额不计入充值门槛；预付余额不过期（“prepaid balance credits in your Together AI account do not currently have an expiration date”）",
+    "notes": "旧“注册送 $5（3 个月）”说法与官方计费文档矛盾。 Spot 型号 deepseek-ai/DeepSeek-V4.1-Flash-1214-spot 现价每百万 tokens 输入 $0.075、缓存 $0.0015、输出 $0.30；不同于标准按量 SKU。",
     "preconditions": "注册账号并完成组织首次最低 $15 充值（后续充值最低 $5）",
     "promotions": "无"
   },
@@ -3353,14 +3395,6 @@
   "volcengine_doubao": {
     "_evidence": [
       {
-        "quote": "发放即日起至 2027 年 3 月 31 日",
-        "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-small-medium-invitation?lang=zh"
-      },
-      {
-        "quote": "首次订阅订单应付金额 9.5 折",
-        "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-small-medium-invitation?lang=zh"
-      },
-      {
         "quote": "最多可享首两个月 2.5 折优惠",
         "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-universal-promotion?lang=zh"
       },
@@ -3431,10 +3465,18 @@
       {
         "quote": "* Kimi-K3.2-Flash 的在线推理费用还包括缓存写入费，按成功写入的 token 数和所选有效期档位的单价计算，不按存储时长累计。档位说明见 [设置缓存有效期](/docs/context-cache#cache-ttl)。",
         "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-pricing.md"
+      },
+      {
+        "quote": "模型新增：Agent Plan 新增支持 `doubao-seed-audio-1.5` 语音模型，支持文生音频、多模态参考生音频、音频分轨、视频翻配等任务，仅 Large 及以上套餐支持。",
+        "url": "https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-feature-release.md"
+      },
+      {
+        "quote": "免费额度仅适用于抵扣**按 token 后付费产生的在线推理费用**，不能抵扣使用各类插件、知识库等产生的费用。",
+        "url": "https://ark.volcengine.com/region:cn-beijing/docs/free-inference-quota.md"
       }
     ],
-    "_summary": "安心体验模式官方表述由接近免费额度暂停改为免费额度用尽后暂停；Kimi-K3.2-Flash 普通在线推理新增明确缓存写入价格及计费方式，非 Agent Plan 折扣或免费额度。",
-    "_updated": "2026-12-30 06:25:18",
+    "_summary": "付费 Agent Plan Large 及以上新增语音模型；补明免费在线推理不抵扣知识库费。",
+    "_updated": "2026-12-31 06:22:07",
     "free_models": [
       "**适用的豆包大语言模型** —— 安心体验模式列有 50 万 tokens 免费额度；按模型分别计算、主账号共享，是否适用以开通管理页为准。",
       "**Managed Agents（Agent 编排）** —— 赠送 **30 小时运行时长 + 500 次 web_search 工具调用，有效期 2 年**"
@@ -3451,9 +3493,10 @@
     "promotions": "Agent Plan Small/Medium 付费邀请活动（截止 2026-12-31）：实名邀请者获好友首单实付金额 5% 的套餐券，受邀新客首单 9.5 折，不计入免费推理额度。Small/Medium 前两个月 2.5 折普惠活动（截止 2027-03-31）：Small ¥9.9/月、Medium ¥49.9/月，每账号最多两个月且名额有限。连续包季 9.7 折、包年 9.5 折自动续费首个订阅周期活动（截止 2028-05-19），续费按届时规则。Agent/Coding Plan 指定模型抵扣系数优惠为付费套餐内抵扣，逐模型期限见官方活动公告。协作奖励计划的公开文档仍列授权入口与资源包机制，但旧合作期条款与现行入口并存，当前实际资格及合作期限待核。需实名、开通模型服务、关闭安心模式并明确授权推理数据用于模型优化，不作为普遍可领取免费额度。",
     "student_benefit": "未核实当前高校师生专属 API 免费额度。",
     "tier_caveats": [
-      "免费推理试用按模型分开，仅抵扣符合条件的在线推理；批量推理、插件和缓存存储等费用另计。安心体验模式下，官方现行说明为免费额度用尽后暂停服务，避免产生额外推理费。",
+      "免费推理试用按模型分开，仅抵扣符合条件的在线推理；批量推理、插件、知识库和缓存存储等费用另计。安心体验模式下，官方现行说明为免费额度用尽后暂停服务，避免产生额外推理费。",
       "仅方舟付费 Agent Plan 套餐：glm-5.3 已于 2026-12-22 10:00 停止向该模型的新用户提供服务，计划 2027-01-05 14:00 下线，建议 glm-5.4；kimi-k2.8-preview、deepseek-v4-flash 已于 2026-12-23 10:00 停止向该模型的新用户提供服务，计划 2027-01-06 14:00 下线，分别建议 kimi-k3.1-pro、deepseek-v4.1-flash（均 UTC+8）。此公告不代表普通按量 API 或安心体验模式的模型下线。",
-      "普通按量 Kimi-K3.2-Flash 在线推理缓存写入按成功写入的 token 数与有效期档位计费（5min ¥2/M token、1h ¥4/M token），不按存储时长累计；不等于新增免费额度。"
+      "普通按量 Kimi-K3.2-Flash 在线推理缓存写入按成功写入的 token 数与有效期档位计费（5min ¥2/M token、1h ¥4/M token），不按存储时长累计；不等于新增免费额度。",
+      "付费 Agent Plan Large 及以上新增支持 doubao-seed-audio-1.5，覆盖文生音频、多模态参考生音频、音频分轨和视频翻配；不代表普遍免费 API。"
     ]
   },
   "xai_grok": {

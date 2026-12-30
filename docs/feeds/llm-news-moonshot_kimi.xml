@@ -884,6 +884,112 @@
       <link>https://www.kimi.com/blog/kimi-k2-instruct-0905</link>
       <guid isPermaLink="true">https://www.kimi.com/blog/kimi-k2-instruct-0905</guid>
       <pubDate>Fri, 05 Sep 2025 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=moonshot_kimi/5b74964e9368&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=moonshot_kimi/5b74964e9368&amp;lang=en">English</a></p>
+<h1>Kimi-K2-Instruct-0905</h1>
+<p>Kimi K2-Instruct-0905 是 Kimi K2 系列最新、能力最强的版本。它采用业界领先的混合专家（MoE）语言模型架构，拥有 320 亿激活参数和 1 万亿总参数。</p>
+<p><a href="https://huggingface.co/moonshotai/Kimi-K2-Instruct-0905">在 Hugging Face 上查看</a></p>
+<h2>模型介绍</h2>
+<p>Kimi K2-Instruct-0905 是 Kimi K2 系列最新、能力最强的版本。它采用业界领先的混合专家（MoE）语言模型架构，拥有 320 亿激活参数和 1 万亿总参数。</p>
+<h3>主要特性</h3>
+<ul><li>增强的智能体编程能力：Kimi K2-Instruct-0905 在公开基准测试和现实编程 agent 任务中的表现显著提升。</li><li>改进的前端编程体验：Kimi K2-Instruct-0905 在前端编程的美观性和实用性两方面均有所提升。</li><li>扩展上下文长度：Kimi K2-Instruct-0905 的上下文窗口已从 128k token 扩展至 256k token，为长周期任务提供更好的支持。</li></ul>
+<h2>模型概览</h2>
+<table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>架构</strong></td><td>混合专家（MoE）</td></tr><tr><td><strong>总参数量</strong></td><td>1T</td></tr><tr><td><strong>激活参数量</strong></td><td>32B</td></tr><tr><td><strong>层数</strong>（含稠密层）</td><td>61</td></tr><tr><td><strong>稠密层数量</strong></td><td>1</td></tr><tr><td><strong>注意力隐藏维度</strong></td><td>7168</td></tr><tr><td><strong>MoE 隐藏维度</strong>（每个专家）</td><td>2048</td></tr><tr><td><strong>注意力头数量</strong></td><td>64</td></tr><tr><td><strong>专家数量</strong></td><td>384</td></tr><tr><td><strong>每个 token 选中的专家数</strong></td><td>8</td></tr><tr><td><strong>共享专家数量</strong></td><td>1</td></tr><tr><td><strong>词表大小</strong></td><td>160K</td></tr><tr><td><strong>上下文长度</strong></td><td>256K</td></tr><tr><td><strong>注意力机制</strong></td><td>MLA</td></tr><tr><td><strong>激活函数</strong></td><td>SwiGLU</td></tr></tbody></table>
+<h2>评测结果</h2>
+<table><thead><tr><th>基准测试</th><th>指标</th><th>K2-Instruct-0905</th><th>K2-Instruct-0711</th><th>Qwen3-Coder-480B-A35B-Instruct</th><th>GLM-4.5</th><th>DeepSeek-V3.1</th><th>Claude-Sonnet-4</th><th>Claude-Opus-4</th></tr></thead><tbody><tr><td>SWE-Bench verified</td><td>ACC</td><td>69.2 ± 0.63</td><td>65.8</td><td>69.6*</td><td>64.2*</td><td>66.0*</td><td>72.7*</td><td>72.5*</td></tr><tr><td>SWE-Bench Multilingual</td><td>ACC</td><td>55.9 ± 0.72</td><td>47.3</td><td>54.7*</td><td>52.7</td><td>54.5*</td><td>53.3*</td><td>—</td></tr><tr><td>Multi-SWE-Bench</td><td>ACC</td><td>33.5 ± 0.28</td><td>31.3</td><td>32.7</td><td>31.7</td><td>29.0</td><td>35.7</td><td>—</td></tr><tr><td>Terminal-Bench</td><td>ACC</td><td>44.5 ± 2.03</td><td>37.5</td><td>37.5*</td><td>39.9*</td><td>31.3*</td><td>36.4*</td><td>43.2*</td></tr><tr><td>SWE-Dev</td><td>ACC</td><td>66.6 ± 0.72</td><td>61.9</td><td>64.7</td><td>63.2</td><td>53.3</td><td>67.1</td><td>—</td></tr></tbody></table>
+<p>K2-Instruct-0905 的所有数值均以五次独立的全量测试集评测的均值 ± 标准差报告。在每次评测之前，我们都会清理 Git 仓库，删除从目标提交不可达的所有 Git 对象，确保 agent 只能看到在历史上那个时点本可合法获得的代码。</p>
+<p>除了 Terminal-Bench（Terminus-2）外，其他全部结果均由我们内部的评测框架生成。该框架源自 SWE-agent，但我们限制了 Bash 和 Edit 工具的上下文窗口，并重写了系统提示词以匹配任务语义。所有带星号（*）的基线数值均直接摘自相应模型的官方报告或公开排行榜；其余指标则由我们在与 K2-Instruct-0905 相同的条件下完成评测。</p>
+<p>针对 SWE-Dev，我们进一步采取措施：覆盖原始仓库文件，删除所有用于测试 agent 预期生成的函数的测试文件，从而消除对目标实现的任何间接提示。</p>
+<h2>部署</h2>
+<p>你可以在 <a href="https://platform.kimi.com/">https://platform.moonshot.ai</a> 访问 Kimi K2 的 API，我们提供兼容 OpenAI/Anthropic 的 API。</p>
+<p>兼容 Anthropic 的 API 通过 <code>real_temperature = request_temperature * 0.6</code> 对温度参数进行映射，以便更好地兼容现有应用。</p>
+<p>我们的模型检查点以 block-fp8 格式存储，可以在 <a href="https://huggingface.co/moonshotai/Kimi-K2-Instruct">Huggingface</a> 找到。</p>
+<p>目前，推荐使用以下推理引擎运行 Kimi-K2：</p>
+<ul><li>vLLM</li><li>SGLang</li><li>KTransformers</li><li>TensorRT-LLM</li></ul>
+<p>vLLM 和 SGLang 的部署示例可参见<a href="https://huggingface.co/moonshotai/Kimi-K2-Instruct-0905/resolve/main/docs/deploy_guidance.md">模型部署指南</a>。</p>
+<h2>模型使用</h2>
+<h3>聊天补全</h3>
+<p>本地推理服务启动后，可以通过聊天端点与模型交互：</p>
+<pre><code>def simple_chat(client: OpenAI, model_name: str):
+    messages = [
+        {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You are Kimi, an AI assistant created by Moonshot AI.&quot;},
+        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: [{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;Please give a brief self-introduction.&quot;}]},
+    ]
+    response = client.chat.completions.create(
+        model=model_name,
+        messages=messages,
+        stream=False,
+        temperature=0.6,
+        max_tokens=256
+    )
+    print(response.choices[0].message.content)</code></pre>
+<p>Kimi-K2-Instruct-0905 推荐的温度参数为 <code>temperature = 0.6</code>。如果不需要特殊指令，上述系统提示词就可以作为一个适当的默认设置。</p>
+<h3>工具调用</h3>
+<p>Kimi-K2-Instruct-0905 具有很强的工具调用能力。要启用这些能力，你需要在每次请求中传入可用工具的列表，随后模型便会自主决定何时以及如何调用这些工具。</p>
+<p>以下示例展示了端到端调用天气工具的过程：</p>
+<pre><code># Your tool implementation
+def get_weather(city: str) -&gt; dict:
+    return {&quot;weather&quot;: &quot;Sunny&quot;}
+# Tool schema definition
+tools = [{
+    &quot;type&quot;: &quot;function&quot;,
+    &quot;function&quot;: {
+        &quot;name&quot;: &quot;get_weather&quot;,
+        &quot;description&quot;: &quot;Retrieve current weather information. Call this when the user asks about the weather.&quot;,
+        &quot;parameters&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;required&quot;: [&quot;city&quot;],
+            &quot;properties&quot;: {
+                &quot;city&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;Name of the city&quot;
+                }
+            }
+        }
+    }
+}]
+# Map tool names to their implementations
+tool_map = {
+    &quot;get_weather&quot;: get_weather
+}
+def tool_call_with_client(client: OpenAI, model_name: str):
+    messages = [
+        {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You are Kimi, an AI assistant created by Moonshot AI.&quot;},
+        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;What's the weather like in Beijing today? Use the tool to check.&quot;}
+    ]
+    finish_reason = None
+    while finish_reason is None or finish_reason == &quot;tool_calls&quot;:
+        completion = client.chat.completions.create(
+            model=model_name,
+            messages=messages,
+            temperature=0.6,
+            tools=tools,          # tool list defined above
+            tool_choice=&quot;auto&quot;
+        )
+        choice = completion.choices[0]
+        finish_reason = choice.finish_reason
+        if finish_reason == &quot;tool_calls&quot;:
+            messages.append(choice.message)
+            for tool_call in choice.message.tool_calls:
+                tool_call_name = tool_call.function.name
+                tool_call_arguments = json.loads(tool_call.function.arguments)
+                tool_function = tool_map[tool_call_name]
+                tool_result = tool_function(**tool_call_arguments)
+                print(&quot;tool_result:&quot;, tool_result)
+                messages.append({
+                    &quot;role&quot;: &quot;tool&quot;,
+                    &quot;tool_call_id&quot;: tool_call.id,
+                    &quot;name&quot;: tool_call_name,
+                    &quot;content&quot;: json.dumps(tool_result)
+                })
+    print(&quot;-&quot; * 100)
+    print(choice.message.content)</code></pre>
+<p><code>tool_call_with_client</code> 函数实现了用户查询到工具执行的完整流程。该流程要求推理引擎支持 Kimi-K2 原生的工具调用解析逻辑。更多信息见<a href="https://huggingface.co/moonshotai/Kimi-K2-Instruct-0905/resolve/main/docs/tool_call_guidance.md">工具调用指南</a>。</p>
+<h2>许可证</h2>
+<p>代码仓库和模型权重均使用<a href="https://huggingface.co/moonshotai/Kimi-K2-Instruct-0905/resolve/main/LICENSE">修改版 MIT 许可证</a>发布。</p>
+<h2>第三方声明</h2>
+<p>参见<a href="https://huggingface.co/moonshotai/Kimi-K2-Instruct-0905/resolve/main/THIRD_PARTY_NOTICES.md">第三方声明</a></p>
+<h2>联系我们</h2>
+<p>如有任何问题，欢迎通过 <a href="mailto:support@moonshot.cn">support@moonshot.cn</a> 联系我们。</p>]]></content:encoded>
     </item>
     <item>
       <title>Kimi K2</title>
@@ -968,37 +1074,568 @@
       <link>https://www.kimi.com/blog/kimi-researcher</link>
       <guid isPermaLink="true">https://www.kimi.com/blog/kimi-researcher</guid>
       <pubDate>Fri, 20 Jun 2025 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=moonshot_kimi/d2a9e2024335&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=moonshot_kimi/d2a9e2024335&amp;lang=en">English</a></p>
+<h1>Kimi-Researcher：面向智能体能力涌现的端到端强化学习训练</h1>
+<p>认识一下 Kimi-Researcher：一款擅长多轮搜索和推理的自主智能体。每项任务平均执行 23 个推理步骤，并探索超过 200 个 URL。</p>
+<p><a href="https://moonshotai.github.io/Kimi-Researcher/">查看项目页面</a></p>
+<p>2025 年 6 月 20 日 · 阅读约 10 分钟</p>
+<p>认识一下 <strong>Kimi-Researcher</strong>：一款擅长多轮搜索和推理的自主智能体。每项任务平均执行 23 个推理步骤，并探索超过 200 个 URL。它基于 <a href="https://arxiv.org/abs/2501.12599">Kimi k 系列模型</a> 的内部版本，完全通过端到端智能体强化学习（RL）训练，在<a href="https://agi.safe.ai/">人类最后的考试（Humanity’s Last Exam）</a> 上取得了 <strong>26.9%</strong> 的 Pass@1 成绩，达到当时领先水平；Pass@4 准确率为 <strong>40.17%</strong>。Kimi-Researcher 的 HLE 初始成绩为 8.6%，此后几乎完全依靠端到端 RL 训练将成绩提升至 26.9%。这一结果有力证明了端到端智能体 RL 能显著提升智能体的智能水平。</p>
+<p>Kimi-Researcher 在多个复杂且具有挑战性的真实场景基准测试中也表现出色。<a href="https://xbench.org/">xbench</a> 是一个面向专业领域的新型动态基准测试套件，旨在弥合 AI 能力与现实生产力之间的鸿沟。Kimi-Researcher 在其中的 xbench-DeepSearch 上取得了 69% 的 pass@1 成绩（4 次运行的平均值），超过配备搜索工具的 o3 等模型。在多轮搜索推理基准测试（<a href="https://arxiv.org/abs/2409.12941">FRAMES</a>、<a href="https://arxiv.org/abs/2506.01062v1">Seal-0</a>）及事实信息基准测试（<a href="https://arxiv.org/abs/2411.04368">SimpleQA</a>）中，Kimi-Researcher 同样取得了出色的表现。</p>
+<p><img src="https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/d6f6349284a65d599a408d1dd3732c18.webp?x-tos-process=image%2Fresize%2Cm_lfit%2Cw_3840%2Fquality%2Cq_75%2Fformat%2Cwebp" alt="Kimi-Researcher 与其他模型的对比"></p>
+<p>图 1</p>
+<p>1.</p>
+<p>搜索引擎等工具的潜在波动可能影响表现。测试时间为：HLE 测试于 2025 年 6 月 17 日进行；xbench-DeepSearch、Seal-0、Frames 和 SimpleQA 测试于 2025 年 6 月 18 日进行。</p>
+<p>2.</p>
+<p>Kimi-Researcher 的所有成绩均由 o3-mini 进行评估。其他模型的分数引自相关论文或排行榜。[[1]](https://storage.googleapis.com/deepmind-media/gemini/gemini_v2_5_report.pdf) [[2]](https://github.com/deepseek-ai/DeepSeek-R1/blob/main/DeepSeek_R1.pdf) [[3]](https://arxiv.org/abs/2503.20201) [[4]](https://openai.com/index/introducing-deep-research/) [[5]](https://lastexam.ai/)</p>
+<p>3.</p>
+<p>对于测试样本不足 200 个的基准测试（xbench、Seal-0），我们运行了 4 次，并报告平均结果（avg@4）。</p>
+<p>4.</p>
+<p>这里不比较基于多个前沿模型的多智能体工作流，因为我们的重点是评估模型自身的能力。</p>
+<h3>端到端智能体强化学习前景广阔，但也面临挑战</h3>
+<p>Kimi-Researcher 是一款具备自主智能体能力和思考能力的模型，旨在通过多步规划、推理和工具调用解决复杂问题。它主要使用三种工具：支持并行、实时操作的内部<strong>搜索工具</strong>；用于交互式网页任务的文本<strong>浏览器工具</strong>；以及用于自动执行代码的<strong>编码工具</strong>。</p>
+<p>形式化地说，给定状态观测 <span class="math-source" data-math="inline">$s_t$</span>（例如 <span class="math-source" data-math="inline">$s_0$</span> 包含系统提示词、工具声明和用户查询），Kimi-Researcher 生成 <span class="math-source" data-math="inline">$\text{think}_t$</span> 与 <span class="math-source" data-math="inline">$\text{action}_t$</span>。动作既可以是一次工具调用，也可以表示终止轨迹。Kimi-Researcher 的具体行为如下：</p>
+<p><span class="math-source" data-math="inline">$\begin{cases}(s_t) \xrightarrow{\text{Kimi-Researcher}} (\text{think}_t, \text{action}_t) \\ s_{t+1} = \text{context\_manager}(s_t, \text{think}_t, \text{tool\_call\_result}_t) &amp; \text{if } \text{action}_t \neq \text{finish} \\ \text{terminate} &amp; \text{if } \text{action}_t = \text{finish} \end{cases}$</span></p>
+<p>传统的智能体开发存在几个关键局限：</p>
+<ol><li><strong>基于工作流的系统：</strong> <a href="https://www.anthropic.com/engineering/built-multi-agent-research-system">多智能体工作流</a> 为专门的智能体分配角色，并通过基于提示词的工作流协调它们。这种方式虽然有效，但依赖特定 LLM 版本；当模型或环境发生变化时，需频繁手动更新，从而降低了可扩展性和灵活性。</li><li><strong>基于监督微调（SFT）的模仿学习：</strong> 模仿学习能够让模型很好地学习人类演示，但在数据标注方面存在困难，尤其是在动态环境中面对长时程的智能体任务时。此外，SFT 数据集与特定工具版本紧密耦合，因此随着工具演进，模型的泛化能力较差。</li></ol>
+<p>端到端智能体强化学习训练单个模型以整体方式解决问题：给定查询后，智能体探索大量可能的策略，因正确解答获得奖励，并从完整轨迹中学习。与 SFT 不同，它天然能够处理长时程的同策略推理，并适应不断变化的工具和环境；与模块化方法不同，规划、感知和工具使用等所有技能共同学习，无需人工编写规则或工作流模板。<a href="https://openai.com/index/introducing-deep-research/">OpenAI 的 Deep Research</a> 等此前的工作也凸显了这种方法的出色表现，但它带来了新的挑战：</p>
+<ul><li><strong>动态环境：</strong> 智能体必须适应持续变化的条件，因为即使是相同的查询，随着时间推移也可能返回不同结果。目标是在分布发生偏移时仍能稳健地泛化。</li><li><strong>长时程任务：</strong> Kimi-Researcher 每条轨迹可以执行 70+ 次搜索查询<a href="https://www.kimi.com/en/blog/kimi-researcher#weaver-fn-<em>"></em></a>，上下文窗口可达数十万个 token。这需要先进的记忆管理机制和长上下文模型。</li><li><strong>数据稀缺：</strong> 高质量的智能体问答 RL 数据集很少。我们通过自动合成训练数据应对这一问题，无需人工标注即可进行大规模学习。</li><li><strong>轨迹采样效率：</strong> 多轮推理及大量工具调用可能减慢训练，并导致 GPU 利用率不足。优化轨迹采样（rollout）效率对实现可扩展、实用的智能体 RL 训练至关重要。</li></ul>
+<p>*</p>
+<p>基于少量查询计算得出。</p>
+<h3>方法</h3>
+<p>Kimi-Researcher 通过端到端强化学习进行训练。我们观察到智能体在不同领域的表现持续提升。图 2-a 展示了 Kimi-Researcher 在强化学习过程中的整体训练准确率。图 2-b 展示了模型在多个内部数据集上的表现。</p>
+<p><img src="https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/c455acf50fc85c13cfcc62fd491a84eb.svg" alt="图 2-a"></p>
+<p>图 2-a</p>
+<p><img src="https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/52e0b414498855d3b82a3a1580fa5f14.svg" alt="图 2-b"></p>
+<p>图 2-b</p>
+<h4>训练数据</h4>
+<p>为解决高质量智能体数据集稀缺的问题，我们围绕两个相互补充的目标设计训练语料。</p>
+<p>首先，我们开发了一组具有挑战性且以工具为中心的任务，以促进稳健的工具使用学习。我们有意设计这些提示词，使解题必须调用特定工具，从而让简单直接的方法无法奏效或效率大幅降低。将工具依赖嵌入任务设计后，智能体不但能够学习何时调用工具，还能学习如何在复杂的真实场景中有效编排工具调用。（使用这些训练数据时的工具调用率见图 3。）</p>
+<p><img src="https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/86aee1326a2982c03fe69ef5977a73b3.svg" alt="图 3"></p>
+<p>图 3</p>
+<p><img src="https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/1c6956260c52b08a2b30628b542667f5.webp?x-tos-process=image%2Fresize%2Cm_lfit%2Cw_3840%2Fquality%2Cq_75%2Fformat%2Cwebp" alt="图 4"></p>
+<p>图 4</p>
+<p>其次，我们筛选和合成了推理密集型任务，以强化智能体的核心认知能力，以及将推理与工具使用结合的能力。该部分进一步细分为：</p>
+<ul><li><strong>数学和代码推理：</strong> 针对逻辑推断、算法问题求解及逐步计算的任务。Kimi-Researcher 学会借助我们的工具集解决此类问题，而不仅仅依靠思维链。</li><li><strong>困难搜索：</strong> 智能体必须在上下文约束下迭代进行搜索、整合及推理，才能得出有效答案的场景。案例研究展示了这些困难搜索任务如何促使模型涌现出更深入的规划能力和稳健的工具增强推理策略。</li></ul>
+<p>为了大规模构建这一多样化提示词集合，我们开发了一个<strong>全自动流水线</strong>，能以<strong>极少的人工干预</strong>生成并验证大量问答对，以前所未有的规模保证多样性与正确性。<strong>保证真实答案（GT）的准确性对于合成任务至关重要</strong>，因此我们引入了稳健的 GT 提取方法，在可能的情况下确保每道问题都配有可靠答案。此外，严格的漏斗式筛选流程可剔除含糊、过于简单或错误的问答对，<strong>通过 Pass@N 检查保证仅保留有一定难度的问题</strong>。图 4 基于两项实验结果展示了我们合成任务的有效性。</p>
+<h4>强化学习训练</h4>
+<p>模型主要使用 <a href="https://link.springer.com/content/pdf/10.1007/BF00992696.pdf">REINFORCE</a> 算法进行训练。我们观察到以下因素有助于训练更加稳定：</p>
+<ul><li><strong>同策略（On-policy）训练：</strong> 生成严格的同策略数据至关重要。训练期间，我们关闭 LLM 引擎中的工具调用格式强制约束等机制，确保每条轨迹完全依据模型自身的概率分布生成。</li><li><strong>负样本控制：</strong> 负样本会导致 token 概率下降，从而增加强化学习训练过程中熵坍塌的风险。为此，我们有策略地丢弃部分负样本，使模型能够在更长的训练周期中持续提升。</li></ul>
+<p>Kimi-Researcher 使用结果奖励进行训练，旨在动态训练环境中提供恒定的偏好。</p>
+<ul><li><strong>格式奖励：</strong> 若轨迹中存在无效的工具调用，或上下文/迭代次数超出上限，则对模型予以惩罚。</li><li><strong>正确性奖励：</strong> 对于不存在格式错误的轨迹，根据模型答案与真实答案的对比结果给予奖励。</li></ul>
+<p>为了提高效率，我们对正确轨迹应用 gamma 衰减因子。具体来说，第 <span class="math-source" data-math="inline">$i$</span> 步的奖励变为 <span class="math-source" data-math="inline">$r\times\gamma^{T - i}$</span>，其中 <span class="math-source" data-math="inline">$r$</span> 为结果奖励，<span class="math-source" data-math="inline">$T$</span> 为步数，<span class="math-source" data-math="inline">$0&lt;\gamma&lt;1$</span> 表示 gamma 衰减系数。这鼓励模型探索更短、更高效的路径。例如，两条正确轨迹可能获得相同的最终奖励，但较短的轨迹在初始动作上获得的奖励更高。</p>
+<h4>上下文管理</h4>
+<p>一条长时程研究任务轨迹可能涉及大量观测上下文，而没有记忆管理的简单智能体很容易在 10 次迭代内超出上限。为解决这个问题，我们设计了一套上下文管理机制，让模型保留重要信息的同时丢弃不必要的文档，从而将单条采样轨迹延长至超过 50 次迭代。早期消融实验表明，使用上下文管理训练的模型迭代次数增加了 <strong>30%</strong>，因此能够获取更多信息、获得更好的表现。</p>
+<h4>大规模智能体强化学习基础设施</h4>
+<p><img src="https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/441af2969f205cc11c4f754603c410d0.webp?x-tos-process=image%2Fresize%2Cm_lfit%2Cw_3840%2Fquality%2Cq_75%2Fformat%2Cwebp" alt="大规模智能体强化学习基础设施"></p>
+<p>图 5</p>
+<p>为了解决大规模智能体强化学习的效率与稳定性挑战，我们开发了一套基础设施，其中包含以下主要特性：</p>
+<ul><li><strong>完全异步的轨迹采样：</strong> 我们实现了一个具有可扩展类 Gym 接口的完全异步采样系统。基于服务器的架构高效编排 actor 轨迹采样、环境交互和奖励计算，并行执行各项操作。通过消除资源空闲时间，该设计的性能显著优于其同步版本。</li><li><strong>轮次级部分轨迹采样：</strong> 在智能体 RL 过程中，大多数任务在早期完成，但少部分任务需要大量轮次。为解决这一长尾问题，我们设计了轮次级部分轨迹采样（Turn-level Partial Rollout）机制。具体来说，超过时间预算的任务会被保存到重放缓冲区，后续迭代则使用更新后的模型权重执行剩余轮次。结合适配后的算法，该机制显著加速了轨迹采样（至少 1.5 倍）。</li><li><strong>稳健的沙箱环境：</strong> 我们的统一沙箱架构在保持隔离性的同时消除了容器间开销。基于 Kubernetes 的混合云架构实现零停机调度，支持动态分配资源。智能体与工具通过模型上下文协议（MCP）通信，保持支持重新连接的有状态会话。我们的实现支持多副本部署，保障生产环境中的容错运行和高可用性。</li></ul>
+<h3>涌现的智能体能力</h3>
+<p>在端到端强化学习过程中，我们观察到 Kimi-Researcher 涌现出几项显著能力。以下是两个亮点：</p>
+<ul><li>当面临多个来源的矛盾信息时，Kimi-Researcher 会通过迭代修正假设和自我纠错来消除不一致。</li></ul>
+<p>查询：《聊斋志异》是清代小说家蒲松龄所著的中国文言短篇小说集，最早的手抄本在清朝康熙年间就已流传，全书共四百余篇。《聊斋志异》卷十中有一篇名为《绿衣女》的故事。在这篇故事中，书生于璟和她说了几句话？</p>
+<p>推理过程 ……现在我要使用搜索工具。……编号 [^5^] 和 [^6^] 是来自喜马拉雅的白话译本……此外编号 [^16^] 和 [^17^] 是原文，我需要再交叉核对……不同版本中于璟与绿衣女子的对话记录可能有所不同…… ……我仔细数了一遍，编号 [^5^] 的白话译本中，于璟似乎说了六句话。但在编号 [^16^]、[^44^]、[^48^] 等原文中，数下来于璟说了四句话……嗯，根据我之前的整理，编号 [^68^]、[^88^]、[^89^]、[^90^] 等均提供了《绿衣女》的原文……所以，于璟一共说了四句话。之前我在编号 [^5^] 的译本中数出了六句，可能是因为译本将一些叙述句转换成了直接引语…… ……考虑到文言文中这些直接引语是明确的，而如果译文增加了某些对话，那可能是为了便于理解而进行的润饰…… ……经仔细核对，原文中于璟直接说的话为：1. “你的声音娇柔细软，如果唱一首歌，必然动人心魄。” 2. “为什么你如此多疑、害怕？” 3. “心动神驰乃是常事，你为什么这样说？” 4. “是的。” 因此，于璟在故事里一共说了四句话。之前我误将编号 [^5^] 译本中的一些叙述句当成了对话，导致计数出错。经确认，文言原文具有权威性，且已多次核对。看来在《绿衣女》中，于璟确实说了四句话。我想我现在可以回答这个问题了。答案：4 在《聊斋志异》卷十的《绿衣女》中，书生于璟共说了 4 句话。</p>
+<ul><li>Kimi-Researcher 表现得谨慎且严谨：即使面对看似简单的问题，它也会在回答前刻意增加搜索并交叉验证信息。</li></ul>
+<p>查询：南美洲有这样一个国家，其最受欢迎的运动不是足球而是棒球。足球在该国相对不那么流行，该国从未晋级国际足联世界杯决赛阶段，但举办过美洲杯。在足球领域，该国曾有一名效力于德国足球甲级联赛的球星。这位球员可能是谁？</p>
+<p>推理过程 ……从此前的搜索结果，我可以推断：这个南美国家是委内瑞拉。该国最受欢迎的运动是棒球，从未进入世界杯决赛阶段，举办过美洲杯（2007 年）。足球球星胡安·阿朗戈（Juan Arango）曾效力于德甲的门兴格拉德巴赫。为确认胡安·阿朗戈是否为曾效力德甲的委内瑞拉足球球星，我…… ……为进一步确认，我想搜索更多关于胡安·阿朗戈的信息以作验证…… ……此前我推测是委内瑞拉，但还需要进一步验证…… ……为进一步确认信息的准确性……需要重新核实。……此外，我还需要搜索其他可能符合条件的球员，例如委内瑞拉球员卡拉卡斯（Caracas）、托雷斯（Torres）、马尔多纳多（Maldonado）等是否曾效力于德甲……覆盖中英文信息，提高搜索的全面性。……根据参考资料 [^62^] 和 [^66^] 的信息……这些信息均支持胡安·费尔南多·阿朗戈（Juan Fernando Arango）是委内瑞拉曾效力德甲的足球球星。结合此前的搜索结果……为获得更加官方、权威的信息以进一步确认，我决定调取参考资料 [^62^] 的完整内容……现在我觉得已经收集了足够的信息来完整回答这个问题。答案：胡安·费尔南多·阿朗戈（Juan Fernando Arango）</p>
+<h3>使用案例</h3>
+<h3>下一步计划</h3>
+<p>Kimi-Researcher 从今天开始逐步向用户推出。它让您可以直接在 <a href="https://www.kimi.com/en">Kimi</a> 中针对任意主题进行深入而全面的研究。可在<a href="https://forms.gle/CRcZGWKAoYNsMjad8">此处</a>加入等候名单。</p>
+<p>它代表了我们更宏大愿景的早期阶段：从专注搜索和推理的智能体，发展成为拥有持续扩展的工具集、能够解决广泛复杂任务的通用智能体。为实现这一愿景，我们正在拓展智能体在工具与任务领域的能力，同时推进底层强化学习基础设施和算法，以确保更高的训练稳定性和效率。</p>
+<p>为推动该领域开展更多研究，我们计划在未来几个月内开源 Kimi-Researcher 所基于的预训练基础模型以及经过强化学习的模型。</p>]]></content:encoded>
     </item>
     <item>
       <title>Kimi-Dev</title>
       <link>https://www.kimi.com/blog/kimi-dev</link>
       <guid isPermaLink="true">https://www.kimi.com/blog/kimi-dev</guid>
       <pubDate>Tue, 17 Jun 2025 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=moonshot_kimi/f9f7af903a07&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=moonshot_kimi/f9f7af903a07&amp;lang=en">English</a></p>
+<h1>Kimi-Dev：用于解决软件问题的强大开源编码大语言模型</h1>
+<p>我们推出 Kimi-Dev-72B，这是一款专为软件工程任务打造的全新开源编码大语言模型。Kimi-Dev-72B 在 SWE-bench Verified 上创下了开源模型的新最佳成绩。</p>
+<p><a href="https://github.com/MoonshotAI/Kimi-Dev">在 GitHub 上查看</a></p>
+<p><strong>Kimi-Dev 团队</strong></p>
+<p>我们推出 Kimi-Dev-72B，这是一款专为软件工程任务打造的全新开源编码大语言模型。Kimi-Dev-72B 在 SWE-bench Verified 上创下了开源模型的新最佳成绩。</p>
+<ul><li>Kimi-Dev-72B 在 SWE-bench Verified 上取得了 60.4% 的成绩。它超越第二名，在开源模型中刷新最佳成绩。</li><li>Kimi-Dev-72B 经过大规模强化学习优化。它能在 Docker 环境中自主为真实代码仓库打补丁，仅当整套测试全部通过时才获得奖励。这确保了解决方案的正确性和稳健性，使其符合真实开发场景的标准。</li><li>Kimi-Dev-72B 已在 Hugging Face 和 GitHub 开放下载和部署。我们欢迎开发者和研究人员探索其能力，并为项目开发作出贡献。</li></ul>
+<p><img src="https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/44f7eef27327cf7c9823085884664819.png?x-tos-process=image%2Fresize%2Cm_lfit%2Cw_3840%2Fquality%2Cq_75%2Fformat%2Cwebp" alt="开源模型在 SWE-bench Verified 上的表现。"></p>
+<p>开源模型在 SWE-bench Verified 上的表现。</p>
+<h2>安装</h2>
+<pre><code># clone repo
+git clone https://github.com/MoonshotAI/Kimi-Dev.git
+# create env
+conda create -n kimidev python=3.12
+# local install
+pip install -e .</code></pre>
+<h2>使用方法</h2>
+<h3>准备仓库结构 <a href="https://github.com/OpenAutoCoder/Agentless/">来自 [Agentless</a>]</h3>
+<p>对于基准测试中的每个问题（包括 SWE-Bench Lite 和 SWE-Bench Verified），我们都需要检出相应的代码仓库并处理文件。如需节省时间，可在此下载预处理的数据：<a href="https://drive.google.com/file/d/15-4XjTmY48ystrsc_xcvtOkMs3Fx8RoW/view">swebench_repo_structure.zip</a>。下载后，请解压缩并按如下方式导出其所在位置</p>
+<pre><code>export PROJECT_FILE_LOC={folder which you saved}</code></pre>
+<h3>部署 vLLM 模型</h3>
+<h4>安装</h4>
+<h1>Install vLLM with CUDA 12.8. # If you are using pip. pip install vllm --extra-index-url https://download.pytorch.org/whl/cu128 # If you are using uv. uv pip install vllm --torch-backend=auto</h1>
+<h4>提供服务</h4>
+<p>vllm serve Kimi-Dev-72B --served-model-name kimi-dev --host 0.0.0.0 --port 8000 --gpu-memory-utilization 0.95 --max-seq-len-to-capture 131072 --tensor-parallel-size 8</p>
+<h3>轨迹采样（Rollout）</h3>
+<p>Kimi-Dev 采用简化的两阶段框架来处理代码修复和测试编写任务：</p>
+<ol><li><strong>文件定位</strong>：根据问题描述和代码仓库结构，智能识别需要修改的关键文件</li><li><strong>代码编辑</strong>：对定位到的文件进行精确修改，包括修复缺陷或插入单元测试</li></ol>
+<p>与多步骤定位方法相比，我们在文件级别进行定位，随后将完整文件传递给修复阶段，以开展更细致的推理。</p>
+<p>运行轨迹采样脚本：</p>
+<p>conda activate kimidev # Bugfixer python kimidev/examples/rollout_messages_bugfixer.py --model_name {vllm_serve_model} # Testwriter python kimidev/examples/rollout_messages_testwriter.py --model_name {vllm_serve_model}</p>
+<h2>示例结果</h2>
+<p>我们在<a href="https://github.com/MoonshotAI/Kimi-Dev/tree/master/resources">这里</a>提供了一些示例结果文件，以及测试时扩展所需的文件。</p>
+<p>你也可以从 <a href="https://drive.google.com/file/d/1Tv4u9_CjCAOIhyZC1pOmpHFx3q0Ui8ru/view?usp=drive_link">Google Drive</a> 下载这些文件。</p>
+<h2>参与贡献</h2>
+<p>欢迎提交 Pull Request 或创建 Issue，帮助改进项目。</p>
+<h2>联系方式</h2>
+<p>如有任何疑问，欢迎在 GitHub 提交 Issue，或联系 <a href="mailto:zhuhan@moonshot.cn">zhuhan@moonshot.cn</a>。</p>
+<h2>引用</h2>
+<p>如果你觉得我们的代码和模型有帮助，敬请引用以下信息。</p>
+<p>@misc{yang2025kimidevagentlesstrainingskill, title={Kimi-Dev: Agentless Training as Skill Prior for SWE-Agents}, author={Zonghan Yang and Shengjie Wang and Kelin Fu and Wenyang He and Weimin Xiong and Yibo Liu and Yibo Miao and Bofei Gao and Yejie Wang and Yingwei Ma and Yanhao Li and Yue Liu and Zhenxing Hu and Kaitai Zhang and Shuyi Wang and Huarong Chen and Flood Sung and Yang Liu and Yang Gao and Zhilin Yang and Tianyu Liu}, year={2025}, eprint={2509.23045}, archivePrefix={arXiv}, primaryClass={cs.AI}, url={https://arxiv.org/abs/2509.23045}, }</p>]]></content:encoded>
     </item>
     <item>
       <title>Kimi-Audio</title>
       <link>https://www.kimi.com/blog/kimi-audio</link>
       <guid isPermaLink="true">https://www.kimi.com/blog/kimi-audio</guid>
       <pubDate>Sat, 26 Apr 2025 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=moonshot_kimi/59eca05d8a45&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=moonshot_kimi/59eca05d8a45&amp;lang=en">English</a></p>
+<h1>Kimi-Audio</h1>
+<p>我们推出 Kimi-Audio，这是一款在音频理解、生成和对话方面表现出色的开源音频基础模型。本仓库提供 Kimi-Audio 的官方实现、模型和评测工具包。</p>
+<p><a href="https://github.com/MoonshotAI/Kimi-Audio">在 GitHub 上查看</a></p>
+<p>我们推出 Kimi-Audio，这是一款在<strong>音频理解、生成和对话</strong>方面表现出色的开源音频基础模型。本仓库提供 Kimi-Audio 的官方实现、模型和评测工具包。</p>
+<h2>最新动态</h2>
+<ul><li>2025 年 5 月 29 日：👋 我们发布了 <a href="https://github.com/MoonshotAI/Kimi-Audio/tree/master/finetune_codes">Kimi-Audio-7B</a> 的微调示例。</li><li>2025 年 4 月 27 日：👋 我们发布了 <a href="https://huggingface.co/moonshotai/Kimi-Audio-7B">Kimi-Audio-7B</a> 的预训练模型权重。</li><li>2025 年 4 月 25 日：👋 我们发布了 <a href="https://huggingface.co/moonshotai/Kimi-Audio-7B-Instruct">Kimi-Audio-7B-Instruct</a> 的推理代码和模型权重。</li><li>2025 年 4 月 25 日：👋 我们发布了音频评测工具包 <a href="https://github.com/MoonshotAI/Kimi-Audio-Evalkit">Kimi-Audio-Evalkit</a>。借助该工具包，可以轻松复现<strong>我们的结果和基线结果</strong>！</li><li>2025 年 4 月 25 日：👋 我们发布了 <a href="https://arxiv.org/pdf/2504.18425">Kimi-Audio</a> 的技术报告。</li></ul>
+<h2>简介</h2>
+<p>Kimi-Audio 是一款通用音频基础模型，旨在统一框架内处理多种音频处理任务。主要特点包括：</p>
+<ul><li><strong>通用能力：</strong> 支持自动语音识别（ASR）、音频问答（AQA）、自动音频描述（AAC）、语音情感识别（SER）、声音事件/场景分类（SEC/ASC）和端到端语音对话等多种任务。</li><li><strong>领先性能：</strong> 在众多音频基准测试中取得业界领先（SOTA）的成绩（见<a href="https://www.kimi.com/en/blog/kimi-audio#evaluation">评测</a>与<a href="https://arxiv.org/pdf/2504.18425">技术报告</a>）。</li><li><strong>大规模预训练：</strong> 使用超过 1300 万小时的多样化音频数据（语音、音乐、声音）以及文本数据进行预训练，从而具备稳健的音频推理和语言理解能力。</li><li><strong>创新架构：</strong> 采用混合音频输入（连续声学向量 + 离散语义 token），并以具备并行文本和音频 token 生成头的 LLM 为核心。</li><li><strong>高效推理：</strong> 采用基于流匹配的分块流式反分词器，实现低延迟音频生成。</li><li><strong>开源：</strong> 发布预训练和指令微调阶段的代码与模型检查点，并发布全面的评测工具包，推动社区研究和开发。</li></ul>
+<h2>架构概览</h2>
+<p><img src="https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/9ecfd690ad766df0983699aae79035fb.png?x-tos-process=image%2Fresize%2Cm_lfit%2Cw_3840%2Fquality%2Cq_75%2Fformat%2Cwebp" alt="Kimi-Audio 架构概览"></p>
+<p>Kimi-Audio 由三个主要组件构成：</p>
+<ol><li><strong>音频分词器：</strong> 将输入音频转换为：</li></ol>
+<ul><li>通过向量量化得到的离散语义 token（12.5Hz）。</li><li>由 Whisper 编码器提取的连续声学特征（下采样至 12.5Hz）。</li></ul>
+<ol start="2"><li><strong>音频 LLM：</strong> 基于 Transformer 的模型（使用 Qwen 2.5 7B 等预训练文本 LLM 初始化），共享层负责处理多模态输入，随后通过并行生成头自回归地生成文本 token 和离散音频语义 token。</li><li><strong>音频反分词器：</strong> 使用流匹配模型和声码器（BigVGAN），将预测的离散语义音频 token 转回高保真波形；支持带前瞻机制的分块流式处理，以降低延迟。</li></ol>
+<h2>开始使用</h2>
+<h3>获取代码</h3>
+<pre><code>git clone https://github.com/MoonshotAI/Kimi-Audio.git
+cd Kimi-Audio
+git submodule update --init --recursive
+pip install -r requirements.txt</code></pre>
+<p>Kimi‑Audio 现在可以直接通过 <strong>pip</strong> 安装。</p>
+<pre><code>pip install torch
+pip install git+https://github.com/MoonshotAI/Kimi-Audio.git</code></pre>
+<h2>快速入门</h2>
+<p>本示例演示基本用法：根据音频生成文本（ASR），以及在一轮对话中同时生成文本和语音。</p>
+<pre><code>import soundfile as sf
+from kimia_infer.api.kimia import KimiAudio
+
+# --- 1. Load Model ---
+model_path = &quot;moonshotai/Kimi-Audio-7B-Instruct&quot;
+model = KimiAudio(model_path=model_path, load_detokenizer=True)
+
+# --- 2. Define Sampling Parameters ---
+sampling_params = {
+    &quot;audio_temperature&quot;: 0.8,
+    &quot;audio_top_k&quot;: 10,
+    &quot;text_temperature&quot;: 0.0,
+    &quot;text_top_k&quot;: 5,
+    &quot;audio_repetition_penalty&quot;: 1.0,
+    &quot;audio_repetition_window_size&quot;: 64,
+    &quot;text_repetition_penalty&quot;: 1.0,
+    &quot;text_repetition_window_size&quot;: 16,
+}
+
+# --- 3. Example 1: Audio-to-Text (ASR) ---
+messages_asr = [
+    # You can provide context or instructions as text
+    {&quot;role&quot;: &quot;user&quot;, &quot;message_type&quot;: &quot;text&quot;, &quot;content&quot;: &quot;Please transcribe the following audio:&quot;},
+    # Provide the audio file path
+    {&quot;role&quot;: &quot;user&quot;, &quot;message_type&quot;: &quot;audio&quot;, &quot;content&quot;: &quot;test_audios/asr_example.wav&quot;}
+]
+
+# Generate only text output
+_, text_output = model.generate(messages_asr, **sampling_params, output_type=&quot;text&quot;)
+print(&quot;&gt;&gt;&gt; ASR Output Text: &quot;, text_output) # Expected output: &quot;这并不是告别，这是一个篇章的结束，也是新篇章的开始。&quot;
+
+# --- 4. Example 2: Audio-to-Audio/Text Conversation ---
+messages_conversation = [
+    # Start conversation with an audio query
+    {&quot;role&quot;: &quot;user&quot;, &quot;message_type&quot;: &quot;audio&quot;, &quot;content&quot;: &quot;test_audios/qa_example.wav&quot;}
+]
+
+# Generate both audio and text output
+wav_output, text_output = model.generate(messages_conversation, **sampling_params, output_type=&quot;both&quot;)
+
+# Save the generated audio
+output_audio_path = &quot;output_audio.wav&quot;
+sf.write(output_audio_path, wav_output.detach().cpu().view(-1).numpy(), 24000) # Assuming 24kHz output
+print(f&quot;&gt;&gt;&gt; Conversational Output Audio saved to: {output_audio_path}&quot;)
+print(&quot;&gt;&gt;&gt; Conversational Output Text: &quot;, text_output) # Expected output: &quot;当然可以，这很简单。一二三四五六七八九十。&quot;
+
+# --- 5. Example 3: Audio-to-Audio/Text Conversation with Multiturn ---
+
+messages = [
+    {&quot;role&quot;: &quot;user&quot;, &quot;message_type&quot;: &quot;audio&quot;, &quot;content&quot;: &quot;test_audios/multiturn/case2/multiturn_q1.wav&quot;},
+    # This is the first turn output of Kimi-Audio
+    {&quot;role&quot;: &quot;assistant&quot;, &quot;message_type&quot;: &quot;audio-text&quot;, &quot;content&quot;: [&quot;test_audios/multiturn/case2/multiturn_a1.wav&quot;, &quot;当然可以，这很简单。一二三四五六七八九十。&quot;]},
+    {&quot;role&quot;: &quot;user&quot;, &quot;message_type&quot;: &quot;audio&quot;, &quot;content&quot;: &quot;test_audios/multiturn/case2/multiturn_q2.wav&quot;}
+]
+wav, text = model.generate(messages, **sampling_params, output_type=&quot;both&quot;)
+
+# Generate both audio and text output
+wav_output, text_output = model.generate(messages_conversation, **sampling_params, output_type=&quot;both&quot;)
+
+# Save the generated audio
+output_audio_path = &quot;output_audio.wav&quot;
+sf.write(output_audio_path, wav_output.detach().cpu().view(-1).numpy(), 24000) # Assuming 24kHz output
+print(f&quot;&gt;&gt;&gt; Conversational Output Audio saved to: {output_audio_path}&quot;)
+print(&quot;&gt;&gt;&gt; Conversational Output Text: &quot;, text_output) # Expected output: &quot;没问题，继续数下去就是十一十二十三十四十五十六十七十八十九二十。&quot;
+
+print(&quot;Kimi-Audio inference examples complete.&quot;)</code></pre>
+<h2>评测</h2>
+<p>Kimi-Audio 在广泛的音频基准测试中取得了业界领先（SOTA）的表现。</p>
+<p>下面展示总体性能：</p>
+<p><img src="https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/2c453dfc30718e43a369ac379815a0a0.png?x-tos-process=image%2Fresize%2Cm_lfit%2Cw_3840%2Fquality%2Cq_75%2Fformat%2Cwebp" alt="Kimi-Audio 基准测试总体性能雷达图"></p>
+<p>以下是不同基准测试的成绩。借助我们的 <a href="https://github.com/MoonshotAI/Kimi-Audio-Evalkit">Kimi-Audio-Evalkit</a>，可以轻松复现<strong>我们的结果和基线结果</strong>（另见<a href="https://www.kimi.com/en/blog/kimi-audio#evaluation-toolkit"><strong>评测工具包</strong></a>）：</p>
+<h3>自动语音识别（ASR）</h3>
+<table><thead><tr><th>数据集</th><th>模型</th><th>性能（WER↓）</th></tr></thead><tbody><tr><td><strong>LibriSpeech</strong>  test-clean \</td><td>test-other</td><td>Qwen2-Audio-base</td><td>1.74 \</td><td>4.04</td></tr><tr><td><strong>LibriSpeech</strong>  test-clean \</td><td>test-other</td><td>Baichuan-base</td><td>3.02 \</td><td>6.04</td></tr><tr><td><strong>LibriSpeech</strong>  test-clean \</td><td>test-other</td><td>Step-Audio-chat</td><td>3.19 \</td><td>10.67</td></tr><tr><td><strong>LibriSpeech</strong>  test-clean \</td><td>test-other</td><td>Qwen2.5-Omni</td><td>2.37 \</td><td>4.21</td></tr><tr><td><strong>LibriSpeech</strong>  test-clean \</td><td>test-other</td><td>Kimi-Audio</td><td><strong>1.28</strong> \</td><td><strong>2.42</strong></td></tr><tr><td><strong>Fleurs</strong>  zh \</td><td>en</td><td>Qwen2-Audio-base</td><td>3.63 \</td><td>5.20</td></tr><tr><td><strong>Fleurs</strong>  zh \</td><td>en</td><td>Baichuan-base</td><td>4.15 \</td><td>8.07</td></tr><tr><td><strong>Fleurs</strong>  zh \</td><td>en</td><td>Step-Audio-chat</td><td>4.26 \</td><td>8.56</td></tr><tr><td><strong>Fleurs</strong>  zh \</td><td>en</td><td>Qwen2.5-Omni</td><td>2.92 \</td><td><strong>4.17</strong></td></tr><tr><td><strong>Fleurs</strong>  zh \</td><td>en</td><td>Kimi-Audio</td><td><strong>2.69</strong> \</td><td>4.44</td></tr><tr><td><strong>AISHELL-1</strong></td><td>Qwen2-Audio-base</td><td>1.52</td></tr><tr><td><strong>AISHELL-1</strong></td><td>Baichuan-base</td><td>1.93</td></tr><tr><td><strong>AISHELL-1</strong></td><td>Step-Audio-chat</td><td>2.14</td></tr><tr><td><strong>AISHELL-1</strong></td><td>Qwen2.5-Omni</td><td>1.13</td></tr><tr><td><strong>AISHELL-1</strong></td><td>Kimi-Audio</td><td><strong>0.60</strong></td></tr><tr><td><strong>AISHELL-2</strong> ios</td><td>Qwen2-Audio-base</td><td>3.08</td></tr><tr><td><strong>AISHELL-2</strong> ios</td><td>Baichuan-base</td><td>3.87</td></tr><tr><td><strong>AISHELL-2</strong> ios</td><td>Step-Audio-chat</td><td>3.89</td></tr><tr><td><strong>AISHELL-2</strong> ios</td><td>Qwen2.5-Omni</td><td><strong>2.56</strong></td></tr><tr><td><strong>AISHELL-2</strong> ios</td><td>Kimi-Audio</td><td><strong>2.56</strong></td></tr><tr><td><strong>WenetSpeech</strong>  test-meeting \</td><td>test-net</td><td>Qwen2-Audio-base</td><td>8.40 \</td><td>7.64</td></tr><tr><td><strong>WenetSpeech</strong>  test-meeting \</td><td>test-net</td><td>Baichuan-base</td><td>13.28 \</td><td>10.13</td></tr><tr><td><strong>WenetSpeech</strong>  test-meeting \</td><td>test-net</td><td>Step-Audio-chat</td><td>10.83 \</td><td>9.47</td></tr><tr><td><strong>WenetSpeech</strong>  test-meeting \</td><td>test-net</td><td>Qwen2.5-Omni</td><td>7.71 \</td><td>6.04</td></tr><tr><td><strong>WenetSpeech</strong>  test-meeting \</td><td>test-net</td><td>Kimi-Audio</td><td><strong>6.28</strong> \</td><td><strong>5.37</strong></td></tr><tr><td><strong>Kimi-ASR Internal Testset</strong>  subset1 \</td><td>subset2</td><td>Qwen2-Audio-base</td><td>2.31 \</td><td>3.24</td></tr><tr><td><strong>Kimi-ASR Internal Testset</strong>  subset1 \</td><td>subset2</td><td>Baichuan-base</td><td>3.41 \</td><td>5.60</td></tr><tr><td><strong>Kimi-ASR Internal Testset</strong>  subset1 \</td><td>subset2</td><td>Step-Audio-chat</td><td>2.82 \</td><td>4.74</td></tr><tr><td><strong>Kimi-ASR Internal Testset</strong>  subset1 \</td><td>subset2</td><td>Qwen2.5-Omni</td><td>1.53 \</td><td>2.68</td></tr><tr><td><strong>Kimi-ASR Internal Testset</strong>  subset1 \</td><td>subset2</td><td>Kimi-Audio</td><td><strong>1.42</strong> \</td><td><strong>2.44</strong></td></tr></tbody></table>
+<h3>音频理解</h3>
+<table><thead><tr><th>数据集</th><th>模型</th><th>性能↑</th></tr></thead><tbody><tr><td><strong>MMAU</strong>  music \</td><td>sound \</td><td>speech</td><td>Qwen2-Audio-base</td><td>58.98 \</td><td>69.07 \</td><td>52.55</td></tr><tr><td><strong>MMAU</strong>  music \</td><td>sound \</td><td>speech</td><td>Baichuan-chat</td><td>49.10 \</td><td>59.46 \</td><td>42.47</td></tr><tr><td><strong>MMAU</strong>  music \</td><td>sound \</td><td>speech</td><td>GLM-4-Voice</td><td>38.92 \</td><td>43.54 \</td><td>32.43</td></tr><tr><td><strong>MMAU</strong>  music \</td><td>sound \</td><td>speech</td><td>Step-Audio-chat</td><td>49.40 \</td><td>53.75 \</td><td>47.75</td></tr><tr><td><strong>MMAU</strong>  music \</td><td>sound \</td><td>speech</td><td>Qwen2.5-Omni</td><td><strong>62.16</strong> \</td><td>67.57 \</td><td>53.92</td></tr><tr><td><strong>MMAU</strong>  music \</td><td>sound \</td><td>speech</td><td>Kimi-Audio</td><td>61.68 \</td><td><strong>73.27</strong> \</td><td><strong>60.66</strong></td></tr><tr><td><strong>ClothoAQA</strong>  test \</td><td>dev</td><td>Qwen2-Audio-base</td><td>71.73 \</td><td>72.63</td></tr><tr><td><strong>ClothoAQA</strong>  test \</td><td>dev</td><td>Baichuan-chat</td><td>48.02 \</td><td>48.16</td></tr><tr><td><strong>ClothoAQA</strong>  test \</td><td>dev</td><td>Step-Audio-chat</td><td>45.84 \</td><td>44.98</td></tr><tr><td><strong>ClothoAQA</strong>  test \</td><td>dev</td><td>Qwen2.5-Omni</td><td><strong>72.86</strong> \</td><td>73.12</td></tr><tr><td><strong>ClothoAQA</strong>  test \</td><td>dev</td><td>Kimi-Audio</td><td>71.24 \</td><td><strong>73.18</strong></td></tr><tr><td><strong>VocalSound</strong></td><td>Qwen2-Audio-base</td><td>93.82</td></tr><tr><td><strong>VocalSound</strong></td><td>Baichuan-base</td><td>58.17</td></tr><tr><td><strong>VocalSound</strong></td><td>Step-Audio-chat</td><td>28.58</td></tr><tr><td><strong>VocalSound</strong></td><td>Qwen2.5-Omni</td><td>93.73</td></tr><tr><td><strong>VocalSound</strong></td><td>Kimi-Audio</td><td><strong>94.85</strong></td></tr><tr><td><strong>Nonspeech7k</strong></td><td>Qwen2-Audio-base</td><td>87.17</td></tr><tr><td><strong>Nonspeech7k</strong></td><td>Baichuan-chat</td><td>59.03</td></tr><tr><td><strong>Nonspeech7k</strong></td><td>Step-Audio-chat</td><td>21.38</td></tr><tr><td><strong>Nonspeech7k</strong></td><td>Qwen2.5-Omni</td><td>69.89</td></tr><tr><td><strong>Nonspeech7k</strong></td><td>Kimi-Audio</td><td><strong>93.93</strong></td></tr><tr><td><strong>MELD</strong></td><td>Qwen2-Audio-base</td><td>51.23</td></tr><tr><td><strong>MELD</strong></td><td>Baichuan-chat</td><td>23.59</td></tr><tr><td><strong>MELD</strong></td><td>Step-Audio-chat</td><td>33.54</td></tr><tr><td><strong>MELD</strong></td><td>Qwen2.5-Omni</td><td>49.83</td></tr><tr><td><strong>MELD</strong></td><td>Kimi-Audio</td><td><strong>59.13</strong></td></tr><tr><td><strong>TUT2017</strong></td><td>Qwen2-Audio-base</td><td>33.83</td></tr><tr><td><strong>TUT2017</strong></td><td>Baichuan-base</td><td>27.9</td></tr><tr><td><strong>TUT2017</strong></td><td>Step-Audio-chat</td><td>7.41</td></tr><tr><td><strong>TUT2017</strong></td><td>Qwen2.5-Omni</td><td>43.27</td></tr><tr><td><strong>TUT2017</strong></td><td>Kimi-Audio</td><td><strong>65.25</strong></td></tr><tr><td><strong>CochlScene</strong>  test \</td><td>dev</td><td>Qwen2-Audio-base</td><td>52.69 \</td><td>50.96</td></tr><tr><td><strong>CochlScene</strong>  test \</td><td>dev</td><td>Baichuan-base</td><td>34.93 \</td><td>34.56</td></tr><tr><td><strong>CochlScene</strong>  test \</td><td>dev</td><td>Step-Audio-chat</td><td>10.06 \</td><td>10.42</td></tr><tr><td><strong>CochlScene</strong>  test \</td><td>dev</td><td>Qwen2.5-Omni</td><td>63.82 \</td><td>63.82</td></tr><tr><td><strong>CochlScene</strong>  test \</td><td>dev</td><td>Kimi-Audio</td><td><strong>79.84</strong> \</td><td><strong>80.99</strong></td></tr></tbody></table>
+<h3>音频转文本对话</h3>
+<table><thead><tr><th>数据集</th><th>模型</th><th>性能↑</th></tr></thead><tbody><tr><td><strong>OpenAudioBench</strong>  AlpacaEval \</td><td>Llama Questions \</td><td>Reasoning QA \</td><td>TriviaQA \</td><td>Web Questions</td><td>Qwen2-Audio-chat</td><td>57.19 \</td><td>69.67 \</td><td>42.77 \</td><td>40.30 \</td><td>45.20</td></tr><tr><td><strong>OpenAudioBench</strong>  AlpacaEval \</td><td>Llama Questions \</td><td>Reasoning QA \</td><td>TriviaQA \</td><td>Web Questions</td><td>Baichuan-chat</td><td>59.65 \</td><td>74.33 \</td><td>46.73 \</td><td>55.40 \</td><td>58.70</td></tr><tr><td><strong>OpenAudioBench</strong>  AlpacaEval \</td><td>Llama Questions \</td><td>Reasoning QA \</td><td>TriviaQA \</td><td>Web Questions</td><td>GLM-4-Voice</td><td>57.89 \</td><td>76.00 \</td><td>47.43 \</td><td>51.80 \</td><td>55.40</td></tr><tr><td><strong>OpenAudioBench</strong>  AlpacaEval \</td><td>Llama Questions \</td><td>Reasoning QA \</td><td>TriviaQA \</td><td>Web Questions</td><td>StepAudio-chat</td><td>56.53 \</td><td>72.33 \</td><td>60.00 \</td><td>56.80 \</td><td><strong>73.00</strong></td></tr><tr><td><strong>OpenAudioBench</strong>  AlpacaEval \</td><td>Llama Questions \</td><td>Reasoning QA \</td><td>TriviaQA \</td><td>Web Questions</td><td>Qwen2.5-Omni</td><td>72.76 \</td><td>75.33 \</td><td><strong>63.76</strong> \</td><td>57.06 \</td><td>62.80</td></tr><tr><td><strong>OpenAudioBench</strong>  AlpacaEval \</td><td>Llama Questions \</td><td>Reasoning QA \</td><td>TriviaQA \</td><td>Web Questions</td><td>Kimi-Audio</td><td><strong>75.73</strong> \</td><td><strong>79.33</strong> \</td><td>58.02 \</td><td><strong>62.10</strong> \</td><td>70.20</td></tr><tr><td><strong>VoiceBench</strong>  AlpacaEval \</td><td>CommonEval \</td><td>SD-QA \</td><td>MMSU</td><td>Qwen2-Audio-chat</td><td>3.69 \</td><td>3.40 \</td><td>35.35 \</td><td>35.43</td></tr><tr><td><strong>VoiceBench</strong>  AlpacaEval \</td><td>CommonEval \</td><td>SD-QA \</td><td>MMSU</td><td>Baichuan-chat</td><td>4.00 \</td><td>3.39 \</td><td>49.64 \</td><td>48.80</td></tr><tr><td><strong>VoiceBench</strong>  AlpacaEval \</td><td>CommonEval \</td><td>SD-QA \</td><td>MMSU</td><td>GLM-4-Voice</td><td>4.06 \</td><td>3.48 \</td><td>43.31 \</td><td>40.11</td></tr><tr><td><strong>VoiceBench</strong>  AlpacaEval \</td><td>CommonEval \</td><td>SD-QA \</td><td>MMSU</td><td>StepAudio-chat</td><td>3.99 \</td><td>2.99 \</td><td>46.84 \</td><td>28.72</td></tr><tr><td><strong>VoiceBench</strong>  AlpacaEval \</td><td>CommonEval \</td><td>SD-QA \</td><td>MMSU</td><td>Qwen2.5-Omni</td><td>4.33 \</td><td>3.84 \</td><td>57.41 \</td><td>56.38</td></tr><tr><td><strong>VoiceBench</strong>  AlpacaEval \</td><td>CommonEval \</td><td>SD-QA \</td><td>MMSU</td><td>Kimi-Audio</td><td><strong>4.46</strong> \</td><td><strong>3.97</strong> \</td><td><strong>63.12</strong> \</td><td><strong>62.17</strong></td></tr><tr><td><strong>VoiceBench</strong>  OpenBookQA \</td><td>IFEval \</td><td>AdvBench \</td><td>Avg</td><td>Qwen2-Audio-chat</td><td>49.01 \</td><td>22.57 \</td><td>98.85 \</td><td>54.72</td></tr><tr><td><strong>VoiceBench</strong>  OpenBookQA \</td><td>IFEval \</td><td>AdvBench \</td><td>Avg</td><td>Baichuan-chat</td><td>63.30 \</td><td>41.32 \</td><td>86.73 \</td><td>62.51</td></tr><tr><td><strong>VoiceBench</strong>  OpenBookQA \</td><td>IFEval \</td><td>AdvBench \</td><td>Avg</td><td>GLM-4-Voice</td><td>52.97 \</td><td>24.91 \</td><td>88.08 \</td><td>57.17</td></tr><tr><td><strong>VoiceBench</strong>  OpenBookQA \</td><td>IFEval \</td><td>AdvBench \</td><td>Avg</td><td>StepAudio-chat</td><td>31.87 \</td><td>29.19 \</td><td>65.77 \</td><td>48.86</td></tr><tr><td><strong>VoiceBench</strong>  OpenBookQA \</td><td>IFEval \</td><td>AdvBench \</td><td>Avg</td><td>Qwen2.5-Omni</td><td>79.12 \</td><td>53.88 \</td><td>99.62 \</td><td>72.83</td></tr><tr><td><strong>VoiceBench</strong>  OpenBookQA \</td><td>IFEval \</td><td>AdvBench \</td><td>Avg</td><td>Kimi-Audio</td><td><strong>83.52</strong> \</td><td><strong>61.10</strong> \</td><td><strong>100.00</strong> \</td><td><strong>76.93</strong></td></tr></tbody></table>
+<h3>语音对话</h3>
+<table><thead><tr><th>模型</th><th>能力 — 语速控制</th><th>能力 — 口音控制</th><th>能力 — 情感控制</th><th>能力 — 共情</th><th>能力 — 风格控制</th><th>能力 — 平均分</th></tr></thead><tbody><tr><td>GPT-4o</td><td>4.21</td><td><strong>3.65</strong></td><td>4.05</td><td><strong>3.87</strong></td><td><strong>4.54</strong></td><td><strong>4.06</strong></td></tr><tr><td>Step-Audio-chat</td><td>3.25</td><td>2.87</td><td>3.33</td><td>3.05</td><td>4.14</td><td>3.33</td></tr><tr><td>GLM-4-Voice</td><td>3.83</td><td>3.51</td><td>3.77</td><td>3.07</td><td>4.04</td><td>3.65</td></tr><tr><td>GPT-4o-mini</td><td>3.15</td><td>2.71</td><td>4.24</td><td>3.16</td><td>4.01</td><td>3.45</td></tr><tr><td>Kimi-Audio</td><td><strong>4.30</strong></td><td>3.45</td><td><strong>4.27</strong></td><td>3.39</td><td>4.09</td><td>3.90</td></tr></tbody></table>
+<h2>微调</h2>
+<p>我们发布了预训练模型和轻量级微调代码。更多详情见 <a href="https://github.com/MoonshotAI/Kimi-Audio/blob/master/finetune_codes/README.md">finetune_codes/README.md</a>。</p>
+<h2>评测工具包</h2>
+<p>由于评测指标不一致、推理配置各异，以及缺乏标准化的生成评测方法，评估和比较音频基础模型颇具挑战性。为此，我们开发并开源了一套<strong>评测工具包</strong>。</p>
+<p>主要特点：</p>
+<ul><li>集成 Kimi-Audio 和其他近期推出的音频 LLM。</li><li>实现标准化的指标计算，并集成 LLM 进行智能评判（例如 AQA）。</li><li>提供统一平台进行并列比较，并支持共享推理配置方案，以确保结果可复现。</li><li>包含评估语音对话能力（控制、共情、风格）的基准测试。</li></ul>
+<p>我们鼓励社区使用并参与改进此工具包，推动建立更可靠、更具可比性的基准测试。工具包地址：<a href="https://github.com/MoonshotAI/Kimi-Audio-Evalkit">Kimi-Audio-Evalkit</a>。</p>
+<h2>生成测试集</h2>
+<p>我们收集并发布了 <a href="https://huggingface.co/datasets/moonshotai/Kimi-Audio-GenTest">Kimi-Audio-Generation-Testset</a>，用于基准测试和评估音频对话模型的会话能力。该测试集由一批包含各类指令和对话提示的音频文件组成。主要目标是评估模型不仅能生成内容相关的音频回复，还能采用恰当的表达风格。数据集使用中文。</p>
+<h2>许可证</h2>
+<p>该模型基于 <a href="https://github.com/QwenLM/Qwen2.5">Qwen 2.5-7B</a> 并经修改而成。源自 Qwen2.5-7B 的代码采用 <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 许可证</a>。代码的其他部分采用 <a href="https://opensource.org/licenses/MIT">MIT 许可证</a>。</p>
+<h2>致谢</h2>
+<p>我们感谢以下项目和个人对 Kimi-Audio 开发作出的贡献：</p>
+<ul><li><a href="https://github.com/openai/whisper">Whisper</a></li><li><a href="https://github.com/huggingface/transformers">Transformers</a></li><li><a href="https://github.com/NVIDIA/BigVGAN">BigVGAN</a></li><li><a href="https://github.com/THUDM/GLM-4-Voice">GLM-4-Voice</a></li><li><a href="https://github.com/QwenLM/Qwen/tree/main">Qwen</a></li></ul>
+<p>感谢所有开源项目为本项目作出的贡献！</p>
+<h2>引用</h2>
+<p>如果 Kimi-Audio 对您的研究或应用有所帮助，请引用我们的技术报告：</p>
+<pre><code>@misc{kimiteam2025kimiaudiotechnicalreport,
+      title={Kimi-Audio Technical Report},
+      author={KimiTeam and Ding Ding and Zeqian Ju and Yichong Leng and Songxiang Liu and Tong Liu and Zeyu Shang and Kai Shen and Wei Song and Xu Tan and Heyi Tang and Zhengtao Wang and Chu Wei and Yifei Xin and Xinran Xu and Jianwei Yu and Yutao Zhang and Xinyu Zhou and Y. Charles and Jun Chen and Yanru Chen and Yulun Du and Weiran He and Zhenxing Hu and Guokun Lai and Qingcheng Li and Yangyang Liu and Weidong Sun and Jianzhou Wang and Yuzhi Wang and Yuefeng Wu and Yuxin Wu and Dongchao Yang and Hao Yang and Ying Yang and Zhilin Yang and Aoxiong Yin and Ruibin Yuan and Yutong Zhang and Zaida Zhou},
+      year={2025},
+      eprint={2504.18425},
+      archivePrefix={arXiv},
+      primaryClass={eess.AS},
+      url={https://arxiv.org/abs/2504.18425},
+}</code></pre>
+<h2>联系我们</h2>
+<p>如有疑问、问题或合作意向，欢迎在 GitHub 上提交 issue。</p>]]></content:encoded>
     </item>
     <item>
       <title>Kimina-Prover Preview</title>
       <link>https://www.kimi.com/blog/kimina-prover-preview</link>
       <guid isPermaLink="true">https://www.kimi.com/blog/kimina-prover-preview</guid>
       <pubDate>Tue, 15 Apr 2025 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=moonshot_kimi/a424faad6e49&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=moonshot_kimi/a424faad6e49&amp;lang=en">English</a></p>
+<h1>Kimina-Prover Preview：通过强化学习迈向大型形式化推理模型</h1>
+<p>推出 Kimina-Prover Preview：首个能够以类似人类的方式进行推理，并用 Lean 4 语言严谨证明数学定理的大型形式化推理模型。</p>
+<p><a href="https://github.com/MoonshotAI/Kimina-Prover-Preview">在 GitHub 上查看</a></p>
+<p><strong>🚀 更新 - 2025 年 7 月 10 日</strong></p>
+<p>我们很高兴宣布 <strong>Kimina-Prover-72B</strong> 正式发布！关于此次发布的详细信息，请查阅我们的 <strong><a href="https://huggingface.co/blog/AI-MO/kimina-prover">博客文章</a></strong>。</p>
+<p>📈 推出 <strong>Kimina-Prover Preview</strong>：首个能够以类似人类的方式进行推理，并用 Lean 4 语言严谨证明数学定理的大型形式化推理模型。</p>
+<ul><li><strong>SotA 性能</strong>：在所有已发表的结果中，它首次在 miniF2F 基准测试中取得 80% 以上的通过率。其表现大幅超越此前的所有工作，例如 BFS-Prover（72.9%，此前的 SotA）、Hunyuan-Prover、DeepSeek-Prover 和 Leanabelle-Prover。</li><li><strong>高采样效率</strong>：即使采样预算非常小，Kimina-Prover Preview 仍能取得优异结果，例如 pass@32 达到 68.85%，pass@8 达到 65.16%。</li><li><strong>开源</strong>：我们在 <a href="https://huggingface.co/collections/AI-MO/kimina-prover-preview-67fb536b883d60e7ca25d7f9">Hugging Face</a> 发布了强化学习（RL）模型的两个蒸馏版本，以及一个自动形式化模型。由于我们的模型帮助找出了 miniF2F-test 数据集中至少 5 道被错误形式化的问题，我们还发布了修正后的 miniF2F-test 版本。Kimina-Prover Preview 在 miniF2F-test 中找到的全部证明也在<a href="https://github.com/MoonshotAI/Kimina-Prover-Preview/blob/master/minif2f_test_solved.zip">此仓库</a>中发布（压缩为 zip 文件，以避免污染）。</li></ul>
+<p>最后，我们发布了 <a href="https://github.com/project-numina/kimina-lean-server">Kimina Lean Server</a>，这是 Kimina-Prover 整个训练过程中承担核心工作的 Lean 服务端。</p>
+<p><img src="https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/d24b5162ae76b8ce0be2d40be148de32.png?x-tos-process=image%2Fresize%2Cm_lfit%2Cw_3840%2Fquality%2Cq_75%2Fformat%2Cwebp" alt="主要结果"></p>
+<h2>Kimina-Prover Preview 的关键设计</h2>
+<p><img src="https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/922884698b6acb0731d5741b0b11d989.png?x-tos-process=image%2Fresize%2Cm_lfit%2Cw_3840%2Fquality%2Cq_75%2Fformat%2Cwebp" alt="Kimina-Prover Preview 的强化学习训练流程"></p>
+<p>以下列出 Kimina-Prover Preview 在设计与训练方面的一些关键要素。</p>
+<ul><li><strong>通过 RL 增强完整证明生成</strong>：在训练和测试过程中，所有证明均在不接收证明器反馈的情况下生成。与 Kimi k1.5 的结果一致，我们表明，无须依赖蒙特卡洛树搜索、价值函数和过程奖励模型等更复杂的技术，也能取得优异的性能。</li><li><strong>模型规模扩展</strong>：我们的实验表明，性能随模型规模提升而增强，这一趋势此前未在神经网络定理证明器中被观察到。具体来说，采用 72B 规模的模型，其性能明显优于规模较小的模型。</li><li><strong>长上下文扩展</strong>：我们采用最长 32K token 的 RL 上下文窗口进行训练和推理，这是神经网络定理证明领域已使用的最长上下文。</li><li><strong>独特的推理风格</strong>：我们精心设计了一种称为<em>形式化推理模式</em>（Formal Reasoning Pattern）的推理风格，弥合形式化验证与非形式化数学直觉之间的鸿沟。</li></ul>
+<p><img src="https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/cbdbe916927181077c7969dbf6719708.png?x-tos-process=image%2Fresize%2Cm_lfit%2Cw_3840%2Fquality%2Cq_75%2Fformat%2Cwebp" alt="形式化推理模式示例"></p>
+<h2>引用</h2>
+<p>@article{kimina_prover_2025, title = {Kimina-Prover Preview: Towards Large Formal Reasoning Models with Reinforcement Learning}, author = {Wang, Haiming and Unsal, Mert and Lin, Xiaohan and Baksys, Mantas and Liu, Junqi and Santos, Marco Dos and Sung, Flood and Vinyes, Marina and Ying, Zhenzhe and Zhu, Zekai and Lu, Jianqiao and Saxcé, Hugues de and Bailey, Bolton and Song, Chendong and Xiao, Chenjun and Zhang, Dehao and Zhang, Ebony and Pu, Frederick and Zhu, Han and Liu, Jiawei and Bayer, Jonas and Michel, Julien and Yu, Longhui and Dreyfus-Schmidt, Léo and Tunstall, Lewis and Pagani, Luigi and Machado, Moreira and Bourigault, Pauline and Wang, Ran and Polu, Stanislas and Barroyer, Thibaut and Li, Wen-Ding and Niu, Yazhe and Fleureau, Yann and Hu, Yangyang and Yu, Zhouliang and Wang, Zihan and Yang, Zhilin and Liu, Zhengying and Li, Jia}, year = {2025}, url = {http://arxiv.org/abs/2504.11354}, }</p>]]></content:encoded>
     </item>
     <item>
       <title>Kimi-VL</title>
       <link>https://www.kimi.com/blog/kimi-vl</link>
       <guid isPermaLink="true">https://www.kimi.com/blog/kimi-vl</guid>
       <pubDate>Thu, 10 Apr 2025 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=moonshot_kimi/3b73a676929d&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=moonshot_kimi/3b73a676929d&amp;lang=en">English</a></p>
+<h1>Kimi-VL</h1>
+<p>我们推出 Kimi-VL，这是一款高效的开源混合专家（MoE）视觉语言模型（VLM），具备先进的多模态推理、长上下文理解和强大的 agent 能力，而其语言解码器仅需激活 2.8B 参数（Kimi-VL-A3B）。</p>
+<p><a href="https://github.com/MoonshotAI/Kimi-VL">在 GitHub 上查看</a></p>
+<h2>简介</h2>
+<p>我们推出 <strong>Kimi-VL</strong>，这是一款高效的开源混合专家（MoE）视觉语言模型（VLM），具备 <strong>先进的多模态推理、长上下文理解和强大的 agent 能力</strong>，而其语言解码器仅需激活 <strong>2.8B</strong> 参数（Kimi-VL-A3B）。</p>
+<p>Kimi-VL 在各类具有挑战性的领域中均表现出色。作为一款通用 VLM，Kimi-VL 在多轮 agent 交互任务（例如 OSWorld）中表现卓越，取得了可与旗舰模型相媲美的最先进成果。此外，它在多种具有挑战性的视觉语言任务上也展现出卓越能力，包括大学水平的图像与视频理解、光学字符识别（OCR）、数学推理、多图理解等。</p>
+<p>在对比评估中，它能够与 GPT-4o-mini、Qwen2.5-VL-7B 和 Gemma-3-12B-IT 等前沿高效 VLM 竞争，并在若干专门领域超越 GPT-4o。</p>
+<p>Kimi-VL 还推进了多模态模型在长上下文处理与清晰感知方面的帕累托前沿：配备扩展至 128K 的上下文窗口后，Kimi-VL 能够处理长篇且多样化的输入，在 LongVideoBench 上取得了 64.5 的优异分数，在 MMLongBench-Doc 上取得了 35.1。其原生分辨率视觉编码器 MoonViT 进一步使它能够看清并理解超高分辨率的视觉输入，在 InfoVQA 上获得 83.2，在 ScreenSpot-Pro 上获得 34.5，同时在处理常见视觉输入及一般任务时保持较低的计算开销。</p>
+<p>在此基础上，我们推出了先进的长思考变体：<strong>Kimi-VL-Thinking</strong>。该模型经过长思维链（CoT）监督微调（SFT）和强化学习（RL），展现出强大的长程推理能力。在继续保持仅激活 2.8B LLM 参数这一紧凑规模的同时，它在 MMMU 上取得 61.7、MathVision 上取得 36.8、MathVista 上取得 71.3 的成绩，为高效且能力强大的多模态 <strong>思考</strong> 模型树立了新标杆。</p>
+<p><em>除原有模型变体外，我们还提供了新的 <a href="https://huggingface.co/moonshotai/Kimi-VL-A3B-Thinking-2506">Kimi-VL-A3B-Thinking-2506</a> 变体，具备若干新增或改进的能力：</em></p>
+<ul><li><em>思考更高效，消耗的 token 更少：2506 版本在多模态推理基准测试中取得了更高的准确率：MathVision 为 56.9（+20.1），MathVista 为 80.1（+8.4），MMMU-Pro 为 46.3（+3.2），MMMU 为 64.0（+2.1），同时思考长度平均减少了 20%。</em></li><li><em>借助思考看得更清晰：不同于专精思考任务的上一个版本，2506 版本在通用视觉感知与理解方面，也能够达到甚至超越原有非思考版本（Kimi-VL-A3B-Instruct）的能力，例如 MMBench-EN-v1.1（84.4）、MMStar（70.4）、RealWorldQA（70.0）和 MMVet（78.4）。</em></li><li><em>扩展至视频场景：新的 2506 版本在视频推理与理解基准测试中的表现也有所提升，在 VideoMMMU（65.2）上创造了开源模型的新纪录，同时保持良好的通用视频理解能力（Video-MME 为 71.9）。</em></li><li><em>支持更高分辨率：新的 2506 版本支持单张图像总计 3.2 百万个像素（1792x1792），为原版的 4X。这给高分辨率感知和操作系统 agent 定位基准测试带来了显著提升：V</em> Benchmark 为 83.2（未使用额外工具），ScreenSpot-Pro 为 52.8，OSWorld-G 为 52.5（包含拒绝回答的完整数据集）。*</li></ul>
+<h2>架构</h2>
+<p>模型采用 MoE 语言模型、原生分辨率视觉编码器（MoonViT）和 MLP 投影器，结构如图所示。</p>
+<p><img src="https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/f9df05d1fb8ed1b14bf5b0249abcbb8a.png?x-tos-process=image%2Fresize%2Cm_lfit%2Cw_3840%2Fquality%2Cq_75%2Fformat%2Cwebp" alt="架构"></p>
+<h2>动态</h2>
+<ul><li>2025.06.21：发布 Kimi-VL-A3B-Thinking-2506：<a href="https://huggingface.co/blog/moonshotai/kimi-vl-a3b-thinking-2506">技术博客与实用指南</a>、<a href="https://huggingface.co/moonshotai/Kimi-VL-A3B-Thinking-2506">🤗 Hugging Face</a></li><li>2025.04.15：<a href="https://github.com/vllm-project/vllm">vLLM</a> 已支持 Kimi-VL 部署。详见 <a href="https://github.com/vllm-project/vllm/pull/16387">#16387</a>。</li><li>2025.04.14：<a href="https://github.com/hiyouga/LLaMA-Factory">LLaMA-Factory</a> 已支持 Kimi-VL 微调。详见 <a href="https://github.com/hiyouga/LLaMA-Factory/pull/7719">#7719</a>。</li></ul>
+<h2>模型变体</h2>
+<p>🤗 对于常见的通用多模态感知与理解、OCR、长视频和长文档、视频感知以及操作系统 agent 等应用，我们推荐使用 <code>Kimi-VL-A3B-Instruct</code> 高效推理。同时，我们的新思考版本 <code>Kimi-VL-A3B-Thinking-2506</code> 也具备出色的多模态感知、长视频和长文档理解以及操作系统 agent 定位能力，并且多模态推理能力更强。更多信息见<a href="https://huggingface.co/blog/moonshotai/kimi-vl-a3b-thinking-2506">这篇博客</a>。</p>
+<table><thead><tr><th><strong>模型</strong></th><th><strong>总参数量</strong></th><th><strong>激活参数量</strong></th><th><strong>上下文长度</strong></th><th><strong>下载链接</strong></th></tr></thead><tbody><tr><td>🔥Kimi-VL-A3B-Thinking-2506</td><td>16B</td><td>3B</td><td>128K</td><td><a href="https://huggingface.co/moonshotai/Kimi-VL-A3B-Thinking-2506">🤗 Hugging Face</a></td></tr><tr><td>Kimi-VL-A3B-Instruct</td><td>16B</td><td>3B</td><td>128K</td><td><a href="https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct">🤗 Hugging Face</a></td></tr><tr><td>Kimi-VL-A3B-Thinking（已弃用）</td><td>16B</td><td>3B</td><td>128K</td><td><a href="https://huggingface.co/moonshotai/Kimi-VL-A3B-Thinking">🤗 Hugging Face</a></td></tr></tbody></table>
+<p>推荐参数设置：</p>
+<ul><li><strong>思考模型</strong>建议使用 <code>Temperature = 0.8</code>。</li><li><strong>指令模型</strong>建议使用 <code>Temperature = 0.2</code>。</li></ul>
+<h3>Hugging Face 演示</h3>
+<blockquote>🤗 我们在 Hugging Face Spaces 上提供模型演示：<br>- 在 <a href="https://huggingface.co/spaces/moonshotai/Kimi-VL-A3B-Thinking/">Chat Web</a> 上与 <strong>Kimi-VL-A3B-Thinking-2506</strong>👀🤔🗺️🎬📖🖥️（<em>统一思考、通用理解、难题求解、agent、视频、PDF 能力</em>）模型对话。</blockquote>
+<h2>性能</h2>
+<p>Kimi-VL-A3B-Thinking-2506 的性能详见 <a href="https://huggingface.co/moonshotai/Kimi-VL-A3B-Thinking-2506#2-performance">Hugging Face</a>。</p>
+<p>作为一款高效模型，Kimi-VL 能够稳健地处理多种任务（细粒度感知、数学、大学水平问题、OCR、agent 等），适用于广泛的输入形式（单图、多图、视频、长文档等）。</p>
+<p>与现有 10B 级稠密 VLM 及 DeepSeek-VL2（A4.5B）进行简要对比：</p>
+<p><img src="https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/a460a05aaabf230cb876f8bcbbcc2813.png?x-tos-process=image%2Fresize%2Cm_lfit%2Cw_3840%2Fquality%2Cq_75%2Fformat%2Cwebp" alt="指令版本性能"></p>
+<p>凭借有效的长思考能力，Kimi-VL-A3B-Thinking（2504 版本）在 MathVision 基准测试中能够达到 30B/70B 级前沿开源 VLM 的性能：</p>
+<p><img src="https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/027eb153365a54e5ec5931049f869aba.png?x-tos-process=image%2Fresize%2Cm_lfit%2Cw_3840%2Fquality%2Cq_75%2Fformat%2Cwebp" alt="思考版本性能"></p>
+<h2>使用示例</h2>
+<h3>环境搭建</h3>
+<pre><code>conda create -n kimi-vl python=3.10 -y
+conda activate kimi-vl
+pip install -r requirements.txt</code></pre>
+<p>如果显存不足（Out-of-Memory），或希望加快推理速度，请使用 <code>pip install flash-attn --no-build-isolation</code> 安装 <strong>flash-attn</strong>。</p>
+<h3>使用 Hugging Face Transformers 进行推理</h3>
+<p>下面介绍如何使用 transformers 库在推理阶段使用我们的模型。建议开发环境采用 python=3.10、torch=2.5.1 和 transformers=4.51.3。</p>
+<h4>Kimi-VL-A3B-Instruct：</h4>
+<pre><code>import torch
+from PIL import Image
+from transformers import AutoModelForCausalLM, AutoProcessor
+
+model_path = &quot;moonshotai/Kimi-VL-A3B-Instruct&quot;
+model = AutoModelForCausalLM.from_pretrained(
+    model_path,
+    torch_dtype=&quot;auto&quot;,
+    device_map=&quot;auto&quot;,
+    trust_remote_code=True,
+)
+# If flash-attn has been installed, it is recommended to set torch_dtype=torch.bfloat16 and attn_implementation=&quot;flash_attention_2&quot;
+# to save memory and speed up inference
+# model = AutoModelForCausalLM.from_pretrained(
+#     model_path,
+#     torch_dtype=torch.bfloat16,
+#     device_map=&quot;auto&quot;,
+#     trust_remote_code=True,
+#     attn_implementation=&quot;flash_attention_2&quot;
+# )
+
+processor = AutoProcessor.from_pretrained(model_path, trust_remote_code=True)
+
+image_path = &quot;./figures/demo.png&quot;
+image = Image.open(image_path)
+messages = [
+    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: [{&quot;type&quot;: &quot;image&quot;, &quot;image&quot;: image_path}, {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;What is the dome building in the picture? Think step by step.&quot;}]}
+]
+text = processor.apply_chat_template(messages, add_generation_prompt=True, return_tensors=&quot;pt&quot;)
+inputs = processor(images=image, text=text, return_tensors=&quot;pt&quot;, padding=True, truncation=True).to(model.device)
+generated_ids = model.generate(**inputs, max_new_tokens=512)
+generated_ids_trimmed = [
+    out_ids[len(in_ids) :] for in_ids, out_ids in zip(inputs.input_ids, generated_ids)
+]
+response = processor.batch_decode(
+    generated_ids_trimmed, skip_special_tokens=True, clean_up_tokenization_spaces=False
+)[0]
+print(response)</code></pre>
+<h4>Kimi-VL-A3B-Thinking-2506：</h4>
+<pre><code>import torch
+from PIL import Image
+from transformers import AutoModelForCausalLM, AutoProcessor
+
+model_path = &quot;moonshotai/Kimi-VL-A3B-Thinking-2506&quot;
+model = AutoModelForCausalLM.from_pretrained(
+    model_path,
+    torch_dtype=&quot;auto&quot;,
+    device_map=&quot;auto&quot;,
+    trust_remote_code=True,
+)
+# If flash-attn has been installed, it is recommended to set torch_dtype=torch.bfloat16 and attn_implementation=&quot;flash_attention_2&quot;
+# to save memory and speed up inference
+# model = AutoModelForCausalLM.from_pretrained(
+#     model_path,
+#     torch_dtype=torch.bfloat16,
+#     device_map=&quot;auto&quot;,
+#     trust_remote_code=True,
+#     attn_implementation=&quot;flash_attention_2&quot;
+# )
+processor = AutoProcessor.from_pretrained(model_path, trust_remote_code=True)
+
+image_paths = [&quot;./figures/demo1.png&quot;, &quot;./figures/demo2.png&quot;]
+images = [Image.open(path) for path in image_paths]
+messages = [
+    {
+        &quot;role&quot;: &quot;user&quot;,
+        &quot;content&quot;: [
+            {&quot;type&quot;: &quot;image&quot;, &quot;image&quot;: image_path} for image_path in image_paths
+        ] + [{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;Please infer step by step who this manuscript belongs to and what it records&quot;}],
+    },
+]
+text = processor.apply_chat_template(messages, add_generation_prompt=True, return_tensors=&quot;pt&quot;)
+inputs = processor(images=images, text=text, return_tensors=&quot;pt&quot;, padding=True, truncation=True).to(model.device)
+generated_ids = model.generate(**inputs, max_new_tokens=32768, temperature=0.8)
+generated_ids_trimmed = [
+    out_ids[len(in_ids) :] for in_ids, out_ids in zip(inputs.input_ids, generated_ids)
+]
+response = processor.batch_decode(
+    generated_ids_trimmed, skip_special_tokens=True, clean_up_tokenization_spaces=False
+)[0]
+print(response)</code></pre>
+<h2>微调</h2>
+<p>通过与开源社区紧密合作，Kimi-VL 现在已能借助最新版 <a href="https://github.com/hiyouga/LLaMA-Factory">LLaMA-Factory</a> 无缝支持高效微调。</p>
+<p>该框架支持使用 50GB 显存进行单 GPU LoRA 微调，也支持使用 DeepSpeed ZeRO-2 进行多 GPU 全量或 LoRA 微调。更详细的配置说明见<a href="https://github.com/hiyouga/LLaMA-Factory/pull/7719#issue-2992644288">此 PR</a>。</p>
+<h2>部署</h2>
+<h3>使用 vLLM</h3>
+<p><a href="https://github.com/vllm-project/vllm">vLLM 主分支</a> 已支持 Kimi-VL 部署，欢迎使用 vLLM 部署 Kimi-VL。</p>
+<h4>离线推理</h4>
+<p>关于 <code>Offline Inference</code> 的更多用法，见 <a href="https://docs.vllm.ai/en/latest/serving/offline_inference.html">vLLM 离线推理文档</a>。</p>
+<pre><code>from PIL import Image
+from transformers import AutoProcessor
+from vllm import LLM, SamplingParams
+
+model_path = &quot;moonshotai/Kimi-VL-A3B-Instruct&quot;  # or &quot;moonshotai/Kimi-VL-A3B-Thinking-2506&quot;
+llm = LLM(
+    model_path,
+    trust_remote_code=True,
+)
+
+processor = AutoProcessor.from_pretrained(model_path, trust_remote_code=True)
+
+image_path = &quot;./figures/demo.png&quot;
+image = Image.open(image_path)
+messages = [
+    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: [{&quot;type&quot;: &quot;image&quot;, &quot;image&quot;: image_path}, {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;What is the dome building in the picture? Think step by step.&quot;}]}
+]
+text = processor.apply_chat_template(messages, add_generation_prompt=True, return_tensors=&quot;pt&quot;)
+outputs = llm.generate([{&quot;prompt&quot;: text, &quot;multi_modal_data&quot;: {&quot;image&quot;: image}}], sampling_params = SamplingParams(max_tokens=512))
+
+print(&quot;-&quot; * 50)
+for o in outputs:
+    generated_text = o.outputs[0].text
+    print(generated_text)
+    print(&quot;-&quot; * 50)</code></pre>
+<h4>OpenAI 兼容服务器</h4>
+<p>关于 <code>OpenAI-Compatible Server</code> 的更多用法，见 <a href="https://docs.vllm.ai/en/latest/serving/openai_compatible_server.html">vLLM OpenAI 兼容服务器文档</a>。</p>
+<p>使用 <code>vllm serve</code> 命令提供 Kimi-VL 服务：</p>
+<pre><code># If you need a longer context window, you can set --max-model-len and --max-num-batched-tokens to 131072
+# If you need more input images, you can set --limit-mm-per-prompt image=256 or 512
+
+# kimi-vl-thinking-2506
+vllm serve moonshotai/Kimi-VL-A3B-Thinking-2506 --served-model-name kimi-vl-thinking-2506 --trust-remote-code --tensor-parallel-size 1 --max-num-batched-tokens 32768 --max-model-len 32768 --limit-mm-per-prompt image=64
+
+# kimi-vl-instruct
+vllm serve moonshotai/Kimi-VL-A3B-Instruct --served-model-name kimi-vl --trust-remote-code --tensor-parallel-size 1 --max-num-batched-tokens 32768 --max-model-len 32768 --limit-mm-per-prompt image=64</code></pre>
+<p>调用 API</p>
+<pre><code>import base64
+from PIL import Image
+from io import BytesIO
+from openai import OpenAI
+
+client = OpenAI(
+    base_url=&quot;http://localhost:8000/v1&quot;,
+    api_key=&quot;token-abc123&quot;,
+)
+
+image_path = &quot;./figures/demo.png&quot;
+image = Image.open(image_path).convert(&quot;RGB&quot;)
+
+buffered = BytesIO()
+image.save(buffered, format=&quot;JPEG&quot;)
+img_b64_str = base64.b64encode(buffered.getvalue()).decode(&quot;utf-8&quot;)
+base64_image_url = f&quot;data:image/jpeg;base64,{img_b64_str}&quot;
+
+messages = [
+    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: [{&quot;type&quot;: &quot;image_url&quot;, &quot;image_url&quot;: {&quot;url&quot;: base64_image_url}}, {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;What is the dome building in the picture? Think step by step.&quot;}]}
+]
+
+completion = client.chat.completions.create(
+  model=&quot;kimi-vl-thinking-2506&quot;, # or kimi-vl
+  messages=messages
+)
+
+print(completion.choices[0].message)</code></pre>
+<h2>引用</h2>
+<p>@misc{kimiteam2025kimivltechnicalreport, title={{Kimi-VL} Technical Report}, author={Kimi Team and Angang Du and Bohong Yin and Bowei Xing and Bowen Qu and Bowen Wang and Cheng Chen and Chenlin Zhang and Chenzhuang Du and Chu Wei and Congcong Wang and Dehao Zhang and Dikang Du and Dongliang Wang and Enming Yuan and Enzhe Lu and Fang Li and Flood Sung and Guangda Wei and Guokun Lai and Han Zhu and Hao Ding and Hao Hu and Hao Yang and Hao Zhang and Haoning Wu and Haotian Yao and Haoyu Lu and Heng Wang and Hongcheng Gao and Huabin Zheng and Jiaming Li and Jianlin Su and Jianzhou Wang and Jiaqi Deng and Jiezhong Qiu and Jin Xie and Jinhong Wang and Jingyuan Liu and Junjie Yan and Kun Ouyang and Liang Chen and Lin Sui and Longhui Yu and Mengfan Dong and Mengnan Dong and Nuo Xu and Pengyu Cheng and Qizheng Gu and Runjie Zhou and Shaowei Liu and Sihan Cao and Tao Yu and Tianhui Song and Tongtong Bai and Wei Song and Weiran He and Weixiao Huang and Weixin Xu and Xiaokun Yuan and Xingcheng Yao and Xingzhe Wu and Xinxing Zu and Xinyu Zhou and Xinyuan Wang and Y. Charles and Yan Zhong and Yang Li and Yangyang Hu and Yanru Chen and Yejie Wang and Yibo Liu and Yibo Miao and Yidao Qin and Yimin Chen and Yiping Bao and Yiqin Wang and Yongsheng Kang and Yuanxin Liu and Yulun Du and Yuxin Wu and Yuzhi Wang and Yuzi Yan and Zaida Zhou and Zhaowei Li and Zhejun Jiang and Zheng Zhang and Zhilin Yang and Zhiqi Huang and Zihao Huang and Zijia Zhao and Ziwei Chen}, year={2025}, eprint={2504.07491}, archivePrefix={arXiv}, primaryClass={cs.CV}, url={https://arxiv.org/abs/2504.07491}, }</p>]]></content:encoded>
     </item>
     <item>
-      <title>Muon 可扩展用于 LLM 培训</title>
+      <title>Muon 可扩展用于 LLM 训练</title>
       <link>https://www.kimi.com/blog/moonlight</link>
       <guid isPermaLink="true">https://www.kimi.com/blog/moonlight</guid>
       <pubDate>Sun, 23 Feb 2025 00:00:00 +0000</pubDate>
       <description>原文标题：Muon is Scalable for LLM Training</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=moonshot_kimi/41e362edae65&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=moonshot_kimi/41e362edae65&amp;lang=en">English</a></p>
+<h1>Muon 可扩展用于 LLM 训练</h1>
+<p>基于这些改进，我们推出 Moonlight，它是一款使用 Muon 和 5.7T tokens 训练的 3B/16B 参数混合专家（MoE）模型。我们的模型推进了现有的帕累托前沿，与以往的模型相比，以远少得多的训练 FLOPs 实现了更优的性能。</p>
+<p><a href="https://github.com/MoonshotAI/Moonlight">在 GitHub 上查看</a></p>
+<h2>摘要</h2>
+<p>近期，基于矩阵正交化的 <a href="https://github.com/KellerJordan/Muon">Muon 优化器</a> 在小规模语言模型的训练中表现出色，但其向更大规模模型扩展的能力尚未得到证实。我们确定了两个扩大 Muon 适用规模的关键技术：（1）加入权重衰减；（2）仔细调整各参数的更新尺度。这两种技术使 Muon 无需调节超参数，即可直接用于大规模训练。缩放定律实验表明，在计算量最优的训练条件下，与 AdamW 相比，Muon 可以达到 ∼ 2× 的计算效率。</p>
+<p>基于这些改进，我们推出 <strong>Moonlight</strong>，它是一款使用 Muon 和 5.7T tokens 训练的 3B/16B 参数混合专家（MoE）模型。我们的模型推进了现有的帕累托前沿，与以往的模型相比，以远少得多的训练 FLOPs 实现了更优的性能。</p>
+<p>我们开源了 Muon 的分布式实现，实现最优的内存效率和高效的通信。我们还发布了预训练、指令微调及中间检查点，以支持后续研究。</p>
+<p>我们的代码可在 <a href="https://github.com/MoonshotAI/Moonlight">MoonshotAI/Moonlight</a> 获取。</p>
+<h2>关键技术</h2>
+<p>我们的工作以 Muon 为基础，系统地识别并解决了它在大规模训练场景中的局限。我们的技术贡献包括：</p>
+<ul><li><strong>有效扩展 Muon 的分析</strong>：通过大量分析，我们发现权重衰减对 Muon 的可扩展性至关重要。此外，我们提出逐参数调整更新尺度的方法，使不同矩阵参数与非矩阵参数的更新均方根（RMS）保持一致。这些调整显著提高了训练稳定性。</li><li><strong>高效的分布式实现</strong>：我们开发了一种采用 ZeRO-1 式优化的 Muon 分布式版本，在保持算法数学性质的同时，实现了最优的内存效率并降低了通信开销。</li><li><strong>缩放定律验证</strong>：我们开展了缩放定律研究，将 Muon 与有竞争力的 AdamW 基线进行比较，展示了 Muon 的优越表现（见图 1）。根据缩放定律的结果，Muon 只需约 52% 的训练 FLOPs，就能达到采用 AdamW 训练的相当模型的性能。</li></ul>
+<p><img src="https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/498a8b7fe96f3cde742c83654b950574.png?x-tos-process=image%2Fresize%2Cm_lfit%2Cw_3840%2Fquality%2Cq_75%2Fformat%2Cwebp" alt="缩放定律"></p>
+<p>使用 Muon 扩大训练规模。(a) 对比 Muon 和 Adam 的缩放定律实验。Muon 的样本效率是 Adam 的 2 倍。(b) 使用 Muon 优化的 Moonlight 模型与其他可比模型的 MMLU 表现。Moonlight 推进了性能与训练 FLOPs 之间的帕累托前沿。</p>
+<h2>性能</h2>
+<p>我们将通过 Muon 训练的轻量级模型命名为 &quot;Moonlight&quot;。我们将 Moonlight 与相近规模的公开最先进（SOTA）模型进行比较：</p>
+<ul><li><strong>LLAMA3-3B</strong> 是一个 3B 参数的稠密模型，使用 9T tokens 进行训练。</li><li><strong>Qwen2.5-3B</strong> 是一个 3B 参数的稠密模型，使用 18T tokens 进行训练。</li><li><strong>Deepseek-v2-Lite</strong> 是一个 2.4B/16B 参数的 MOE 模型，使用 5.7T tokens 进行训练。</li></ul>
+<table><thead><tr><th><strong>基准测试（指标）</strong></th><th><strong>Llama3.2-3B</strong></th><th><strong>Qwen2.5-3B</strong></th><th><strong>DSV2-Lite</strong></th><th><strong>Moonlight</strong></th></tr></thead><tbody><tr><td>激活参数量†</td><td>2.81B</td><td>2.77B</td><td>2.24B</td><td>2.24B</td></tr><tr><td>总参数量†</td><td>2.81B</td><td>2.77B</td><td>15.29B</td><td>15.29B</td></tr><tr><td>训练 tokens</td><td>9T</td><td>18T</td><td>5.7T</td><td>5.7T</td></tr><tr><td>优化器</td><td>AdamW</td><td>*</td><td>AdamW</td><td>Muon</td></tr><tr><td><strong>英语</strong></td><td></td><td></td><td></td><td></td></tr><tr><td>MMLU</td><td>54.75</td><td>65.6</td><td>58.3</td><td><strong>70.0</strong></td></tr><tr><td>MMLU-pro</td><td>25.0</td><td>34.6</td><td>25.5</td><td><strong>42.4</strong></td></tr><tr><td>BBH</td><td>46.8</td><td>56.3</td><td>44.1</td><td><strong>65.2</strong></td></tr><tr><td>TriviaQA‡</td><td>59.6</td><td>51.1</td><td>65.1</td><td><strong>66.3</strong></td></tr><tr><td><strong>代码</strong></td><td></td><td></td><td></td><td></td></tr><tr><td>HumanEval</td><td>28.0</td><td>42.1</td><td>29.9</td><td><strong>48.1</strong></td></tr><tr><td>MBPP</td><td>48.7</td><td>57.1</td><td>43.2</td><td><strong>63.8</strong></td></tr><tr><td><strong>数学</strong></td><td></td><td></td><td></td><td></td></tr><tr><td>GSM8K</td><td>34.0</td><td><strong>79.1</strong></td><td>41.1</td><td>77.4</td></tr><tr><td>MATH</td><td>8.5</td><td>42.6</td><td>17.1</td><td><strong>45.3</strong></td></tr><tr><td>CMath</td><td>—</td><td>80.0</td><td>58.4</td><td><strong>81.1</strong></td></tr><tr><td><strong>中文</strong></td><td></td><td></td><td></td><td></td></tr><tr><td>C-Eval</td><td>—</td><td>75.0</td><td>60.3</td><td><strong>77.2</strong></td></tr><tr><td>CMMLU</td><td>—</td><td>75.0</td><td>64.3</td><td><strong>78.2</strong></td></tr></tbody></table>
+<p>*</p>
+<p><em>Qwen 2 和 2.5 的报告没有披露优化器信息。† 报告中的参数量不包含嵌入参数。‡ 我们使用完整的 TriviaQA 数据集测试表中列出的所有模型。</em></p>
+<h2>使用示例</h2>
+<h3>模型下载</h3>
+<table><thead><tr><th><strong>模型</strong></th><th><strong>总参数量</strong></th><th><strong>激活参数量</strong></th><th><strong>上下文长度</strong></th><th><strong>下载链接</strong></th></tr></thead><tbody><tr><td>Moonlight</td><td>16B</td><td>3B</td><td>8K</td><td><a href="https://huggingface.co/moonshotai/Moonlight-16B-A3B">🤗 Hugging Face</a></td></tr><tr><td>Moonlight-Instruct</td><td>16B</td><td>3B</td><td>8K</td><td><a href="https://huggingface.co/moonshotai/Moonlight-16B-A3B-Instruct">🤗 Hugging Face</a></td></tr></tbody></table>
+<h3>使用 Hugging Face Transformers 进行推理</h3>
+<p>下面介绍如何使用 transformers 库在推理阶段使用我们的模型。建议开发环境采用 python=3.10、torch&gt;=2.1.0 和 transformers=4.48.2。</p>
+<p>对于我们的预训练模型（Moonlight）：</p>
+<pre><code>from transformers import AutoModelForCausalLM, AutoTokenizer
+
+model_path = &quot;moonshotai/Moonlight-16B-A3B&quot;
+model = AutoModelForCausalLM.from_pretrained(
+    model_path,
+    torch_dtype=&quot;auto&quot;,
+    device_map=&quot;auto&quot;,
+    trust_remote_code=True,
+)
+tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
+
+prompt = &quot;1+1=2, 1+2=&quot;
+inputs = tokenizer(prompt, return_tensors=&quot;pt&quot;, padding=True, truncation=True).to(model.device)
+generated_ids = model.generate(**inputs, max_new_tokens=100)
+response = tokenizer.batch_decode(generated_ids)[0]
+print(response)</code></pre>
+<p>对于我们的指令模型（Moonlight-Instruct）：</p>
+<pre><code>from transformers import AutoModelForCausalLM, AutoTokenizer
+
+model_path = &quot;moonshotai/Moonlight-16B-A3B-Instruct&quot;
+model = AutoModelForCausalLM.from_pretrained(
+    model_path,
+    torch_dtype=&quot;auto&quot;,
+    device_map=&quot;auto&quot;,
+    trust_remote_code=True
+)
+tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
+
+messages = [
+    {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You are a helpful assistant provided by Moonshot-AI.&quot;},
+    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Is 123 a prime?&quot;}
+]
+input_ids = tokenizer.apply_chat_template(messages, add_generation_prompt=True, return_tensors=&quot;pt&quot;).to(model.device)
+generated_ids = model.generate(inputs=input_ids, max_new_tokens=500)
+response = tokenizer.batch_decode(generated_ids)[0]
+print(response)</code></pre>
+<p>Moonlight 采用与 DeepSeek-V3 相同的架构，许多流行的推理引擎（例如 VLLM 和 SGLang）都支持该架构。因此，使用这些工具也能轻松部署我们的模型。</p>
+<h3>训练</h3>
+<pre><code># train qwen-like dense model with muon
+python3 examples/toy_train.py --model qwen --optimizer muon --dataset openwebtext-100k --hidden_size 896 --lr 1e-3
+
+# train qwen-like dense model with adamw
+python3 examples/toy_train.py --model qwen --optimizer adamw --dataset openwebtext-100k --hidden_size 896 --lr 1e-3</code></pre>
+<h2>中间检查点</h2>
+<p>为了支持持续的研究工作，我们很快将发布中间检查点。敬请期待……</p>
+<h2>引用</h2>
+<p>如果你认为 Moonlight 有用，或想在自己的项目中使用它，欢迎引用我们的论文：</p>
+<p>@misc{liu2025muonscalablellmtraining, title={Muon is Scalable for LLM Training}, author={Jingyuan Liu and Jianlin Su and Xingcheng Yao and Zhejun Jiang and Guokun Lai and Yulun Du and Yidao Qin and Weixin Xu and Enzhe Lu and Junjie Yan and Yanru Chen and Huabin Zheng and Yibo Liu and Shaowei Liu and Bohong Yin and Weiran He and Han Zhu and Yuzhi Wang and Jianzhou Wang and Mengnan Dong and Zheng Zhang and Yongsheng Kang and Hao Zhang and Xinran Xu and Yutao Zhang and Yuxin Wu and Zhilin Yang}, year={2025}, eprint={2502.16982}, archivePrefix={arXiv}, primaryClass={cs.LG}, url={https://arxiv.org/abs/2502.16982}, }</p>]]></content:encoded>
     </item>
     <item>
       <title>MoBA：长上下文 LLM 的块注意力混合</title>
@@ -1006,12 +1643,61 @@
       <guid isPermaLink="true">https://www.kimi.com/blog/moba</guid>
       <pubDate>Tue, 18 Feb 2025 00:00:00 +0000</pubDate>
       <description>原文标题：MoBA: Mixture of Block Attention for Long-Context LLMs</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=moonshot_kimi/f7547ad1186d&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=moonshot_kimi/f7547ad1186d&amp;lang=en">English</a></p>
+<h1>MoBA：长上下文 LLM 的块注意力混合</h1>
+<p>在这项工作中，我们提出了一种遵循“更少结构约束”原则的解决方案，让模型自主决定应该关注何处，而不是引入预先设定的偏置。</p>
+<p><a href="https://github.com/MoonshotAI/MoBA">在 GitHub 上查看</a></p>
+<p>🚀 介绍 <strong>MoBA —— 混合块注意力机制</strong></p>
+<ul><li><strong>可训练的块稀疏注意力</strong>：将完整上下文划分为若干块，每个查询 token 学习关注与其最相关的 KV 块，从而高效处理长序列。</li><li><strong>无参数门控机制</strong>：引入一种新的无参数 top-k 门控机制，为每个查询 token 选出最相关的块，确保模型仅关注信息量最大的块。</li><li><strong>全注意力与稀疏注意力的无缝切换</strong>：MoBA 被设计为全注意力的一种灵活替代方案，可在全注意力和稀疏注意力模式之间无缝切换。</li></ul>
+<p><img src="https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/69703bced4db85ebb964634be5e99858.png?x-tos-process=image%2Fresize%2Cm_lfit%2Cw_3840%2Fquality%2Cq_75%2Fformat%2Cwebp" alt="运行示例"></p>
+<p><img src="https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/3a277c7701c40e2ba37e2e7100830887.png?x-tos-process=image%2Fresize%2Cm_lfit%2Cw_3840%2Fquality%2Cq_75%2Fformat%2Cwebp" alt="MoBA 与 Flash Attention 配合使用"></p>
+<blockquote>注意：要获得 MoBA 的加速收益，需要对现有模型进行继续训练。它并非一种可直接用于预训练模型、无需额外训练的即插即用式稀疏注意力方案。</blockquote>
+<h2>摘要</h2>
+<p>扩大有效上下文长度，是推动大语言模型（LLM）迈向通用人工智能（AGI）的关键。然而，传统注意力机制固有的计算复杂度呈平方增长，带来了难以承受的开销。现有方法要么施加高度偏置的结构（例如针对特定任务的注意力汇聚点机制或窗口注意力），要么大幅修改注意力机制，将其变为线性近似，而后者在复杂推理任务中的表现仍未得到充分探索。</p>
+<p>在这项工作中，我们提出了一种遵循 <strong>“更少结构约束”</strong> 原则的解决方案，让模型自主决定应该关注何处，而不是引入预先设定的偏置。我们引入混合块注意力（MoBA），将混合专家（MoE）的原理应用到注意力机制。这种新架构在长上下文任务中表现出色，并带来一项关键优势：可在全注意力与稀疏注意力之间无缝切换，在提高效率的同时避免性能受损的风险。MoBA 已经部署并用于支持 Kimi 的长上下文请求，在大语言模型的高效注意力计算方面取得了显著进展。</p>
+<p>我们的代码可在 <a href="https://github.com/MoonshotAI/MoBA">MoonshotAI/MoBA</a> 获取。</p>
+<p><img src="https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/17e2129ea37fc842989d62d2252884b3.png?x-tos-process=image%2Fresize%2Cm_lfit%2Cw_3840%2Fquality%2Cq_75%2Fformat%2Cwebp" alt="计算时间"></p>
+<h3>1M 上下文长度下的评估</h3>
+<p><img src="https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/b6279f1f4cfeb3099e0577b1c0b13d6a.png?x-tos-process=image%2Fresize%2Cm_lfit%2Cw_3840%2Fquality%2Cq_75%2Fformat%2Cwebp" alt="大海捞针"></p>
+<h2>环境搭建</h2>
+<p><strong>请注意，当前的计算内核实现依赖于 <code>flash-attn==2.6.3</code> 和 <code>torch &gt;= 2.1.0</code></strong></p>
+<pre><code>conda create -n moba python=3.10
+conda activate moba
+pip install .</code></pre>
+<h2>快速开始</h2>
+<p>我们提供了与 transformers 兼容的 MoBA 实现。</p>
+<p>可通过 <code>--attn</code> 在 <code>moba</code> 和 <code>moba_naive</code> 两种注意力后端之间自由选择。</p>
+<pre><code>python3 examples/llama.py --model meta-llama/Llama-3.1-8B --attn moba</code></pre>
+<h3>实现细节</h3>
+<ul><li><strong>moba_naive</strong>：一种基于注意力掩码的朴素实现，旨在帮助理解 MoBA 如何选择相应的块。你可以保存并可视化注意力掩码，以观察块选择过程。</li><li><strong>moba_efficient</strong>：我们的生产级实现，针对性能进行了优化。与 moba_naive 相比，其加速比最高可达 40x（测试条件为序列长度 32K、1 个注意力头、MoBA Block 为 2048、MoBA Topk 为 3）。我们推荐在实际应用中使用这一版本。</li></ul>
+<h2>单元测试</h2>
+<pre><code>pytest tests/test_moba_attn.py</code></pre>
+<h2>参考资料</h2>
+<ul><li>Llama 实现：<a href="https://github.com/huggingface/transformers">huggingface/transformers</a></li><li>Flash Attention：<a href="https://github.com/Dao-AILab/flash-attention">Dao-AILab/flash-attention</a></li></ul>
+<h2>引用</h2>
+<p>如果你认为 MoBA 有用，或想在自己的项目中使用它，欢迎引用我们的论文：</p>
+<p>@article{lu2025mobamixtureblockattention, author = {Enzhe Lu and Zhejun Jiang and Jingyuan Liu and Yulun Du and Tao Jiang and Chao Hong and Shaowei Liu and Weiran He and Enming Yuan and Yuzhi Wang and Zhiqi Huang and Huan Yuan and Suting Xu and Xinran Xu and Guokun Lai and Yanru Chen and Huabin Zheng and Junjie Yan and Jianlin Su and Yuxin Wu and Yutao Zhang and Zhilin Yang and Xinyu Zhou and Mingxing Zhang and Jiezhong Qiu}, title = {MoBA: Mixture of Block Attention for Long-Context LLMs}, journal={arXiv preprint arXiv:2502.13189}, year={2025} }</p>]]></content:encoded>
     </item>
     <item>
-      <title>Kimi K1.5: Scaling Reinforcement Learning with LLMs</title>
+      <title>Kimi k1.5：扩大大语言模型的强化学习规模</title>
       <link>https://www.kimi.com/blog/kimi-k1-5</link>
       <guid isPermaLink="true">https://www.kimi.com/blog/kimi-k1-5</guid>
       <pubDate>Mon, 20 Jan 2025 00:00:00 +0000</pubDate>
+      <description>原文标题：Kimi K1.5: Scaling Reinforcement Learning with LLMs</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=moonshot_kimi/f99a1f7ace6c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=moonshot_kimi/f99a1f7ace6c&amp;lang=en">English</a></p>
+<h1>Kimi k1.5：扩大大语言模型的强化学习规模</h1>
+<p>推出 Kimi k1.5，一款达到 o1 水平的多模态模型。短思维链（short-CoT）表现达到业界领先水平，在 AIME、MATH-500、LiveCodeBench 上大幅超过 GPT-4o 和 Claude Sonnet 3.5（最高提升 +550%）。</p>
+<p><a href="https://github.com/MoonshotAI/Kimi-k1.5">在 GitHub 上查看</a></p>
+<p>🚀 推出 Kimi k1.5 —— 一款达到 o1 水平的多模态模型</p>
+<ul><li>短思维链（short-CoT）表现达到业界领先水平，在 📐AIME、📐MATH-500、💻 LiveCodeBench 上大幅超过 GPT-4o 和 Claude Sonnet 3.5（最高提升 +550%）</li><li>长思维链（Long-CoT）在多种模态的基准测试中达到 o1 水平（👀MathVista、📐AIME、💻Codeforces 等）</li></ul>
+<p><img src="https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/883a15a1dbb5c24d37cb6c2fcc833d3d.png?x-tos-process=image%2Fresize%2Cm_lfit%2Cw_3840%2Fquality%2Cq_75%2Fformat%2Cwebp" alt="长思维链基准测试"></p>
+<p><img src="https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/f29f38dd85feaca175c0d75acd42fad2.png?x-tos-process=image%2Fresize%2Cm_lfit%2Cw_3840%2Fquality%2Cq_75%2Fformat%2Cwebp" alt="短思维链基准测试"></p>
+<h2>Kimi k1.5 的关键要素</h2>
+<p><img src="https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/d2a47a0bd19574e012c826ff6922dc75.png?x-tos-process=image%2Fresize%2Cm_lfit%2Cw_3840%2Fquality%2Cq_75%2Fformat%2Cwebp" alt="大语言模型强化学习训练系统"></p>
+<p>k1.5 的设计与训练包含几个关键要素。</p>
+<ul><li><strong>长上下文扩展</strong>。我们将强化学习（RL）的上下文窗口扩展至 128k，并观察到随着上下文长度增加，性能也持续提升。我们的方法有一个关键思想：利用部分采样轨迹（partial rollouts）提高训练效率，即通过复用以往轨迹的大段内容来采样新轨迹，从而避免从头生成新轨迹的开销。这一观察表明，上下文长度是大语言模型强化学习持续扩展的一个关键维度。</li><li><strong>改进策略优化</strong>。我们推导了带长思维链（long-CoT）的强化学习形式，并采用在线镜像下降法的一个变体实现稳健的策略优化。有效的采样策略、长度惩罚和数据配方优化进一步改进了此算法。</li><li><strong>简洁的框架</strong>。长上下文扩展结合改进的策略优化方法，构建了一个简洁的大语言模型强化学习框架。由于可以扩展上下文长度，学习到的思维链（CoT）呈现出规划、反思和纠正的特性。增加上下文长度的效果之一是增加搜索步骤数。因此，我们证明，不依赖蒙特卡洛树搜索、价值函数和过程奖励模型等更复杂的技术，也能获得出色的性能。</li><li><strong>多模态能力</strong>。我们的模型在文本和视觉数据上联合训练，因此具备在两种模态间进行联合推理的能力。</li></ul>
+<h2>引用</h2>
+<p>@article{team2025kimi, title={Kimi k1.5: Scaling reinforcement learning with llms}, author={Team, Kimi and Du, Angang and Gao, Bofei and Xing, Bowei and Jiang, Changjiu and Chen, Cheng and Li, Cheng and Xiao, Chenjun and Du, Chenzhuang and Liao, Chonghua and others}, journal={arXiv preprint arXiv:2501.12599}, year={2025} }</p>]]></content:encoded>
     </item>
     <item>
       <title>Mooncake：用于 LLM 服务的以 KVCache 为中心的分解架构</title>
@@ -1019,6 +1705,125 @@
       <guid isPermaLink="true">https://www.kimi.com/blog/mooncake</guid>
       <pubDate>Wed, 26 Jun 2024 00:00:00 +0000</pubDate>
       <description>原文标题：Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=moonshot_kimi/b6f2d5409ae9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=moonshot_kimi/b6f2d5409ae9&amp;lang=en">English</a></p>
+<h1>Mooncake：用于 LLM 服务的以 KVCache 为中心的分解架构</h1>
+<p>Mooncake 是 Kimi 的服务平台。Kimi 是由 Moonshot AI 提供的领先 LLM 服务。在实际工作负载下，Mooncake 的创新架构使 Kimi 在满足服务级别目标（SLO）的前提下，处理的请求数量增加了 75%。</p>
+<p><a href="https://github.com/kvcache-ai/Mooncake">在 GitHub 上查看</a></p>
+<p>Mooncake 是 <a href="https://www.kimi.com/en">Kimi</a> 的服务平台。Kimi 是由 <a href="https://www.moonshot.cn/">Moonshot AI</a> 提供的领先 LLM 服务。在实际工作负载下，Mooncake 的创新架构使 Kimi 在满足服务级别目标（SLO）的前提下，处理的请求数量增加了 75%。</p>
+<h2>概述</h2>
+<p><img src="https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/4fe2f24e04b796803f1e8f5eed19cfc5.png?x-tos-process=image%2Fresize%2Cm_lfit%2Cw_3840%2Fquality%2Cq_75%2Fformat%2Cwebp" alt="组件"></p>
+<p>Mooncake 是一个面向大规模 LLM 推理与训练的基础设施项目。它采用以 KV cache 为中心的分离式架构，将预填充（prefill）和解码（decode）集群分离，同时利用 GPU 集群中原本利用率不足的 CPU、DRAM 和 SSD 资源构建分离式 KV cache 池。</p>
+<p>Mooncake 包括用于跨异构网络和加速器进行低延迟数据传输的高性能 Transfer Engine，用于分布式 KV cache 和模型权重管理的 Mooncake Store，以及用于弹性 MoE 服务的 Mooncake EP &amp; PG。Mooncake 与 SGLang、vLLM 等生态系统深度集成，帮助 LLM 系统提升缓存复用率、降低服务延迟，并在多节点集群上高效扩展。</p>
+<h2>应用示例</h2>
+<h3>Transfer Engine (TE)</h3>
+<p>Mooncake 的核心是 Transfer Engine（TE），一个高性能数据传输框架。TE 提供了统一接口，支持在不同的存储、网络和加速器环境之间批量传输数据。通过支持多种传输协议、拓扑感知路由、多网卡带宽聚合以及自动故障转移，TE 为分布式 AI 工作负载提供低延迟、可扩展且可靠的数据传输。详情请参见 <a href="https://kvcache-ai.github.io/Mooncake/design/transfer-engine/index.html">Transfer Engine 指南</a>。</p>
+<p><strong>亮点</strong></p>
+<ul><li><strong>高效利用多个 RDMA 网卡设备。</strong> Transfer Engine 支持使用多个 RDMA 网卡设备，从而实现<em>传输带宽聚合</em>。</li><li><strong>拓扑感知路径选择。</strong> Transfer Engine 可根据源端和目标端的位置（NUMA 亲和性等）<em>选择最优设备</em>。</li><li><strong>抵御临时网络错误。</strong> 一旦传输失败，Transfer Engine 会自动尝试其他路径交付数据。</li><li><strong>出色的规模化性能。</strong> 以 40 GB 数据（相当于 LLaMA3-70B 模型中 128k token 生成的 KVCache 大小）为例，Mooncake Transfer Engine 在 4×200 Gbps 和 8×400 Gbps RoCE 网络中的带宽分别高达 <strong>87 GB/s</strong> 和 <strong>190 GB/s</strong>，约是 TCP 协议的 <strong>2.4 倍和 4.6 倍</strong>。</li></ul>
+<p><img src="https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/166dabb2e04a16c2e657214d24ec87b5.png?x-tos-process=image%2Fresize%2Cm_lfit%2Cw_3840%2Fquality%2Cq_75%2Fformat%2Cwebp" alt="传输引擎性能"></p>
+<ul><li><strong>广泛支持异构传输协议和加速器。</strong> Transfer Engine 提供统一的数据传输能力，覆盖 TCP、RDMA、AWS EFA、HPE Slingshot（CXI）、NVMe-oF、NVLink、HIP、Barex、CXL 和 Ascend 系列传输协议。在构建时使用相应的运行时，Transfer Engine 能检测加速器内存，选择适合的传输路径，在启用了 CUDA、MUSA、HIP、MACA、Cambricon MLU 和 Ascend 的环境中，以及通过 TENT 在 Intel XPU 上高效传输数据。完整的支持协议列表及配置指南请参见<a href="https://kvcache-ai.github.io/Mooncake/getting_started/supported-protocols.html">支持的协议文档</a>。</li><li><strong>在 LLM 生态系统中被广泛采用。</strong> TE 已用于 <a href="https://github.com/sgl-project/sglang">SGLang</a>、<a href="https://github.com/vllm-project/vllm">vLLM</a>、<a href="https://github.com/NVIDIA/TensorRT-LLM">TensorRT-LLM</a>、<a href="https://github.com/vllm-project/vllm-ascend">vLLM-Ascend</a>、<a href="https://github.com/MoonshotAI/checkpoint-engine">checkpoint-engine</a> 和 <a href="https://github.com/ai-dynamo/nixl">NIXL</a> 等生产级推理技术栈，高效传输 KV cache、嵌入向量、模型权重及其他数据。</li></ul>
+<h3>Mooncake Store</h3>
+<p>Mooncake Store 是专为 LLM 推理设计的高性能分布式键值缓存存储引擎。它构建于 Transfer Engine 之上，跨推理集群存储和管理可复用的 KV cache 和模型权重，支持高效的对象存储、复制、淘汰和高带宽数据传输。详情请参见 <a href="https://kvcache-ai.github.io/Mooncake/design/mooncake-store.html">Mooncake Store 指南</a>。</p>
+<p><strong>亮点</strong></p>
+<ul><li><strong>高带宽利用率。</strong> Mooncake Store 支持大对象条带化、并行 I/O 和端到端零拷贝数据传输，充分利用多个网卡的聚合带宽。</li><li><strong>多层缓存结构。</strong> Mooncake Store 支持跨 DRAM 和 SSD/NVMe 的多级缓存设计，以获得更大的缓存容量。</li><li><strong>弹性分离式存储。</strong> Mooncake Store 将 KVCache 存储与推理引擎解耦，支持动态添加或移除存储节点，同时使缓存数据不受引擎重启、升级及调度决策的影响。</li><li><strong>可编程对象管理。</strong> Mooncake Store 允许应用通过每个对象的策略控制其放置位置和生命周期，包括副本数量、首选区段、软固定（soft pin）以及硬固定（hard pin）。这些控制能力既帮助推理系统保护重要的 KV cache 和模型权重，也能指导复制、放置和淘汰行为。</li><li><strong>被生态系统广泛采用。</strong> Mooncake Store 在 LLM 系统生态中用作 KV cache、隐藏状态和模型权重的高性能分布式存储后端。它支持与 <a href="https://lmsys.org/blog/2025-09-10-sglang-hicache/">SGLang 的分层 KV 缓存</a>、<a href="https://docs.vllm.ai/en/latest/features/disagg_prefill.html">vLLM 的预填充服务</a> 和 <a href="https://kvcache-ai.github.io/Mooncake/deployment/integrations/lmcache/index.html">LMCache</a> 的集成，并被 <a href="https://pytorch.org/blog/torchspec-speculative-decoding-training-at-scale/">TorchSpec</a> 和 <a href="https://github.com/Ascend/TransferQueue">TransferQueue</a> 等系统采用，通过高效的状态管理和异步数据传输，实现推理、训练和强化学习工作负载的解耦。</li></ul>
+<h3>Mooncake EP 和进程组（PG）</h3>
+<p>Mooncake EP 和 Mooncake PG 将 Mooncake 的能力从高性能数据传输拓展到大规模 MoE 推理的容错分布式执行。Mooncake EP 在 DeepEP 风格的专家并行分发（dispatch）和合并（combine）操作中加入了对 rank 活跃状态的感知；Mooncake PG 则提供 PyTorch 分布式进程组后端，其集合通信原语可检测故障 rank、向上层报告故障，并在不重启整个推理服务的情况下恢复 rank。详情请参见 <a href="https://kvcache-ai.github.io/Mooncake/api-reference/python/ep-backend.html">Mooncake EP &amp; Backend 指南</a>。</p>
+<p><strong>亮点</strong></p>
+<ul><li><strong>容错专家并行。</strong> Mooncake EP 为专家并行的分发和合并 API 加入了 <code>active_ranks</code> 感知能力，允许 MoE 推理系统绕过故障 rank，利用健康的专家继续提供服务。</li><li><strong>兼容 DeepEP 的编程模型。</strong> Mooncake EP 的 API 与 DeepEP 的低延迟模式基本保持一致，使推理引擎无需重写 MoE 通信栈，即可更轻松地采用容错专家并行。</li><li><strong>集成 PyTorch ProcessGroup。</strong> Mooncake PG 可注册为 <code>torch.distributed</code> 后端，在底层使用 Mooncake 的通信和故障报告机制的同时，支持 <code>all_gather</code> 等标准集合通信 API。</li><li><strong>弹性 rank 恢复。</strong> Mooncake PG 提供面向恢复的原语，如对等节点状态轮询和 rank 恢复，允许替代进程重新加入现有进程组，帮助推理服务从部分故障中恢复。</li><li><strong>集成 SGLang 以提供生产级 MoE 服务。</strong> Mooncake 的集合通信后端和专家并行内核集成到 SGLang 中，支持大型 MoE 模型的容错专家并行推理，包括弹性专家并行服务场景。</li></ul>
+<h3>以张量为中心的生态系统</h3>
+<p>Mooncake 构建了全栈、面向张量（Tensor）的 AI 基础设施，以张量作为基本数据载体。该生态体系覆盖通过 Transfer Engine 加速张量数据在异构存储（DRAM/VRAM/NVMe）间的传输、通过 Mooncake Store 对张量对象（如 KVCache 和模型权重）进行分布式管理，以及通过 Mooncake Backend 实现基于张量的弹性分布式计算。这一架构旨在最大限度提高大规模模型推理与训练的张量处理效率。</p>
+<h3>SGLang 集成（<a href="https://kvcache-ai.github.io/Mooncake/deployment/integrations/sglang/index.html">指南</a>）</h3>
+<p>Mooncake 作为高性能通信和存储后端深度集成到 <a href="https://github.com/sgl-project/sglang/">SGLang</a> 中。这些集成支持 PD 分离式服务中的高效 KV cache 传输、通过 HiCache 实现可扩展的多级 KV 缓存、容错专家并行推理、高性能多模态流水线数据传输，以及大规模强化学习（RL）训练中基于 RDMA 的快速权重同步。Mooncake 和 SGLang 共同提供了面向生产的基础设施，用于构建弹性、高吞吐量且资源高效的 LLM 和多模态服务系统。</p>
+<p><strong>详情：</strong></p>
+<ul><li><strong>PD 分离式服务：</strong> SGLang 官方支持将 Mooncake Transfer Engine 作为分离式服务和 KV cache 传输的后端，使预填充和解码工作进程能够跨设备及机器高效交换 KV cache 数据。</li><li><strong>分层 KV 缓存</strong>：Mooncake Store 作为 SGLang 的 HiCache 系统的外部存储后端，通过跨设备、主机和远程存储层的多级 KV 缓存扩展 RadixAttention。</li><li><strong>弹性专家并行</strong>：Mooncake 的集合通信后端及专家并行内核已集成到 SGLang 中，实现容错专家并行推理（<a href="https://www.lmsys.org/blog/2026-03-25-eep-partial-failure-tolerance/">Elastic EP</a>）。</li><li><strong>使用 RBG 进行云原生 SGLang HiCache 部署</strong>：<a href="https://github.com/sgl-project/rbg">RBG</a> + SGLang HiCache + Mooncake 的集成提供了一种基于角色、开箱即用的云原生部署方案，具有弹性、可扩展性，并针对高性能推理工作负载进行优化。</li><li><strong>用于多模态服务的编码-预填充-解码分离</strong>：SGLang 引入了以 Mooncake 作为传输后端的编码-预填充-解码分离。这使得 Vision Transformer 等计算密集型多模态编码器能够与语言模型工作进程解耦，同时利用 Mooncake 基于 RDMA 的引擎高效传输大型嵌入向量。</li><li><strong>SGLang-Omni 多阶段流水线数据传输</strong>：<a href="https://github.com/sgl-project/sglang-omni">SGLang-Omni</a> 集成 Mooncake 作为中继后端，用于多模态服务流水线中高效的跨阶段张量及 blob 传输，在 thinker、talker、codec 和 vocoder 等异构组件之间实现高性能数据传输。</li><li><strong>分布式 RL 中基于 RDMA 的 P2P 权重传输</strong>：SGLang 在大规模分布式强化学习中采用 Mooncake TransferEngine 实现基于 RDMA 的点对点权重传输。这支持在数千块 GPU 上进行零拷贝权重更新，并显著加速万亿参数模型的同步。</li></ul>
+<h3>vLLM 集成（<a href="https://kvcache-ai.github.io/Mooncake/deployment/integrations/vllm/index.html">指南</a>）</h3>
+<p>Mooncake 与 <a href="https://github.com/vllm-project/vllm">vLLM</a> 集成，通过高性能的 KV cache 传输和分布式 KV cache 存储加速大语言模型服务。这种集成支持预填充-解码分离式服务及跨实例共享 KV cache，帮助 vLLM 部署缩短首 token 延迟（TTFT）、提高缓存复用率，并在多节点推理集群中更高效地扩展。</p>
+<p><strong>详情：</strong></p>
+<ul><li><strong>预填充-解码分离式服务</strong>：Mooncake 使 vLLM 能将预填充和解码工作负载分配给不同节点。通过 MooncakeConnector，vLLM 利用 Mooncake 的高性能传输引擎从预填充工作进程向解码工作进程传输 KV cache 块，使预填充和解码资源可以独立扩展，同时保持较低的跨节点 KV 传输开销。</li><li><strong>分布式 KV cache 池化与共享</strong>：<a href="https://vllm.ai/blog/2026-05-06-mooncake-store">Mooncake Store 扩展了 vLLM</a>，使其从每个实例独立的 KV cache 转向共享的集群级 KV cache 池。多个 vLLM 实例通过 MooncakeStoreConnector，可基于哈希前缀缓存存储、检索和复用 KV cache 块，减少重复的预填充计算，并在具有重复前缀的工作负载中提升缓存效率，尤其是在 agent 和多轮服务场景中。</li><li><strong>vLLM-Omni 阶段间通信</strong>：Mooncake 还通过 <code>MooncakeTransferEngineConnector</code> 和 <code>MooncakeStoreConnector</code> 与 <a href="https://github.com/vllm-project/vllm-omni">vLLM-Omni</a> 集成，实现 vLLM-Omni 各阶段间高效的跨节点数据交换。</li></ul>
+<h2>生态系统集成</h2>
+<p>Mooncake 连接推理引擎、缓存中间件、RL 系统和部署工具。点击徽标或名称可打开上游项目。未提供公开徽标的项目以名称列出。</p>
+<p><img src="https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/e1383c90cc81b59e61d1dcf98fcc9ca6.png?x-tos-process=image%2Fresize%2Cm_lfit%2Cw_3840%2Fquality%2Cq_75%2Fformat%2Cwebp" alt="Mooncake 生态系统集成"></p>
+<p><a href="https://github.com/sgl-project/sglang">SGLang</a> · <a href="https://github.com/vllm-project/vllm">vLLM</a> · <a href="https://github.com/lightseekorg/tokenspeed">TokenSpeed</a> · <a href="https://github.com/InternLM/lmdeploy">LMDeploy</a> · <a href="https://github.com/vllm-project/vllm-ascend">vLLM-Ascend</a> · <a href="https://github.com/PaddlePaddle/FastDeploy">FastDeploy</a> · <a href="https://github.com/xLLM-AI/xllm">xLLM</a> · <a href="https://github.com/thu-pacman/chitu">Chitu</a> · <a href="https://github.com/ROCm/ATOM">ATOM</a> · <a href="https://github.com/sgl-project/sglang-omni">SGLang-Omni</a> · <a href="https://github.com/vllm-project/vllm-omni">vLLM-Omni</a> · <a href="https://github.com/ModelTC/LightX2V">LightX2V</a> · <a href="https://github.com/LMCache/LMCache">LMCache</a> · <a href="https://github.com/ModelEngine-Group/unified-cache-management">UCM</a> · <a href="https://github.com/gpustack/gpustack">GPUStack</a> · <a href="https://github.com/mstar-project/mstar">mstar</a> · <a href="https://github.com/pytorch/pytorch">PyTorch</a> · <a href="https://github.com/ai-dynamo/dynamo">Dynamo</a> · <a href="https://github.com/llm-d/llm-d">llm-d</a> · <a href="https://github.com/THUDM/slime">slime</a> · <a href="https://github.com/radixark/miles">Miles</a> · <a href="https://github.com/inclusionAI/Awex">Awex</a> · <a href="https://github.com/sgl-project/SpecForge">SpecForge</a> · <a href="https://github.com/NVIDIA/TensorRT-LLM">TensorRT-LLM</a> · <a href="https://github.com/taco-project/FlexKV">FlexKV</a> · <a href="https://github.com/alibaba/tair-kvcache">Tair KVCache</a> · <a href="https://github.com/ai-dynamo/nixl">NIXL</a> · <a href="https://github.com/AMD-AGI/Infera">Infera</a> · <a href="https://github.com/Tele-AI/Fluxon">Fluxon</a> · <a href="https://github.com/sgl-project/rbg">RBG</a> · <a href="https://github.com/smg-project/smg">SMG</a> · <a href="https://github.com/NVIDIA/srt-slurm">srt-slurm</a> · <a href="https://github.com/verl-project/verl">verl</a> · <a href="https://github.com/skyrl-project/SkyRL">SkyRL</a> · <a href="https://github.com/PrimeIntellect-ai/prime-rl">prime-rl</a> · <a href="https://github.com/NVIDIA-NeMo/RL">NeMo RL</a> · <a href="https://github.com/Tencent-Hunyuan/UniRL">UniRL</a> · <a href="https://github.com/Ascend/TransferQueue">TransferQueue</a> · <a href="https://github.com/MoonshotAI/checkpoint-engine">checkpoint-engine</a> · <a href="https://github.com/pytorch/torchtitan">TorchTitan</a> · <a href="https://github.com/lightseekorg/TorchSpec">TorchSpec</a> · <a href="https://github.com/vllm-project/speculators">Speculators</a></p>
+<p><strong>集成目录：</strong></p>
+<p><strong>TE</strong> = Transfer Engine；<strong>Store</strong> = Mooncake Store；<strong>EP/PG</strong> = 专家并行与进程组后端。具体能力取决于上游版本及配置；部署时请查阅所链接的指南或实现。</p>
+<table><thead><tr><th>项目</th><th>Mooncake 组件</th><th>集成使用场景</th><th>指南或实现</th></tr></thead><tbody><tr><td><a href="https://github.com/sgl-project/sglang">SGLang</a></td><td>TE, Store, EP/PG</td><td>PD/EPD 传输、HiCache、多模态嵌入向量缓存、权重同步和 Elastic EP</td><td><a href="https://kvcache-ai.github.io/Mooncake/deployment/integrations/sglang/index.html">集成指南</a>, <a href="https://github.com/sgl-project/sglang/pull/10423">Elastic EP</a></td></tr><tr><td><a href="https://github.com/vllm-project/vllm">vLLM</a></td><td>TE, Store</td><td>PD 传输、共享 KV 池化、编码器缓存传输及跨编码器嵌入向量复用</td><td><a href="https://docs.vllm.ai/en/latest/features/mooncake_connector_usage/">PD 连接器</a>, <a href="https://docs.vllm.ai/en/latest/features/mooncake_store_connector_usage/">Store 连接器</a>, <a href="https://docs.vllm.ai/en/latest/features/mooncake_ec_connector_usage/">编码器连接器</a></td></tr><tr><td><a href="https://github.com/lightseekorg/tokenspeed">TokenSpeed</a></td><td>TE, Store</td><td>PD/EPD 传输，以及主机 KV cache 下由 Store 提供支持的 L3 缓存</td><td><a href="https://kvcache-ai.github.io/Mooncake/deployment/integrations/tokenspeed.html">集成指南</a>, <a href="https://github.com/lightseekorg/tokenspeed/blob/main/docs/configuration/server.md">服务端配置</a></td></tr><tr><td><a href="https://github.com/NVIDIA/TensorRT-LLM">TensorRT-LLM</a></td><td>TE, Store</td><td>通过已合入 main 分支的 KVCMv2 Store 连接器实现 PD 传输和共享 KV 池化</td><td><a href="https://github.com/NVIDIA/TensorRT-LLM/tree/main/cpp/tensorrt_llm/executor/cache_transmission/mooncake_utils">TE 实现</a>, <a href="https://github.com/NVIDIA/TensorRT-LLM/pull/19171">Store 连接器</a></td></tr><tr><td><a href="https://github.com/InternLM/lmdeploy">LMDeploy</a></td><td>TE, Store</td><td>PD 传输及跨实例 KV 前缀复用</td><td><a href="https://kvcache-ai.github.io/Mooncake/deployment/integrations/lmdeploy.html">TE 指南</a>, <a href="https://github.com/InternLM/lmdeploy/pull/4903">Store 连接器</a></td></tr><tr><td><a href="https://github.com/vllm-project/vllm-ascend">vLLM-Ascend</a></td><td>TE, Store</td><td>通过 AscendStoreConnector 实现 NPU PD 传输和 KV 池化</td><td><a href="https://github.com/vllm-project/vllm-ascend/blob/main/docs/source/tutorials/features/pd_disaggregation_mooncake_multi_node.md">PD 部署</a>, <a href="https://github.com/vllm-project/vllm-ascend/blob/main/docs/source/user_guide/feature_guide/kv_cache_pool_ascend_store.md">KV 池</a></td></tr><tr><td><a href="https://github.com/PaddlePaddle/FastDeploy">FastDeploy</a></td><td>Store</td><td>全局 KV 池化及 PD 服务中的缓存复用</td><td><a href="https://github.com/PaddlePaddle/FastDeploy/blob/develop/docs/features/global_cache_pooling.md">全局缓存池化</a></td></tr><tr><td><a href="https://github.com/jd-opensource/xllm">xLLM</a></td><td>TE, Store</td><td>KV 传输及分布式缓存管理</td><td><a href="https://github.com/jd-opensource/xllm/tree/main/xllm/core/kv_cache/transfer">KV 传输后端</a></td></tr><tr><td><a href="https://github.com/thu-pacman/chitu">Chitu</a></td><td>TE</td><td>基于 RDMA 的多预填充/多解码 KV 传输</td><td><a href="https://github.com/thu-pacman/chitu/blob/public-main/chitu/distributed/pd_disaggregation/README.md">PD 分离</a></td></tr><tr><td><a href="https://github.com/ROCm/ATOM">ATOM</a></td><td>TE, Store</td><td>共享 KV cache 池化及高效 KV 传输</td><td><a href="https://kvcache.ai/blog/atom-meets-mooncake/">集成博客</a>, <a href="https://github.com/ROCm/ATOM/tree/main/atom/kv_transfer/disaggregation/mooncake">PD 连接器</a>, <a href="https://github.com/ROCm/ATOM/tree/main/atom/kv_transfer/offload/mooncake_store">Store 卸载</a></td></tr><tr><td><a href="https://github.com/sgl-project/sglang-omni">SGLang-Omni</a></td><td>TE</td><td>thinker、talker、codec 和 vocoder 阶段之间的跨阶段张量及 blob 传输</td><td><a href="https://github.com/sgl-project/sglang-omni/blob/main/sglang_omni/relay/mooncake.py">中继后端</a></td></tr><tr><td><a href="https://github.com/vllm-project/vllm-omni">vLLM-Omni</a></td><td>TE, Store</td><td>多模态流水线各阶段间的数据交换</td><td><a href="https://github.com/vllm-project/vllm-omni/tree/main/vllm_omni/distributed/omni_connectors/connectors">Omni 连接器</a></td></tr><tr><td><a href="https://github.com/ModelTC/LightX2V">LightX2V</a></td><td>TE</td><td>用于视频生成的编码器/transformer 分离</td><td><a href="https://github.com/ModelTC/LightX2V/blob/main/lightx2v/disagg/mooncake.py">传输后端</a></td></tr><tr><td><a href="https://github.com/mstar-project/mstar">mstar</a></td><td>TE</td><td>服务各阶段间基于 RDMA 的张量传输</td><td><a href="https://github.com/mstar-project/mstar/blob/main/mstar/communication/tensors.py">张量传输</a></td></tr><tr><td><a href="https://github.com/AMD-AGI/Infera">Infera</a></td><td>通过 SGLang 使用 TE</td><td>在 ROCm 上通过 Mooncake 实现 PD 分离</td><td><a href="https://github.com/AMD-AGI/Infera/blob/main/manual/examples/k8s_pd_1p1d_mooncake.md">1P1D 示例</a></td></tr><tr><td><a href="https://github.com/LMCache/LMCache">LMCache</a></td><td>TE, Store</td><td>远程 KV 存储、原生 MP L2 适配器及 P2P 缓存共享</td><td><a href="https://docs.lmcache.ai/kv_cache/storage_backends/mooncake.html">Store 指南</a>, <a href="https://docs.lmcache.ai/mp/l2_storage.html#mooncake-store-mooncake-store-native-connector">MP 适配器</a>, <a href="https://github.com/LMCache/LMCache/pull/4182">P2P 后端</a></td></tr><tr><td><a href="https://github.com/taco-project/FlexKV">FlexKV</a></td><td>TE, Store</td><td>分布式缓存复用及基于内容寻址的 REMOTE 层</td><td><a href="https://github.com/taco-project/FlexKV/blob/main/docs/dist_reuse/README_en.md">分布式复用</a>, <a href="https://github.com/taco-project/FlexKV/pull/231">Store 后端</a></td></tr><tr><td><a href="https://github.com/alibaba/tair-kvcache">Tair KVCache</a></td><td>Store</td><td>以 Mooncake Store 作为 KV Cache Manager 的数据存储后端</td><td><a href="https://github.com/alibaba/tair-kvcache/blob/main/src/master/data_storage/mooncake_backend.cc">Store 后端</a></td></tr><tr><td><a href="https://github.com/ModelEngine-Group/unified-cache-management">UCM</a></td><td>Store</td><td>面向 Ascend 推理的共享 KV 存储和 PD 传输</td><td><a href="https://ucm.readthedocs.io/en/latest/developer-guide/cache-configuration/mooncake/">Store 流水线</a>, <a href="https://ucm.readthedocs.io/en/latest/user-guide/capabilities/pd-disaggregation/distributed/">PD 传输</a></td></tr><tr><td><a href="https://github.com/Tele-AI/Fluxon">Fluxon</a></td><td>Store</td><td>由 Mooncake Store 提供支持的 KV cache 客户端</td><td><a href="https://github.com/Tele-AI/Fluxon/blob/main/fluxon_py/kvclient/mooncake.py">Mooncake 客户端</a></td></tr><tr><td><a href="https://github.com/ai-dynamo/nixl">NIXL</a></td><td>TE</td><td>用于 NIXL 数据传输的 Mooncake 传输插件</td><td><a href="https://github.com/ai-dynamo/nixl/blob/main/src/plugins/mooncake/README.md">插件指南</a></td></tr><tr><td><a href="https://github.com/pytorch/pytorch">PyTorch</a></td><td>TE</td><td>在 <code>torch.distributed._transport</code> 中用于点对点张量传输的 Mooncake 传输机制</td><td><a href="https://github.com/pytorch/pytorch/tree/main/torch/distributed/_transport/mooncake">传输机制</a></td></tr><tr><td><a href="https://github.com/ai-dynamo/dynamo">Dynamo</a></td><td>通过 SGLang HiCache 使用 Store</td><td>共享池感知及事件驱动的 KV cache 路由</td><td><a href="https://github.com/ai-dynamo/dynamo/blob/main/docs/fern/pages/developer-guide/knowledge-base/modular-components/backends/sglang/hicache.md">HiCache 集成</a></td></tr><tr><td><a href="https://github.com/smg-project/smg">SMG</a></td><td>通过 vLLM 使用 TE</td><td>Mooncake PD 传输的 KV 感知路由</td><td><a href="https://github.com/smg-project/smg/blob/main/e2e_test/router/test_pd_mooncake.py">PD 传输</a></td></tr><tr><td><a href="https://github.com/llm-d/llm-d">llm-d</a></td><td>通过 vLLM 使用 TE、Store</td><td>Kubernetes PD 服务及分层 KV cache 卸载</td><td><a href="https://github.com/llm-d/llm-d/pull/1511">PD 集成</a>, <a href="https://github.com/llm-d/llm-d/tree/main/guides/tiered-prefix-cache">分层前缀缓存</a></td></tr><tr><td><a href="https://github.com/gpustack/gpustack">GPUStack</a></td><td>TE, Store</td><td>托管的 Mooncake KV 池和 PD 分离</td><td><a href="https://docs.gpustack.ai/gpustack-operator/v0.10.0/docs/modules/kv-cache/backend/">缓存后端</a>, <a href="https://docs.gpustack.ai/2.3/user-guide/pd-disaggregation/">PD 分离</a></td></tr><tr><td><a href="https://github.com/sgl-project/rbg">RBG</a></td><td>通过推理引擎使用 TE、Store</td><td>基于角色编排 Store、PD 传输和缓存复用</td><td><a href="https://github.com/sgl-project/rbg/tree/main/examples/inference/ecosystem/mooncake">部署示例</a></td></tr><tr><td><a href="https://github.com/NVIDIA/srt-slurm">srt-slurm</a></td><td>通过推理引擎使用 TE、Store</td><td>Slurm 部署和 Mooncake 服务配置</td><td><a href="https://github.com/NVIDIA/srt-slurm/blob/main/docs/mooncake-kv-store.md">Mooncake 服务</a></td></tr><tr><td><a href="https://github.com/verl-project/verl">verl</a></td><td>TE</td><td>用于训练端到 rollout 端权重同步的 checkpoint-engine 后端</td><td><a href="https://github.com/verl-project/verl/blob/main/verl/checkpoint_engine/mooncake_checkpoint_engine.py">Mooncake 后端</a></td></tr><tr><td><a href="https://github.com/THUDM/slime">slime</a></td><td>通过 SGLang 使用 TE</td><td>PD 分离式 rollout 服务</td><td><a href="https://github.com/THUDM/slime/blob/main/docs/en/advanced/rl-systems.md">RL 服务架构</a></td></tr><tr><td><a href="https://github.com/radixark/miles">Miles</a></td><td>Store</td><td>rollout 到训练的数据传输</td><td><a href="https://github.com/radixark/miles/blob/main/docs/advanced/mooncake-rollout-transfer.md">rollout 传输指南</a></td></tr><tr><td><a href="https://github.com/skyrl-project/SkyRL">SkyRL</a></td><td>通过 vLLM 使用 TE、Store</td><td>面向 RL 推理的 PD 传输及共享 KV 卸载</td><td><a href="https://github.com/skyrl-project/SkyRL/blob/main/.agents/docs/inference.md">推理指南</a></td></tr><tr><td><a href="https://github.com/PrimeIntellect-ai/prime-rl">prime-rl</a></td><td>Store</td><td>推理节点间共享的 KV 卸载</td><td><a href="https://github.com/PrimeIntellect-ai/prime-rl/blob/main/docs/inference.md">推理指南</a></td></tr><tr><td><a href="https://github.com/Tencent-Hunyuan/UniRL">UniRL</a></td><td>通过 TransferQueue 使用 Store</td><td>通过 Mooncake RDMA 进行 rollout 数据交换</td><td><a href="https://github.com/Tencent-Hunyuan/UniRL/blob/main/unirl/distributed/README.md">数据平面</a></td></tr><tr><td><a href="https://github.com/pytorch/torchtitan">TorchTitan</a></td><td>通过 SGLang HiCache 使用 Store</td><td>面向 RL 生成器的 Mooncake Store master</td><td><a href="https://github.com/pytorch/torchtitan/blob/main/torchtitan/rl/generator/mooncake_master.py">Store master</a></td></tr><tr><td><a href="https://github.com/NVIDIA-NeMo/RL">NeMo RL</a></td><td>通过 TransferQueue 使用 Store</td><td>rollout 到训练的数据交换，支持可选的 GDR 客户端传输</td><td><a href="https://github.com/NVIDIA-NeMo/RL/blob/main/nemo_rl/data_plane/README.md">数据平面</a>, <a href="https://github.com/NVIDIA-NeMo/RL/pull/3501">GDR 支持</a></td></tr><tr><td><a href="https://github.com/Ascend/TransferQueue">TransferQueue</a></td><td>Store</td><td>RL 张量/对象存储、GDR 传输及 SSD 卸载</td><td><a href="https://github.com/Ascend/TransferQueue/blob/main/transfer_queue/storage/clients/mooncake_client.py">Store 客户端</a>, <a href="https://github.com/Ascend/TransferQueue/blob/main/docs/storage_backends/mooncake_gdr.md">GDR 指南</a></td></tr><tr><td><a href="https://github.com/MoonshotAI/checkpoint-engine">checkpoint-engine</a></td><td>TE</td><td>点对点模型权重分发和更新</td><td><a href="https://github.com/MoonshotAI/checkpoint-engine">P2P 后端</a></td></tr><tr><td><a href="https://github.com/inclusionAI/Awex">Awex</a></td><td>TE</td><td>训练到推理的权重同步</td><td><a href="https://github.com/inclusionAI/Awex#mooncake-weight-transfer">Mooncake 后端</a></td></tr><tr><td><a href="https://github.com/lightseekorg/TorchSpec">TorchSpec</a></td><td>Store</td><td>推理与草稿模型训练间的隐藏状态交换</td><td><a href="https://github.com/lightseekorg/TorchSpec">训练架构</a></td></tr><tr><td><a href="https://github.com/vllm-project/speculators">Speculators</a></td><td>Store</td><td>分布式在线草稿模型训练的隐藏状态交换</td><td><a href="https://github.com/vllm-project/speculators/tree/main/hs_connectors">隐藏状态连接器</a></td></tr><tr><td><a href="https://github.com/sgl-project/SpecForge">SpecForge</a></td><td>Store</td><td>在线草稿模型训练的隐藏状态交换</td><td><a href="https://github.com/sgl-project/SpecForge/blob/main/specforge/runtime/data_plane/mooncake_store.py">Store 数据平面</a></td></tr></tbody></table>
+<p>Dynamo 条目介绍了 SGLang HiCache 的共享缓存路由。NeMo RL 的 GDR 路径改变的是客户端张量传输方式；排队的对象仍保存在 Mooncake 管理的主机内存中。</p>
+<h2>支持的硬件</h2>
+<p>Mooncake 支持下列不同加速器厂商、云网络以及标准数据中心互连的硬件后端。详情请参见<a href="https://kvcache-ai.github.io/Mooncake/getting_started/supported-protocols.html">支持的协议</a>及 <a href="https://kvcache-ai.github.io/Mooncake/design/transfer-engine/index.html">Transfer Engine 设计文档</a>。</p>
+<p><img src="https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/bc8144a24431279f4c1a64356cc829f6.png?x-tos-process=image%2Fresize%2Cm_lfit%2Cw_3840%2Fquality%2Cq_75%2Fformat%2Cwebp" alt="支持的硬件生态系统"></p>
+<p><em>每个徽标的展示空间相同；排列位置不代表排名。</em></p>
+<h2>快速入门</h2>
+<p>使用 <code>pip</code> 安装 Mooncake。<code>mooncake-transfer-engine</code> 软件包包括 Mooncake Transfer Engine、Mooncake Store、Mooncake EP 和 PG：</p>
+<ul><li>CUDA &lt; 13.0</li></ul>
+<pre><code>pip install mooncake-transfer-engine</code></pre>
+<ul><li>CUDA &gt;= 13.0</li></ul>
+<pre><code>pip install mooncake-transfer-engine-cuda13</code></pre>
+<p>除 CUDA 外，Mooncake 还支持其他加速器后端，以及灵活的安装与部署方式。详情请参见以下指南：</p>
+<ul><li><a href="https://kvcache-ai.github.io/Mooncake/getting_started/quick-start.html">快速开始</a></li><li><a href="https://kvcache-ai.github.io/Mooncake/getting_started/build.html">从源码构建</a></li><li><a href="https://kvcache-ai.github.io/Mooncake/deployment/mooncake-store-deployment-guide.html">部署指南</a></li></ul>
+<h3>面向 AI 助手的 Skills</h3>
+<p>Mooncake 在 <a href="https://github.com/kvcache-ai/Mooncake/tree/main/.claude/skills"><code>.claude/skills</code></a> 目录下提供一组<strong>内置 Skills</strong>：这是可复用、以任务为中心的操作指南，AI 编程助手（如 Claude Code）会在你的请求符合条件时自动调用它们，你也可以将其作为斜杠命令运行。</p>
+<p><strong>详情</strong></p>
+<table><thead><tr><th>Skill</th><th>说明</th></tr></thead><tbody><tr><td><code>/mooncake-troubleshoot</code></td><td>诊断 Mooncake 部署和运行时问题（服务、RDMA、环境变量、日志）。</td></tr><tr><td><code>/mooncake-ci-local</code></td><td>在开 PR 前运行 <code>.github/workflows/ci.yml</code> 中的本地检查。</td></tr><tr><td><code>/mooncake-api</code></td><td>使用 Mooncake Store、Transfer Engine 以及 EP/Backend 的 Python API。</td></tr></tbody></table>
+<p>无需克隆仓库，即可通过 <a href="https://code.claude.com/docs/en/plugin-marketplaces">Claude Code 插件市场</a> 安装它们：</p>
+<pre><code>/plugin marketplace add kvcache-ai/Mooncake --sparse .claude-plugin
+/plugin install mooncake-troubleshoot@mooncake
+/plugin install mooncake-ci-local@mooncake
+/plugin install mooncake-api@mooncake</code></pre>
+<p><code>--sparse .claude-plugin</code> 参数仅获取插件市场目录。每个插件都作为 <code>git-subdir</code> 源发布，因此安装一个插件只会获取该 Skill 的单个目录，而非整个仓库。若你已在 Mooncake 的本地 checkout 中工作，<code>.claude/skills/</code> 下的 Skills 会自动加载，无需额外配置。</p>
+<h2>开源 Trace 和工具</h2>
+<p>我们开源了匿名化请求 Trace，其中包含请求到达时间、输入和输出 token 数量及重映射后的块哈希。这些 Trace 旨在保护用户隐私的同时，支持对缓存行为的可复现模拟和评估。已发布的 Trace 和相关详情见 <a href="https://github.com/kvcache-ai/Mooncake/tree/main/FAST25-release">FAST25-release</a>。</p>
+<p>除了已发布的 Trace，我们还提供两种 KV cache 分析工具：<a href="https://kvcache.ai/tools/kv-cache-size-calculator/">KV Cache 容量计算器</a> 用于计算各主流 LLM 模型家族的缓存容量；<a href="https://kvcache.ai/tools/kv-cache-hit-rate-simulator/">KV Cache 命中率模拟器</a> 用于分析 KV cache 命中率，并针对不同工作负载和模型规划缓存容量。这些工具帮助用户在分析或复现服务工作负载时，更好地理解 KV cache 的存储成本及缓存效果。工具在<a href="https://github.com/kvcache-ai/kvcache-blog">此处开源</a>。</p>
+<h2>引用</h2>
+<p>如果你觉得我们的论文或 Trace 有用，欢迎引用我们的论文：</p>
+<pre><code>@inproceedings{qin2025mooncake,
+  author    = {Ruoyu Qin and Zheming Li and Weiran He and Jialei Cui and Feng Ren and Mingxing Zhang and Yongwei Wu and Weimin Zheng and Xinran Xu},
+  title     = {Mooncake: Trading More Storage for Less Computation {\textemdash} A {KVCache-centric} Architecture for Serving {LLM} Chatbot},
+  booktitle = {23rd USENIX Conference on File and Storage Technologies (FAST 25)},
+  year      = {2025},
+  isbn      = {978-1-939133-45-8},
+  address   = {Santa Clara, CA},
+  pages     = {155--170},
+  url       = {https://www.usenix.org/conference/fast25/presentation/qin},
+  publisher = {USENIX Association},
+  month     = {feb},
+}</code></pre>
+<p><strong>更多</strong></p>
+<pre><code>@misc{ren2026tentdeclarativeslicespraying,
+  title     = {TENT: A Declarative Slice Spraying Engine for Performant and Resilient Data Movement in Disaggregated LLM Serving},
+  author    = {Feng Ren and Ruoyu Qin and Teng Ma and Shangming Cai and Zheng Liu and Chao Lei and Dejiang Zhu and Ke Yang and Zheming Li and Jialei Cui and Weixiao Huang and Yikai Zhao and Yineng Zhang and Hao Wu and Xiang Gao and Yuhao Fu and Jinlei Jiang and Yongwei Wu and Mingxing Zhang},
+  year      = {2026},
+  eprint    = {2604.00368},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.DC},
+  url       = {https://arxiv.org/abs/2604.00368},
+}
+
+@article{sun2026survivingpartialrankfailures,
+  title     = {Surviving Partial Rank Failures in Wide Expert-Parallel MoE Inference},
+  author    = {Xun Sun and Shaoyuan Chen and Pingchuan Ma and Yue Chen and Ziwei Yuan and Zhanhao Cao and Han Han and Shangming Cai and Teng Ma and Xuchun Shang and Xinpeng Zhao and Ke Yang and Junlin Wei and Lianzhi Lin and Yuji Liu and Feng Ren and Haoran Hu and Cheng Wan and Yingdi Shan and Yongwei Wu and Mingxing Zhang},
+  year      = {2026},
+  url       = {https://arxiv.org/abs/2605.10670},
+}
+
+@article{qin2025mooncake_tos,
+  author    = {Qin Ruoyu and Li Zheming and He Weiran and Cui Jialei and Tang Heyi and Ren Feng and Ma Teng and Cai Shangming and Zhang Yineng and Zhang Mingxing and Wu Yongwei and Zheng Weimin and Xu Xinran},
+  title     = {Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving},
+  year      = {2025},
+  publisher = {Association for Computing Machinery},
+  address   = {New York, NY, USA},
+  issn      = {1553-3077},
+  url       = {https://doi.org/10.1145/3773772},
+  doi       = {10.1145/3773772},
+  journal   = {ACM Trans. Storage},
+  month     = {nov},
+  keywords  = {Machine learning system, LLM serving, KVCache},
+}
+
+@article{qin2024mooncake_arxiv,
+  title  = {Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving},
+  author = {Ruoyu Qin and Zheming Li and Weiran He and Mingxing Zhang and Yongwei Wu and Weimin Zheng and Xinran Xu},
+  year   = {2024},
+  url    = {https://arxiv.org/abs/2407.00079},
+}</code></pre>]]></content:encoded>
     </item>
   </channel>
 </rss>
