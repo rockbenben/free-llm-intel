@@ -196,9 +196,9 @@
 <!-- LLM-INTEL:BEGIN  本章节由 crawler_llm_intel.py 自动生成，请勿手工修改 -->
 
 > 实时追踪国内外大语言模型（LLM）厂商官方公开的**免费 API 额度**、**永久免费模型**与**限时活动调用**情报。
-> 本区块由 `crawler_llm_intel.py` 在**每次运行时**实时巡检官方页面生成（非人工编辑、非服务端持续监控），最近一次巡检：**2026-12-30 06:16:54**；本地手动运行与 GitHub Actions 定时刷新的方法见文首「快速开始 / 更新机制」。
+> 本区块由 `crawler_llm_intel.py` 在**每次运行时**实时巡检官方页面生成（非人工编辑、非服务端持续监控），最近一次巡检：**2026-12-31 06:12:24**；本地手动运行与 GitHub Actions 定时刷新的方法见文首「快速开始 / 更新机制」。
 >
-> 💡 **核心特性**：覆盖 **89 家厂商**（深度抓取 **215 个情报页 + 53 个动态页**）；海外一手情报自动汉化（品牌与型号名保留原文）；自动过滤页面抓取状态噪点，直接展示具体额度（Tokens/代金券/免费层）、可用模型、有效期与限制条件。
+> 💡 **核心特性**：覆盖 **89 家厂商**（深度抓取 **200 个情报页 + 53 个动态页**）；海外一手情报自动汉化（品牌与型号名保留原文）；自动过滤页面抓取状态噪点，直接展示具体额度（Tokens/代金券/免费层）、可用模型、有效期与限制条件。
 > 📡 **博客动态订阅**：各厂商官方技术博客与更新日志单独维护至 [`llm-news-feeds.md`](llm-news-feeds.md)（共 36 个厂商），可导入 [`llm-news-feeds.opml`](llm-news-feeds.opml) 至 RSS 阅读器跟踪官方动态。
 > 📡 **自建 RSS**（官方没有原生订阅源的厂商也能订）：[网页浏览 / 一键订阅](https://free-llm-intel.aishort.top/) ｜ [全厂商精选资讯（中文）](https://free-llm-intel.aishort.top/feeds/llm-news-all.xml) ｜ [全厂商精选资讯（英文）](https://free-llm-intel.aishort.top/feeds/llm-news-all.en.xml) ｜ 单厂商源 `https://free-llm-intel.aishort.top/feeds/llm-news-{vendor_id}.xml`（英文加 `.en.xml`）。精选资讯排除常规服务公告与企业动态；精选资讯与单厂商完整动态都带 `<content:encoded>` 全文（正文来自 `docs/articles/`），阅读器里就地读完；feed 正文顶部也带在线阅读（中 / EN）链接；浏览页每条都有独立的中 / EN 深链（单语条目只给存在的一版，`?read=` 可分享），点开即就地读对应语言正文；中英两版按语言偏好**二选一**订阅（同订会看到重复条目，`guid` 已用 `?li=1` 区分）。
 > 🛰 **额度变化订阅**（新活动 / 额度调整，前值 → 后值）：[llm-intel-changes.xml](https://free-llm-intel.aishort.top/feeds/llm-intel-changes.xml)
@@ -302,6 +302,7 @@
 | **邀请 / 特惠活动** | Agent Plan Small/Medium 付费邀请活动（截止 2026-12-31）：实名邀请者获好友首单实付金额 5% 的套餐券，受邀新客首单 9.5 折，不计入免费推理额度。Small/Medium 前两个月 2.5 折普惠活动（截止 2027-03-31）：Small ¥9.9/月、Medium ¥49.9/月，每账号最多两个月且名额有限。连续包季 9.7 折、包年 9.5 折自动续费首个订阅周期活动（截止 2028-05-19），续费按届时规则。Agent/Coding Plan 指定模型抵扣系数优惠为付费套餐内抵扣，逐模型期限见官方活动公告。协作奖励计划的公开文档仍列授权入口与资源包机制，但旧合作期条款与现行入口并存，当前实际资格及合作期限待核。需实名、开通模型服务、关闭安心模式并明确授权推理数据用于模型优化，不作为普遍可领取免费额度。 |
 | **邀请 / 拉新奖励** | Agent Plan Small/Medium：活动截止 2026-12-31，实名邀请者可在好友首次有效支付后获首单实付金额 5% 的套餐抵扣券，新客首单 9.5 折（仅抵扣这两个套餐，不是免费 API 额度）。 |
 | **学生 / 高校扶持** | 未核实当前高校师生专属 API 免费额度。 |
+| **实时巡检证据** | • | Medium | 200元 | 49.9元 | ^^ |<br>• | |2. 模型停止对新用户提供服务：2026-12-23 10:00:00（UTC+8） | | \<br>• # Agent Plan Small & Medium 套餐限时邀请活动 |
 | **官方直达** | [Agent Plan 活动及公告](https://docs.volcengine.com/docs/ark/agent-plan-personal-announcements?lang=zh) ｜ [Agent Plan Small/Medium 邀请规则](https://docs.volcengine.com/docs/ark/agent-plan-personal-small-medium-invitation?lang=zh) ｜ [Small/Medium 普惠活动](https://docs.volcengine.com/docs/ark/agent-plan-personal-universal-promotion?lang=zh) ｜ [指定模型抵扣系数折扣](https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh) ｜ [连续包季/包年活动](https://docs.volcengine.com/docs/ark/agent-plan-personal-annual-quarterly?lang=zh) ｜ [火山方舟产品页](https://www.volcengine.com/product/ark) ｜ [火山方舟控制台直达](https://console.volcengine.com/ark/region:cn-beijing/overview) ｜ [新用户免费推理试用](https://docs.volcengine.com/docs/ark/free-inference-quota?lang=zh) ｜ [模型服务价格](https://docs.volcengine.com/docs/ark/model-pricing?lang=zh) ｜ [安心体验模式](https://docs.volcengine.com/docs/ark/free-tokens-only-mode?lang=zh) ｜ [协作奖励计划（有数据授权条件）](https://ark.volcengine.com/region:cn-beijing/docs/collaboration-reward-program) |
 | **特别说明** | 方舟（Ark）为模型接入平台，豆包为自研模型系列；支持安心体验模式防止超额扣费。已发放的 Agent Plan Small/Medium 邀请券有效至 2027-03-31。 |
 
@@ -392,6 +393,7 @@
 | **前置条件 / 限制** | 讯飞账号（手机号/微信）注册 + 个人实名认证 |
 | **免费层限制 / 注意事项** | • 活动页的 MaaS 注册引导已改成 ¥2.9 的 1 亿 Tokens 尝鲜包，不能当成免费 API；已领取额度的状态未得到本次公开证据确认。<br>• 官方 Token Plan 文档只覆盖**付费订阅套餐**：按积分统一计量、不同模型消耗不同积分，且按时段系数浮动（工作日 08:00-22:00 为 1.0 倍，其余时段 0.8 倍）；不能据此推断免费权益<br>• 活动页的 AStudio 个人版新用户免费 1000 积分属于不同产品，不计为 MaaS 免费模型 API 额度。 |
 | **邀请 / 特惠活动** | 年终活动页现列 Spark-X2.6 1 亿 Tokens 的 ¥2.9 尝鲜包，使用后按量计费；实付满额礼包与 Token Plan 折扣亦有付费条件。 |
+| **实时巡检证据** | • 6折，1200元<br>• 新用户免费领1000积分<br>• # 8.2 套餐升级与叠加 |
 | **官方直达** | [官方活动注册权益](https://static.xfyun.cn/activities/promotion#promotion-register) ｜ [MaaS 活动领取入口](https://maas.xfyun.cn/overview) ｜ [模型广场](https://maas.xfyun.cn/modelSquare) ｜ [Token Plan 使用文档（付费套餐积分规则 / 计费公式）](https://www.xfyun.cn/doc/spark/TokenPlan.html) |
 | **特别说明** | 与「科大讯飞星火 (Spark API)」是两个平台：星火 API 在 xinghuo.xfyun.cn，星辰 MaaS 在 maas.xfyun.cn，模型广场为聚合式；官方 Token Plan 文档（www.xfyun.cn/doc/spark/TokenPlan.html）可核实的是付费套餐积分规则与计费公式，模型清单需登录模型广场查看 |
 
@@ -438,7 +440,7 @@
 | **前置条件 / 限制** | 注册、登录后领取免费版；新客限一次。实名、绑卡或具体支付验证要求须以账户开通流程为准，尚未证实免绑卡。 |
 | **免费层限制 / 注意事项** | • 官方定价卡的约 2,000 次对话、48 张高清图或 10 秒视频是分别消耗同一份 1,000 Credits 的估算，不能叠加；实际消耗与模型和输入输出等有关。<br>• Token Plan for Agent、旧 Prompt 计量的 Token Plan 与按量付费是不同计费方式。必须使用 Agent 套餐专属 API Key；通用按量付费 Key 不抵扣套餐。Agent Credits 用尽后是否硬停尚未明确公示，不保证自动停费。旧 Prompt 套餐 FAQ 则明确：若开通按量付费，调用非套餐模型或耗尽周期额度仍可能计费。<br>• 另一 Token Plan 官方文档列出 ¥0/月、100 次模型调用/5 小时、每周上限 1,000 次的免费版；现时新客开通资格尚未在控制台核实，不计为已验证常设免费权益。 |
 | **邀请 / 特惠活动** | — |
-| **实时巡检证据** | • 输入命中 ¥0.1<br>• 可以，支持叠加购买多个额度叠加包，额度累加合并使用。<br>• Atria Dawn 折扣调整及 Preview 版本下线公告LingSante-3.1-Flash 退出免费期公告部分历史老旧模型下线通知Ling 及 Ming 部分模型恢复原价公告Ling 3.0 Sante、Fin模型下线公告Lin… |
+| **实时巡检证据** | • 输入命中 ¥0.1<br>• 可以，支持叠加购买多个额度叠加包，额度累加合并使用。<br>• DeepSeek-V4.1-Flash 路由调整公告Atria Dawn 折扣调整及 Preview 版本下线公告LingSante-3.1-Flash 退出免费期公告部分历史老旧模型下线通知Ling 及 Ming 部分模型恢复原价公告L… |
 | **官方直达** | [官方套餐价格与免费领取](https://maas.antdigital.com/pricing) ｜ [Token Plan for Agent（Credits、可用模型）](https://maas.antdigital.com/dt-maas-docs/token-plan-agent) ｜ [Token Plan（Prompt 计量）](https://maas.antdigital.com/dt-maas-docs/token-plan) ｜ [API Key 类型与获取](https://maas.antdigital.com/dt-maas-docs/console/api-key) ｜ [OpenAI 兼容接入示例](https://maas.antdigital.com/dt-maas-docs/agent-guides/opencode) ｜ [按量 API 定价](https://maas.antdigital.com/dt-maas-docs/billing) ｜ [LingSante-3.1-Flash 退出免费期公告](https://maas.antdigital.com/dt-maas-docs/updates/lingsante-3-1-flash-free-ending) ｜ [官方产品动态](https://maas.antdigital.com/dt-maas-docs/updates) |
 | **特别说明** | DTMaaS 提供自研 Ling 与聚合推理服务；OpenAI Chat Completions 兼容。官方公开页面尚未核实邀请奖励数额、领取窗口及有效期，不采用第三方邀请码。 |
 
@@ -527,7 +529,7 @@
 | **额度有效期** | 合作渠道活动的领取期限、券有效期及抵扣范围尚未核实。 |
 | **前置条件 / 限制** | 手机号或支持账号注册；未实名认证调用限 1 RPM，购买资源与部署受限，按量付费。 |
 | **邀请 / 特惠活动** | 提供付费 Token Plan。OpenDesign、Nod、Kilo Code、OMP、Strix、Zed 六份官方接入指南宣传渠道专属 50 元券，注册页仅展示通用受邀 5 元文案；实际到账、叠加、期限与范围待核。Trae 接入教程另称邀请码可领 15 元，现行资格待核。 |
-| **实时巡检证据** | • 新用户受邀注册，立得 ¥5 免费额度<br>• 请您务必在 **2025年12月26日公告发布后至停服日前** 将业务迁移至推荐替代模型，新模型在推理能力、上下文理解及稳定性上均有显著优化。停服后原 API 调用将返回错误代码，为避免业务中断，请立即联系专属客户经理或提交工单处理技术迁…<br>• 覆盖主流旗舰模型，含 DeepSeek、GLM、Qwen、Kimi、MiniMax 等厂商，符合折扣标准的新模型上线后会纳入套餐，无需额外开通。 |
+| **实时巡检证据** | • 请您务必在 **2025年12月26日公告发布后至停服日前** 将业务迁移至推荐替代模型，新模型在推理能力、上下文理解及稳定性上均有显著优化。停服后原 API 调用将返回错误代码，为避免业务中断，请立即联系专属客户经理或提交工单处理技术迁…<br>• 覆盖主流旗舰模型，含 DeepSeek、GLM、Qwen、Kimi、MiniMax 等厂商，符合折扣标准的新模型上线后会纳入套餐，无需额外开通。<br>• 每次 API 调用按「实际 Token 用量 × 该模型抵扣系数」从套餐融合 Token 余额中扣除，输入（命中/未命中缓存）和输出分别计算。 |
 | **官方直达** | [Kilo Code 官方接入指南（渠道券待核）](https://ppio.com/docs/third-party/kilo-code.md) ｜ [OpenDesign 官方接入指南（渠道券待核）](https://ppio.com/docs/third-party/open-design.md) ｜ [Nod 官方接入指南（渠道券待核）](https://ppio.com/docs/third-party/nod-use.md) ｜ [大模型 API 定价与模型清单](https://ppio.com/ai-computing/llm-api) ｜ [官方公告（活动记录）](https://ppio.com/docs/announcement/announcement.md) ｜ [Token Plan](https://ppio.com/token-plan) |
 | **特别说明** | 分布式 GPU 云，OpenAI 兼容接口，国内多节点加速。 |
 
@@ -542,7 +544,7 @@
 | **前置条件 / 限制** | 实名天翼云账号并开通相应服务；企业/个人可领取资格以控制台为准。 |
 | **免费层限制 / 注意事项** | • 量包耗尽或到期后存在按量扣费风险；如控制台支持，选择自动关停相应服务。 |
 | **邀请 / 特惠活动** | Token Plan 订阅：轻享版 **9.9 元/月含 1000 万 tokens**（限 DeepSeek V3.2）、畅享版 29.9 元/4000 万、尊享版 49.9 元/8000 万。 |
-| **实时巡检证据** | • 50万免费tokens<br>• 如您无法参与免费试用活动，可能是以下情况导致：（1）您已试用或购买过相应类型的天翼云产品（2）您名下同一用户账号（同一用户指：在天翼云注册、登录、使用过程中的实名认证信息、手机号、邮箱、设备或地址如果一样，则视为同一用户）已经参与过活动，…<br>• 限时特惠·编程Token Plan订购 |
+| **实时巡检证据** | • 50万免费tokens<br>• 如您无法参与免费试用活动，可能是以下情况导致：（1）您已试用或购买过相应类型的天翼云产品（2）您名下同一用户账号（同一用户指：在天翼云注册、登录、使用过程中的实名认证信息、手机号、邮箱、设备或地址如果一样，则视为同一用户）已经参与过活动，…<br>• 涵盖免费试用、产品优惠等多重福利，全方位助您降本增效，让您的业务运营更加经济、高效！ |
 | **官方直达** | [试用中心（2000 元体验金）](https://www.ctyun.cn/act/trial/central) ｜ [星辰大模型专区](https://www.ctyun.cn/act/AI/zhuanxiang) ｜ [Tele-AI 官方文档站](https://www.teleai.com.cn/docOverview) |
 | **特别说明** | 旧档案“2500 万 tokens”说法有误：现行官方页畅享版 29.9 元/月对应 4000 万 tokens（2500 万已不在页面出现），均为付费套餐而非免费额度；免费入口仅 50 万 tokens 领取与试用中心体验金。 |
 
@@ -843,6 +845,7 @@
 | **额度有效期** | 以官方定价页为准 |
 | **前置条件 / 限制** | 支持 GitHub/Google/邮箱/SSO 登录（登录免卡，实际调用需加卡或预付） |
 | **邀请 / 特惠活动** | Batch 8 折；DeepStart 初创项目需提交公司/融资信息申请，金额未公开。Qwen4-35B-A3B 当前定价页显示 20% off（每百万 tokens：输入 $0.048、缓存输入 $0.0024、输出 $0.288），未公示优惠结束日，仍按量付费。 |
+| **实时巡检证据** | • 我们的系统将根据您的需求自动将模型扩展到更多硬件。每个帐户从每个公共模型 200 个并发请求开始，您可以请求更高的…… |
 | **官方直达** | [API Key 控制台直达](https://deepinfra.com/dash/keys) ｜ [官方主页](https://deepinfra.com/) ｜ [模型价格表](https://deepinfra.com/pricing) ｜ [开发者文档](https://docs.deepinfra.com/) |
 | **特别说明** | 旧“注册送 $1.80”说法在现行官方页面无据；接口兼容 OpenAI。 |
 
@@ -930,6 +933,7 @@
 | **前置条件 / 限制** | 在 app.relace.ai 注册并获取 API Key（按 token 付费）；大批量可邮件联系 volume pricing。 |
 | **免费层限制 / 注意事项** | • 定价页已无 free tier 表述，明确为“按 token 付费、无订阅或最低消费”<br>• 现行定价页仅列 DeepSeek V4.1 Flash、Kimi K3.1 Pro、GLM 5.3；先前列出的其他模型不再出现在当前表中，不能单据此推断 API 已下线。<br>• 官方称会频繁调价，以请求时 API 返回的价格为准<br>• 同一批模型也可通过 OpenRouter 使用 |
 | **邀请 / 特惠活动** | 为编码 Agent 提供低延迟代码变换与检索基础设施，OpenAI 兼容接口。 |
+| **实时巡检证据** | • 相同的模型可通过 OpenRouter 获得。要直接使用它们，请在 app.relace.ai 注册并获取 API 密钥。可提供批量定价；电子邮件 eborgnia@relace.ai。<br>• 所有型号均按代币计费，即用即付，无订阅或最低限额。价格以每百万代币美元为单位。 |
 | **官方直达** | [定价页（含 free tier 说明）](https://relace.ai/pricing) ｜ [官方主页](https://relace.ai/) |
 | **特别说明** | 免费套餐在本页已无任何痕迹，疑似取消；当前为纯按 token 计费的基础设施定价，另提供 OpenRouter 作为接入渠道。 |
 
@@ -987,6 +991,7 @@
 | **前置条件 / 限制** | 注册并验证手机号；无需充值即可使用 Free 档，实际注册地区及可用容量以官方为准。 |
 | **免费层限制 / 注意事项** | • 专属免费用量是组织级、按模型计量；Free 档以低优先级闲置容量提供服务，限流或过载可返回 429 / 503。<br>• 指定模型没有免费档；余额为零仍可继续 Free 档。<br>• 手机号验证支持的地区和账号开通以控制台为准；不可将文档标价或弃用模型按独立免费额度合计。 |
 | **邀请 / 特惠活动** | — |
+| **实时巡检证据** | • DeepSeek-V4.1-Flash-1017 Abliterated 没有免费套餐。在免费套餐中，请求会收到 403 错误码，代码为paid_tier_required。<br>• API 速率限制，429 和 503 · Munito AI |
 | **官方直达** | [定价与 Free 档](https://docs.munito.ai/pricing) ｜ [免费限额](https://docs.munito.ai/rate-limits) ｜ [更新与替换公告](https://docs.munito.ai/changelog) ｜ [公司主体](https://legal.munito.ai/notice) |
 | **特别说明** | 充值与自动补款另行计费；仅打算使用免费档时勿开启自动充值。 |
 
@@ -1071,6 +1076,7 @@
 | **前置条件 / 限制** | 注册账号并创建 API Key；以模型目录和账户计费条件为准 |
 | **免费层限制 / 注意事项** | • Apodex 的历史零价和 Ling 的限免徽章均不足以证明有可用免费额度。调用前核对现行模型目录及账户额度。<br>• Sandbox 免费额度只适用于 Sandbox，Agent 发出的模型请求另行计费。 |
 | **邀请 / 特惠活动** | — |
+| **实时巡检证据** | • Novita LLM API 推断是基于使用情况的。如果您的帐户有符合条件的试用积分，则可以根据优惠条款进行使用。在测试前检查可用信用。萨…<br>• 我已经为我自己的项目使用 Novita 的 API 编写了教程。添加推荐链接需要五分钟，仪表板会准确显示哪些帖子带来了注册。<br>• 我提出了一个微调演示并获得了构建它的学分。完成的存储库现在会从 GitHub 发送稳定的推荐。 |
 | **官方直达** | [模型 API 定价表](https://novita.ai/pricing) ｜ [现行模型目录](https://novita.ai/models) ｜ [Apodex 上线促销说明](https://blogs.novita.ai/apodex-1-1-mini-on-novita-ai-api-quickstart-pricing/) |
 | **特别说明** | 当前 Ling 3.3 Flash API 每百万 tokens 输入 $0.35、缓存读取 $0.035、输出 $1.40；属按量计费，符合资格的账号可按活动条款使用试用额抵扣，并非免费模型。 |
 
@@ -1377,6 +1383,7 @@
 | **前置条件 / 限制** | 中国版个人账号并入豆包/飞书账号体系，手机号验证码登录，旧抖音登录方式不再支持；国际账号独立。 |
 | **免费层限制 / 注意事项** | • 国际版 Free 档无法自由选择全部模型（Auto + all models 为 Pro 及以上专属），仅限 Auto mode<br>• Free 用户的 AI 用量额度是一次性的，不会按月刷新重置<br>• Free 档代码补全上限为 5,000 次/月，标准排队优先级（Standard queue） |
 | **邀请 / 特惠活动** | 国际版定价调整为 Pro $20/月、Pro+ $60/月、Ultra $200/月，年付省 17%。 |
+| **实时巡检证据** | • TraeWork 中最多 10 个并发云任务 |
 | **官方直达** | [中国版定价页（免费版 500 积分/月）](https://www.trae.cn/pricing) ｜ [国际版定价页（巡检源）](https://www.trae.ai/pricing) ｜ [中国版官网](https://www.trae.cn/) |
 | **特别说明** | 国际版定价页公开索引确认 Free 为一次性用量、每月 5,000 次补全及 2 个云端并发；中国版定价独立，本次官方中文页确认每月 500 积分。 |
 

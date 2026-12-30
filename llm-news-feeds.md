@@ -4,7 +4,7 @@
 
 ## 厂商博客 / 更新动态订阅源
 
-> 由 `crawler_llm_intel.py` 自动整理，最近整理：**2026-12-30 06:28:00**。
+> 由 `crawler_llm_intel.py` 自动整理，最近整理：**2026-12-31 06:13:39**。
 >
 > 各厂商的官方博客、工程文章、更新日志**单独维护在此**，不混入 README 的免费额度情报；
 > 每个厂商下方列出从官方 RSS / 博客页**实际抓取的最新文章**（标题自动汉化、附发布日期与原文链接）。
@@ -79,12 +79,12 @@
   - 🔌 官方未提供 RSS/Atom 订阅源，条目取自官方数据接口
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-aliyun_qwen.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-aliyun_qwen.xml)
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [Qwen-SVG：以纯代码表示统一生成视觉、语言与音频](https://qwen.ai/blog?id=qwen-svg)（2026-12-10）
-  2. [Qwen4-Max：新同事，已就位](https://qwen.ai/blog?id=qwen4-max)（2026-11-16）
-  3. [Qwen-Image-2.1：小模强效，创改一体](https://qwen.ai/blog?id=qwen-image-2.1)（2026-09-20）
-  4. [Qwen3.8-Omni-Flash：耳聪目明，办事得力](https://qwen.ai/blog?id=qwen3.8-omni-flash)（2026-09-18）
-  5. [Qwen3.8-LiveTranslate：知其人，传其义](https://qwen.ai/blog?id=qwen3.8-livetranslate)（2026-09-18）
-  - 📄 完整文章归档（共 42 篇）：[aliyun_qwen.md](llm-news/aliyun_qwen.md)
+  1. [Qwen-Image-3.5 正式发布：生编一体，百轮如初](https://qwen.ai/blog?id=qwen-image-3.5)（2026-12-30）
+  2. [Qwen-SVG：以纯代码表示统一生成视觉、语言与音频](https://qwen.ai/blog?id=qwen-svg)（2026-12-10）
+  3. [Qwen4-Max：新同事，已就位](https://qwen.ai/blog?id=qwen4-max)（2026-11-16）
+  4. [Qwen-Image-2.1：小模强效，创改一体](https://qwen.ai/blog?id=qwen-image-2.1)（2026-09-20）
+  5. [Qwen3.8-Omni-Flash：耳聪目明，办事得力](https://qwen.ai/blog?id=qwen3.8-omni-flash)（2026-09-18）
+  - 📄 完整文章归档（共 43 篇）：[aliyun_qwen.md](llm-news/aliyun_qwen.md)
 
 ### 智谱 GLM (zhipu_glm)
 - 页面：[更新日志](https://docs.bigmodel.cn/cn/update/new-releases)
@@ -108,7 +108,7 @@
   3. [Kimi K3](https://www.kimi.com/blog/kimi-k3)（2026-07-16）
   4. [PerceptionBench](https://www.kimi.com/blog/perception-bench)（2026-07-16）
   5. [Kimi K2.6](https://www.kimi.com/blog/kimi-k2-6)（2026-04-20）
-  - 📄 完整文章归档（共 11 篇）：[moonshot_kimi.md](llm-news/moonshot_kimi.md)
+  - 📄 完整文章归档（共 21 篇）：[moonshot_kimi.md](llm-news/moonshot_kimi.md)
 
 ### xAI Grok (xai_grok)
 - 页面：[新闻 / 更新](https://spacexsi.com/news)
@@ -290,12 +290,12 @@
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-ant_dtmaas.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-ant_dtmaas.xml)
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [Atria Dawn 折扣调整及 Preview 版本下线公告](https://maas.antdigital.com/dt-maas-docs/updates/atria-dawn-discount-adjustment)（2026-12-25）
-  2. [LingSante-3.1-Flash 退出免费期公告](https://maas.antdigital.com/dt-maas-docs/updates/lingsante-3-1-flash-free-ending)（2026-12-23）
-  3. [部分历史老旧模型下线通知](https://maas.antdigital.com/dt-maas-docs/updates/legacy-models-retirement)（2026-12-22）
-  4. [Ling 及 Ming 部分模型恢复原价公告](https://maas.antdigital.com/dt-maas-docs/updates/ling-ming-list-price-restoration)（2026-12-21）
-  5. [Ling 3.0 Sante、Fin 模型下线公告](https://maas.antdigital.com/dt-maas-docs/updates/ling-3-0-sante-fin-retirement)（2026-12-10）
-  - 📄 完整文章归档（共 17 篇）：[ant_dtmaas.md](llm-news/ant_dtmaas.md)
+  1. [DeepSeek-V4.1-Flash 路由调整公告](https://maas.antdigital.com/dt-maas-docs/updates/deepseek-v4-1-flash-routing-change-notice)（2026-12-29）
+  2. [Atria Dawn 折扣调整及 Preview 版本下线公告](https://maas.antdigital.com/dt-maas-docs/updates/atria-dawn-discount-adjustment)（2026-12-25）
+  3. [LingSante-3.1-Flash 退出免费期公告](https://maas.antdigital.com/dt-maas-docs/updates/lingsante-3-1-flash-free-ending)（2026-12-23）
+  4. [部分历史老旧模型下线通知](https://maas.antdigital.com/dt-maas-docs/updates/legacy-models-retirement)（2026-12-22）
+  5. [Ling 及 Ming 部分模型恢复原价公告](https://maas.antdigital.com/dt-maas-docs/updates/ling-ming-list-price-restoration)（2026-12-21）
+  - 📄 完整文章归档（共 18 篇）：[ant_dtmaas.md](llm-news/ant_dtmaas.md)
 
 ### 快手万擎 (streamlake)
 - 页面：[更新日志](https://www.streamlake.com/document/WANQING/mdptalisb06i7ai3zdd)
@@ -346,34 +346,34 @@
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-fireworks_ai.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-fireworks_ai.xml)
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [开放模型正在迅速改变构建人工智能代理的经济性](https://fireworks.ai/blog/open-models-are-rapidly-changing-the-economics-of-building-ai-agents/)（2026-12-23）
-  2. [隐私设计：Fireworks 应对上下文损坏危险的方法](https://fireworks.ai/research/privacy-by-design-fireworks-approach-to-the-dangers-of-context-corruption/)（2026-12-22）
-  3. [Flex 和 Spot 推理现已全面上市，让始终在线的智能变得经济实惠](https://fireworks.ai/blog/flex-spot-generally-available/)（2026-12-22）
-  4. [MiniMax M4 follows through on tasks other models leave unfinished](https://fireworks.ai/blog/minimax-m4-agent-performance-and-cost/)（2026-12-21）
-  5. [通过选择性重新计算重用文档 KV 缓存](https://fireworks.ai/research/reusing-document-kv-caches/)（2026-12-21）
-  - 📄 完整文章归档（共 51 篇）：[fireworks_ai.md](llm-news/fireworks_ai.md)
+  1. [Kimi K3.2 Flash on Fireworks: Moonshot AI’s first Flash model for professional work](https://fireworks.ai/blog/kimi-k3-2-flash-fireworks/)（2026-12-30）
+  2. [开放模型正在迅速改变构建人工智能代理的经济性](https://fireworks.ai/blog/open-models-are-rapidly-changing-the-economics-of-building-ai-agents/)（2026-12-23）
+  3. [隐私设计：Fireworks 应对上下文损坏危险的方法](https://fireworks.ai/research/privacy-by-design-fireworks-approach-to-the-dangers-of-context-corruption/)（2026-12-22）
+  4. [Flex 和 Spot 推理现已全面上市，让始终在线的智能变得经济实惠](https://fireworks.ai/blog/flex-spot-generally-available/)（2026-12-22）
+  5. [MiniMax M4 follows through on tasks other models leave unfinished](https://fireworks.ai/blog/minimax-m4-agent-performance-and-cost/)（2026-12-21）
+  - 📄 完整文章归档（共 52 篇）：[fireworks_ai.md](llm-news/fireworks_ai.md)
 
 ### DeepInfra (deepinfra)
 - 页面：[官方博客](https://deepinfra.com/blog)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-deepinfra.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-deepinfra.xml)
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [LLM 推理的美国数据驻留：2026 年如何让提示词留在美国境内](https://deepinfra.com/blog/us-data-residency-llm-inference)（2026-12-29）
-  2. [2026 年为客户建设及运营自有 GPU 集群的最佳托管服务商](https://deepinfra.com/blog/managed-gpu-cluster-providers-you-own)（2026-12-29）
-  3. [Batch、Flex 与 Priority：如何为开源 LLM 选择推理档位（2026）](https://deepinfra.com/blog/batch-flex-priority-inference-tiers)（2026-12-29）
-  4. [2026 年企业开放权重 LLM 推理的 AWS Bedrock 替代方案](https://deepinfra.com/blog/aws-bedrock-alternatives-open-weight-llms)（2026-12-29）
-  5. [2026 年适用于文档处理智能体的最佳视觉、OCR 与嵌入 API](https://deepinfra.com/blog/vision-ocr-embedding-apis-document-agents)（2026-12-29）
-  - 📄 完整文章归档（共 91 篇）：[deepinfra.md](llm-news/deepinfra.md)
+  1. [私人 LLM 托管：最佳开放权重提供商 (2027)](https://deepinfra.com/blog/private-llm-hosting-open-weight-models)（2026-12-30）
+  2. [2026 年适用于文档处理智能体的最佳视觉、OCR 与嵌入 API](https://deepinfra.com/blog/vision-ocr-embedding-apis-document-agents)（2026-12-29）
+  3. [LLM 推理的美国数据驻留：2026 年如何让提示词留在美国境内](https://deepinfra.com/blog/us-data-residency-llm-inference)（2026-12-29）
+  4. [2026 年为客户建设及运营自有 GPU 集群的最佳托管服务商](https://deepinfra.com/blog/managed-gpu-cluster-providers-you-own)（2026-12-29）
+  5. [2026 年实时语音智能体低延迟 LLM API 对比](https://deepinfra.com/blog/low-latency-llm-apis-real-time-voice-agents)（2026-12-29）
+  - 📄 完整文章归档（共 92 篇）：[deepinfra.md](llm-news/deepinfra.md)
 
 ### Modular (modular_cloud)
 - 📡 [官方 RSS](https://www.modular.com/blog/rss.xml)：`https://www.modular.com/blog/rss.xml`
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [Mojo 语言设计：为何采用 enum 和 union](https://www.modular.com/blog/mojo-language-design-the-case-for-enum-and-union)（2026-12-28）
-  2. [Modular：Modular 云上的一个提示、四个开放权重模型](https://www.modular.com/blog/one-prompt-four-open-weight-models-on-modular-cloud)（2026-12-21）
-  3. [Modular：ai&签署意向书，加入由 Modular 主导的联盟计划，以加速异构 AI 计算](https://www.modular.com/blog/ai-signs-letter-of-intent-to-join-alliance-program-led-by-modular-to-accelerate-heterogeneous-ai-compute)（2026-12-18）
-  4. [Modular：MAX 26.8：覆盖 13 种架构的 20 个新模型，以及 Mojo 1.3：求和类型](https://www.modular.com/blog/max-26-8-20-new-models-across-13-architectures-and-mojo-1-3-sum-types)（2026-12-17）
-  5. [Modular：通过插件加速 MAX 中的硬件启动](https://www.modular.com/blog/accelerating-hardware-bringup-in-max-with-plugins)（2026-12-15）
-  - 📄 完整文章归档（共 113 篇）：[modular_cloud.md](llm-news/modular_cloud.md)
+  1. [Modular：Modular 社区资助计划：Floki，Mojo 中的 HTTP 客户端](https://www.modular.com/blog/modular-community-grant-program-floki-an-http-client-in-mojo)（2026-12-30）
+  2. [Mojo 语言设计：为何采用 enum 和 union](https://www.modular.com/blog/mojo-language-design-the-case-for-enum-and-union)（2026-12-28）
+  3. [Modular：Modular 云上的一个提示、四个开放权重模型](https://www.modular.com/blog/one-prompt-four-open-weight-models-on-modular-cloud)（2026-12-21）
+  4. [Modular：ai&签署意向书，加入由 Modular 主导的联盟计划，以加速异构 AI 计算](https://www.modular.com/blog/ai-signs-letter-of-intent-to-join-alliance-program-led-by-modular-to-accelerate-heterogeneous-ai-compute)（2026-12-18）
+  5. [Modular：MAX 26.8：覆盖 13 种架构的 20 个新模型，以及 Mojo 1.3：求和类型](https://www.modular.com/blog/max-26-8-20-new-models-across-13-architectures-and-mojo-1-3-sum-types)（2026-12-17）
+  - 📄 完整文章归档（共 114 篇）：[modular_cloud.md](llm-news/modular_cloud.md)
 
 ### AI21 Labs (ai21_labs)
 - 页面：[官方博客](https://www.ai21.com/blog)

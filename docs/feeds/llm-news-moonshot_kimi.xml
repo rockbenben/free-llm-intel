@@ -3,7 +3,7 @@
   <channel>
     <title>Kimi · 官方动态</title>
     <link>https://github.com/rockbenben/free-llm-intel</link>
-    <description>Kimi 官方博客 / 更新日志归档（最近 50 条，共 11 篇，标题汉化），由 free-llm-intel 定时巡检官方页面生成。</description>
+    <description>Kimi 官方博客 / 更新日志归档（最近 50 条，共 21 篇，标题汉化），由 free-llm-intel 定时巡检官方页面生成。</description>
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-moonshot_kimi.xml" rel="self" type="application/rss+xml"/>
@@ -880,6 +880,12 @@
 <ul><li>为保证快速、轻量的体验，我们在 <a href="https://www.kimi.com/en">kimi.com</a> 的聊天模式下有选择地使用一部分工具，并减少工具调用的轮数。因此，在 <a href="https://www.kimi.com/en">kimi.com</a> 上聊天可能无法复现我们的 基准 成绩。我们的 智能体模式很快会更新，以体现 K2 Thinking 的完整能力。</li><li><strong>测试细节：</strong> a. 除 SciCode 遵循官方的 0.0 温度设置外，K2 Thinking 的所有 基准 均在 temperature = 1.0、256 k 上下文长度下评测。b. HLE（无工具）、AIME25、HMMT25 与 GPQA 的思考 token 预算上限为 96k，IMO-Answer Bench、LiveCodeBench 与 OJ-Bench 的上限为 128k。Longform Writing 的补全 token 预算上限为 32k。c. AIME 与 HMMT（无工具）报告 32 次运行的平均值（avg@32）。AIME 与 HMMT（使用 Python）报告 16 次运行的平均值（avg@16）。IMO-AnswerBench 报告 8 次运行的平均值（avg@8）。</li><li><strong>基线：</strong> a. GPT-5、Claude-4.5-sonnet、Grok-4 的结果与 DeepSeek-V3.2 的结果引自 <a href="https://openai.com/index/introducing-gpt-5/">GPT-5 发布文</a>、<a href="https://openai.com/index/introducing-gpt-5-for-developers/">GPT-5 for Developers 发布文</a>、<a href="https://openai.com/index/gpt-5-system-card/">GPT-5 system card</a>、<a href="https://www.anthropic.com/news/claude-sonnet-4-5">claude-sonnet-4-5</a>、<a href="https://x.ai/news/grok-4">grok-4</a>、<a href="https://api-docs.deepseek.com/news/news250929/">deepseek-v3.2</a>、公开的 <a href="https://www.tbench.ai/">Terminal-Bench 排行榜</a>（Terminus-2）、公开的 <a href="https://www.vals.ai/benchmarks/legal_bench">Vals AI 排行榜</a> 以及 <a href="https://artificialanalysis.ai/">artificialanalysis</a>。对没有公开可用分数的 基准，我们在与 k2 thinking 相同的条件下重新测试，并以星号（*）标注。GPT-5 测试中，我们把 reasoning effort 设为 high。 b. HLE 全套题（带工具）上，GPT-5 与 Grok-4 的分数按其官方发布文分别为 35.2 和 38.6。在我们对 HLE 纯文本子集的内部评测中，GPT-5 得分 <strong>41.7</strong>，Grok-4 得分 <strong>38.6</strong>（Grok-4 发布时在纯文本子集上引用的是 <strong>41.0</strong>）。GPT-5 在 HLE 纯文本无工具设置下，我们采用 <a href="https://labs.scale.com/leaderboard/humanitys_last_exam_text_only">Scale.ai</a> 的分数；HLE 全套（无工具）的官方 GPT-5 分数为 24.8。 c. 关于 <a href="https://aclanthology.org/2025.emnlp-main.1794.pdf">IMO-AnswerBench</a>：GPT-5 在基准论文中得 65.6。我们用官方 API 重新评测 GPT-5，得到 76。</li><li><strong>HLE（带工具）与 智能体搜索类 基准：</strong> a. K2 Thinking 配备了搜索、代码解释器与网页浏览工具。b. BrowseComp-ZH、Seal-0、FinSearchComp-T3 各自独立运行 4 次，报告平均值（avg@4）。c. 评测使用 o3-mini 作为 评判模型，配置与官方 HLE 设置一致；评判模型 提示词 逐字取自官方仓库。d. HLE 上最大步数限制为 120 步，每步 48 k-token 推理预算；智能体搜索任务限制为 300 步，每步 24 k-token 推理预算。e. 当工具执行结果使累计输入超过模型上下文上限（256k）时，我们采用简单的上下文管理策略，隐藏此前所有工具输出。f. 对 Hugging Face 的网络访问可能导致某些 基准（如 HLE）出现数据泄漏。不屏蔽 Hugging Face 时，K2 Thinking 在 HLE 上可以拿到 51.3 分。为确保公平严谨的对比，我们在测试期间屏蔽了对 Hugging Face 的访问。</li><li><strong>编码任务：</strong> a. Terminal-Bench 分数使用默认 智能体框架（Terminus-2）与随附的 JSON parser 获得。b. 其他编码任务的结果由我们内部的评测 评测运行框架 产出。该 评测运行框架 源自 SWE-agent，但我们收紧了 Bash 与 Edit 工具的上下文窗口，并重写了 system 提示词 以匹配任务语义。c. 所有报告的编码任务分数均为 5 次独立运行的平均值。</li><li><strong>Heavy Mode</strong>：K2 Thinking Heavy Mode 采用一种高效的并行策略：先同时铺开八条轨迹，再反思性地聚合所有输出，生成最终结果。GPT-5 的 重度推理模式 指官方 GPT-5 Pro 分数。</li></ul>]]></content:encoded>
     </item>
     <item>
+      <title>Kimi-K2-Instruct-0905</title>
+      <link>https://www.kimi.com/blog/kimi-k2-instruct-0905</link>
+      <guid isPermaLink="true">https://www.kimi.com/blog/kimi-k2-instruct-0905</guid>
+      <pubDate>Fri, 05 Sep 2025 00:00:00 +0000</pubDate>
+    </item>
+    <item>
       <title>Kimi K2</title>
       <link>https://www.kimi.com/blog/kimi-k2</link>
       <guid isPermaLink="true">https://www.kimi.com/blog/kimi-k2</guid>
@@ -956,6 +962,63 @@
 <p>Kimi K2 为开放的 智能体智能打下了坚实基础，但通用智能体 还需要更高级的能力，例如思考和视觉理解。我们计划在未来为 Kimi K2 补上这些能力。</p>
 <h4>局限</h4>
 <p>在内部测试中，我们发现当前 Kimi K2 模型存在一些局限。面对高难度推理任务或工具定义不清晰时，模型可能生成过多 token，有时会导致输出被截断或工具调用不完整。此外，启用工具使用后，模型在某些任务上的表现可能下降。构建完整软件项目时，一次性提示的效果不如在 智能体框架下使用 K2。我们正在后续版本中着手解决这些问题，也期待收到更多反馈。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Kimi-Researcher</title>
+      <link>https://www.kimi.com/blog/kimi-researcher</link>
+      <guid isPermaLink="true">https://www.kimi.com/blog/kimi-researcher</guid>
+      <pubDate>Fri, 20 Jun 2025 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Kimi-Dev</title>
+      <link>https://www.kimi.com/blog/kimi-dev</link>
+      <guid isPermaLink="true">https://www.kimi.com/blog/kimi-dev</guid>
+      <pubDate>Tue, 17 Jun 2025 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Kimi-Audio</title>
+      <link>https://www.kimi.com/blog/kimi-audio</link>
+      <guid isPermaLink="true">https://www.kimi.com/blog/kimi-audio</guid>
+      <pubDate>Sat, 26 Apr 2025 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Kimina-Prover Preview</title>
+      <link>https://www.kimi.com/blog/kimina-prover-preview</link>
+      <guid isPermaLink="true">https://www.kimi.com/blog/kimina-prover-preview</guid>
+      <pubDate>Tue, 15 Apr 2025 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Kimi-VL</title>
+      <link>https://www.kimi.com/blog/kimi-vl</link>
+      <guid isPermaLink="true">https://www.kimi.com/blog/kimi-vl</guid>
+      <pubDate>Thu, 10 Apr 2025 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Muon 可扩展用于 LLM 培训</title>
+      <link>https://www.kimi.com/blog/moonlight</link>
+      <guid isPermaLink="true">https://www.kimi.com/blog/moonlight</guid>
+      <pubDate>Sun, 23 Feb 2025 00:00:00 +0000</pubDate>
+      <description>原文标题：Muon is Scalable for LLM Training</description>
+    </item>
+    <item>
+      <title>MoBA：长上下文 LLM 的块注意力混合</title>
+      <link>https://www.kimi.com/blog/moba</link>
+      <guid isPermaLink="true">https://www.kimi.com/blog/moba</guid>
+      <pubDate>Tue, 18 Feb 2025 00:00:00 +0000</pubDate>
+      <description>原文标题：MoBA: Mixture of Block Attention for Long-Context LLMs</description>
+    </item>
+    <item>
+      <title>Kimi K1.5: Scaling Reinforcement Learning with LLMs</title>
+      <link>https://www.kimi.com/blog/kimi-k1-5</link>
+      <guid isPermaLink="true">https://www.kimi.com/blog/kimi-k1-5</guid>
+      <pubDate>Mon, 20 Jan 2025 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Mooncake：用于 LLM 服务的以 KVCache 为中心的分解架构</title>
+      <link>https://www.kimi.com/blog/mooncake</link>
+      <guid isPermaLink="true">https://www.kimi.com/blog/mooncake</guid>
+      <pubDate>Wed, 26 Jun 2024 00:00:00 +0000</pubDate>
+      <description>原文标题：Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving</description>
     </item>
   </channel>
 </rss>

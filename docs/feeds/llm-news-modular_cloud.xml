@@ -7,7 +7,14 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-modular_cloud.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Modular：Modular 社区资助计划：Floki，Mojo 中的 HTTP 客户端</title>
+      <link>https://www.modular.com/blog/modular-community-grant-program-floki-an-http-client-in-mojo</link>
+      <guid isPermaLink="true">https://www.modular.com/blog/modular-community-grant-program-floki-an-http-client-in-mojo</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Modular: Modular Community Grant Program: Floki, an HTTP Client in Mojo</description>
+    </item>
     <item>
       <title>Mojo 语言设计：为何采用 enum 和 union</title>
       <link>https://www.modular.com/blog/mojo-language-design-the-case-for-enum-and-union</link>
@@ -3841,73 +3848,6 @@ if WarpRole.is_mma():
 <p>BentoML 是用于大规模部署 AI 模型的开源平台。全球 10,000 多家组织在使用它。BentoML 让模型打包、依赖管理和放心地部署到生产变得简单。了解更多见 <a href="http://bentoml.com/">bentoml.com</a>。</p>
 <h2>关于 Modular</h2>
 <p>Modular 正在构建统一的 AI 基础设施。我们的 Mojo 编程语言和 MAX 推理引擎让开发者能够在任意硬件上构建高性能 AI。了解更多见 <a href="http://modular.com/">modular.com</a>。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>KVCache 的五个时代</title>
-      <link>https://www.modular.com/blog/the-five-eras-of-kvcache</link>
-      <guid isPermaLink="true">https://www.modular.com/blog/the-five-eras-of-kvcache</guid>
-      <pubDate>Thu, 05 Feb 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Modular: The Five Eras of KVCache</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/c229d6ecb257&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/c229d6ecb257&amp;lang=en">English</a></p>
-<p>Brian Zhang</p>
-<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6984f903eb465bf32916cf6d_Gemini_Generated_Image_egiucbegiucbegiu.jpeg" alt=""></p>
-<h2>引言</h2>
-<p><strong>Key–Value Cache（KV cache/KVCache）</strong>是现代 LLM 服务系统的基础构件。它保存过去的注意力状态，让模型能高效生成新 token，而无需大量重复计算。</p>
-<p>LLM 推理分两个阶段：<strong>Prefill（预填充）</strong>与 <strong>Decode（解码）</strong>。在 Prefill 阶段，为输入 prompt 中的每个 token 计算注意力状态；随后的 Decode 阶段，通过对既往 token 关联的 Key-Value 做注意力，以自回归方式逐个生成新 token。</p>
-<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/6984eca926d742f1e540fb6d_autoregressive-downarrows-20260128123257.svg" alt="https://www.nature.com/articles/s41586-023-06647-8"></p>
-<p><a href="https://www.nature.com/articles/s41586-023-06647-8">原图来源</a></p>
-<p>vLLM、SGLang、TensorRT-LLM 和 MAX Serve 都构建在日益精密的 KV cache 管理之上。本博客探讨 KV cache 在这些推理引擎中的演进与角色。</p>
-<h2>时代 0：GenAI 之前（&lt;2017）</h2>
-<p>在 transformer 接管一切之前，深度学习由<em>无状态的前馈</em>架构主导，如 ResNet、YOLO、VGG、Inception。这些模型不需要跨推理步骤保持持久状态，所以 KVCache 的概念根本不存在——即便在 ONNX 或 TensorRT 这样的推理框架里也没有。</p>
-<h2>时代 1：连续 KV Cache（2017）</h2>
-<p>最初的 <a href="https://arxiv.org/pdf/1706.03762">transformer（2017）</a>奠定了日后统治 ML 的架构。这一设计背离了此前的模型，需要一个 KVCache 来高效跟踪每个请求的状态。尽管如此，transformer 带来的智能跃升远远超过了其附加复杂度。</p>
-<p>当时，早期 LLM 服务引擎朴素地实现 KV cache：</p>
-<ul><li>对每个请求，预分配一个容纳 <code>max_seq_len</code> 个 token 的连续 KV 张量。</li><li>存储量为每请求 <code>2 x num_layers × num_heads × head_dim × max_seq_len</code>。</li></ul>
-<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/6984eca93733ef1fa4c63095_continuous_kvcache_%25281%2529.svg" alt=""></p>
-<p>这种连续 KV cache 设计极其浪费，但相比为每个 token 重新计算注意力键值仍有巨大的性能收益：</p>
-<ul><li>✔ 简单</li><li>✘ 内存用量随 <code>max_seq_len × batch_size</code> 因子而显著增加</li><li>✘ 受内存容量限制，<code>max_batch_size</code> 受限</li><li>✘ 变长请求导致高内存碎片</li><li>✘ 多数请求远短于 <code>max_seq_len</code>，留下大量浪费的容量</li></ul>
-<p>HuggingFace Transformers 等早期推理引擎就采用这一方案。</p>
-<h2>时代 2：PagedAttention（2023）</h2>
-<p>突破随 <strong>vLLM</strong> 引入的 <a href="https://arxiv.org/abs/2309.06180">PagedAttention</a> 到来。核心思想是借鉴<a href="https://en.wikipedia.org/wiki/Page_table">操作系统的技术</a>：把 KV 分配在固定大小的页中，随序列增长动态分配。</p>
-<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/6984eca9d38ab8fb3945cbba_paged_kvcache.svg" alt=""></p>
-<p><strong>收益：</strong></p>
-<ul><li>✔ 大幅改善内存利用率、减少碎片</li><li>✔ 支持数百/数千并发请求</li><li>✔ 用更大 batch 推高吞吐</li><li>✔ 通过 <a href="https://arxiv.org/pdf/2312.07104">Prefix Caching</a> 实现高效 KV cache 复用——对多轮聊天负载是巨大的吞吐倍增器</li></ul>
-<p>PagedAttention 成为 LLM 服务的事实标准，催生了 TensorRT-LLM、SGLang 等新推理引擎。</p>
-<h2>时代 3：异构 KV Caches（2024）</h2>
-<p>ML 世界与 LLM 服务版图如今复杂得多。新优化加上现代多模态与混合模型，要求<em>多种不同类别的状态</em>，每种都有各自不同的缓存需求。在这个时代，“KV Cache”一词已被远远拉伸超出其本义。</p>
-<ol><li><strong>投机解码（Speculative decoding）</strong>：由小的草稿模型先行生成多个 token，再由大的目标模型在一次前向中验证并接受，从而加速 LLM 推理。用这种技术，草稿模型与目标模型需要各自维护独立的 KV cache。</li><li><a href="https://github.com/vllm-project/vllm/pull/9871"><strong>Vision encoders</strong></a>：视觉-语言模型（VLM）中的视觉编码器生成的大图像 embedding 可缓存并跨请求复用。虽然这与“KV cache”或 prefix caching 的传统概念不同，但遵循同样的原理——为昂贵的中间状态做 memoization。受益于此缓存的模型包括 QwenVL 与 InternVL。</li><li><strong>量化 KV Cache</strong>：FP8 等低精度数据类型有助于降低 KV cache 的存储需求，依赖逐 tensor/行/块的缩放因子保持数值范围。这要求 KV cache 实现同时管理这些缩放因子的内存。</li><li><strong>滑动窗口注意力（SWA）</strong>：限制每个 token 只关注前 <code>window_size</code> 个 token 而非整个序列，减少内存与计算。于是 KV cache 管理与 prefix caching 必须追踪哪些 token 落在当前窗口内，缓存命中与驱逐变得比全注意力更复杂。</li></ol>
-<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/6984ecaaa581b58f7daac003_image.png" alt="Fig 11. https://arxiv.org/pdf/2503.18292"></p>
-<p>图 11. <a href="https://arxiv.org/pdf/2503.18292">https://arxiv.org/pdf/2503.18292</a></p>
-<ol start="5"><li><a href="https://arxiv.org/pdf/2312.00752"><strong>Mamba / 状态空间模型</strong></a>用循环状态取代注意力，每来一个新 token 更新一个大的状态向量。这让 prefix caching 更复杂：服务系统必须决定何时、如何对演化的状态向量做 checkpoint 或存储以供未来复用。</li><li><strong>复合模型（Composite Models）</strong>由多个子模型组成。例如把 LLM 主干与音频解码器组合是常见模式。每个子模型可能需要维护独立的 KV caches。</li><li><strong>混合模型（Hybrid Models）</strong>在单一模型内组合多种层类型，常常需要维护多个 KV cache 以处理各层不同的注意力或状态机制。例子包括：Sliding Window Attention + Full Attention（Gemma2/3、Ministral、GPT-OSS、Cohere）；Mamba + Full Attention（Jamba、Bamba、Minimax）；Local Chunked + Full Attention（Llama4）。</li></ol>
-<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/6984ecaae42b0afd0dea3c60_image.png" alt="Fig 1. https://arxiv.org/pdf/2503.18292"></p>
-<p>图 1. <a href="https://arxiv.org/pdf/2503.18292">https://arxiv.org/pdf/2503.18292</a></p>
-<p>这份清单并不完整。还有许多其他方法，例如用于文本与图像联合生成的 <a href="https://arxiv.org/pdf/2408.11039v1">Transfusion</a>、<a href="https://developer.nvidia.com/blog/dynamic-memory-compression/">动态 KV cache 压缩</a>、<a href="https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/">交叉注意力</a>（不要与<a href="https://arxiv.org/pdf/2405.12981">跨层注意力</a>混淆）等。</p>
-<p>KV cache 在形状、生命周期与属性上的这种异构与多样性，促使现代 LLM 服务引擎创建专门的管理器。例如 vLLM 除常规 KV cache 外还有 <a href="https://github.com/vllm-project/vllm/pull/9871">Vision Encoding Cache</a>、<a href="https://github.com/ZZBoom/vllm/blob/c7d93c1a9605767733d9e091d98e4ee5df747565/vllm/model_executor/models/mamba_cache.py">Mamba Cache</a> 等。</p>
-<p>这一设计也带来若干<strong>挑战</strong>：</p>
-<ul><li>✘ 多个 KV cache 管理器造成的内存碎片可能导致小 batch</li><li>✘ 服务器启动时难以预测每种 KV cache 该分配多少内存</li><li>✘ 互不相通的 Prefix Caching 实现导致次优的命中率</li><li>✘ 多样性让特性组合变得困难</li></ul>
-<h2>时代 4：分布式 KV Cache（2025+）</h2>
-<p>随着 LLM 变大、负载增加，单 GPU 或单节点不再够用。LLM 服务与 KV cache 正在走向多节点、分布式，常常横跨整个数据中心。管理如此大规模的 KV cache 需要新技术：</p>
-<ul><li><a href="https://arxiv.org/pdf/2401.09670"><strong>分离式推理（Disaggregated Inference）</strong></a>：把 LLM 推理拆分为 <strong>Prefill</strong> 与 <strong>Decode</strong> 两阶段，部署并缩放在不同的模型实例上，减少干扰、优化资源使用。关键挑战是高效地把 KV cache 从 Prefill 节点传输到 Decode 节点。近期出现了新的分离变体，如 <a href="https://blog.vllm.ai/2025/12/15/vllm-epd.html">Encoder Disaggregation</a>。</li><li><a href="https://docs.nvidia.com/dynamo/archive/0.4.0/architecture/kv_cache_routing.html">KV Cache 感知的负载均衡</a>：请求路由优先选择已持有相关 KV cache 的实例，最大化 <strong>prefix cache 命中</strong>。这需要集群全域视角下各实例 KV cache 的当前状态。</li><li><a href="https://arxiv.org/pdf/2407.00079v1"><strong>分层 KVCache</strong></a>：为扩大 KV cache 容量，可把<strong>冷页</strong>从 GPU 转移到更充裕的 CPU RAM 或 SSD。这在保持热页常驻 GPU 低延迟访问的同时扩大了有效 KV cache 尺寸。从更低缓存层加载/存储某一层模型 KV cache 的较高延迟，可以与其上一层的 GPU 执行重叠来隐藏。</li></ul>
-<p>许多 Kubernetes 原生的新推理方案应运而生应对这种复杂性：Nvidia Dynamo、vLLM Production Stack、llm-d、AIBrix。然而分布式 LLM 推理依然非常难：</p>
-<ul><li>✘ 许多现有优化或架构仍与分布式推理不兼容，如投机解码或 VLM</li><li>✘ 尽管开源方案广泛可得，部署仍需专家知识与大量耐心</li><li>✘ 跨节点 GPU 组网（Infiniband 或 RoCE）充满挑战，<a href="https://github.com/ai-dynamo/nixl">NIXL</a> 等库尚处早期</li><li>✘ 大规模分布式系统存在诸多固有难题：failover 管理、慢节点（stragglers）、硬件缺陷、自动扩缩等</li></ul>
-<h2>时代 5：统一混合 KV Caches（2025+）</h2>
-<p>下一个阶段是构建<strong>统一 KV 内存系统</strong>：<em>多种异构 KV 类型共享同一个内存池</em>，而非彼此隔离的分配器。这个时代另一个贯穿主题是追求<strong>所有可用优化之间的可组合性</strong>。</p>
-<p>这一演化正在发生！</p>
-<p><strong>新兴方案：</strong></p>
-<ul><li><a href="https://arxiv.org/pdf/2503.18292">vLLM / Jenga – Huge Pages + LCM Sizing</a>：使用<strong>大页（huge pages）</strong>，页大小取较小页格式的<strong>最小公倍数</strong>，让不同 KV 形状高效共存。统一的 Prefix Caching 设计同时考虑多种 KV cache，改善均衡与命中率。</li></ul>
-<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/698601a72e69ae512df97049_image.png" alt="Jenga"></p>
-<p>Jenga</p>
-<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/698601a745c32f01551549c3_image.png" alt="Jenga"></p>
-<p>Jenga</p>
-<ol start="2"><li><a href="https://pytorch.org/blog/hybrid-models-meet-sglang-more-than-full-attention/">SGLang – CUDA Virtual Memory</a></li></ol>
-<ul><li>SGLang 使用 <strong>CUDA 虚拟内存 API</strong> 动态重映射设备内存、统一不同 KV 区域。</li><li>这使 KV 页“虚拟连续、物理分散”成为可能</li></ul>
-<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/6984ecaa3733ef1fa4c63150_image.png" alt="https://pytorch.org/blog/hybrid-models-meet-sglang-more-than-full-attention/"></p>
-<p><a href="https://pytorch.org/blog/hybrid-models-meet-sglang-more-than-full-attention/">原图来源</a></p>
-<ul><li>大量精力也投入在特性可组合性上。事实上这是 <a href="https://github.com/sgl-project/sglang/issues/12780">2025Q4 SGLang 路线图</a>的关键信条之一。例如，应当能在分离式部署下跨多节点运行带投机解码的 VLM 模型。这需要长期软件投入并重构推理引擎的核心组件。</li></ul>
-<h1>结论</h1>
-<p>从一项简单优化——缓存注意力状态避免重复计算——起步，KV cache 已演化为现代 AI 基础设施中最复杂的子系统之一。每个时代都带来新挑战：内存碎片、异构模型架构、分布式协调，以及如今对跨所有维度干净组合的统一系统的需求。随着新模型、新优化与新硬件涌现，KV cache 管理需要在 LLM 推理栈的所有层——从 GPU kernels 到集群调度——持续创新。</p>
-<p>这种复杂性正是我们从底层入手构建 <a href="https://www.modular.com/max">MAX</a> 的 KV cache 管理方式的原因。结合 <a href="https://www.modular.com/mojo">Mojo</a> 的性能与灵活性，我们正在打造既能服务今天的模型、又能适应明天创新的基础设施。</p>
-<p>想了解 MAX 如何为你的负载处理 KV cache？<a href="https://docs.modular.com/max/get-started/">从这里开始</a>，或<a href="https://www.modular.com/community">加入我们的社区</a>与团队讨论。</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

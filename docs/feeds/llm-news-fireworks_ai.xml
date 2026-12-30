@@ -7,7 +7,14 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-fireworks_ai.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Kimi K3.2 Flash on Fireworks: Moonshot AI’s first Flash mode…</title>
+      <link>https://fireworks.ai/blog/kimi-k3-2-flash-fireworks/</link>
+      <guid isPermaLink="true">https://fireworks.ai/blog/kimi-k3-2-flash-fireworks/</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <description>完整标题：Kimi K3.2 Flash on Fireworks: Moonshot AI’s first Flash model for professional work</description>
+    </item>
     <item>
       <title>开放模型正在迅速改变构建人工智能代理的经济性</title>
       <link>https://fireworks.ai/blog/open-models-are-rapidly-changing-the-economics-of-building-ai-agents/</link>
@@ -2951,59 +2958,6 @@ npx @keygraph/shannon@latest start \  -u https://your-staging-app.com \  -r /pat
 <p>Fireworks Nexus 让工程组织掌控为其已用 AI 工具供能的智能。你不再被锁死在单一供应商的价格、模型和路线图里，而是可以为每个任务选最合适的模型、集中管理开支，并随着新模型涌现持续评估质量。</p>
 <p>想看看 Nexus 能为你的工程团队做什么？预约一次演示，我们会在你自己的工作负载上展示它如何运作。</p>
 <p><a href="https://fireworks.ai/nexus-demo-request"><strong>预约演示</strong></a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Kimi K3 足以与 Fable 竞争；Kimi K3 + Fable 则达 SoTA</title>
-      <link>https://fireworks.ai/blog/kimik3-fable</link>
-      <guid isPermaLink="true">https://fireworks.ai/blog/kimik3-fable</guid>
-      <pubDate>Tue, 21 Jul 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Kimi K3 is competitive with Fable; Kimi K3 + Fable is SoTA.</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=fireworks_ai/2be495dfbb28&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=fireworks_ai/2be495dfbb28&amp;lang=en">English</a></p>
-<p>K3 是一个以一小部分成本达到前沿质量的开源模型。更重要的是，它与 Fable 形成可预测的互补，这使得通过路由任务获得最高质量的智能成为可能。</p>
-<p>🧭 <strong>tl;dr：</strong> 我们在约 1,000 个智能体任务上让 Kimi K3（开源）对阵 Fable 5（闭源），发现：</p>
-<ul><li><strong>我们在 K3 与 Fable 之间路由达到了 93% 准确率。</strong></li><li><strong>在长智能体循环上，结果比单用 Fable 成本效益高约 50 倍</strong>，并且在每个用例上成本都持续更低。</li></ul>
-<h2>我们如何度量</h2>
-<p>我们汇总了<strong>各自面向不同种类工作的基准</strong>，让 K3 与 Fable 5 通过同一个 harness。总计约 1,030 个任务，全部在真实智能体循环中运行。</p>
-<table><thead><tr><th>任务类别</th><th>测试内容</th><th>任务数</th></tr></thead><tbody><tr><td>SWE</td><td>真实仓库 bug 修复（SWE-bench 风格）</td><td>460</td></tr><tr><td>Terminal</td><td>长周期智能体运维：安全、密码学、逆向工程、系统管理</td><td>89</td></tr><tr><td>Algorithmic</td><td>LeetCode / AtCoder 风格题目</td><td>100</td></tr><tr><td>Multi-Language</td><td>跨六种语言的实现</td><td>225</td></tr><tr><td>Legal</td><td>法律智能体基准（律师评分任务）</td><td>120</td></tr></tbody></table>
-<p>在在分析结果前，先说明一个概念。<strong>Oracle 路由</strong>是一种测量理论最佳性能的方法：让每个模型都跑一遍任务，然后挑出成本最低的正确选项（即成本/性能上限）。在实用路由器中，你不可能拿多个模型各跑一遍任务。路由器只能预测哪个模型在成本与质量上权衡最好，而说到底那只是个猜测。</p>
-<p>在本研究中，oracle 路由在 72-96% 的任务中选择 K3。这暗示一个近乎完美的路由器或许是可以实现的——只要学会区分日常任务与真正处于前沿长尾的工作。但要下定论，还需要多一个数量级的路由数据和真实世界表现。</p>
-<h2>K3 是一个好模型。</h2>
-<p>从总体结果看，两个模型摆在一起很容易把正面对决判成平局。例如看 SWE 这个代表性基准，K3 得 <strong>92.4%</strong>，Fable 得 <strong>92.6%</strong>。在我们基准测试的五类任务上，两个模型通常都咬在几分之内，Fable 在其编程语言广度（Multi-lang）上略占上风。</p>
-<p><img src="https://cdn.sanity.io/images/pv37i0yn/horizon/3f9d5eb02f573e60a1a3f6a7bd51eb3a719e5961-2628x1246.png?auto=format" alt="按类别的任务解决率"></p>
-<p>图 1 · 按类别的任务解出率。总平均几乎相同；底下各有所长。</p>
-<p>到此为止说一句“大致打平”很容易。真正的新闻是：它们在不同任务类型上各有各的明显更强之处。</p>
-<h2>两个模型胜过一个</h2>
-<p>如果你往单个基准内部看，能看到的远不止头条准确率。拿 SWE 来说，两者整体上不分伯仲。若把 SWE 按问题领域拆开，你能看清各模型的闪光之处。K3 在符号数学与开发工具链上最锋利；Fable 赢在 Web 与数据可视化工作。同样的模式贯穿多语言集——Fable 的广度覆盖 Java、Python 和 C++，而 K3 在 JavaScript 和 Rust 上扳平。</p>
-<p><img src="https://cdn.sanity.io/images/pv37i0yn/horizon/ae9a22d18577dda91a601178e3b0c5391b204714-2592x1266.png?auto=format" alt="SWE 各领域的得分差"></p>
-<p>图 2 · 按 SWE 领域的得分差（K3 减 Fable）。基准整体打平，两者仍逐领域各有专精。</p>
-<p>在终端中的长周期任务——几十轮驱动 shell、摆弄系统——K3 显出了真本事。它清掉了一批 Fable 始终没攻下的任务：7z 哈希、FEAL 密码分析、泄露的密钥、一个真实漏洞、失控的异步作业。</p>
-<p><img src="https://cdn.sanity.io/images/pv37i0yn/horizon/797bcccd28e0dc8791d694f6c70e98b801779c6f-2656x562.png?auto=format" alt="终端任务表现"></p>
-<p>图 3 · 89 个终端任务中，K3 有 11 个独占胜利，Fable 有 7 个，并且整体拿下安全与密码学集群。</p>
-<h2>K3 在 Fireworks 上成本最多可低 50 倍。🫳🎤</h2>
-<p>质量上高水平打平，价格上却相去甚远。</p>
-<p><img src="https://cdn.sanity.io/images/pv37i0yn/horizon/1d49a7185b2217b90ea79569a1f9896eb789df00-2646x1114.png?auto=format" alt="各任务成本对比"></p>
-<p>图 4 · 每任务成本优势。背后有两个因素：token 定价，以及哪个模型跑得更久取决于任务。</p>
-<p>这么大的价差从哪来？token 定价、prompt 缓存和每任务的 effort。以 SWE 为例，K3 比 Fable 卖力得多：每任务约 55 轮、130 万 token，对应 Fable 的 21 轮、13 万。在长终端任务上则反过来：Fable 才是那个兜圈子的，跑到 64 轮、150 万 token（有时直接撞进超时）。</p>
-<p><img src="https://cdn.sanity.io/images/pv37i0yn/horizon/60fd8cd887baceb7fd9f3ec377f324ecc13fd4bb-2672x1178.png?auto=format" alt="模型轮数、token 用量与成本"></p>
-<p>图 5 · 每任务的轮数（线性轴）与 token 数（对数轴）。没有哪个模型全面更精简：K3 的额外功课在 SWE，Fable 在终端任务。注意 token 图的纵轴是任务解出率。</p>
-<p>prompt 缓存把这些 effort 转化为 K3 价格优势的工作做得最多：即便 K3 读十倍的 token，靠缓存命中，SWE 的运行的总成本仍低于 Fable。这中间有取舍。轮数更多的任务通常意味着每次运行墙钟时间更长，即更慢。如果你需要两秒内出答案，这很重要；如果你在后台大规模跑智能体，一张小得多的账单要重要得多。</p>
-<h2>别选模型。要路由。</h2>
-<p>如果你把每个任务发给最胜任它的那个模型，你不会落在两个模型之间，而是落在两者之上。</p>
-<p>在本文的理想路由实验中，逐任务选择模型优于单模型运行：</p>
-<p><img src="https://cdn.sanity.io/images/pv37i0yn/horizon/548853c69538543ca44d3378a9de2216c21e8a16-2596x1278.png?auto=format" alt="逐任务 oracle 路由与单模型对比"></p>
-<p>图 6 · 逐任务 oracle 路由 vs 单独每个模型。绿色标签 = 该类别上相对最佳单模型赢得的分数点。</p>
-<p>oracle 路由器在 72-96% 的任务中选择 K3。以这种方式架构路由器，你得到的整体质量高于任何单用模型，而成本接近只用那个成本优化的模型。</p>
-<p><img src="https://cdn.sanity.io/images/pv37i0yn/horizon/5f1dae8eb31e7680a3f2b947c0b233eb8150338f-2496x1268.png?auto=format" alt="成本优化模型承担的任务比例"></p>
-<p>图 7 · oracle 路由器把每类任务发往何处。像 K3 这样强而成本优化的模型成为默认；高端模型是例外，不是常规。</p>
-<h2>K3 在所有工作类型上都是成本优化的</h2>
-<p>把质量与成本放到同一张图上。蓝色的 K3 在全部五个任务类别中都落在红色 Fable 的左边（成本效益更高的一侧）。准确率你来我往：Fable 在多语言上领先，K3 在终端与法律上领先，其余大致持平。</p>
-<p><img src="https://cdn.sanity.io/images/pv37i0yn/horizon/58222bffed05e76663731130055f39581dce2985-1972x948.png?auto=format" alt="各任务类型的成本与准确率"></p>
-<p>图 8 · 各类别成本（对数轴）vs 准确率。K3 在全部五项中都位于 Fable 左侧、成本更低。垂直间距显示哪个模型在何处更强。</p>
-<h2>单模型是浪费的，也不再是 SoTA</h2>
-<p>Kimi K3 + Fable 一起路由，以最优价格解锁了两者最好的品质。</p>
-<p>单模型供应商、堆 token 的日子正在走向尽头。任务级数据显示，这些模型是价格迥异的专家。最好的 AI 不再出自单一实验室，而是一个模型的混合体。</p>
-<p>这在实践中的含义：</p>
-<ul><li><strong>开源作为默认。</strong> 像 K3 这样成本低 50 倍的开源模型应该是你的基准选项——反正 oracle 会把大多数流量发给它。</li><li><strong>路由器就是你的护城河。</strong> 路由器必须为你的工作负载量身定制，持续学习任务/模型的分工，是你保持领先的最大机会。</li></ul>]]></content:encoded>
     </item>
   </channel>
 </rss>

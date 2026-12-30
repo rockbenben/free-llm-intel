@@ -7,7 +7,306 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-modular_cloud.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Modular: Modular Community Grant Program: Floki, an HTTP Cli…</title>
+      <link>https://www.modular.com/blog/modular-community-grant-program-floki-an-http-client-in-mojo</link>
+      <guid isPermaLink="false">https://www.modular.com/blog/modular-community-grant-program-floki-an-http-client-in-mojo?li=1</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Modular: Modular Community Grant Program: Floki, an HTTP Client in Mojo</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/1527b8466d40&amp;lang=en">English</a></p>
+<p>Mikhail Tavarez</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6b2055dfdea430907d5739a3_Blog-Series-CommunityGrantProgram-V2_%25281%2529.jpeg" alt=""></p>
+<p><em>This post was written by Mikhail Tavarez, a member of the Mojo community whose project, Floki, was sponsored by</em> <a href="https://forum.modular.com/t/introducing-the-modular-community-grant-program/2941"><em>the Modular Community Grant Program</em></a><em>. We love hiring from our community, and Mikhail has since joined us as a Mojo Developer Relations Engineer. The views and implementation details below come from his work on the project as a community contributor.</em></p>
+<h1>Floki, an HTTP Client in Mojo</h1>
+<p>What makes code <em>feel</em> satisfying to write?</p>
+<p>Is it the ability to express exact control over data? Or perhaps writing or consuming an intuitively designed API?</p>
+<p>I’ll try to answer those questions as I walk you through my experience building an HTTP client for Mojo.</p>
+<h2>Where this project came from</h2>
+<p>Back in 2024, I was looking to pick up another language, preferably a systems programming language to expand my toolbelt, as Python has its limitations. After a few months dabbling with Rust, Go, and Gleam, I started hearing about Mojo. It claimed to provide exactly what I was looking for: systems-level control with Pythonic syntax <em>and</em> Python interoperability.</p>
+<p>The first thing I do when trying out a new language is send some web requests and play around with the responses. I'm already familiar with the <code>requests</code> Python library, so let's try it out using Mojo’s interoperability with Python:</p>
+<pre><code class="language-mojo">from std.python import Python
+
+def main() raises:
+   var requests = Python.import_module(&quot;requests&quot;)
+   var response = requests.get(&quot;https://catfact.ninja/fact&quot;)
+   var body = response.json()
+   if response.status_code != 200:
+       print(body)
+       raise Error(&quot;Request failed!&quot;)
+
+   print(body[&quot;fact&quot;])</code></pre>
+<p>Okay, not bad, but what about doing this in pure Mojo? Surely there must be a library for this already (he says about a brand new programming language). As you can probably guess, there wasn't. Not long after that, a fledgling HTTP framework named <code>lightbug_http</code> popped up in the ecosystem. I reached out to the developer who created it and offered to help, and I eventually became one of its primary maintainers.</p>
+<p>After a year or so, life happened, and lightbug was archived. It was an educational experience, but it also showed me just how deep the rabbit hole goes when it comes to sending and serving HTTP requests. I took a break for a few months to work on some other projects with the plan to return to it once Mojo had matured some more. When I came back around to the idea, I really didn't want to re-implement everything from first principles. So, I thought: why not build on one of the most thoroughly tested pieces of software out there instead?</p>
+<h2>Floki: A human-friendly web request client</h2>
+<p>Floki is a Mojo package that provides an HTTP client with an API that takes its cues from Python's <code>requests</code> library. If you've ever used the <code>curl</code> command-line tool, you've already used <code>libcurl</code>, a free, open-source C library for transferring data over networks using URL syntax. Now it powers Floki too!</p>
+<p>Here are a few examples of Floki in action:</p>
+<h3>HTTP Methods</h3>
+<p>Every HTTP method is available both as a free function and as a <code>Session</code> method:</p>
+<pre><code class="language-mojo">import floki
+from floki.session import Session
+
+def main() raises -&gt; None:
+    var r = floki.get(&quot;https://httpbin.org/get&quot;)
+
+    var session = Session()
+    var r2 = session.delete(&quot;https://httpbin.org/delete&quot;)</code></pre>
+<h3>Request bodies: JSON, forms, and more</h3>
+<p>Pass a dictionary literal to send JSON, or wrap it in <code>FormData</code> for</p>
+<p><code>application/x-www-form-urlencoded</code>:</p>
+<pre><code class="language-mojo">import floki
+from floki.forms import FormData
+
+def main() raises -&gt; None:
+    # JSON body (Content-Type: application/json)
+    var r = floki.post(&quot;https://httpbin.org/post&quot;, data={&quot;key&quot;: &quot;value&quot;})
+
+    # Form-encoded body (Content-Type: application/x-www-form-urlencoded)
+    var r2 = floki.post(&quot;https://httpbin.org/post&quot;, data=FormData({&quot;key&quot;: &quot;value&quot;}))</code></pre>
+<p>Raw bytes, file handles, and arbitrary <code>Writable</code> structs can also be sent as the body.</p>
+<h3>Working with responses</h3>
+<p>A <code>Response</code> exposes familiar convenience accessors for the things you'll reach for most: status, headers, and body.</p>
+<pre><code class="language-mojo">import floki
+
+def main() raises -&gt; None:
+    var r = floki.get(&quot;https://httpbin.org/get&quot;)
+
+    # Status checks by class (1xx-5xx), plus the exact `is_ok` (200 only).
+    if r.is_success():        # any 2xx
+        print(r.status.code, r.reason())
+    if r.is_client_error() or r.is_server_error():
+        r.raise_for_status()  # raises HTTPError on a non-2xx response
+
+    # Body as text, raw bytes, or JSON.
+    print(r.as_text())                    # StringSpan over the body
+    var data = r.as_json()                # dynamic JSON, e.g. data[&quot;url&quot;]
+
+    # Headers are looked up case-insensitively.
+    print(r.content_type())            # value of the Content-Type header
+    print(r.header(&quot;x-request-id&quot;, &quot;&lt;none&gt;&quot;))</code></pre>
+<p>For typed JSON, you can deserialize straight into a struct with <code>r.as[T]()</code>:</p>
+<pre><code class="language-mojo">import floki
+
+@fieldwise_init
+struct Todo(Defaultable, Deinitable, Movable):
+    var id: Int
+    var title: String
+
+    def __init__(out self):
+        self.id = 0
+        self.title = &quot;&quot;
+
+def main() raises -&gt; None:
+    var r = floki.get(&quot;https://jsonplaceholder.typicode.com/todos/1&quot;)
+    var todo = r.as[Todo]()
+    print(todo.id, todo.title)</code></pre>
+<p>Small code snippets are great for a quick overview, but what about some practical examples? Check out these demonstrations of Floki being used with other packages from the ecosystem, some of which I've created!</p>
+<p><strong>Minimal curl dupe</strong></p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/6b2aa20a767607b2d9ebe2c3_flurl.gif" alt=""></p>
+<ul><li><a href="https://github.com/thatstoasty/floki/tree/blog-examples/examples/flurl">Link to the project</a>.</li></ul>
+<p>I used <a href="https://github.com/thatstoasty/prism">prism</a> to build a CLI that mirrors a small slice of curl's functionality. Floki performs the web requests in the application.</p>
+<p><strong>HTTP server and client</strong></p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/6b2aa20beeca0ef2d49affe8_server_client.gif" alt=""></p>
+<ul><li><a href="https://github.com/thatstoasty/floki/tree/blog-examples/examples/server_client">Link to the project</a>.</li></ul>
+<p>I used <a href="https://github.com/ehsanmok/flare">flare</a> to create a small web server serving hard-coded user data. Floki sends requests to the server and prints the response bodies.</p>
+<p><strong>HTTP server and SQLite TUI client</strong></p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/6b2aa20c01f869e93c0bbb74_sqlite_tui.gif" alt=""></p>
+<ul><li><a href="https://github.com/thatstoasty/floki/tree/blog-examples/examples/sqlite_tui">Link to the project</a>.</li></ul>
+<p>I used <code>flare</code> to create a small web server serving user data, along with <a href="https://github.com/thatstoasty/slight">slight</a> to create and query a SQLite database. The client is an interactive TUI built with <a href="https://github.com/thatstoasty/banjo">banjo</a> that uses Floki to fetch and display records.</p>
+<h2>How it works</h2>
+<h3>Establishing the foundation via C FFI</h3>
+<p>To make this work, Floki uses Mojo's ability to dynamically load C shared libraries at runtime. Mojo provides a convenient wrapper struct named <code>OwnedDLHandle</code> that manages opening and closing the library handle. Knowing <code>libcurl</code> will be loaded, let's create a more purpose-built interface for calling the functions it provides.</p>
+<pre><code class="language-mojo">from std.ffi import OwnedDLHandle, RTLD, c_int, c_long
+
+comptime CURLcode = c_int
+
+@fieldwise_init
+struct curl(Movable):
+   var handle: OwnedDLHandle
+
+   def __init__(out self) raises:
+       self.handle = OwnedDLHandle(&quot;/path/to/libcurl.so&quot;, RTLD.LAZY)
+
+   def curl_global_init(self, flags: c_long) raises -&gt; CURLcode:
+       return self.handle.get_function[CURLcode](&quot;curl_global_init&quot;)(flags)</code></pre>
+<p>For the sake of brevity, I've pared down the actual implementation. The wrapper struct handles ownership of the handle, and exposes methods to call <code>libcurl</code> functions through.</p>
+<p>However, it's not enough to just be able to call the functions. It's important to ensure that the correct data is passed through. It can be confusing to remember which C types map to which Mojo types, but thankfully the standard library's FFI module comes with most of the type aliases you'll need. The project makes heavy use of them, as well as its own type aliases for the various <code>libcurl</code> types.</p>
+<pre><code class="language-mojo">from std.ffi import OwnedDLHandle, RTLD, c_int, c_long
+
+# Type aliases for curl
+comptime CURL = MutPointer[NoneType, origin=MutUntrackedOrigin]
+&quot;&quot;&quot;Opaque pointer type for CURL easy handles.&quot;&quot;&quot;
+comptime CURLcode = c_int
+&quot;&quot;&quot;Type alias for CURL result codes.&quot;&quot;&quot;
+# ...more type aliases for other types</code></pre>
+<p>When a Mojo program using the package calls any functions that require <code>libcurl</code>, an instance of the FFI wrapper <code>curl</code> struct defined above is created and stored globally for reuse. Callers use the <code>curl_ffi</code> function to get a pointer to the FFI wrapper, and then call the functions they need.</p>
+<p>From here, more specialized structs are built on top of the FFI wrapper to provide a more user-friendly interface for making HTTP requests.</p>
+<p>For example, Floki exclusively uses <code>libcurl</code>'s <code>Easy</code> interface for synchronous transfers, so I included a Mojo interface to guarantee proper resource management using linear types (more on these later). If an <code>Easy</code> handle is opened, it <strong>must</strong> be explicitly closed to free the resources.</p>
+<pre><code class="language-mojo">from mojo_curl.c import curl_ffi, CURL
+
+@explicit_destroy(&quot;The easy handle must be explicitly destroyed by calling `close()` to free resources.&quot;)
+struct Easy(Deinitable where False, Movable):
+   var easy: CURL
+
+   def __init__(out self) raises:
+       self.easy = curl_ffi()[].easy_init()
+
+   def close(deinit self):
+       curl_ffi()[].easy_cleanup(self.easy)
+
+    # the rest of the methods for setting options, performing requests, etc.</code></pre>
+<p>With this, everything is in place to load <code>libcurl</code>, configure it, and start performing HTTP requests!</p>
+<p>All of the FFI bindings are available separately as their own package: <a href="https://github.com/thatstoasty/mojo-curl">mojo-curl</a>.</p>
+<h3>Tying it together</h3>
+<p>The last piece was tying it all together in a <code>Session</code> struct, which holds persistent configuration and applies it to each request's <code>Easy</code> handle: default headers, retry policy, redirects, timeouts, and more.</p>
+<pre><code class="language-mojo">struct Session(Movable):
+    &quot;&quot;&quot;A Session object to manage and persist settings across multiple HTTP requests.&quot;&quot;&quot;
+
+    var easy: Easy
+    &quot;&quot;&quot;Wraps a libcurl easy handle, which is used to configure and perform HTTP requests.&quot;&quot;&quot;
+    var allow_redirects: Bool
+    &quot;&quot;&quot;Whether the session should automatically follow HTTP redirects or not.&quot;&quot;&quot;
+    var headers: Headers
+    &quot;&quot;&quot;Default headers to include in every request.&quot;&quot;&quot;
+    var verbose: Bool
+    &quot;&quot;&quot; Whether libcurl's verbose logging mode is enabled or not.&quot;&quot;&quot;
+    var timeout: Timeout
+    &quot;&quot;&quot;Timeout configuration applied to every request.&quot;&quot;&quot;
+    var retry: Optional[Retry]
+    &quot;&quot;&quot;Retry policy applied to every request made.&quot;&quot;&quot;
+    var proxy: Optional[Proxy]
+    &quot;&quot;&quot;Proxy configuration applied to every request made.&quot;&quot;&quot;
+    var tls: Optional[TLS]
+    &quot;&quot;&quot;TLS/SSL verification settings applied to every request made.&quot;&quot;&quot;
+    var path_as_is: Bool
+    &quot;&quot;&quot;Indicates whether URL paths are sent exactly as given, without collapsing `.` and `..` segments.&quot;&quot;&quot;
+
+    ...
+
+    # get, put, post, patch, etc. methods</code></pre>
+<h2>What was hard</h2>
+<p>Along the way, I ran into my fair share of missing features and bugs:</p>
+<h3>Calling C variadic functions</h3>
+<p>The biggest gap is the inability to call C variadic functions through <code>DLHandle</code>. Take <code>curl_easy_setopt</code>, <code>libcurl</code>'s main configuration function:</p>
+<pre><code class="language-c">CURLcode curl_easy_setopt(CURL *curl, CURLoption option, ...);</code></pre>
+<p>Looks simple enough, but how do I pass variadic arguments from Mojo to C?</p>
+<p>If I statically link <code>libcurl</code> to my Mojo program, I can use <code>external_call</code> against those linked symbols.</p>
+<pre><code class="language-mojo">from std.ffi import external_call, c_int
+
+comptime CURL = MutPointer[NoneType, origin=MutUntrackedOrigin]
+comptime CURLcode = c_int
+comptime CURLoption = c_int
+
+def curl_easy_setopt[T: AnyType, //](curl: CURL, option: CURLoption, parameter: T) -&gt; CURLcode:
+    # CURLcode curl_easy_setopt(CURL *curl, CURLoption option, ...);
+    return external_call[&quot;curl_easy_setopt&quot;, CURLoption, num_fixed_args=1](
+        curl,
+        option,
+        parameter,
+    )</code></pre>
+<p>Unfortunately, there's no equivalent for dynamically loaded libraries. Calling a variadic function through <code>DLHandle</code> fails inside <code>libcurl</code>. So I wrote a small C shim that wraps each variadic call in a fixed-argument function Mojo <em>can</em> call.</p>
+<pre><code class="language-c">CURLcode curl_easy_setopt_long(CURL *curl, CURLoption option, long param) {
+    return curl_easy_setopt(curl, option, param);
+}</code></pre>
+<p>And here's what it looks like in Mojo, along with the failed attempts to call <code>curl_easy_setopt</code> directly.</p>
+<pre><code class="language-mojo">from std.ffi import OwnedDLHandle, c_int, c_long
+
+comptime CURL = MutPointer[NoneType, origin=MutUntrackedOrigin]
+comptime CURLcode = c_int
+comptime CURLoption = c_int
+
+@fieldwise_init
+struct curl(Movable):
+    var handle: OwnedDLHandle
+    var shim_handle: OwnedDLHandle
+
+    # Doesn't work! Fails within libcurl after being called.
+    def curl_easy_setopt[T: AnyType](self, easy: CURL, option: CURLoption, parameter: T) raises -&gt; CURLcode:
+        return self.handle.get_function[CURLcode](&quot;curl_easy_setopt&quot;)(easy, option, parameter)
+
+    # Also doesn't work! Same error as above.
+    def curl_easy_setopt_long(self, easy: CURL, option: CURLoption, parameter: c_long) raises -&gt; CURLcode:
+        return self.handle.get_function[CURLcode](&quot;curl_easy_setopt&quot;)(easy, option, parameter)
+
+    # This works!
+    def curl_shim_easy_setopt_long(self, easy: CURL, option: CURLoption, parameter: c_long) raises -&gt; CURLcode:
+        return self.shim_handle.get_function[CURLcode](&quot;curl_easy_setopt_long&quot;)(easy, option, parameter)</code></pre>
+<p>This makes Floki much less portable because it now depends on two shared libraries instead of one. Most computers will have a version of <code>libcurl</code> already available, but I can't say the same for my shim library. It's not an issue while running Mojo code in a Pixi-managed environment, where both <code>libcurl</code> and the shim are pulled in. However, for a compiled binary, you need to ship the shim alongside your binary, which introduces additional maintenance. Modular is aware of the issue, however, so in the future this will likely be fixed.</p>
+<h3>Mojo project management and packaging</h3>
+<p>Many popular languages of today took years before their project management and packaging stories felt solid, and with Mojo being so new, I think there's room for improvement in this area. A new Mojo project can be started with <code>uv</code> or <code>pixi</code>, but if you opt for <code>uv</code>, it can feel a bit like bolting Mojo onto a python project rather than creating a native Mojo project. For now, <code>pixi</code> is the better option since it can support multi-language projects and pull in other Mojo packages. The good news is Modular is already working on package management updates, and you can follow along with the <a href="https://forum.modular.com/t/open-question-what-would-you-like-to-see-from-a-mojo-package-manager/2799">public discussion on the Modular forum</a>.</p>
+<h2>My thoughts on Mojo</h2>
+<h3>Why Mojo feels good to write</h3>
+<p>Looping back around to the original question: what makes code feel satisfying to write?</p>
+<p>I think it's a combination of a few things. The language syntax, language design decisions, and progressive disclosure of complexity all play a part in that.</p>
+<p><strong>The syntax</strong></p>
+<p>I find Pythonic syntax to look and feel cleaner than most languages. Every additional symbol or keyword adds cognitive load, and Mojo has done a good job of keeping that to a minimum. Mojo makes it possible to write code that is concise, expressive, and performant.</p>
+<p>Let's consider a hypothetical <code>HashMap</code> struct in Mojo and Rust. Is there really a big difference between <code>HashMap.new()</code> and <code>HashMap::new();</code>? In isolation, no. But when reading code in larger codebases, the additional symbols <em>do</em> add mental noise, and that makes it harder to reason about.</p>
+<p>Since Python is my most-used language, Mojo feels slick and familiar, but with the option to dip into more complex features if I need them. Take a look at the minimal code snippet below.</p>
+<pre><code class="language-mojo">def main():
+    var ages = {&quot;alice&quot;: 30, &quot;bob&quot;: 25, &quot;carol&quot;: 35}
+
+    for entry in ages.items():
+        print(t&quot;{entry.key}: {entry.value}&quot;)</code></pre>
+<p>To me it might as well be Python. Much of the knowledge and muscle memory carries over easily. I speak Spanish, but not Portuguese or Italian, yet the shared roots let me understand a fair bit of both. That's how I view the relationship between Mojo and Python.</p>
+<p><strong>Language design decisions</strong></p>
+<p>One thing that always impresses me is how the language has evolved over time. With every release, new features compose naturally with the ones before them.</p>
+<p>Compile-time programming is the best example of this. It's a powerful feature that's <em>easy to reach for</em> and <em>easy to use</em> in Mojo. For example, what would it take to lift this code to run at compile time?</p>
+<pre><code class="language-mojo">def my_add(a: Int, b: Int) -&gt; Int:
+    return a + b + 1
+
+def main():
+    var result = my_add(1, 2)
+    print(result)</code></pre>
+<p>Just swap <code>var</code> for <code>comptime</code>.</p>
+<pre><code class="language-mojo">def my_add(a: Int, b: Int) -&gt; Int:
+    return a + b + 1
+
+def main():
+    comptime result = my_add(1, 2)
+    var runtime_result = my_add(1, 2)
+    print(result, runtime_result)</code></pre>
+<p>The same goes for assertions and loop unrolling. Moving between runtime and compile time feels seamless.</p>
+<pre><code class="language-mojo">comptime word = &quot;Hello!&quot;
+
+def main():
+    for char in word:
+        print(char)
+
+    comptime for char in word:
+        comptime assert char != &quot;!&quot;, &quot;Excitement isn't allowed here.&quot; # code fails to compile due to failing the assertion
+        print(char)</code></pre>
+<p>When all of the features of a language compose well, and are easy to reach for, it's easier to express the exact desired interfaces and contracts with users. I often find myself wishing for certain aspects of Mojo when writing Python code, like linear type support. When the API itself can enforce correct usage, both the library author and its users have less to keep in their heads.</p>
+<p>We touched on linear types earlier. Remember the <code>Easy</code> struct?</p>
+<pre><code class="language-mojo">from mojo_curl.c import curl_ffi, CURL
+
+@explicit_destroy(&quot;The easy handle must be explicitly destroyed by calling `close()` to free resources.&quot;)
+struct Easy(Deinitable where False, Movable):
+   var easy: CURL
+
+   def __init__(out self) raises:
+       self.easy = curl_ffi()[].easy_init()
+
+   def close(deinit self):
+       curl_ffi()[].easy_cleanup(self.easy)
+
+    # the rest of the methods for setting options, performing requests, etc.</code></pre>
+<p>At a high level, linear types are a type system feature that requires every value to be used exactly once. Practically speaking, it means no duplication and no silent deinitialization of the object. For the <code>Easy</code> struct, that means you can't accidentally copy the internal handle, and a user can't compile their code until they make sure that the handle is closed via the <code>close</code> method on every code path.</p>
+<p>As the author, I know that if an <code>Easy</code> handle is opened, it <strong>must</strong> be explicitly closed, so I don't need to worry about the fallout of a user not doing so. As a user, I can't forget to close it. When I'm writing Python code that needs the same behavior, <strong>must</strong> is usually downgraded to <strong>should</strong>, and I have to design defensively around states that I can't assert are invalid. I know we've all added something along the lines of &quot;You <strong>must</strong> call X method after performing Y! ...please?&quot; to documentation before.</p>
+<h2>What's next?</h2>
+<p>In the short term, I'd like to put together a cookbook for common recipes and patterns for using Floki. Well-written documentation is important, but practical examples give a better sense of what using the package looks like, and offer starting points you can copy.</p>
+<p>I'd love to hear ideas on how to improve Floki. Try it out, break it, stress test it, and let me know what gaps you find. Real-world use cases are the best way to harden the project!</p>
+<h2>Acknowledgements</h2>
+<p>I want to thank Modular for supporting my work on Floki with the <a href="https://www.modular.com/blog/nurturing-the-modular-ecosystem-the-modular-community-grant-program">Community Grant Program</a>!</p>
+<h2>Give it a try</h2>
+<p>You can find the installation instructions in the <a href="https://github.com/thatstoasty/floki/blob/main/README.md#adding-the-floki-package-to-your-project">README</a>.</p>
+<ul><li><a href="https://github.com/thatstoasty/floki">Floki: HTTP Client</a></li></ul>
+<p>Come join the party! I'm open to contributions on any of these Mojo projects, including Floki.</p>
+<ul><li><a href="https://github.com/thatstoasty/mojo-curl">mojo-curl: Libcurl bindings</a></li><li><a href="https://github.com/thatstoasty/prism">prism: CLI builder</a></li><li><a href="https://github.com/thatstoasty/mist">mist: Terminal ANSI styling and color</a></li><li><a href="https://github.com/thatstoasty/mog">mog: Terminal styling</a></li><li><a href="https://github.com/thatstoasty/stump">stump: Structured logger</a></li><li><a href="https://github.com/thatstoasty/slight">slight: SQLite bindings</a></li></ul>
+<h2>About me</h2>
+<p>My name is Mikhail Tavarez, and I've been part of the Mojo community since 2024. I spend most of my days at work building internal data services and tooling for data engineers. I'm always available to chat about music, games, books, programming, and whatnot, so feel free to reach out! Thank you to Modular for choosing my project for their grant program; it's been an absolute pleasure to work alongside the team.</p>
+<p>Find me on:</p>
+<ul><li><a href="https://github.com/thatstoasty">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikhail-tavarez-a94750b6/">LinkedIn</a></li></ul>]]></content:encoded>
+    </item>
     <item>
       <title>Modular: Mojo Language Design: The Case for enum and union</title>
       <link>https://www.modular.com/blog/mojo-language-design-the-case-for-enum-and-union</link>
@@ -3828,72 +4127,6 @@ if WarpRole.is_mma():
 <p>BentoML is the open source platform for deploying AI models at scale. Used by more than 10,000 organizations worldwide, BentoML makes it simple to package models, manage dependencies, and deploy to production with confidence. Learn more at <a href="http://bentoml.com/">bentoml.com</a>.</p>
 <h2>About Modular</h2>
 <p>Modular is building unified AI infrastructure. Our Mojo programming language and MAX inference engine enable developers to build high-performance AI on any hardware. Learn more at <a href="http://modular.com/">modular.com</a>.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Modular: The Five Eras of KVCache</title>
-      <link>https://www.modular.com/blog/the-five-eras-of-kvcache</link>
-      <guid isPermaLink="false">https://www.modular.com/blog/the-five-eras-of-kvcache?li=1</guid>
-      <pubDate>Thu, 05 Feb 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/c229d6ecb257&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/c229d6ecb257&amp;lang=en">English</a></p>
-<p>Brian Zhang</p>
-<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6984f903eb465bf32916cf6d_Gemini_Generated_Image_egiucbegiucbegiu.jpeg" alt=""></p>
-<h2>Introduction</h2>
-<p><strong>Key–Value Cache (KV cache/KVCache)</strong> is a foundational building block of modern LLM serving systems. It stores past attention states so the model can generate new tokens efficiently without excessive re-computation.</p>
-<p>There are two phases to LLM inference: <strong>Prefill</strong> and <strong>Decode</strong>. In the Prefill phase, the attention states are computed for each token in the input prompt. In the subsequent Decode phase, new tokens are generated one by one in an autoregressive fashion by attending on the Key-Value associated with previous tokens.</p>
-<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/6984eca926d742f1e540fb6d_autoregressive-downarrows-20260128123257.svg" alt="https://www.nature.com/articles/s41586-023-06647-8"></p>
-<p><a href="https://www.nature.com/articles/s41586-023-06647-8">https://www.nature.com/articles/s41586-023-06647-8</a></p>
-<p>vLLM, SGLang, TensorRT-LLM, and MAX Serve are all built on top of increasingly sophisticated KV cache management. This blog explores the evolution and role of the KV cache in these inference engines</p>
-<h2>Era 0: Pre-GenAI (&lt;2017)</h2>
-<p>Before transformers took over, deep learning was dominated by <em>stateless, feed-forward</em> architectures like ResNet, YOLO, VGG, and Inception. These models did not require persistent state across inference steps, so the concept of a KVCache simply didn’t exist even in inference frameworks like ONNX or TensorRT.</p>
-<h2>Era 1: Continuous KV Cache (2017)</h2>
-<p>The original <a href="https://arxiv.org/pdf/1706.03762">transformer (2017)</a> established the architecture that would eventually dominate ML. This design was a departure from prior models, requiring a KVCache to efficiently keep track of the state associated with each request. Nevertheless, the major step-change in intelligence enabled by transformers more than justified their added complexity.</p>
-<p>At the time, early LLM serving engines implemented KV caches naively:</p>
-<ul><li>For each request, they preallocated a contiguous KV tensor with <code>max_seq_len</code> tokens.</li><li>The storage was <code>2 x num_layers × num_heads × head_dim × max_seq_len</code> per request.</li></ul>
-<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/6984eca93733ef1fa4c63095_continuous_kvcache_%25281%2529.svg" alt=""></p>
-<p>This Contiguous KV cache design was extremely wasteful, but still offered huge performance gains over recomputing attention keys/values for each token:</p>
-<ul><li>✔ Simple</li><li>✘ Memory usage scales aggressively due to the <code>max_seq_len × batch_size</code> factor</li><li>✘ Constrained <code>max_batch_size</code> due to limited memory capacity</li><li>✘ High memory fragmentation due to variable-length requests</li><li>✘ Most request are far shorter than <code>max_seq_len</code>, leaving much wasted capacity</li></ul>
-<p>This was the approach of early inference engines like HuggingFace Transformers.</p>
-<h2>Era 2: PagedAttention (2023)</h2>
-<p>A breakthrough arrived with <a href="https://arxiv.org/abs/2309.06180">PagedAttention</a>, introduced by <strong>vLLM</strong>. The key idea was to borrow <a href="https://en.wikipedia.org/wiki/Page_table">a technique from Operating Systems</a> by allocating KV in fixed-size pages that could be dynamically allocated as sequences grew.</p>
-<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/6984eca9d38ab8fb3945cbba_paged_kvcache.svg" alt=""></p>
-<p><strong>Benefits:</strong></p>
-<ul><li>✔ Dramatically improves memory utilization and reduces fragmentation</li><li>✔ Enables hundreds / thousands of concurrent requests</li><li>✔ Drives up throughput via larger batch sizes</li><li>✔ Allows for efficient KV cache reuse via <a href="https://arxiv.org/pdf/2312.07104">Prefix Caching</a>, a huge throughput multiplier for multi-turn chat workloads</li></ul>
-<p>PagedAttention became the de-facto standard for LLM serving, leading to new inference engines like TensorRT-LLM and SGLang.</p>
-<h2>Era 3: Heterogenous KV Caches (2024)</h2>
-<p>The world of ML and the LLM serving landscape is far more complex now. New optimizations along with modern multimodal and hybrid models require <em>multiple different kinds of state</em>, each with separate caching requirements. In this Era, the term “KV Cache” is being stretched far beyond its original meaning.</p>
-<ol><li><strong>Speculative decoding</strong> accelerates LLM inference by having a small draft model generate multiple tokens ahead and then using a larger target model to verify and accept those tokens in a single pass. With this technique, a separate KV cache needs to be maintained for the draft and target model.</li><li><a href="https://github.com/vllm-project/vllm/pull/9871"><strong>Vision encoders</strong></a> in Vision–Language Models (VLMs) generate large image embeddings that can be cached and reused across requests. While this differs from the traditional notion of a “KV cache” or prefix caching, it follows the same underlying principle of memoizing expensive intermediate states. Models which benefit from this cache include QwenVL and InternVL.</li><li><strong>Quantized KV Cache</strong>: Low precision datatypes like FP8 help reduce the storage requirements of the KV cache and rely on per-tensor/row/block scaling factors to preserve numerical range. This requires the KV cache implementation to also manage memory for these scaling factors.</li><li><strong>Sliding Window Attention (SWA)</strong> limits each token to attend only to the preceding <code>window_size</code> tokens instead of the entire sequence, reducing memory and compute. As a result, KV cache management and prefix caching must track which tokens fall within the current window, making cache hits and evictions more complex than in full attention.</li></ol>
-<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/6984ecaaa581b58f7daac003_image.png" alt="Fig 11. https://arxiv.org/pdf/2503.18292"></p>
-<p>Fig 11. <a href="https://arxiv.org/pdf/2503.18292">https://arxiv.org/pdf/2503.18292</a></p>
-<ol start="5"><li><a href="https://arxiv.org/pdf/2312.00752"><strong>Mamba / State Space Models</strong></a> replaces attention with a recurrent state that updates a single large vector for each new token. This makes prefix caching more complex because serving systems must decide when and how to checkpoint or store the evolving state vector for future reuse.</li><li><strong>Composite Models</strong> are composed of multiple sub-models. For example, it is a common pattern to combine an LLM backbone with an audio decoder. Each of these sub-models may require maintaining separate KV caches.</li><li><strong>Hybrid Models</strong> combine multiple layer types within a single model, which often necessitates maintaining multiple KV caches to handle each layer’s distinct attention or state mechanism. Examples include:</li><li>Sliding Window Attention + Full Attention (Gemma2/3, Ministral, GPT-OSS, Cohere)</li><li>Mamba + Full Attention (Jamba, Bamba, Minimax)</li><li>Local Chunked + Full Attention (Llama4)</li></ol>
-<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/6984ecaae42b0afd0dea3c60_image.png" alt="Fig 1. https://arxiv.org/pdf/2503.18292"></p>
-<p>Fig 1. <a href="https://arxiv.org/pdf/2503.18292">https://arxiv.org/pdf/2503.18292</a></p>
-<p>This list is non-exhaustive. There are a ton of other ideas like <a href="https://arxiv.org/pdf/2408.11039v1">Transfusion</a> for joint text–image generation, <a href="https://developer.nvidia.com/blog/dynamic-memory-compression/">dynamic KV cache compression</a>, <a href="https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/">Cross-Attention</a> (not to be confused with <a href="https://arxiv.org/pdf/2405.12981">Cross-Layer Attention</a>), etc.</p>
-<p>This heterogeneity and diversity of KV cache’s with different shapes, lifetimes, and properties led to the creation of specialized managers in modern LLM serving engines. For example, vLLM has the <a href="https://github.com/vllm-project/vllm/pull/9871">Vision Encoding Cache</a>, <a href="https://github.com/ZZBoom/vllm/blob/c7d93c1a9605767733d9e091d98e4ee5df747565/vllm/model_executor/models/mamba_cache.py">Mamba Cache</a>, etc, in additional to its normal KV cache.</p>
-<p>There are several <strong>challenges</strong> emerging with this design:</p>
-<ul><li>✘ Memory fragmentation due to multiple KV cache managers can lead to small batch sizes</li><li>✘ Challenging to predict at server startup how much memory to allocate per KV cache</li><li>✘ Disjoint Prefix Caching implementations lead to suboptimal cache hit rates</li><li>✘ Diversity makes feature composition challenging</li></ul>
-<h2>Era 4: Distributed KV Cache (2025+)</h2>
-<p>As LLMs grow in size and handle increasing workloads, a single GPU or node becomes insufficient. Now LLM serving and the KV cache is becoming multi-node and distributed, often spanning an entire datacenter. Managing the massive scale of the KV cache requires new techniques as such:</p>
-<ul><li><a href="https://arxiv.org/pdf/2401.09670"><strong>Disaggregated Inference:</strong></a> LLM inference is divided into <strong>Prefill</strong> and <strong>Decode</strong> phases, deployed and scaled on separate model instances to reduce interference and optimize resource usage. A key challenge is efficiently transferring the KV cache from Prefill nodes to Decode nodes. Recently new variants of disaggregation have emerged like <a href="https://blog.vllm.ai/2025/12/15/vllm-epd.html">Encoder Disaggregation</a>.</li><li><a href="https://docs.nvidia.com/dynamo/archive/0.4.0/architecture/kv_cache_routing.html">KV Cache-aware Load Balancing:</a> Request routing prioritizes instances that already hold the relevant KV cache, maximizing <strong>prefix cache hits</strong>. This requires a cluster-wide view of the current state of the KV cache on each of the individual instances.</li><li><a href="https://arxiv.org/pdf/2407.00079v1"><strong>Hierarchical KVCache:</strong></a> To increase KV cache capacity, <strong>cold pages</strong> can be spilled from GPU memory to more abundant CPU RAM or SSD. This extends the effective KV cache size while keeping the hot, frequently accessed pages in GPU memory for low-latency access. The higher latency of loading/storing of KV cache for one model layer from a lower tier of the cache can be hidden by overlapping it with the GPU execution for the prior layer.</li></ul>
-<p>Many new kubernetes-native inference solutions like Nvidia Dynamo, vLLM Production Stack, llm-d, or AIBrix have emerged to tame this complexity. However, distributed LLM inference is still very hard:</p>
-<ul><li>✘ Many existing optimizations or architectures are still incompatible with distributed inference like speculative decoding or VLMs</li><li>✘ Despite the wide availability of open-source solutions, it still requires expert knowledge and a lot of patience to deploy</li><li>✘ Inter-node GPU networking over Infiniband or RoCE is challenging and many libraries like <a href="https://github.com/ai-dynamo/nixl">NIXL</a> are nascent</li><li>✘ There are many inherent problems for large-scale distributed systems such as managing failover, stragglers, hardware defects, auto-scaling, etc</li></ul>
-<h2>Era 5: Unified Hybrid KV Caches (2025+)</h2>
-<p>The next stage is building <strong>unified KV memory systems</strong> where <em>many heterogeneous KV types share a common memory pool</em> rather than isolated allocators. Another overarching theme in this era is striving for <strong>composability between all available optimizations.</strong></p>
-<p>This evolution is happening today!</p>
-<p><strong>Emerging approaches:</strong></p>
-<ol><li><a href="https://arxiv.org/pdf/2503.18292">vLLM / Jenga – Huge Pages + LCM Sizing</a></li><li>Use <strong>huge pages</strong> with sizes chosen as the <strong>least common multiple</strong> of smaller page formats so different KV shapes can co-exist efficiently.</li><li>Unified Prefix Caching design that takes into consideration many KV caches at once to improve balance and hit rate.</li></ol>
-<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/698601a72e69ae512df97049_image.png" alt="Jenga"></p>
-<p>Jenga</p>
-<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/698601a745c32f01551549c3_image.png" alt="Jenga"></p>
-<p>Jenga</p>
-<ol start="2"><li><a href="https://pytorch.org/blog/hybrid-models-meet-sglang-more-than-full-attention/">SGLang – CUDA Virtual Memory</a></li></ol>
-<ol><li>SGLang uses <strong>CUDA Virtual Memory APIs</strong> to dynamically remap device memory and unify different KV regions.</li><li>his enables virtually contiguous but physically scattered KV pages</li></ol>
-<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/6984ecaa3733ef1fa4c63150_image.png" alt="https://pytorch.org/blog/hybrid-models-meet-sglang-more-than-full-attention/"></p>
-<p><a href="https://pytorch.org/blog/hybrid-models-meet-sglang-more-than-full-attention/">https://pytorch.org/blog/hybrid-models-meet-sglang-more-than-full-attention/</a></p>
-<ol><li>Significant effort is also being invested into feature composability. In fact, this is one of the critical tenets of the <a href="https://github.com/sgl-project/sglang/issues/12780">2025Q4 SGLang roadmap</a>. For instance, one should be able to run a VLM model with Speculative Decoding across multiple nodes in a disaggregated setup. This will require long-term software investment and re-architecting core components of the inference engine.</li></ol>
-<h1>Conclusion</h1>
-<p>What began as a simple optimization—caching attention states to avoid recomputation—has evolved into one of the most complex subsystems in modern AI infrastructure. Each era has brought new challenges: memory fragmentation, heterogeneous model architectures, distributed coordination, and now the need for unified systems that compose cleanly across all these dimensions. As new models, optimizations, and hardware emerge, KV cache management will require innovation across all layers of the LLM inference stack from GPU kernels to cluster-scheduling.</p>
-<p>This complexity is precisely why we built <a href="https://www.modular.com/max">MAX</a> with a ground-up approach to KV cache management. Combined with <a href="https://www.modular.com/mojo">Mojo's</a> performance and flexibility, we're building infrastructure that handles today's models while adapting to tomorrow's innovations.</p>
-<p>Interested in how MAX handles KV cache for your workloads? <a href="https://docs.modular.com/max/get-started/">Get started here </a>or <a href="https://www.modular.com/community">join our community</a> to discuss with the team.</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

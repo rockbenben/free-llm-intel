@@ -3,11 +3,104 @@
   <channel>
     <title>通义千问 · 官方动态</title>
     <link>https://github.com/rockbenben/free-llm-intel</link>
-    <description>通义千问 官方博客 / 更新日志归档（最近 50 条，共 42 篇，标题汉化），由 free-llm-intel 定时巡检官方页面生成。</description>
+    <description>通义千问 官方博客 / 更新日志归档（最近 50 条，共 43 篇，标题汉化），由 free-llm-intel 定时巡检官方页面生成。</description>
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-aliyun_qwen.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Qwen-Image-3.5 正式发布：生编一体，百轮如初</title>
+      <link>https://qwen.ai/blog?id=qwen-image-3.5</link>
+      <guid isPermaLink="true">https://qwen.ai/blog?id=qwen-image-3.5</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=aliyun_qwen/05f16bb220d1&amp;lang=zh">中文</a></p>
+<p>今天，阿里巴巴 ATH 正式发布 <strong>Qwen-Image-3.5</strong>，新一代图像生成与编辑一体模型。</p>
+<p>一盘象棋，从上海的弄堂一路下到千军万马的战场。写在纸上的地址逐字变长，孩子的衣着不断变化，一枚棋子又把我们带进另一个世界。先来看这支短片。</p>
+<p><a href="https://www.qianwenai.com/models/qwen-image-3.5">千问AI 平台</a><a href="https://bailian.console.aliyun.com/cn-beijing/model/experience/vision/imageGenerate">百炼体验</a><a href="https://docs.bailian.console.aliyun.com/zh/model-studio/qwen-image-generation-and-editing-api-reference">API 文档</a></p>
+<p>Qwen-Image-3.5 支持文生图、图生图和多轮连续编辑。相比上一代，模型生成图像更快，对指令的理解更准确，也更善于保留画面中不需要改动的部分。从电商和品牌广告到影视分镜、社交媒体创作，这次升级主要带来了四项能力。</p>
+<ul><li><strong>改得稳。</strong> 连续编辑上百轮，仍能保留早先写下的字迹、人物的面貌和背景细节。</li><li><strong>控得准。</strong> 一次最多输入 <strong>10 张参考图</strong>，把人物、商品、道具和场景组合到同一幅画面中。</li><li><strong>出得透。</strong> 直接生成带有透明通道的 <strong>RGBA 图像</strong>，也可以从实景中提取主体，或继续编辑已有的透明素材。</li><li><strong>懂得全。</strong> 原生渲染数十种语言，支持多语种混排和跨市场本地化。智能体模式还可结合联网搜索，为创作补充相关的世界知识。</li></ul>
+<h2>模型亮点</h2>
+<h3>1. 改得稳，百轮编辑稳定如初</h3>
+<p>做一张杂志封面，常常要先试十几套造型，再调整光线、机位和刊名的位置。过去，连续改上三五轮，人物的脸就可能开始走样，原本清晰的文字也渐渐模糊。</p>
+<p>Qwen-Image-3.5 在多轮编辑中能将改动集中在指定区域，让其余部分在上百轮后仍保持像素级的一致性。下面的演示把每一轮的结果按顺序连起来，看看哪些地方在变，哪些细节一直留了下来。</p>
+<p><strong>从一笔一画开始。</strong> 一张纸上，每次只加一个词或一根箭头，逐步梳理出从 R-CNN 到 Mask R-CNN 的发展路线。一幅山水中，先勾勒山石，再层层敷色，最后添上水榭、行人和题款。透过青绿，依然能辨出最初的山势。</p>
+<p>目标检测发展路线图 · 52 轮</p>
+<p>青绿山水《千里江山》· 53 轮</p>
+<p>写到信末，回头看第一行的「亲爱的」。再把目光移到《蒙娜丽莎》的微笑和交叠的双手。一个案例每轮只添一个字，另一个案例连续换装 500 轮，考验的都是模型能否保留一开始就画好的细节。</p>
+<p>逐字写成的家书 · 158 轮</p>
+<p>《蒙娜丽莎》换装 · 500 轮</p>
+<p><strong>让上一轮的变化有下文。</strong> 女儿把苹果面包烤焦了，又重新做了一炉。推箱子时，每次只给一个方向键，下一步能不能走，取决于之前每只箱子停在哪一格。</p>
+<p>父女的第一炉面包 · 100 轮</p>
+<p>推箱子 · 42 轮</p>
+<p>镜头也可以跟着一本杂志从封面拍摄现场走进书店，或是一直停在窗前，看台历逐日翻过 2026 年。前者要在场景变化时认得出同一本杂志，后者要在固定构图中表现一整年的细微变化。</p>
+<p>《FEARLESS》杂志 · 58 轮</p>
+<p>玻璃生态瓶的一年 · 365 轮</p>
+<p><strong>把设计延伸到不同载体。</strong> 水果角色走上饮料包装，花瓶插画变成陶器和织物上的图案。下面四组设计从同一套视觉元素出发，一路试到礼盒、画册和店铺陈列。</p>
+<p>Whimsy 水果品牌 · 55 轮</p>
+<p>Made by Hand 手作设计 · 55 轮</p>
+<p>Las Manos 拼贴海报 · 60 轮</p>
+<p>Cattle Farm 画册 · 55 轮</p>
+<h3>2. 控得准，最多十张参考图一次融合</h3>
+<p>给模特换上指定的红色外套，配好墨镜，再让她站到参考图里的楼梯旁。一张商业照片里，人物、服装、配饰和场景常常来自不同的素材。Qwen-Image-3.5 单次最多接收 <strong>10 张参考图</strong>，在保留各个主体特征的同时，协调它们在画面中的大小、透视和光影。</p>
+<p>下方每幅图的顶部是输入素材，下方是合成结果。点击图片可以查看原图。</p>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/reference-01-21bbe651d197.png?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=ar%2FEctlCqdUE8I8ZrIXGW0GIick%3D"><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/reference-01-85a0f4f3663f.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=wGQT2uEmgjh9L3FMdatvx%2BHHZfc%3D" alt="模特身穿指定红色外套、佩戴墨镜，站在楼梯旁"></a></p>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/reference-02-8fc56b4f945c.png?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=igx4iRRybIS1HGu8gZ8G3t5hWZk%3D"><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/reference-02-c8b7eda0da03.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=17MlubTeKPrYMlGYW7M4M8lodkA%3D" alt="用多件参考家具布置一间采光充足的客厅"></a></p>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/reference-03-e51da2b63b56.png?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=fLJv9PbdXR8mtj%2FXZPJjU%2F%2BpbgA%3D"><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/reference-03-2162d90527fb.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=58ChZ6wWZOB0nb9EvI7uv%2BpXdEc%3D" alt="四只毛色各异的小猫并排坐在沙发上"></a></p>
+<p>五只小狗，五顶不同的帽子，刚好用到十张参考图。在复古海报里，模型还要把人物、画作和图形放进同一套插画风格中。</p>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/reference-04-ba79f87aac51.png?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=Zd8UujtWiSX707QnaqjCxvi1fFI%3D"><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/reference-04-df5daf01d1cd.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=9CAwtJUzey7JmSm%2FY8LpGjLCoWk%3D" alt="五只小狗戴着五顶不同的派对帽"></a></p>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/reference-05-8dbb5088365b.png?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=ce%2F%2FocPmqpXCJ%2FvpY9enaR9yR%2Fk%3D"><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/reference-05-1c8e91107c08.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=g%2B2ntOtD4HMsd%2BnF74EfbKQxGoE%3D" alt="魔术师、孩子和画作组成的复古海报"></a></p>
+<p>从建筑立面、相机零件到多人合影，可以逐一对照素材，看看人物的衣着、产品的结构和场景中的陈设如何保留下来。</p>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/reference-06-c0aed4df6ab2.png?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=H9cQnoeIxKfEvNqD27PoyQ7NrQY%3D"><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/reference-06-a8d325445f9f.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=Osweq2v5wrBUhJ6DWk4xZBZDZjA%3D" alt="四名行人经过带有千问标志的建筑"></a></p>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/reference-07-8ba32f10e6b5.png?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=LBdKWEhtrYVZnALBueLl2q4l1Ts%3D"><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/reference-07-4341843b0d9d.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=3%2BuBIMI8c%2BRUYIHn1QIlbr0k%2FKs%3D" alt="相机、胶卷与黑白照片组成的产品海报"></a></p>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/reference-08-c74c9fb8a8d4.png?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=BM4dS1mejSS5psN%2FCE0nlbs%2Fdpo%3D"><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/reference-08-0ce724dcaf2d.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=4hJzKqqaUvxa7bSsiLD5IKDQsbw%3D" alt="多人参考图合成的客厅合影"></a></p>
+<h3>3. 出得透，原生生成透明图像</h3>
+<p>玻璃茶壶里透出的光、猫耳边细细的绒毛、游戏特效边缘的微光，都很难沿着一条轮廓线剪下来。Qwen-Image-3.5 原生输出 <strong>RGBA 四通道图像</strong>，用 Alpha 通道记录每个像素的透明度。生成的 PNG 可以直接放进海报、演示文稿、网页或游戏引擎。</p>
+<p><strong>从文字生成透明素材。</strong> 从精华液瓶身和水滴，到品牌标志、发光特效、界面图标和角色动作序列，同一模型可以直接生成透明底素材。切换下方背景，就能看清半透明区域的变化。</p>
+<p>使用深色背景查看透明效果</p>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/rgba-09-e23423d18c5f.png?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=q2z7liFZNfUVMQ8qWaaFhOsIL0g%3D"><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/rgba-09-626dc62b7855.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=XJIfW76rQYfP%2BbTCFQAS4JKJnuc%3D" alt="带金色液滴的精华液瓶"></a></p>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/rgba-10-904bc9bcee4a.png?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=%2B99UAy99Uld2fwZ0CpNpMNBGgpc%3D"><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/rgba-10-db5d5feb1d25.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=dOOdn62dwM%2BuzDwJkbxQf8XzDlI%3D" alt="半透明的蓝色水滴"></a></p>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/rgba-11-501b487d5304.png?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=ZJfZoiAG37KqcOKGsnYB1HYDdvE%3D"><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/rgba-11-8f17d4e19047.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=SpK7jqEUm%2B%2FSR1ouCYBWWcYquUI%3D" alt="青岚茶事品牌标志"></a></p>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/rgba-12-00a3553ed832.png?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=XV43MT17rC1qnZ4WWpWNUMZRvgA%3D"><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/rgba-12-eebb612f77d0.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=IhZm%2B4U76EVFkIuOkgChWade6Zg%3D" alt="蓝色发光圆环特效"></a></p>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/rgba-13-8cd5386bc638.png?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=x7rTuGjN0UiRoLySbL82qyl62I8%3D"><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/rgba-13-6d5ba1cc6296.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=dc8Y9AfHi%2FmsFM8YvpfrmQ%2BUZDQ%3D" alt="八枚半透明应用图标"></a></p>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/rgba-14-204eca1fb311.png?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=4erAYs2etcjOx2tREEdC0%2BPENAM%3D"><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/rgba-14-b1289d9e737a.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=%2FPnSn2ZkuSEUB3qr8NF3ZxFYAtI%3D" alt="像素骑士的八帧动作序列"></a></p>
+<p><strong>编辑透明素材，或从实景中提取主体。</strong> 给一组图标换配色，给白猫戴上眼镜和领结，透明背景可以保留。也可以从窗边的照片里单独取出玻璃茶壶，或把草地上的柯基画成游戏角色，再替换它的装备。</p>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/rgba-15-f363177d7172.png?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=CzSHjwqwDgZxzvHcygzOxDspkg4%3D"><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/rgba-15-5fec89011c4a.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=4jVKFDmw9RaU%2BaFVpvv4mYT4TBo%3D" alt="蓝色图标改成金色和粉色"></a></p>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/rgba-16-02f5a38e9613.png?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=75RJiUXRxAkh79DmIt7zKnRUBlQ%3D"><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/rgba-16-0d75ae6f7e8a.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=vQvssEBD9gZ2IVgMLrD%2FySncFac%3D" alt="白猫戴上眼镜和领结的前后对比"></a></p>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/rgba-17-33036f392455.png?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=NGizJXa%2F5raA%2FAFZd%2B7fenVTNCU%3D"><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/rgba-17-a296b31f261d.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=KETik0duPUhDOeVxknxJXa8A9lM%3D" alt="从窗边照片中提取透明玻璃茶壶"></a></p>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/rgba-18-07411b3b5143.png?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=N28Rxi0szbMNiif0VZ9bosBDFIs%3D"><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/rgba-18-078cc12108bb.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=%2BL9p%2FWVAwxPpexrEUSYrPB6QzX0%3D" alt="从柯基照片到两套游戏角色装备"></a></p>
+<p><strong>融合多张参考图，直接输出透明成品。</strong> 下面这组字标用到了巧克力、华夫饼、糖果和宝石等不同材质。每个字符都有自己的纹理，字与字之间的空隙仍然透明。</p>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/rgba-19-7d3128194124.png?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=%2Ba9WOur35k51nVa%2BrnwVoF3tFts%3D"><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/rgba-19-5b1280438aa8.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=IsBIMuW6b6jBuOzQb4G3sitF5VI%3D" alt="十种材质融合成的 Qwen-Image-3.5 透明字标"></a></p>
+<h3>4. 懂得全，多语言渲染与跨市场创作</h3>
+<p>同一句问候，放在设计周的海报上，要和其他九种语言一起排版。放在咖啡店门口的黑板上，又要像店主亲手写下的一样。Qwen-Image-3.5 支持数十种语言的原生文字渲染，包括中文、英语、日语、韩语、西班牙语、葡萄牙语、德语、法语、阿拉伯语和印地语。</p>
+<p><strong>在同一画面中排布多种文字。</strong> 国际展馆的路牌要让来自不同国家的访客看懂方向，设计周海报则把十种语言的问候排进同一张网格。不同文字有各自的字形、行距和阅读方向，还要与载体的材质和光线相协调。</p>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/languages-20-529320a4fe94.png?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=0tWSyOsht7rwgJroL0BQhyXhvfw%3D"><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/languages-20-c37980127e4d.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=UF2k2RtyKTv2%2B73XLm8g%2FhkRu54%3D" alt="国际展馆的多语种路牌"></a></p>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/languages-21-b21bb811f9e1.png?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=6vLCZQkoUV4KTKFh9%2FcVVHHXV6M%3D"><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/languages-21-dc6e6e9cb892.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=eIRSCDutYDIOOfo4lsGEaqNBGCE%3D" alt="十种语言的设计周问候海报"></a></p>
+<p>咖啡包装上的产地和风味、黑板上的品名和价格、菜单里的双语对照，以及旅行海报上的城市和地标，都需要把文字写对、放对，还要理解它们之间的关系。</p>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/languages-22-501033a01c91.png?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=JLiH4TZIUiDrkXFVEh%2BpyFxk0jw%3D"><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/languages-22-3234bb4d44c3.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=O8bPrbTJwuSlNcZJcF3wCcUIAqM%3D" alt="咖啡包装及双语风味卡"></a></p>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/languages-23-d5f90cc18fe0.png?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=XIBAEs8WB%2B6enuNR5k9Lrp3w%2F8s%3D"><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/languages-23-df4778e9b120.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=hScqtggQDgpUyiLf0eAG6VGcY0o%3D" alt="咖啡馆多语种手写黑板"></a></p>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/languages-24-2c9720c579a9.png?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=4CJQ26619TJN2b92L%2BymAqr4MHg%3D"><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/languages-24-7df46bdc7d64.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=MRRxmMfSqZLtlcacxdL3Z3VdgkQ%3D" alt="法语和中文双语菜单"></a></p>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/languages-25-90bdb2eb9d3a.png?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=tKm%2B0MEaIJ4DwoUXFGAYsHd5kyQ%3D"><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/languages-25-841f0078ff19.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=YaXeogehtPkQj9xJnfXrRhC912M%3D" alt="多语种城市旅行路线海报"></a></p>
+<p><strong>从一张母版出发，制作多个市场的版本。</strong> 切换语言时，标题长度、阅读方向和信息层级都会变化。下面五组案例保留了商品、光影与构图，让文案和版式随目标语言调整。</p>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/localization-26-e3cb1e935638.jpeg?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=gIIVWqQLGrgz%2FNuv0gaQqc3pm%2BA%3D"><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/localization-26-d52c7b4a8ec1.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=lrTdKMIs50PtUXUI%2FfAC4ONEt3I%3D" alt="手机广告 · 6 种语言"></a></p>
+<p>手机广告 · 6 种语言</p>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/localization-27-f16f90be1c75.jpeg?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=4XNUJMqu6wrDqtIdchnZ141X4%2Fg%3D"><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/localization-27-2d3e6530598a.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=eJ6155L0rzymiTRZ%2F0C0JHHZ8Sg%3D" alt="运动鞋海报 · 7 种语言"></a></p>
+<p>运动鞋海报 · 7 种语言</p>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/localization-28-13bec536e369.jpeg?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=4kYb85lBmRrWsuMK3ztzd9lafT4%3D"><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/localization-28-cca6de07e4b2.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=6YPmj0xyZeSzYWp39MZwhJodXE8%3D" alt="音乐节海报 · 6 种语言"></a></p>
+<p>音乐节海报 · 6 种语言</p>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/localization-29-334648a82d68.jpeg?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=gp3LCuTwqdtnmdoJ0%2BUZWmbL%2BRw%3D"><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/localization-29-91c550f69a66.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=I9m%2F1VW4GOrRJxty6RgH0JUF%2BQ8%3D" alt="护肤品广告 · 5 种语言"></a></p>
+<p>护肤品广告 · 5 种语言</p>
+<p><a href="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/localization-30-9830b6907713.jpeg?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=zgb08NpKZOgn1YPE%2BVB8AStGns4%3D"><img src="https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/jingqi/qwen-image-3.5/blog/localization-30-442a32cc3c7c.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1830069819&amp;Signature=%2BzCRXuNiBAhlylBnNIVfqlvX0O0%3D" alt="茶饮广告 · 5 种语言"></a></p>
+<p>茶饮广告 · 5 种语言</p>
+<p>从第一张草图到最后一个语言版本，你可以在同一张图上继续打磨，也可以把已经设计好的元素带到新的场景里。欢迎在 <a href="https://bailian.console.aliyun.com/cn-beijing/model/experience/vision/imageGenerate">阿里云百炼</a> 体验 Qwen-Image-3.5，和我们分享你的作品。</p>
+<h2>引用</h2>
+<pre><code class="language-bibtex">@misc{qwenimage35,
+    title = {Qwen-Image-3.5: From Generation to the 100th Edit},
+    url = {https://qwen.ai/blog?id=qwen-image-3.5},
+    author = {{Qwen Team}},
+    month = {Dec},
+    year = {2026}
+}</code></pre>]]></content:encoded>
+    </item>
     <item>
       <title>Qwen-SVG：以纯代码表示统一生成视觉、语言与音频</title>
       <link>https://qwen.ai/blog?id=qwen-svg</link>
