@@ -2259,7 +2259,7 @@ class TestFeedLimitedPageFull(unittest.TestCase):
     默认非零、**真的按默认截了**、范围文案跟着上限走。
     背景：全文单条实测均值 ~12 KB（最长 ~130 KB），200 条 ≈ 3.3 MB 在大陆 ~14 KB/s × 45s
     超时下订不动，所以策略是「保全文、砍数量」而不是「摘要化」（用户明确要全文）。
-    体积兜底见 `RSS_SOFT_CAP`：触发即整源降级成摘要，那是最后一道保险，不是常规路径。
+    体积预算见 `RSS_MERGED_SOFT_CAP` 和 `RSS_SOFT_CAP`：合并流超限时按篇改用摘要，保留全部选中条目。
     想拉更多：`--rss-limit N` / `--rss-vendor-limit N`，或订单厂商源；
     浏览页索引不受 RSS 条数限制，阅读器按需加载 Markdown 全文。
     """

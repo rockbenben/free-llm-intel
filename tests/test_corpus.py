@@ -7099,7 +7099,7 @@ class TestIndexHasSlug(unittest.TestCase):
 
 
 class TestRssSizeCapDegrade(unittest.TestCase):
-    """R3：合并流产物超 RSS_SOFT_CAP 自动降级为首段摘要 + 回源链接。"""
+    """RSS 体积预算与摘要兜底。"""
 
     def test_summarize_short_passthrough(self):
         html = "<p>short</p>"
@@ -7120,47 +7120,49 @@ class TestRssSizeCapDegrade(unittest.TestCase):
         self.assertFalse(out.rstrip().endswith("<a"))
         self.assertNotIn("<a href=", out.split("<a href=\"https://x.test/a\">阅读完整文章")[0])
 
-    def test_merged_feed_degrades_over_cap(self):
-        """注入超大正文，write_rss_feeds 走降级路径：产物含"降级"字样 + 摘要 + 回源链接。"""
-        with tempfile.TemporaryDirectory() as d:
+    def test_merged_feed_summarizes_only_the_article_needed_to_fit(self):
+        from xml.etree import ElementTree as ET
+
+        cap = 12_000
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(crawler_llm_intel, "RSS_MERGED_SOFT_CAP", cap):
             root = Path(d)
             feeds = root / "docs" / "feeds"
             feeds.mkdir(parents=True)
-            old_cap = crawler_llm_intel.RSS_SOFT_CAP
-            try:
-                crawler_llm_intel.RSS_SOFT_CAP = 2000  # 极小阈值触发降级
-                bodies = {}
-                v = crawler_llm_intel.VendorIntel(vendor_id="v", brand="V",
-                                                  homepage="", products=[])
-                arts = []
-                for i in range(1, 5):
-                    url = f"https://v.test/blog/{i}"
-                    slug = ft.url_hash(url)
-                    rel = f"docs/articles/v/{slug}.md"
-                    (root / "docs/articles/v").mkdir(parents=True, exist_ok=True)
-                    ft.write_body_doc(root / rel,
-                                      {"vendor": "v", "title": f"post {i}",
-                                       "url": url, "lang": "zh", "status": "translated"},
-                                      "x" * 3000)
-                    bodies[ft.bodies_key("v", url)] = {
-                        "slug": slug, "en_path": "", "zh_path": rel,
-                        "en_status": "", "zh_status": "translated",
-                        "translator": "native", "title": "", "date": "",
-                        "captured": "", "body_sha": "", "src_lang": "zh"}
-                    arts.append(crawler_llm_intel.Article(
-                        title=f"post {i}", url=url, date=f"2026-01-0{i}",
-                        zh_title=f"文章 {i}"))
-                v.all_news_articles = arts
-                ft.save_bodies(feeds / "bodies.json", bodies)
-                crawler_llm_intel.write_rss_feeds(feeds, [v], "https://x.test/feeds",
-                                                  merged_limit=100)
-                text = (feeds / "llm-news-all.xml").read_text(encoding="utf-8")
-                self.assertIn("正文降级为首段摘要", text)
-                self.assertIn("阅读完整文章", text)
-                # 4 条 * 3000 字 ≈ 12 KB >> 2 KB 阈值 → 应真的降级
-                self.assertLess(len(text.encode("utf-8")), 6000)
-            finally:
-                crawler_llm_intel.RSS_SOFT_CAP = old_cap
+            (root / "docs/articles/v").mkdir(parents=True)
+            bodies = {}
+            v = crawler_llm_intel.VendorIntel(vendor_id="v", brand="V", homepage="", products=[])
+            arts = []
+            for i, chars in enumerate((700, 700, 10_000, 700), start=1):
+                url = f"https://v.test/blog/{i}"
+                slug = ft.url_hash(url)
+                rel = f"docs/articles/v/{slug}.md"
+                ft.write_body_doc(root / rel,
+                                  {"vendor": "v", "title": f"post {i}",
+                                   "url": url, "lang": "zh", "status": "translated"},
+                                  "文" * chars + f"\n\n正文结尾 {i}")
+                bodies[ft.bodies_key("v", url)] = {
+                    "slug": slug, "en_path": "", "zh_path": rel,
+                    "en_status": "", "zh_status": "translated",
+                    "translator": "native", "title": "", "date": "",
+                    "captured": "", "body_sha": "", "src_lang": "zh"}
+                arts.append(crawler_llm_intel.Article(title=f"post {i}", url=url,
+                                                      date=f"2026-01-0{i}", zh_title=f"文章 {i}"))
+            v.all_news_articles = arts
+            ft.save_bodies(feeds / "bodies.json", bodies)
+            crawler_llm_intel.write_rss_feeds(feeds, [v], "https://x.test/feeds")
+
+            data = (feeds / "llm-news-all.xml").read_bytes()
+            self.assertLessEqual(len(data), cap)
+            items = ET.fromstring(data).findall("channel/item")
+            self.assertEqual([item.findtext("guid") for item in items], [a.url for a in reversed(arts)])
+            for i, item in zip((4, 3, 2, 1), items):
+                content = item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded")
+                if i == 3:
+                    self.assertNotIn("正文结尾", content)
+                    self.assertIn('href="https://v.test/blog/3">阅读完整文章', content)
+                    self.assertIn(f"read.html?read=v/{ft.url_hash(arts[2].url)}", content)
+                else:
+                    self.assertIn(f"正文结尾 {i}", content)
 
     def _emit_vendor_feed(self, root, feeds, n_articles, body_size, cap):
         """给单厂商 v 造 n_articles 篇、每篇 body_size 字的中文正文，跑 write_rss_feeds，

@@ -270,18 +270,8 @@ REPO_URL = "https://github.com/rockbenben/free-llm-intel"
 # 提取兜底）。本仓库既然已把这些页面归档成结构化文章，就顺手把它们变成真正可订阅
 # 的源——否则「无官方源的厂商」永远只能靠人肉刷页面。
 RSS_TITLE_MAX = 60      # 标题超过该长度则截断，完整文本移入 description
-#: 合并流最多收录条数；0 = 不限制。策略：feed **保留全文 `<content:encoded>`，
-#: 靠「条目数」而非「摘要化」控体积——订阅者要的是全文，砍摘要不如砍数量。
-#: 上限由体积预算倒推：实测大陆到 GitHub Pages ~14 KB/s、阅读器 45s 超时 → 未压缩
-#: 预算 ≈ 630 KB；全文条目实测均值 ~12 KB（中位 ~6 KB、最长单条 ~130 KB），
-#: gzip 后约 1/3，配合 EdgeOne 大陆加速才放得开这条线。
-#: 2026-10-12 实测：按日期取最近 100 条 ≈ 1.15 MB（gzip 前），仍低于
-#: `RSS_SOFT_CAP`，但余量只剩 ~40%——再往上调要先看那条兜底会不会被触发
-#: （触发即整源降级成摘要，用户明确要全文，不该走到那一步）。
-#: 想临时拉更多：CLI `--rss-limit N`；完整归档始终在 `docs/articles/**`，
-#: 浏览页 reader 也读全文。
-#: 历史：200（2026-10-05 全文进 feed 后定）→ 40 → 30 → 50（2026-10-06，配合
-#: EdgeOne/gzip 放宽）→ 100（2026-10-12，用户要求合并流放宽）。
+#: 合并流最多收录条数；0 = 不限制。CLI `--rss-limit N` 可覆盖。
+#: 优先内嵌全文，超出体积预算时保留条目并按篇改用摘要。
 RSS_MERGED_LIMIT = 100
 #: 单厂商流最多收录条数；0 = 全量归档。够回看一个季度以上。
 #: 实测最长的几家全文页（aliyun_qwen / huggingface / openrouter 这类）条目均值
@@ -291,12 +281,9 @@ RSS_VENDOR_LIMIT = 50
 #: 英文 feed 的 guid 后缀查询串，让中/英条目 guid 不同、阅读器不 dedup；
 #: `<link>` 保持原 URL 干净。中文 feed guid 无后缀（向后兼容旧订阅者）。
 RSS_EN_GUID_SUFFIX = "?li=1"
-#: **兜底**体积上限（字节）：正常情况下上面的收录数已把 feed 压到几百 KB、全文照给，
-#: 这条**不该被触发**。只有极端情况（某厂商正文特别长、30 条仍超 2 MB）才整源降级为
-#: 「首段摘要 + 回源链接」，避免产出完全订不动的巨型 feed。2 MB 相对 630 KB 预算是
-#: 「宁可偶尔降级也不让订阅彻底失败」的最后一道保险，非常规路径。
-#: （曾用 500 KB 作常规降级线 → 合并流被摘要化，用户明确要全文，故改为「收数量 + 高兜底」。）
+#: 未压缩 XML 的体积预算（字节）。合并流尽量多保留全文，单厂商流超限时统一使用摘要。
 RSS_SOFT_CAP = 2_000_000
+RSS_MERGED_SOFT_CAP = 2_500_000
 #: 降级后正文摘要长度（HTML 字符串截断，非严格段落边界）。
 RSS_SUMMARY_CHARS = 500
 
@@ -7329,7 +7316,7 @@ def _rss_cdata(text: str) -> str:
 
 
 def _summarize_html(html: str, url: str, limit: int = RSS_SUMMARY_CHARS) -> str:
-    """合并流超阈值降级：正文截到 limit 字 + 一段"阅读完整文章"回源链接。
+    """生成正文预览：截到 limit 字并附一段"阅读完整文章"回源链接。
 
     截断按 HTML 字符串长度做（不追求段落边界），够"预览一眼 + 跳回原文"
     这个语义即可。
@@ -7913,21 +7900,29 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
 
     def _emit_channel(fname: str, title: str, desc: str, self_url: str,
                       build_date: str, chan_lang: str, build_items, count_items: bool = True) -> None:
-        """写一个 feed：先出全文版，超 RSS_SOFT_CAP 则整源降级重建成摘要版。
-
-        `build_items(degrade: bool) -> list[str]` 由调用方给（决定条目怎么拼、
-        降级时正文怎么截断）。合并流与单厂商流都走这里——体积上限对**所有** feed
-        生效，不再是「单厂商不降级」（那条让大厂商流长到 2–3 MB 同样订不动）。
-        """
+        """生成频道。超出预算时，合并流按篇使用摘要，单厂商流统一使用摘要。"""
         nonlocal files, items, changed
         items_xml = build_items(False)
         selected = fname in ("llm-news-all.xml", "llm-news-all.en.xml")
         text = _rss_channel(title, desc, items_xml, self_url, build_date, lang=chan_lang, selected=selected)
-        if len(text.encode("utf-8")) > RSS_SOFT_CAP:
-            items_xml = build_items(True)
-            suffix = ("（正文降级为首段摘要 + 回源链接）" if chan_lang != "en"
-                      else " (articles truncated to preview + link)")
-            text = _rss_channel(title, desc + suffix, items_xml, self_url,
+        byte_budget = RSS_MERGED_SOFT_CAP if selected else RSS_SOFT_CAP
+        excess = len(text.encode("utf-8")) - byte_budget
+        if excess > 0:
+            previews = build_items(True)
+            if selected:
+                # 先替换节省字节最多的条目，尽可能少动正文。相同节省量时优先保留排在前面的条目。
+                savings = [(len(full.encode("utf-8")) - len(preview.encode("utf-8")), index)
+                           for index, (full, preview) in enumerate(zip(items_xml, previews))]
+                for saved, index in sorted(savings, reverse=True):
+                    if saved <= 0 or excess <= 0:
+                        break
+                    items_xml[index] = previews[index]
+                    excess -= saved
+            else:
+                items_xml = previews
+                desc += ("（正文降级为首段摘要 + 回源链接）" if chan_lang != "en"
+                         else " (articles truncated to preview + link)")
+            text = _rss_channel(title, desc, items_xml, self_url,
                                 build_date, lang=chan_lang, selected=selected)
         files += 1
         if count_items:
@@ -7935,29 +7930,26 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
         changed += _rss_write(out_dir / fname, text)
 
     def _emit_merged(zh: bool) -> None:
-        """合并流（中/英）生成，超 RSS_SOFT_CAP 自动降级为首段摘要 + 回源链接。"""
         rows = picked if zh else picked_en
         # A feed must be rewritten even if every recent item is an announcement.
         if not per_vendor:
             return
 
+        lang = "zh" if zh else "en"
+        vendor_suffix = ".xml" if zh else ".en.xml"
+        entries = [
+            (brand, vid, art, title_zh, _body_html_for(art, vid, bodies, corpus_feeds_dir, lang),
+             _rss_read_links(art, vid, corpus_root, site_base, lang=lang))
+            for brand, vid, art, title_zh in rows
+        ]
+
         def _build(degrade: bool) -> list[str]:
-            out: list[str] = []
-            for brand, vid, art, title_zh in rows:
-                body = _body_html_for(art, vid, bodies, corpus_feeds_dir, "zh" if zh else "en")
-                if degrade and body:
-                    body = _summarize_html(body, art.url)
-                if zh:
-                    out.append(_rss_item(art, title_zh, brand,
-                                        f"{base}/llm-news-{vid}.xml" if base else "",
-                                        content_html=body, kind=kind_for(vid, art, title_zh),
-                                        read_html=_rss_read_links(art, vid, corpus_root, site_base)))
-                else:
-                    out.append(_rss_item(art, title_zh, brand,
-                                        f"{base}/llm-news-{vid}.en.xml" if base else "",
-                                        lang="en", content_html=body, kind=kind_for(vid, art, title_zh),
-                                        read_html=_rss_read_links(art, vid, corpus_root, site_base, lang="en")))
-            return out
+            return [
+                _rss_item(art, title_zh, brand, f"{base}/llm-news-{vid}{vendor_suffix}" if base else "",
+                          lang=lang, content_html=_summarize_html(body, art.url) if degrade else body,
+                          kind=kind_for(vid, art, title_zh), read_html=read_html)
+                for brand, vid, art, title_zh, body, read_html in entries
+            ]
 
         if zh:
             title = "全部厂商 · 精选资讯"
