@@ -901,10 +901,18 @@
       {
         "quote": "Muse Spark Open runs on US-only capacity. The 50% US-only premium is waived, so the rates in that row are what you pay.",
         "url": "https://docs.fireworks.ai/serverless/pricing"
+      },
+      {
+        "quote": "Kimi K3.2 Flash Flex cached input is free ($0.00 per 1M tokens) through January 31, 2027, then returns to $0.003 per 1M tokens. This applies only to Flex, not Standard or Spot.",
+        "url": "https://docs.fireworks.ai/serverless/pricing"
+      },
+      {
+        "quote": "Kimi K3.2 Flash Flex\n$0.15 / $0.00 / $0.60",
+        "url": "https://docs.fireworks.ai/serverless/pricing"
       }
     ],
-    "_summary": "Serverless 价目新增 Kimi K3.2 Flash、Muse Spark Open Ultra-fast Preview、Nemotron 3.5 Super VL；均为付费。",
-    "_updated": "2026-12-31 06:22:07",
+    "_summary": "Kimi K3.2 Flash Flex 缓存输入限时零价至 2027-01-31，输入输出仍按量付费。",
+    "_updated": "2027-01-01 06:29:44",
     "free_models": [
       "`Inkling 2 Small` —— 训练限时免费（截止 2027-01-07）",
       "`GLM-5.3-Flash` —— 训练限时免费（截止 2027-01-07）"
@@ -924,7 +932,7 @@
       ],
       "tip": "训练限时免费（截止 2027-01-07），推理调用另行计费。"
     },
-    "notes": "现行 serverless 价目表中已无 Llama 聊天模型单列（未列名模型按尺寸档位计费）。 新列 Standard 费率（输入/缓存/输出，美元/百万 tokens）：Kimi K3.2 Flash $0.30/$0.006/$1.20；Muse Spark Open Ultra-fast (Preview) $3.125/$0.375/$10.625；NVIDIA Nemotron 3.5 Super VL $0.20/$0.04/$0.50。标准 Muse Spark Open 仅美国容量且免 50% US-only 附加费，Ultra-fast Preview 不限于美国容量。",
+    "notes": "现行 serverless 价目表中已无 Llama 聊天模型单列（未列名模型按尺寸档位计费）。 新列 Standard 费率（输入/缓存/输出，美元/百万 tokens）：Kimi K3.2 Flash $0.30/$0.006/$1.20；Muse Spark Open Ultra-fast (Preview) $3.125/$0.375/$10.625；NVIDIA Nemotron 3.5 Super VL $0.20/$0.04/$0.50。标准 Muse Spark Open 仅美国容量且免 50% US-only 附加费，Ultra-fast Preview 不限于美国容量。 Kimi K3.2 Flash 的 Flex 缓存输入限时为 $0.00/百万 tokens（至 2027-01-31），之后恢复为 $0.003/百万 tokens；仅适用 Flex，不适用 Standard 或 Spot。Flex 输入 $0.15、输出 $0.60/百万 tokens 仍按量付费，不等于免费推理。",
     "preconditions": "常规服务采用预付费积分制，使用时扣减额度。官方定价页已移除免费训练「免信用卡」的说明。",
     "promotions": "Inkling 2 Small 与 GLM-5.3-Flash 免费训练活动截止 2027-01-07。Batch 批处理推理按 Serverless 定价的 5 折计费。",
     "tier_caveats": [
@@ -1456,10 +1464,14 @@
       {
         "quote": "DeepSeek V4.1 Flash 1214$0.14$0.006$0.154",
         "url": "https://inference.net/subscription/"
+      },
+      {
+        "quote": "DeepSeek V4.1 Flash 1214$0.147$0.007$0.161",
+        "url": "https://inference.net/subscription/"
       }
     ],
-    "_summary": "DeepSeek V4.1 Flash 1214 输出定价从 $0.22 降至 $0.154/M tokens。",
-    "_updated": "2026-12-31 06:22:07",
+    "_summary": "DeepSeek V4.1 Flash 1214 按量输入、缓存输入和输出单价均上调，其他权益未见变化。",
+    "_updated": "2027-01-01 06:29:44",
     "free_models": [
       "未核实无需付费的免费推理模型；Inference Pass 是付费订阅。"
     ],
@@ -1472,7 +1484,7 @@
         "onetime"
       ]
     },
-    "notes": "平台已从早期的 Gateway 观测平台转型为托管 Serverless LLM API 平台。提供 OpenAI 兼容端点（`/v1/chat/completions`、`/v1/responses`）以及 Anthropic 原生端点（`/v1/messages`），支持 Prompt Caching，默认开启零数据留存（ZDR）。 广告支持模型涉及向广告合作伙伴分享请求与响应，不等同免费推理。 GLM-5.3 按量价目（每百万 token）为 $0.336 输入 / $0.089 缓存 / $1.96 输出。 DeepSeek V4.1 Flash 1214 当前价目（每百万 tokens）：$0.14 输入、$0.006 缓存、$0.154 输出。",
+    "notes": "平台已从早期的 Gateway 观测平台转型为托管 Serverless LLM API 平台。提供 OpenAI 兼容端点（`/v1/chat/completions`、`/v1/responses`）以及 Anthropic 原生端点（`/v1/messages`），支持 Prompt Caching，默认开启零数据留存（ZDR）。 广告支持模型涉及向广告合作伙伴分享请求与响应，不等同免费推理。 GLM-5.3 按量价目（每百万 token）为 $0.336 输入 / $0.089 缓存 / $1.96 输出。 DeepSeek V4.1 Flash 1214 当前价目（每百万 tokens）：$0.147 输入、$0.007 缓存、$0.161 输出。",
     "preconditions": "注册账号，只有出现 Credits banner 且团队符合资格才可领手机号验证赠额；其他账户须充值或订阅。",
     "promotions": "首次符合资格的付款赠 $5；Inference Pass Starter $20/月、Pro $100/月、Fleet $200/月，均为付费订阅。",
     "tier_caveats": [
@@ -2603,10 +2615,19 @@
       {
         "quote": "1 RPM",
         "url": "https://resource.ppio.com/docs/model/get-start"
+      },
+      {
+        "quote": "为持续优化平台服务效率，聚焦核心产品能力提升，提供更先进、优质、规范的服务，PPIO 派欧云将于 2027 年 1 月 19 日 10:00（北京时间）对部分 LLM 模型进行计划下线处理。**下架模型及相应替换模型列表**如下：",
+        "url": "https://ppio.com/docs/announcement/announcement.md"
+      },
+      {
+        "quote": "| `qwen/qwen3.5-397b-a17b` | 2027-01-19 | `qwen/qwen3.8-flash` |\n| `qwen/qwen3.6-35b-a3b` | 2027-01-19 | `qwen/qwen4-35b-a3b` |",
+        "url": "https://ppio.com/docs/announcement/announcement.md"
       }
     ],
-    "_summary": "未完成实名存在 1 RPM 限制，渠道券仍不等于普遍权益。",
-    "_updated": "2026-12-28 20:41:00",
+    "_summary": "PPIO 公告两款 Qwen 模型的计划下线及替换 ID。",
+    "_updated": "2027-01-01 06:29:44",
+    "notes": "分布式 GPU 云，OpenAI 兼容接口，国内多节点加速。官方已公告将在北京时间 2027-01-19 10:00 下线 `qwen/qwen3.5-397b-a17b`、`qwen/qwen3.6-35b-a3b`，分别建议迁移至 `qwen/qwen3.8-flash`、`qwen/qwen4-35b-a3b`；不代表所有模型下线或免费资格变化。",
     "preconditions": "手机号或支持账号注册；未实名认证调用限 1 RPM，购买资源与部署受限，按量付费。"
   },
   "qiniu": {
@@ -3371,12 +3392,16 @@
       {
         "quote": "New users who sign up under the one-time Free credit offer receive $5 once per user",
         "url": "https://v0.app/docs/pricing#free-credits"
+      },
+      {
+        "quote": "On the Free plan, the daily message limit applies in two ways: members of a free team share 7 messages a day, and each person can send at most 7 messages a day across all their free teams and personal account. Sending stops when either is reached, and both reset at 00:00 UTC.",
+        "url": "https://v0.app/docs/pricing"
       }
     ],
-    "_summary": "新用户一次 $5，存量 Free 仍 $5/月，7条只是每日限制。",
-    "_updated": "2026-12-28 20:40:00",
+    "_summary": "明确 v0 Free 每日 7 条同时包含免费团队共享与个人跨账户两道限制。",
+    "_updated": "2027-01-01 06:29:44",
     "free_models": [
-      "v0 生成：按账户 credits 消耗，每日最多 7 条；不可折算为每月保证 210 次。"
+      "v0 生成：按账户 credits 消耗。免费团队成员合计每天最多 7 条；每人跨所有免费团队及个人账户合计每天最多 7 条，任一上限达到即暂停，两个上限均于 UTC 00:00 重置。不可折算为每月保证 210 次。"
     ],
     "free_quota": "新用户 Free 当前一次性 $5 赠额；存量 Free 保留 $5/月。每日最多 7 条消息只是上限，额度用完即暂停。",
     "guide_meta": {
@@ -3524,12 +3549,16 @@
       {
         "quote": "Free gives you access to Grok Build's core features with limited usage.",
         "url": "https://grok.com/help/account-and-billing/pricing"
+      },
+      {
+        "quote": "grok-5-betaBeta50% off576k\nInput\nList price $2.00, beta price $1.00$2.00$1.00\nCached\nList price $0.20, beta price $0.10$0.20$0.10\nOutput\nList price $6.00, beta price $3.00$6.00$3.00\nLong context ≥ 256k tokens\nInput\nList price $4.00, beta price $2.00$4.00$2.00\nCached\nList price $0.40, beta price $0.20$0.40$0.20\nOutput\nList price $12.00, beta price $6.00$12.00$6.00",
+        "url": "https://docs.grok.com/developers/pricing"
       }
     ],
-    "_summary": "Grok 4.7 为现行 API 旗舰，旧 grok-build-0.1 已退役；原 Cursor 并入 Grok Build，免费工具权益与付费 API 区分。",
-    "_updated": "2026-12-24 07:24:00",
+    "_summary": "Grok 5 Beta 新 API 五折定价与长上下文费率已经公布。",
+    "_updated": "2027-01-01 06:29:44",
     "free_models": [
-      "**API 无免费模型层**：Grok 4.7（500K 上下文，低于 200K 提示 tokens 时输入/缓存/输出 $2/$0.50/$6 每百万 tokens；达到长上下文阈值按 $4/$1/$12）及 4.6、4.5、4.3 均按量付费。Grok Build 专属 4.7 Fast 不属于公开 API，旧 grok-build-0.1 已于 2026-11-19 退役。",
+      "**API 无免费模型层**：`grok-5-beta`（576K 上下文，Beta 期间五折，每百万 tokens 输入/缓存/输出 $1/$0.10/$3；提示 tokens ≥256K 时 $2/$0.20/$6，官方未说明折扣截止）；Grok 4.7（500K 上下文，低于 200K 提示 tokens 时输入/缓存/输出 $2/$0.50/$6 每百万 tokens；达到长上下文阈值按 $4/$1/$12）及 4.6、4.5、4.3 均按量付费。Grok Build 专属 4.7 Fast 不属于公开 API，旧 grok-build-0.1 已于 2026-11-19 退役。",
       "Grok Build 核心功能限量使用；Free 档非通用模型 API 免费额度。"
     ],
     "free_quota": "**Grok API 无公开独立免费额度**：开发者 API 按量充值。**Grok Build Free（原 Cursor）** $0/月，含有限 agent 请求及 Grok Chat，不含 Grok API；统一付费订阅列有 API access，不能视为注册免费额度。",

@@ -376,6 +376,107 @@
       ],
       "summary": "十一月的额度变化较多，重点是活动到期、订阅权益与真实 API 计费的重新划分。通用旗舰、低成本模型和实时多模态接口并行更新，需以期末条件和实际任务成本作决策，而非简单追最新版。"
     },
+    "monthly:2026-12": {
+      "curated_at": "2027-01-01",
+      "curator": "agent",
+      "kind": "monthly",
+      "model": "agent",
+      "monthly_analysis": [
+        {
+          "insight": "七牛 Conatus 指定活动延至 1 月 31 日且原充值条件不变；Kimi 赠券改为首充福利，讯飞年终活动页改列 2.9 元尝鲜包，Groq 主力免费模型限速下调，Jina embeddings-v4 免费 API 限研究及非商用。Gemini 则确认新增实时模型支持免费层。预算应按具体模型、资格、用量和有效期核对，不能按厂商免费标签统算。",
+          "refs": [
+            "change:qiniu:2026-12-31",
+            "change:moonshot_kimi:2026-12-16",
+            "change:iflytek_maas:2026-12-30",
+            "change:groq:2026-12-23",
+            "change:jina_ai:2026-12-27",
+            "change:google_gemini:2026-12-29"
+          ],
+          "topic": "额度与成本"
+        },
+        {
+          "insight": "Grok 5 与 Claude Opus 5.6、Sonnet 5.6 提供新的通用模型对照；GPT-Live-1.2 支持全双工视频，Gemini Live 1 转入正式服务，Qwen-Image-3.5 提供生图与编辑一体化能力，jina-embeddings-v5.1-omni 则侧重多模态嵌入。通用推理、实时交互、图像编辑和检索应建立独立任务集与成本基线。",
+          "refs": [
+            "https://spacexsi.com/news/grok-5",
+            "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+            "https://openai.com/index/introducing-gpt-live-1-2",
+            "https://aistudio.google.com/docs/changelog#12-16-2026",
+            "https://qwen.ai/blog?id=qwen-image-3.5",
+            "https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/"
+          ],
+          "topic": "模型与能力"
+        },
+        {
+          "insight": "长周期 agent 的有效成本取决于记忆策略、检索与缓存、工具执行环境及失败处理。用跨会话实测核对记忆，用不同资料规模的对照实验选择 RAG 或 CAG；开放权重模型的 harness 需要针对行为适配与评估，而文档多层缓存和统一鉴权给出了可复用的生产工程路径。",
+          "refs": [
+            "https://openrouter.ai/blog/tutorials/agent-memory/",
+            "https://openrouter.ai/blog/insights/rag-vs-cag/",
+            "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+            "https://huggingface.co/blog/qwen4-harness-adapters",
+            "https://aws.amazon.com/blogs/machine-learning/high-performance-document-and-image-search-using-a-multi-tiered-cache-with-amazon-bedrock-agentcore-and-amazon-elasticache/",
+            "https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/"
+          ],
+          "topic": "工程趋势"
+        },
+        {
+          "insight": "一月先核对已经公告的迁移与到期安排：硅基流动国内旧 Key 轮转截止 1 月 1 日、旧模型及 Pro 名称从 1 月 8 日起调整；MOSS-VL-Realtime-1.0 计划 1 月 4 日下线；方舟付费 Agent Plan 指定旧模型计划 1 月 5 日、6 日下线。另将 Fireworks 免费训练公告所写 January 7（未注明年份，需核对实际到期）及七牛活动的 1 月 31 日截止纳入预算检查，不把训练或促销当作长期推理额度。",
+          "refs": [
+            "change:siliconflow:2026-12-27",
+            "change:siliconflow:2026-12-29",
+            "change:moss:2026-12-29",
+            "change:volcengine_doubao:2026-12-29",
+            "change:fireworks_ai:2026-12-28",
+            "change:qiniu:2026-12-31"
+          ],
+          "topic": "下月关注"
+        }
+      ],
+      "period": "2026-12",
+      "schema_version": 2,
+      "selected": [
+        {
+          "reason": "用相同的 12 次会话对照四种记忆设计，建立跨会话准确性、旧事实失效及 token 成本的联合验收标准。",
+          "tag": "实测",
+          "url": "https://openrouter.ai/blog/tutorials/agent-memory/"
+        },
+        {
+          "reason": "结合三种文档规模的准确率和成本实验，判断检索式与缓存式上下文各自适用的边界，不靠单纯窗口大小选型。",
+          "tag": "实测",
+          "url": "https://openrouter.ai/blog/insights/rag-vs-cag/"
+        },
+        {
+          "reason": "把开放权重 agent 的 harness 参数与工具调用行为纳入配置和回归测试，而不是只靠更换模型追求稳定性。",
+          "tag": "工程",
+          "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra"
+        },
+        {
+          "reason": "用成对 SWE-bench Pro Hard 测试同时衡量解题率与每项成功任务的输出 token，检验不同推理强度下的适配收益。",
+          "tag": "实测",
+          "url": "https://huggingface.co/blog/qwen4-harness-adapters"
+        },
+        {
+          "reason": "参考从三个奖励领域的独立专家到单一学生模型的完整蒸馏流程，并把教师奖励作弊与跨任务保真纳入验证。",
+          "tag": "工程",
+          "url": "https://www.together.ai/blog/multi-teacher-on-policy-distillation"
+        },
+        {
+          "reason": "采用统一网关管理各后端的入站与出站授权、凭据轮换及签发审计，同时保留按身份和操作限制访问的生产边界。",
+          "tag": "工程",
+          "url": "https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/"
+        },
+        {
+          "reason": "按全文、摘要、页面编码和视觉答案四层设计缓存，减少同一文档在多轮问答中的重复 OCR、栅格化及模型调用。",
+          "tag": "工程",
+          "url": "https://aws.amazon.com/blogs/machine-learning/high-performance-document-and-image-search-using-a-multi-tiered-cache-with-amazon-bedrock-agentcore-and-amazon-elasticache/"
+        },
+        {
+          "reason": "参考单流与并发扫描方法，用自己的长提示词和真实并发测首 token 延迟及输出速度，避免被空载吞吐宣传误导。",
+          "tag": "实测",
+          "url": "https://inference.net/blog/benchmarking-deepseek-v4-1-flash-kimi-k3-serverless-inference/"
+        }
+      ],
+      "summary": "十二月的模型发布从通用旗舰延伸至实时音视频、图像生成与多模态嵌入；免费权益更加分化，限时活动、首充赠券、研究用途与长期免费不可混算。工程侧的重点是按实际工作负载衡量上下文、缓存、推理成本和可靠性，并把工具接口、记忆评估与凭据管理纳入上线标准。"
+    },
     "weekly:2026-W38": {
       "curated_at": "2026-12-24",
       "curator": "agent",
