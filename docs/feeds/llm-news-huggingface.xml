@@ -7,7 +7,14 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Agentic Resource Discovery 1.0 和 Banyan：将代理连接到世界的开放数据</title>
+      <link>https://huggingface.co/blog/agentic-resource-discovery</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/agentic-resource-discovery</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World&apos;s Open Data</description>
+    </item>
     <item>
       <title>Up to 4.5x faster LFM3 on laptops and phones with DFlash2 dr…</title>
       <link>https://huggingface.co/blog/LiquidAI/lfm3-dflash2</link>
@@ -4397,49 +4404,6 @@ TRACKIO_DIR=&quot;$PWD/swarm-results/trackio&quot; uvx trackio show</code></pre>
   --container-args &quot;/repository --served-model-name thinkingmachines/Inkling-2-Mini --host 0.0.0.0 --port 8000 --tool-call-parser inkling --enable-auto-tool-choice --reasoning-parser inkling --max-model-len 262144 --gpu-memory-utilization 0.85 --speculative-config '{\&quot;method\&quot;:\&quot;dspark\&quot;,\&quot;num_speculative_tokens\&quot;:7,\&quot;draft_sample_method\&quot;:\&quot;probabilistic\&quot;}'&quot;</code></pre>
 <p>对线上 endpoint 运行 <code>bench.py</code> 得到单用户 194.9 tok/s，与 Job 中的结果接近；网络往返延迟主要影响首 token 时间，部署环境仍可影响其他指标。</p>
 <p>这次运行的全部内容（<code>PLAN.md</code>、<code>THEORY.md</code>、<code>jobs/driver.py</code>、<code>submit.sh</code>、<code>deploy.sh</code>，以及原始的 <code>ledger-<em>.jsonl</code> 文件）都在 <a href="https://github.com/NielsRogge/inkling-2-mini-hillclimb"><code>NielsRogge/inkling-2-mini-hillclimb</code></a> 中。想在另一个模型上复用这套循环，就把你的候选与对照服务器命令写进一个 <code>configs/plan-</em>.json</code> 文件，然后提交到与目标 endpoint 匹配的任意 HF Jobs GPU 规格上。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>用 CUGA 搭建印度语语音 agent</title>
-      <link>https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga</guid>
-      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：An Indic Voice Agent with CUGA</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/0077e07924e4&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/0077e07924e4&amp;lang=en">English</a></p>
-<p>大多数有用的知识都是用英语写成并数字化的。而需要这些知识的人，大多用自己的地区语言说话和思考，比如 Hindi、Tamil、Telugu、Gujarati、Marathi 等等。许多人更愿意开口说，而不是打字。</p>
-<p>为了弥合这一差距，我们搭建了一个小型语音 agent，用 <a href="https://cuga.dev">CUGA</a> 作为 agent harness。本文介绍这一用例，以及我们从中得到的经验。你可以在 <a href="https://huggingface.co/spaces/ibm-research/cuga-apps">CUGA Apps</a> 中亲自试用。</p>
-<h2>用例：一位农场助手</h2>
-<p>一位农民用自己的语言大声提问：<em>我该怎么分辨好种子和坏种子？</em> agent 会：</p>
-<ol><li><strong>聆听</strong>，把语音转成文字。</li><li><strong>检索</strong>一本 154 页、用英语写成的农业手册。</li><li><strong>回答</strong>，用提问所用的语言说出两到四句话，且只依据手册中的内容。</li><li><strong>朗读</strong>答案并展示来源页码，以便核对。</li></ol>
-<p>如果有人问板球或编程，它会礼貌地把话题引回农业，而不是凭空编造。</p>
-<h2>CUGA 处在什么位置</h2>
-<p><a href="https://cuga.dev">CUGA</a>（ConfigUrable Generalist Agent）是 IBM Research 的开源 agent harness。它负责模型接入、工具管理、状态与 guardrails，因此你只需要写工具和 prompt，而不用去写 agent 循环。在这里，我们把它当作嵌入式 SDK 用在一个小型 Web 应用里，主要做三件事：</p>
-<ul><li><strong>一个 agent，任意模型。</strong> 改一个设置就能在 watsonx 和 OpenAI 之间切换。</li><li><strong>知识引擎。</strong> 解析 PDF、切块、embed，并用 <code>agent.knowledge.search()</code> 在本地检索。</li><li><strong>会话线程。</strong> 每个问题都开一个新线程，这样一个人的语言或上下文永远不会串到另一个人那里。</li></ul>
-<p>核心的设计思路很简单：<strong>CUGA 是一个文本进、文本出的大脑。</strong> 语音只是它外面薄薄的两层。</p>
-<pre><code>audio ──▶ speech-to-text ──▶ knowledge.search ──▶ CUGA (grounded answer) ──▶ text-to-speech ──▶ audio</code></pre>
-<p>由于 agent 只能看到文本，你可以先用纯文本把它构建并测试好，然后再给它加上耳朵和嘴巴。你也可以在不改动 agent 的情况下替换语音提供方。我们支持两种：Sarvam AI 的云端语音 API，由用户的浏览器直接调用；以及在你自己服务器上运行的开源模型（语音识别用 SraVaani，语音合成用 Svara）。</p>
-<h3>难的不是语音</h3>
-<p>加上语音是容易的那部分。难的是<strong>跨语言检索</strong>：一个 Hindi 问题必须能找到一段英文段落。</p>
-<p>检索的原理是把文本转成向量，再找出最近的向量。CUGA 默认的 embedding 模型只支持英语，所以它会把 Hindi 转成几乎不携带任何含义的向量。用它的时候，一个 Hindi 或 Tamil 问题照样能检索出五个段落，但都是错的段落。模型被告知只能依据所给内容作答——这条指令执行得很正确——于是它悄悄地回答“手册里没有涵盖这一点”。每一层的行为都是对的，所以既没有报错，也没有告警。</p>
-<p>解决办法是改用多语言 embedding 模型（我们用的是 <code>intfloat/multilingual-e5-large</code>），这样无论什么语言，相同的含义都会落在相同的位置。概念上很简单，不过要把它接进 CUGA 还是需要一个小小的变通办法（教程中有演示）。做完这一步，一份英文文档就能服务所有语言，你也不需要任何东西的译文副本。</p>
-<p>我们的建议是：在你调整哪怕一个 prompt 之前，先用一种非英语语言向你的 agent 提一个问题，看它能不能找到正确的页面。</p>
-<h3>让它听起来得体，并保持安全</h3>
-<p>有几个小决定，重要性超出了我们的预期：</p>
-<ul><li><strong>为耳朵而写。</strong> Markdown、项目符号、引用标签，以及像“millet (बाजरा)”这样带括号的译名，朗读出来都很别扭。prompt 要求模型不要产出这些东西，而一个轻量的格式化器会在朗读之前清掉漏网的残留。</li><li><strong>让 guardrails 保持廉价。</strong> 简单的输入检查就能拦下明显的跑题问题。如果有漏网的，模型会在回复开头写上 <code>OFF_TOPIC</code>，应用再替换成一句礼貌的引导。不需要第二次 LLM 调用，所以语音链路依然很快。</li><li><strong>让每个答案都有依据。</strong> 模型只能看到检索到的段落，被要求不得使用外部知识，来源页码也会展示给用户。</li><li><strong>把密钥挡在服务器之外。</strong> 选择 Sarvam 方案时，浏览器直接与 Sarvam 通信。服务器只收到文本，永远看不到用户的密钥。</li></ul>
-<h2>试一试</h2>
-<p>你不需要做任何配置就能看到它工作。在 Hugging Face Spaces 上打开 <strong>CUGA Apps</strong> 里的语音 agent，用你的语言问一个农业问题，然后听它的回答：</p>
-<p><strong><a href="https://huggingface.co/spaces/ibm-research/cuga-apps">Hugging Face 上的 CUGA Apps →</a></strong></p>
-<h2>不止农业：为 Bharat 规模化</h2>
-<p>这里的任何东西都不专属于农业。把农业手册换成方案文件、健康提示或法律指南，你就得到另一个助手。换掉语音提供方，你就改变了部署模式——比如为追求速度用云端，或为数据主权用本地部署——而无需重写 agent。</p>
-<p>语音优先、多语言的助手，是数字服务触达那些从未被纯英文文本界面服务好的人群的方式。把它们建立在开放、可审计的 harness 之上，并让答案与人们能够核查的来源绑定，这是它们赢得信任的方式。</p>
-<p>这种方法恰好落在我们与 IBM Bharat Core 共同构建的方向的交汇处。Bharat Core 是构建在 IBM Sovereign Core 之上的优化 AI 栈，专为印度生态设计，用于在本地基础设施上安全地运行 Indic AI 负载。当把一个语音 agent 从原型扩展到安全的企业级应用（比如本地语言的 KYC 系统或多语言政务机器人）时，你需要对数据主权有更强的控制。把 CUGA 灵活的 agent harness 与 Bharat Core 开箱即用的 Indic connectors 和微调模型结合起来，开发者就能构建完全合规、主权可控、契合印度独特语言多样性的 AI 方案。</p>
-<p>如果你在面向印度做规模化构建，可以看看 <strong><a href="https://ibmbharatcore.info/">IBM Bharat Core</a></strong> 上的工作。</p>
-<h2>进一步了解 CUGA</h2>
-<p>刚接触 CUGA？可以从这些地方开始：</p>
-<ul><li><strong><a href="https://cuga.dev">cuga.dev</a></strong>：CUGA 的主页。</li><li><strong><a href="https://github.com/cuga-project/cuga-agent">GitHub 上的 CUGA</a></strong>：开源 harness（Apache 2.0）。给它点星、提交 issue，或者认领一个 good first issue。</li><li><strong><a href="https://docs.cuga.dev">CUGA 文档</a></strong>：安装配置、SDK、knowledge、策略与配置。</li><li><strong><a href="https://github.com/cuga-project/cuga-apps">GitHub 上的 CUGA Apps 应用库</a></strong>：Hugging Face Space 中那些应用的源码。</li></ul>
-<p>可以在浏览器里试用的 Spaces：</p>
-<ul><li><strong><a href="https://huggingface.co/spaces/ibm-research/cuga-agent">CUGA Agent</a></strong>：通用 agent，运行在一个演示用的 CRM 场景上。</li><li><strong><a href="https://huggingface.co/spaces/ibm-research/cuga-apps">CUGA Apps</a></strong>：从一个面板启动多个可用的 CUGA 应用。</li><li><strong><a href="https://huggingface.co/spaces/ibm-research/cuga-policy-playground">CUGA Policy Playground</a></strong>：两个真实运行的 agent 并排，一个有策略，一个没有。</li></ul>
-<p>Hugging Face 博客上的更多 CUGA 文章：</p>
-<ul><li><strong><a href="https://huggingface.co/blog/ibm-research/cuga-on-hugging-face">CUGA on Hugging Face: Democratizing Configurable AI Agents</a></strong>：CUGA 及其可配置推理模式的介绍。</li><li><strong><a href="https://huggingface.co/blog/ibm-research/cuga-apps">Build real agentic apps using CUGA: two dozen working examples on a lightweight harness</a></strong>：本文这个语音 agent 所属的应用库。</li><li><strong><a href="https://huggingface.co/blog/ibm-research/cuga-harness">Same Model, Different Harness: CUGA, Hermes, and Deep Agents — When to Pick CUGA?</a></strong>：当模型不变时，harness 究竟有多重要。</li></ul>]]></content:encoded>
     </item>
   </channel>
 </rss>

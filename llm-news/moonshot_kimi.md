@@ -1,6 +1,6 @@
 # Kimi (月之暗面) 文章归档
 
-> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-31**（标题自动汉化、附发布日期与原文链接）。
+> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2027-01-01**（标题自动汉化、附发布日期与原文链接）。
 > 厂商：Kimi (月之暗面)（`moonshot_kimi`） ｜ [返回订阅源总览](../llm-news-feeds.md)
 
 ## 订阅入口
@@ -21,11 +21,11 @@
 10. [Kimi K2 Thinking](https://www.kimi.com/blog/kimi-k2-thinking)（2025-11-06）
 11. [Kimi-K2-Instruct-0905](https://www.kimi.com/blog/kimi-k2-instruct-0905)（2025-09-05）
 12. [Kimi K2](https://www.kimi.com/blog/kimi-k2)（2025-07-11）
-13. [Kimi-Researcher](https://www.kimi.com/blog/kimi-researcher)（2025-06-20）
+13. [Kimi-Researcher](https://www.kimi.com/blog/kimi-researcher)（2025-06-20） <!--orig:Kimi-Researcher: End-to-End RL Training for Emerging Agentic Capabilities-->
 14. [Kimi-Dev](https://www.kimi.com/blog/kimi-dev)（2025-06-17）
-15. [Kimi-Audio](https://www.kimi.com/blog/kimi-audio)（2025-04-26）
+15. [Kimi-Audio](https://www.kimi.com/blog/kimi-audio)（2025-04-26） <!--orig:Kimi-Audio-->
 16. [Kimina-Prover Preview](https://www.kimi.com/blog/kimina-prover-preview)（2025-04-15）
-17. [Kimi-VL](https://www.kimi.com/blog/kimi-vl)（2025-04-10）
+17. [Kimi-VL](https://www.kimi.com/blog/kimi-vl)（2025-04-10） <!--orig:Kimi-VL Technical Report-->
 18. [Muon 可扩展用于 LLM 训练](https://www.kimi.com/blog/moonlight)（2025-02-23） <!--orig:Muon is Scalable for LLM Training-->
 19. [MoBA：长上下文 LLM 的块注意力混合](https://www.kimi.com/blog/moba)（2025-02-18） <!--orig:MoBA: Mixture of Block Attention for Long-Context LLMs-->
 20. [Kimi k1.5：扩大大语言模型的强化学习规模](https://www.kimi.com/blog/kimi-k1-5)（2025-01-20） <!--orig:Kimi K1.5: Scaling Reinforcement Learning with LLMs-->

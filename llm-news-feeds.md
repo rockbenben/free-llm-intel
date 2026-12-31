@@ -4,7 +4,7 @@
 
 ## 厂商博客 / 更新动态订阅源
 
-> 由 `crawler_llm_intel.py` 自动整理，最近整理：**2026-12-31 06:24:09**。
+> 由 `crawler_llm_intel.py` 自动整理，最近整理：**2027-01-01 06:20:25**。
 >
 > 各厂商的官方博客、工程文章、更新日志**单独维护在此**，不混入 README 的免费额度情报；
 > 每个厂商下方列出从官方 RSS / 博客页**实际抓取的最新文章**（标题自动汉化、附发布日期与原文链接）。
@@ -117,12 +117,12 @@
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-xai_grok.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-xai_grok.xml)
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [让智能体有序协作：一个月内为 Android 完成 6,806 个 PR](https://grok.com/news/how-we-built-grok-android)（2026-12-22）
-  2. [Grok Build 新增 Mac 虚拟机和 Android 模拟器支持](https://grok.com/news/grok-build-adds-mac-vms)（2026-12-17）
-  3. [Grok Build 企业版更新：Windows 虚拟机、自定义 RBAC 等](https://grok.com/news/grok-build-enterprise-updates)（2026-12-16）
-  4. [围绕超级智能重塑软件开发生命周期](https://grok.com/news/reinvent-the-sdlc-around-superintelligence)（2026-12-14）
-  5. [SpaceXSI 获评 IDC MarketScape 智能体编码与软件工程技术领导者](https://grok.com/news/idc-marketscape-leader-agentic-coding-software-engineering-technologies)（2026-12-10）
-  - 📄 完整文章归档（共 129 篇）：[xai_grok.md](llm-news/xai_grok.md)
+  1. [Introducing Grok 5](https://spacexsi.com/news/grok-5)（2026-12-31）
+  2. [让智能体有序协作：一个月内为 Android 完成 6,806 个 PR](https://grok.com/news/how-we-built-grok-android)（2026-12-22）
+  3. [Grok Build 新增 Mac 虚拟机和 Android 模拟器支持](https://grok.com/news/grok-build-adds-mac-vms)（2026-12-17）
+  4. [Grok Build 企业版更新：Windows 虚拟机、自定义 RBAC 等](https://grok.com/news/grok-build-enterprise-updates)（2026-12-16）
+  5. [围绕超级智能重塑软件开发生命周期](https://grok.com/news/reinvent-the-sdlc-around-superintelligence)（2026-12-14）
+  - 📄 完整文章归档（共 130 篇）：[xai_grok.md](llm-news/xai_grok.md)
 
 ### MiniMax (minimax)
 - 页面：[更新日志](https://platform.minimax.cn/docs/release-notes/models)
@@ -199,12 +199,12 @@
   - 📡 RSS/Atom：https://huggingface.co/blog/feed.xml
 - 📡 [官方 RSS](https://huggingface.co/blog/feed.xml)：`https://huggingface.co/blog/feed.xml`
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters](https://huggingface.co/blog/LiquidAI/lfm3-dflash2)（2026-12-21）
-  2. [从提示到行动：Isaac Sim 和 Jetson Orin Nano 中 Microduck 的代理控制](https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck)（2026-12-21）
-  3. [最优秀的 Qwen4 harness 适配器：一个 LoRA 适配器，高效支持各个推理级别的智能体编程](https://huggingface.co/blog/qwen4-harness-adapters)（2026-12-18）
-  4. [使用 NVIDIA Nemotron 3.5 Transcribe 进行阿拉伯语 ASR：提示词语言为何重要](https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts)（2026-12-18）
-  5. [为 Molmo 3 的 vLLM 添加分割和无文本指向功能](https://huggingface.co/blog/allenai/molmo3-vllm)（2026-12-17）
-  - 📄 完整文章归档（共 994 篇）：[huggingface.md](llm-news/huggingface.md)
+  1. [Agentic Resource Discovery 1.0 和 Banyan：将代理连接到世界的开放数据](https://huggingface.co/blog/agentic-resource-discovery)（2026-12-30）
+  2. [Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters](https://huggingface.co/blog/LiquidAI/lfm3-dflash2)（2026-12-21）
+  3. [从提示到行动：Isaac Sim 和 Jetson Orin Nano 中 Microduck 的代理控制](https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck)（2026-12-21）
+  4. [最优秀的 Qwen4 harness 适配器：一个 LoRA 适配器，高效支持各个推理级别的智能体编程](https://huggingface.co/blog/qwen4-harness-adapters)（2026-12-18）
+  5. [使用 NVIDIA Nemotron 3.5 Transcribe 进行阿拉伯语 ASR：提示词语言为何重要](https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts)（2026-12-18）
+  - 📄 完整文章归档（共 995 篇）：[huggingface.md](llm-news/huggingface.md)
 
 ### OpenRouter (openrouter)
 - 📡 [官方 RSS](https://openrouter.ai/blog/feed.xml)：`https://openrouter.ai/blog/feed.xml`
@@ -358,12 +358,12 @@
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-deepinfra.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-deepinfra.xml)
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [私人 LLM 托管：最佳开放权重提供商 (2027)](https://deepinfra.com/blog/private-llm-hosting-open-weight-models)（2026-12-30）
-  2. [2026 年适用于文档处理智能体的最佳视觉、OCR 与嵌入 API](https://deepinfra.com/blog/vision-ocr-embedding-apis-document-agents)（2026-12-29）
-  3. [LLM 推理的美国数据驻留：2026 年如何让提示词留在美国境内](https://deepinfra.com/blog/us-data-residency-llm-inference)（2026-12-29）
-  4. [2026 年为客户建设及运营自有 GPU 集群的最佳托管服务商](https://deepinfra.com/blog/managed-gpu-cluster-providers-you-own)（2026-12-29）
-  5. [2026 年实时语音智能体低延迟 LLM API 对比](https://deepinfra.com/blog/low-latency-llm-apis-real-time-voice-agents)（2026-12-29）
-  - 📄 完整文章归档（共 92 篇）：[deepinfra.md](llm-news/deepinfra.md)
+  1. [最佳 GLM-5.4 API 提供商 (2027)：价格、背景和数据术语](https://deepinfra.com/blog/best-glm-5-4-api-providers)（2026-12-31）
+  2. [GLM-5.4：模型概述和 API 指南（循环 Transformer、定价）](https://deepinfra.com/blog/glm-5-4-model-overview)（2026-12-31）
+  3. [GLM-5.4 API 基准：每项任务的成本、价格和可靠性](https://deepinfra.com/blog/glm-5-4-api-benchmarks)（2026-12-31）
+  4. [GLM-5.4 定价：API 成本、提供商和 5 个场景](https://deepinfra.com/blog/glm-5-4-provider-pricing-guide)（2026-12-31）
+  5. [DeepInfra 上的 GLM-5.4：定价、规格和 API](https://deepinfra.com/blog/glm-5-4-deepinfra)（2026-12-31）
+  - 📄 完整文章归档（共 97 篇）：[deepinfra.md](llm-news/deepinfra.md)
 
 ### Modular (modular_cloud)
 - 📡 [官方 RSS](https://www.modular.com/blog/rss.xml)：`https://www.modular.com/blog/rss.xml`

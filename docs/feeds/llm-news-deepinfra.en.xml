@@ -7,7 +7,421 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-deepinfra.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Best GLM-5.4 API Providers (2027): Price, Context and Data T…</title>
+      <link>https://deepinfra.com/blog/best-glm-5-4-api-providers</link>
+      <guid isPermaLink="false">https://deepinfra.com/blog/best-glm-5-4-api-providers?li=1</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Best GLM-5.4 API Providers (2027): Price, Context and Data Terms</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/247c1ef5d30a&amp;lang=en">English</a></p>
+<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/best-glm-5-4-api-providers-header.png" alt="Best GLM-5.4 API Providers (2027): Price, Context and Data Terms"></p>
+<h2>Summary of the Best GLM-5.4 Providers</h2>
+<table><thead><tr><th>Provider</th><th>Best for</th></tr></thead><tbody><tr><td><strong>DeepInfra</strong></td><td>About 15% below Z.ai’s own API on input, output and cached input. Also: zero data retention, and the fifth-lowest cost per Intelligence Index task of 21 providers on Artificial Analysis</td></tr><tr><td>Z.ai (first party)</td><td>Direct access from the model’s developer</td></tr><tr><td>Thinking Machines</td><td>An fp4 endpoint on OpenRouter at $0.24 input and $2.00 output</td></tr><tr><td>InferenceNet, Pearl Research, Morph, River</td><td>OpenRouter hosts priced between Thinking Machines and DeepInfra</td></tr><tr><td>Friendli</td><td>The same per-token price as DeepInfra</td></tr><tr><td>Amazon Bedrock, Baseten, Modal and others</td><td>Teams already on those platforms, at Z.ai’s list price or close to it</td></tr><tr><td>OpenRouter</td><td>One API key across many hosts, with automatic failover</td></tr></tbody></table>
+<p><strong>On DeepInfra, as of 2026-12-30:</strong></p>
+<table><thead><tr><th>Model</th><th>Input / 1M</th><th>Output / 1M</th><th>Cached input / 1M</th></tr></thead><tbody><tr><td>GLM-5.4</td><td>$1.19</td><td>$3.74</td><td>$0.221</td></tr></tbody></table>
+<ul><li><strong>Against Z.ai’s own API ($1.40 / $4.40 / $0.26 on OpenRouter):</strong> DeepInfra is about 15% lower on input, output and cached input.</li><li><strong>On Artificial Analysis (December 30, 2026):</strong> DeepInfra has the fifth-lowest <a href="https://deepinfra.com/blog/glm-5-4-api-benchmarks">cost per Intelligence Index task</a> among the 21 providers it tracks, at $5.49 per task. Z.ai’s own pricing works out to $9.25.</li></ul>
+<p>GLM-5.4 is Z.ai’s flagship open-weight model, released in December 2026. It’s a mixture-of-experts model with 744B total and 40B active parameters. It’s the first built on Z.ai’s <a href="https://deepinfra.com/blog/glm-5-4-model-overview">Loop Transformer architecture</a>, which runs 28 layers of the GLM-5 base twice. Z.ai claims “intelligence comparable to 2T-3T parameter models”. That’s the vendor’s claim, not an independent result.</p>
+<p>It takes text, image and video input and outputs text. On Artificial Analysis’s Intelligence Index, GLM-5.4 (Max) scores 37, fifth of 22 models in AA’s comparison set. AA calls that “well above average” among open-weight models over 150B parameters, where the median is 30.</p>
+<p>Reasoning is always on. You control it with <code>reasoning_effort</code> (<code>low</code>, <code>high</code> or the default <code>max</code>), and reasoning tokens count as output. So the output price, and how you set the effort, <a href="https://deepinfra.com/blog/glm-5-4-provider-pricing-guide">shape the bill</a> more than the headline input rate.</p>
+<p>This guide compares where you can run GLM-5.4 on what decides the choice: price, context, output limits, caching and data terms. Prices come from DeepInfra’s own model page and from OpenRouter’s endpoint listings, both checked December 30, 2026.</p>
+<h2>Hosted API Providers</h2>
+<h3>1. DeepInfra</h3>
+<p><a href="https://deepinfra.com/blog/glm-5-4-deepinfra">DeepInfra serves GLM-5.4</a> on an OpenAI-compatible API at about 15% below Z.ai’s own API price.</p>
+<p><strong>Pricing as of 2026-12-30:</strong></p>
+<table><thead><tr><th>Model</th><th>Input / 1M</th><th>Output / 1M</th><th>Cached input / 1M</th></tr></thead><tbody><tr><td>GLM-5.4</td><td>$1.19</td><td>$3.74</td><td>$0.221</td></tr></tbody></table>
+<p><strong>What a typical call costs</strong> (10,000 input and 2,000 output tokens):</p>
+<table><thead><tr><th>Case</th><th>Per call</th><th>Per 1,000 calls</th></tr></thead><tbody><tr><td>No cache</td><td>$0.01938</td><td>$19.38</td></tr><tr><td>8,000 of the 10,000 input tokens cached</td><td>$0.011628</td><td>about $11.63</td></tr></tbody></table>
+<p>Reasoning tokens count as output. Artificial Analysis measured about 86,900 output tokens per Intelligence Index task at <code>max</code> effort, so set <code>reasoning_effort</code> to <code>low</code> or <code>high</code> for routine calls.</p>
+<p><strong>Key features:</strong></p>
+<ul><li><strong>Context and output:</strong> a 1,000,000-token context window and a 131,072-token max output.</li><li><strong>Input:</strong> text, image and video.</li><li><strong>Zero data retention:</strong> prompts and outputs aren’t stored.</li><li><strong>API features:</strong> tool calling, JSON mode and structured output. The model is tagged Claude Code native.</li><li><strong>Reasoning control:</strong> <code>reasoning_effort</code> <code>low</code>, <code>high</code> or <code>max</code> (default). Z.ai’s model card warns of long thinking loops on some prompts and recommends temperature 1.0 and top_p 0.95. In multi-turn chats, send <code>reasoning_content</code> back.</li><li><strong>Compliance:</strong> SOC 2 compliant, ISO 27001 compliant, GDPR compliant, HIPAA compliant (BAA on annual contracts).</li><li><strong>Quantization:</strong> fp4.</li></ul>
+<p><strong>Model ID:</strong> <code>zai-org/GLM-5.4</code></p>
+<pre><code>from openai import OpenAI
+
+client = OpenAI(base_url=&quot;https://api.deepinfra.com/v1/openai&quot;, api_key=&quot;$DEEPINFRA_API_KEY&quot;)
+resp = client.chat.completions.create(
+    model=&quot;zai-org/GLM-5.4&quot;,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Review this function and list the bugs.&quot;}],
+    reasoning_effort=&quot;high&quot;,
+    temperature=1.0,
+    top_p=0.95,
+    max_tokens=16384,
+)
+print(resp.choices[0].message.content)</code></pre>
+<p>DeepInfra fits when you want GLM-5.4 about 15% below the model maker’s price, from a provider whose costs Artificial Analysis measures as the fifth-lowest per task, with zero retention and the compliance paperwork in place. Try <a href="https://deepinfra.com/zai-org/GLM-5.4">GLM-5.4 on DeepInfra</a>, and see <a href="https://deepinfra.com/pricing">pricing</a>.</p>
+<h3>2. Z.ai (first party)</h3>
+<p>Z.ai, the model’s developer, serves GLM-5.4 at $1.40 input, $0.26 cached input and $4.40 output per 1M tokens (fp8; listed on OpenRouter, December 30, 2026). Most other hosts on OpenRouter sit at that same $1.40 / $4.40.</p>
+<p><strong>Best for:</strong> first-party access straight from the developer.</p>
+<h3>3. Thinking Machines</h3>
+<p>Thinking Machines lists GLM-5.4 on OpenRouter at $0.24 input and $2.00 output per 1M tokens, with cached input also at $0.24 (fp4, December 30, 2026). Both rates are below DeepInfra’s. Its cached-input rate is the same as its uncached input, so prompt caching doesn’t lower the bill there.</p>
+<p><strong>Best for:</strong> teams already using Thinking Machines’ platform.</p>
+<h3>4. InferenceNet, Pearl Research, Morph and River</h3>
+<p>Four more hosts list GLM-5.4 on OpenRouter below DeepInfra’s price. All prices are per 1M tokens, December 30, 2026:</p>
+<table><thead><tr><th>Host</th><th>Input</th><th>Output</th><th>Cached input</th><th>Quantization</th><th>Context</th></tr></thead><tbody><tr><td>InferenceNet</td><td>$0.90</td><td>$2.40</td><td>$0.19</td><td>fp4</td><td>1,048,576</td></tr><tr><td>Pearl Research</td><td>$1.08</td><td>$3.40</td><td>$0.18</td><td>fp8</td><td>1,048,576</td></tr><tr><td>Morph</td><td>$1.12</td><td>$3.50</td><td>$0.18</td><td>nvfp4</td><td>1,048,576</td></tr><tr><td>River</td><td>$1.12</td><td>$3.52</td><td>$0.208</td><td>Not stated</td><td>262,144</td></tr></tbody></table>
+<p>River caps context at 262,144 tokens. Morph also lists a separate higher-priced variant at $1.60 / $5.00.</p>
+<p><strong>Best for:</strong> teams already routing through these hosts on OpenRouter.</p>
+<h3>5. Friendli</h3>
+<p>Friendli lists GLM-5.4 at $1.19 input, $0.221 cached and $3.74 output per 1M tokens on OpenRouter (December 30, 2026), the same as DeepInfra.</p>
+<p><strong>Best for:</strong> teams already on Friendli’s platform.</p>
+<h3>6. Amazon Bedrock, Baseten, Modal and Other Platforms</h3>
+<p>A long list of platforms serve GLM-5.4 at or near Z.ai’s list price. Prices are as listed on OpenRouter, December 30, 2026:</p>
+<ul><li><strong>At $1.20 / $4.00:</strong> Reka, Wafer, Inworld and PrimeIntellect.</li><li><strong>At $1.40 / $4.40:</strong> Amazon Bedrock (global), Baseten, Modal, Crusoe, Doubleword, Venice, Parasail and Mistral.</li><li><strong>Higher regional rates:</strong> Amazon Bedrock US and Doubleword EU at $1.54 / $4.84.</li><li><strong>Higher still:</strong> Alibaba at $1.61 / $5.06, and Inferact vLLM at $1.39 input and $6.50 output.</li></ul>
+<p><strong>Best for:</strong> teams that want to stay on a cloud or platform they already use.</p>
+<h3>7. OpenRouter</h3>
+<p>OpenRouter routes GLM-5.4 requests across 27 endpoints. It passes through each provider’s price without markup and charges a 5.5% fee on card credit purchases (<a href="https://openrouter.ai/docs/faq">FAQ</a>). Context and max output vary by the host behind it, from 262,144 to 1,048,576 tokens of context.</p>
+<p><strong>Best for:</strong> one API key across many hosts, with automatic failover.</p>
+<h2>How the Providers Compare</h2>
+<table><thead><tr><th>Provider</th><th>Input / 1M</th><th>Cached / 1M</th><th>Output / 1M</th><th>Context</th><th>Max output</th><th>Data terms</th></tr></thead><tbody><tr><td>Thinking Machines</td><td>$0.24</td><td>$0.24</td><td>$2.00</td><td>1,048,576</td><td>943,718</td><td>See its terms</td></tr><tr><td>InferenceNet</td><td>$0.90</td><td>$0.19</td><td>$2.40</td><td>1,048,576</td><td>943,718</td><td>See its terms</td></tr><tr><td>Pearl Research</td><td>$1.08</td><td>$0.18</td><td>$3.40</td><td>1,048,576</td><td>943,718</td><td>See its terms</td></tr><tr><td>Morph</td><td>$1.12</td><td>$0.18</td><td>$3.50</td><td>1,048,576</td><td>943,718</td><td>See its terms</td></tr><tr><td>River</td><td>$1.12</td><td>$0.208</td><td>$3.52</td><td>262,144</td><td>131,072</td><td>See its terms</td></tr><tr><td><strong>DeepInfra</strong></td><td><strong>$1.19</strong></td><td><strong>$0.221</strong></td><td><strong>$3.74</strong></td><td><strong>1,000,000</strong></td><td><strong>131,072</strong></td><td><strong>Zero retention</strong></td></tr><tr><td>Friendli</td><td>$1.19</td><td>$0.221</td><td>$3.74</td><td>1,048,576</td><td>943,718</td><td>See its terms</td></tr><tr><td>Reka, Wafer, Inworld, PrimeIntellect</td><td>$1.20</td><td>$0.22</td><td>$4.00</td><td>1,048,576</td><td>131,072–943,718</td><td>See their terms</td></tr><tr><td>Z.ai (first party)</td><td>$1.40</td><td>$0.26</td><td>$4.40</td><td>1,048,576</td><td>131,072</td><td>See Z.ai’s terms</td></tr><tr><td>Amazon Bedrock (global), Baseten, Modal, others</td><td>$1.40</td><td>$0.18–$0.26</td><td>$4.40</td><td>1,048,576</td><td>131,072–943,718</td><td>See their terms</td></tr><tr><td>OpenRouter</td><td>Provider’s price, plus 5.5% card fee</td><td></td><td></td><td>Varies by host</td><td>Varies by host</td><td>Per provider</td></tr></tbody></table>
+<p><em>DeepInfra prices from its model page and API. All other prices, contexts and max outputs are as listed on OpenRouter’s GLM-5.4 endpoints. All checked December 30, 2026.</em></p>
+<h2>About the License</h2>
+<p>GLM-5.4’s weights are public on <a href="https://huggingface.co/zai-org/GLM-5.4">Hugging Face</a> under the GLM-5.4 License (MIT-style, with an added condition for large hosting providers). Read the license on the model card before you build on it.</p>
+<p>Self-hosting a 744B-parameter model needs a multi-GPU server, so a hosted API is the simpler path for production traffic.</p>
+<h2>Pick by Situation</h2>
+<ul><li><strong>You want GLM-5.4 below the model maker’s price, with zero retention and compliance in place:</strong> DeepInfra, about 15% below Z.ai’s own API.</li><li><strong>You want direct access from the developer:</strong> Z.ai.</li><li><strong>You already build on Amazon Bedrock, Baseten, Modal or another platform on the list:</strong> its GLM-5.4 endpoint keeps you on your platform.</li><li><strong>You want one key across many hosts:</strong> OpenRouter.</li></ul>
+<h2>Final Thoughts</h2>
+<p>GLM-5.4 always reasons, so output tokens and <code>reasoning_effort</code> shape the bill more than the headline input rate. Several hosts list it below DeepInfra on OpenRouter. DeepInfra’s case is the whole package:</p>
+<ul><li>about 15% below Z.ai’s own API on input, output and cached input;</li><li>the fifth-lowest cost per Intelligence Index task among 21 providers on Artificial Analysis (December 30, 2026);</li><li>zero data retention;</li><li>SOC 2, ISO 27001, GDPR and HIPAA compliance (BAA on annual contracts).</li></ul>
+<h3>The Best Overall Solution</h3>
+<p>For most teams that want GLM-5.4 on a provider with zero retention and compliance in place, DeepInfra is the place to start.</p>
+<table><thead><tr><th>Model</th><th>Price per 1M tokens (input / cached / output, as of 2026-12-30)</th><th>Context</th><th>Model ID</th></tr></thead><tbody><tr><td>GLM-5.4</td><td>$1.19 / $0.221 / $3.74</td><td>1,000,000</td><td><code>zai-org/GLM-5.4</code></td></tr></tbody></table>
+<p>Start with GLM-5.4 on DeepInfra.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>GLM-5.4: Model Overview &amp; API Guide (Loop Transformer, Prici…</title>
+      <link>https://deepinfra.com/blog/glm-5-4-model-overview</link>
+      <guid isPermaLink="false">https://deepinfra.com/blog/glm-5-4-model-overview?li=1</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: GLM-5.4: Model Overview &amp; API Guide (Loop Transformer, Pricing)</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/753322ed41f1&amp;lang=en">English</a></p>
+<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/glm-5-4-model-overview-header.png" alt="GLM-5.4: Model Overview &amp; API Guide (Loop Transformer, Pricing)"></p>
+<p><a href="https://deepinfra.com/zai-org/GLM-5.4">GLM-5.4</a> is Z.ai’s flagship model and the first built on its Loop Transformer architecture. It runs a shared block of 28 layers twice per forward pass, which gives it more depth without adding parameters: 744B in total, 40B active per token. It takes text, images and video as input, returns text, and has a 1,000,000-token context window.</p>
+<p>DeepInfra serves GLM-5.4 at fp4 with zero data retention, through an OpenAI-compatible API. It is available now on DeepInfra at $1.19 per million input tokens and $3.74 per million output tokens. For text-only work, <a href="https://deepinfra.com/zai-org/GLM-5.3">GLM-5.3</a> costs less, and <a href="https://deepinfra.com/zai-org/GLM-5.3-Flash">GLM-5.3-Flash</a> is the low-cost tier, with image and video input of its own.</p>
+<p>Model string: <strong><code>zai-org/GLM-5.4</code></strong></p>
+<h2>What changed from GLM-5.3</h2>
+<p>GLM-5.3 shipped in August 2026 as a text-only model; our <a href="https://deepinfra.com/blog/glm-5-3-model-integration-guide">GLM-5.3 integration guide</a> covers it. Z.ai released GLM-5.4 in December 2026. The claims below are Z.ai’s own unless marked otherwise.</p>
+<ul><li><strong>A new architecture.</strong> GLM-5.4 reuses 28 layers of the GLM-5 base model across two passes instead of stacking more layers. Z.ai says this reaches “intelligence levels comparable to 2T-3T parameter models” while keeping 744B total parameters.</li><li><strong>Image and video input.</strong> GLM-5.3 on DeepInfra takes text only. GLM-5.4 reads images and video alongside text.</li><li><strong>“Generalized Coding.”</strong> Z.ai positions coding as the base skill for a wider range of work, saying the model can write code to generate and edit videos, build complete games, and handle 3D modeling and mechanical design.</li><li><strong>Shorter answers per unit of compute.</strong> In Z.ai’s 30B-parameter ablation with the same parameter count, the looped design used about 10% more compute and produced 10–14% shorter outputs on GPQA-Diamond and MMLU-Pro. Z.ai validated the design at 1B, 4B, 30B and roughly 750B parameters.</li><li><strong>Thinking that can’t be switched off.</strong> GLM-5.4 always reasons before it answers. You control how much with <code>reasoning_effort</code> (<code>low</code>, <code>high</code> or <code>max</code>), and the default is <code>max</code>.</li><li><strong>License.</strong> GLM-5.4 uses the <a href="https://huggingface.co/zai-org/GLM-5.4/blob/main/LICENSE">GLM-5.4 License</a>, which is MIT-style with an added condition for large hosting providers. Read the license text before building on the weights; our guide to <a href="https://deepinfra.com/blog/open-weight-model-licenses">open-weight model licenses</a> explains what to look for.</li></ul>
+<h3>A note on vendor throughput figures</h3>
+<p>Z.ai’s launch post quotes token rates for its own API. Those figures describe Z.ai’s serving stack, not DeepInfra’s, and they depend on load and quantization. Measure latency on your own traffic before you plan around it.</p>
+<h2>Technical architecture</h2>
+<table><thead><tr><th></th><th>GLM-5.4</th></tr></thead><tbody><tr><td>Architecture</td><td>Loop Transformer on a Mixture-of-Experts base</td></tr><tr><td>Parameters</td><td>744B total / 40B active</td></tr><tr><td>Looping</td><td>28 weight-shared layers from the GLM-5 base, run twice per forward pass</td></tr><tr><td>Context window</td><td>1,000,000 tokens (DeepInfra)</td></tr><tr><td>Max output</td><td>131,072 tokens (DeepInfra)</td></tr><tr><td>Input / output</td><td>Text, image, video → text</td></tr><tr><td>DeepInfra precision</td><td>fp4</td></tr></tbody></table>
+<p>In a standard Transformer, each layer runs once per forward pass. In a Loop Transformer, a group of weight-shared layers runs more than once, and each pass refines the hidden states from the one before. According to the <a href="https://huggingface.co/zai-org/GLM-5.4">model card</a>, GLM-5.4 makes three changes so that this works at scale:</p>
+<ul><li><strong>Gated progressive updates.</strong> Each pass has its own per-token gate that sets how much of its update is written back. The first pass builds global context; the second refines the output.</li><li><strong>Hybrid KV cache.</strong> The second loop reuses the sparse KV selected in the first pass and keeps its own KV only inside a local sliding window. This is why a 1M-token context stays affordable to serve: the second loop adds a small window of cache instead of a full copy.</li><li><strong>Sparse attention index reuse.</strong> The second loop reuses the attention indices from the first, so indexing costs nothing extra.</li></ul>
+<h2>Benchmarks</h2>
+<p>Z.ai hasn’t published a full text benchmark table for GLM-5.4. The launch materials show win rates as an image, and the ablation results quoted above. The independent figures come from Artificial Analysis.</p>
+<table><thead><tr><th>Metric (Artificial Analysis, Intelligence Index v5.1.1)</th><th>GLM-5.4 (Max)</th></tr></thead><tbody><tr><td>Intelligence Index</td><td><strong>37</strong></td></tr><tr><td>Rank in AA’s comparison set</td><td>#5 of 22</td></tr><tr><td>Median for open-weight models above 150B parameters</td><td>30</td></tr><tr><td>Output tokens per Index task</td><td>86.9K (median 133K)</td></tr><tr><td>API providers tracked</td><td>21</td></tr></tbody></table>
+<p><a href="https://artificialanalysis.ai/models/glm-5-4">Artificial Analysis</a> places GLM-5.4 “well above average” among large open-weight models and rates it “fairly concise” for a reasoning model. That fits Z.ai’s claim of shorter outputs from looping. The index combines nine evaluations, including Terminal-Bench 4.1, FrontierCode-AA 2.0, HLE-Diamond and AA-Omniscience.</p>
+<p>The concession is price. Artificial Analysis calls GLM-5.4 “particularly expensive” against other large open-weight models when priced at Z.ai’s own rates ($1.40 / $4.40, against class medians of $0.40 / $1.40). DeepInfra’s rates are lower than Z.ai’s but still above those medians. If an open-weight model in the 30-score range is enough for your workload, compare cheaper options on the DeepInfra <a href="https://deepinfra.com/compare">model comparison page</a> first.</p>
+<h2>Pricing</h2>
+<table><thead><tr><th>Tier</th><th>Input / 1M tokens</th><th>Output / 1M tokens</th><th>Cached input / 1M tokens</th></tr></thead><tbody><tr><td>Standard</td><td><strong>$1.19</strong></td><td><strong>$3.74</strong></td><td><strong>$0.221</strong></td></tr></tbody></table>
+<p><em>Pricing as of 2026-12-30, from the GLM-5.4 model page.</em></p>
+<p>There is no promotional rate and no Flex tier on this model, so the Standard price is what you pay. Cached input costs about 19% of the input rate. Pass <code>prompt_cache_key</code> to keep repeated prefixes, such as a long system prompt or tool list, on the same cache.</p>
+<p><strong>Against Z.ai’s own API.</strong> Z.ai lists GLM-5.4 at $1.40 / $4.40, with cached input at $0.26 (<a href="https://openrouter.ai/z-ai/glm-5.4">OpenRouter</a>). DeepInfra’s rates are about 15% lower on input, output and cached input. On <a href="https://artificialanalysis.ai/models/glm-5-4/providers">Artificial Analysis’s provider comparison</a>, DeepInfra has the fifth-lowest cost per Intelligence Index task among the 21 providers it tracks: $5.49, against $9.25 at Z.ai’s pricing (December 30, 2026).</p>
+<p><strong>A worked example.</strong> An agent step that sends 10,000 input tokens and gets 2,000 output tokens back:</p>
+<table><thead><tr><th></th><th>Cost per call</th><th>Per 1,000 calls</th></tr></thead><tbody><tr><td>No cache hits</td><td>$0.0119 + $0.00748 = $0.01938</td><td>$19.38</td></tr><tr><td>8,000 of the 10,000 input tokens cached</td><td>$0.00177 + $0.00238 + $0.00748 = $0.01163</td><td>$11.63</td></tr></tbody></table>
+<p>Reasoning tokens are billed as output, and GLM-5.4 always reasons. At the default <code>max</code> effort, Artificial Analysis measured 86.9K output tokens per Index task. For routine steps, <code>reasoning_effort=&quot;low&quot;</code> or <code>&quot;high&quot;</code> is the biggest cost lever you have.</p>
+<p>For steady, high-volume traffic, DeepInfra also offers <a href="https://deepinfra.com/blog/fp8-dedicated-inference-endpoints">dedicated endpoints</a> billed by GPU time instead of per token.</p>
+<h2>Getting started</h2>
+<ul><li><strong>Base URL:</strong> <code>https://api.deepinfra.com/v1/openai</code></li><li><strong>Endpoint:</strong> <code>POST /chat/completions</code></li><li><strong>Auth:</strong> <code>Authorization: Bearer $DEEPINFRA_API_KEY</code></li></ul>
+<p>The full schema is on the <a href="https://deepinfra.com/zai-org/GLM-5.4/api">GLM-5.4 API page</a>.</p>
+<h3>Parameters</h3>
+<table><thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Notes</th></tr></thead><tbody><tr><td><code>model</code></td><td>string</td><td>—</td><td><code>zai-org/GLM-5.4</code></td></tr><tr><td><code>messages</code></td><td>array</td><td>—</td><td>Text, <code>image_url</code> and video content parts. Send earlier <code>reasoning_content</code> back in multi-turn chats</td></tr><tr><td><code>reasoning_effort</code></td><td>string</td><td><code>max</code> (model default)</td><td>GLM-5.4 accepts <code>low</code>, <code>high</code> and <code>max</code>. Thinking can’t be turned off</td></tr><tr><td><code>max_tokens</code></td><td>integer</td><td>—</td><td>Up to 131,072. Set it explicitly and leave room for reasoning</td></tr><tr><td><code>temperature</code></td><td>number</td><td>1</td><td>Z.ai recommends 1.0</td></tr><tr><td><code>top_p</code></td><td>number</td><td>1</td><td>Z.ai recommends 0.95</td></tr><tr><td><code>stream</code></td><td>boolean</td><td>false</td><td>SSE streaming</td></tr><tr><td><code>stop</code></td><td>string / array</td><td>—</td><td>Up to 16 sequences</td></tr><tr><td><code>n</code></td><td>integer</td><td>1</td><td>Number of completions</td></tr><tr><td><code>response_format</code></td><td>object</td><td>—</td><td><code>{&quot;type&quot;: &quot;json_object&quot;}</code> for JSON mode; structured output is supported</td></tr><tr><td><code>tools</code> / <code>tool_choice</code></td><td>array / string</td><td>—</td><td>Function calling; <code>tool_choice</code> is <code>none</code>, <code>auto</code> or <code>required</code></td></tr><tr><td><code>prompt_cache_key</code></td><td>string</td><td>—</td><td>Groups requests that share a prefix on the same cache</td></tr><tr><td><code>media_io_kwargs</code></td><td>object</td><td>—</td><td>Per-request media decode options, such as video frame count and size</td></tr><tr><td><code>service_tier</code></td><td>string</td><td><code>default</code></td><td>Leave unset: this model has no Flex or Priority tier on DeepInfra</td></tr><tr><td><code>fail_fast</code></td><td>boolean</td><td>false</td><td>Return HTTP 429 at once when there is no spare capacity, instead of waiting</td></tr></tbody></table>
+<p><code>reasoning_effort</code> is a top-level argument in recent versions of the OpenAI Python SDK. If your SDK version rejects it, pass it in <code>extra_body</code>, as the example below does.</p>
+<h3>Python: tool calling with GLM-5.4</h3>
+<pre><code>import json
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ[&quot;DEEPINFRA_API_KEY&quot;],
+    base_url=&quot;https://api.deepinfra.com/v1/openai&quot;,
+)
+
+tools = [{
+    &quot;type&quot;: &quot;function&quot;,
+    &quot;function&quot;: {
+        &quot;name&quot;: &quot;run_tests&quot;,
+        &quot;description&quot;: &quot;Run the test suite for a path in the repository and return failures&quot;,
+        &quot;parameters&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {&quot;path&quot;: {&quot;type&quot;: &quot;string&quot;}},
+            &quot;required&quot;: [&quot;path&quot;],
+        },
+    },
+}]
+
+response = client.chat.completions.create(
+    model=&quot;zai-org/GLM-5.4&quot;,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;The login tests started failing after the last merge. Find out why.&quot;}],
+    tools=tools,
+    tool_choice=&quot;auto&quot;,
+    temperature=1.0,
+    top_p=0.95,
+    max_tokens=32768,
+    prompt_cache_key=&quot;repo-agent-v1&quot;,
+    extra_body={&quot;reasoning_effort&quot;: &quot;high&quot;},
+)
+
+message = response.choices[0].message
+for call in message.tool_calls or []:
+    print(call.function.name, json.loads(call.function.arguments))  # run the tool, then send back a &quot;tool&quot; message</code></pre>
+<p>In the next turn, append the assistant message with its <code>reasoning_content</code> intact, followed by the tool results. GLM-5.4’s chat template keeps earlier reasoning by default (<code>clear_thinking</code> is <code>false</code>), and Z.ai recommends sending it back.</p>
+<h3>Python: image input with GLM-5.4</h3>
+<pre><code>review = client.chat.completions.create(
+    model=&quot;zai-org/GLM-5.4&quot;,
+    messages=[{
+        &quot;role&quot;: &quot;user&quot;,
+        &quot;content&quot;: [
+            {&quot;type&quot;: &quot;image_url&quot;, &quot;image_url&quot;: {&quot;url&quot;: &quot;https://example.com/checkout-page.png&quot;}},
+            {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;Write the HTML and CSS for this checkout page, matching the layout.&quot;},
+        ],
+    }],
+    temperature=1.0,
+    top_p=0.95,
+    max_tokens=16384,
+    extra_body={&quot;reasoning_effort&quot;: &quot;low&quot;},
+)
+
+print(review.choices[0].message.content)
+print(review.usage)  # reasoning tokens are billed as output</code></pre>
+<p>For video, send the clip as a content part in the same <code>messages</code> array and use <code>media_io_kwargs</code> to set how many frames are sampled and at what size. Fewer frames means fewer input tokens.</p>
+<h3>Context and output limits</h3>
+<p>There is no 16,384-token output cap on this model. GLM-5.4 accepts up to <strong>131,072 output tokens</strong> on DeepInfra, within a 1,000,000-token context window shared by input and output. A request whose input plus <code>max_tokens</code> exceeds the context window is rejected with HTTP 400.</p>
+<p>Z.ai warns that the model can get caught in overly long thinking loops. Set <code>max_tokens</code> with reasoning in mind, check <code>finish_reason</code> for <code>&quot;length&quot;</code> to catch truncated answers, and drop to <code>high</code> or <code>low</code> effort when a step doesn’t need deep reasoning. To reproduce results that used larger reasoning budgets, continue a truncated response in a follow-up request, or run the model on a private endpoint. For long agent sessions, <a href="https://deepinfra.com/blog/prompt-cache-retention">prompt cache retention</a> explains how long cached prefixes stay warm.</p>
+<h2>Conclusion</h2>
+<p>GLM-5.4 is Z.ai’s first looped model: 744B parameters that, by Z.ai’s account, behave like a much larger model, plus image and video input and a 1M-token context. Artificial Analysis scores it 37, well above the median for large open-weight models, and finds it relatively concise for a reasoning model. The trade-offs are cost and control. Thinking is always on, the per-token price is high for an open-weight model, and output budgets need care.</p>
+<p>On DeepInfra it costs about 15% less than Z.ai’s own API, with zero data retention and the fifth-lowest cost per benchmark task of the 21 providers Artificial Analysis tracks.</p>
+<p><strong>Next steps</strong></p>
+<ul><li><strong>Try it.</strong> Open the GLM-5.4 model page, create an API key, and run the examples above.</li><li><strong>Control cost with effort and caching.</strong> Use <code>reasoning_effort=&quot;low&quot;</code> for routine steps and <code>prompt_cache_key</code> for repeated prefixes.</li><li><strong>Route by need.</strong> Keep GLM-5.4 for the hardest coding and multimodal steps, send text-only work to GLM-5.3, and try GLM-5.3-Flash for high-volume steps where its lower price matters more. Our roundup of <a href="https://deepinfra.com/blog/best-open-source-models-for-coding">open-source models for coding</a> compares more options.</li><li><strong>More on GLM-5.4:</strong> <a href="https://deepinfra.com/blog/glm-5-4-deepinfra">GLM-5.4 on DeepInfra</a>, <a href="https://deepinfra.com/blog/glm-5-4-provider-pricing-guide">GLM-5.4 pricing guide</a>, <a href="https://deepinfra.com/blog/glm-5-4-api-benchmarks">GLM-5.4 API benchmarks</a> and <a href="https://deepinfra.com/blog/best-glm-5-4-api-providers">best GLM-5.4 API providers</a></li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>GLM-5.4 API Benchmarks: Cost per Task, Price &amp; Reliability</title>
+      <link>https://deepinfra.com/blog/glm-5-4-api-benchmarks</link>
+      <guid isPermaLink="false">https://deepinfra.com/blog/glm-5-4-api-benchmarks?li=1</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/5b561c376755&amp;lang=en">English</a></p>
+<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/glm-5-4-api-benchmarks-header.png" alt="GLM-5.4 API Benchmarks: Cost per Task, Price &amp; Reliability"></p>
+<h2>GLM-5.4 Provider Comparison Data</h2>
+<p><a href="https://artificialanalysis.ai/models/glm-5-4/providers">Artificial Analysis</a> tracks 21 API providers for GLM-5.4. Most list Z.ai’s own price of $1.40 input and $4.40 output per 1M tokens, so the useful comparison is the handful that price below it, plus the first-party baseline. The table covers DeepInfra, the four providers with a lower cost per Intelligence Index task, FriendliAI (same list price as DeepInfra) and Z.ai.</p>
+<table><thead><tr><th>Provider</th><th>Input / output / cached (per 1M)</th><th>Blended price (1M, 7:2:1)</th><th>Cost per Intelligence Index task</th><th>Endpoint error rate</th><th>Best use case</th></tr></thead><tbody><tr><td><strong>DeepInfra</strong></td><td><strong>$1.19 / $3.74 / $0.221</strong></td><td>$0.77</td><td><strong>$5.49</strong></td><td>0.0%</td><td>Production agents and pipelines that need a below-first-party price, zero retention and tool calling</td></tr><tr><td>Multiverse Computing</td><td>$1.30 / $4.00 / $0.13</td><td>$0.75</td><td>$3.86</td><td>0.0%</td><td>Cache-heavy agent sessions</td></tr><tr><td>GMI</td><td>$0.98 / $3.08 / $0.182</td><td>$0.63</td><td>$4.58</td><td>0.0%</td><td>Lowest list price among the providers Artificial Analysis tracks</td></tr><tr><td>Mistral</td><td>$1.40 / $4.40 / $0.18</td><td>$0.85</td><td>$4.68</td><td>0.0%</td><td>Teams already on Mistral’s platform</td></tr><tr><td>Baseten</td><td>$1.40 / $4.40 / $0.18</td><td>$0.85</td><td>$4.79</td><td>0.0%</td><td>Teams already deploying on Baseten</td></tr><tr><td>FriendliAI</td><td>$1.19 / $3.74 / $0.221</td><td>$0.77</td><td>$5.49</td><td>0.0%</td><td>Same list price as DeepInfra on a different platform</td></tr><tr><td>Z.ai (first party)</td><td>$1.40 / $4.40 / $0.26</td><td>$0.90</td><td>$9.25</td><td>0.0%</td><td>Teams that want the lab’s own endpoint</td></tr></tbody></table>
+<p><em>Artificial Analysis data pulled 2026-12-30 for “GLM-5.4 (Max)” (reasoning effort set to max). Pricing as of 2026-12-30.</em></p>
+<p><strong>How to read these numbers.</strong> Artificial Analysis runs its standard workloads with a 10K-token input by default and averages single-request and multi-turn agentic runs. Blended price weights cache-hit, input and output tokens 7:2:1, which reflects an agent session where most of the prompt is served from cache. Cost per Intelligence Index task adds the tokens the model actually spends and how much of each prompt each endpoint serves from cache, so a provider with a cheap cached-input price can beat a lower list price. All figures move over time. DeepInfra’s figures are its standard list price.</p>
+<h2>GLM-5.4 API Review Summary</h2>
+<ul><li><strong>Lab and release:</strong> Z.ai, released December 2026 as open weights on <a href="https://huggingface.co/zai-org/GLM-5.4">Hugging Face</a> under the <a href="https://huggingface.co/zai-org/GLM-5.4/blob/main/LICENSE">GLM-5.4 License</a> (MIT-style, with an added condition for large hosting providers).</li><li><strong>Modality:</strong> text, image and video in, text out.</li><li><strong>Context window:</strong> 1,000,000 tokens on <a href="https://deepinfra.com/zai-org/GLM-5.4">DeepInfra</a>, about 1,500 A4 pages, with up to 131,072 output tokens.</li><li><strong>Intelligence:</strong> 37 on the <a href="https://artificialanalysis.ai/models/glm-5-4">Artificial Analysis Intelligence Index</a>, #5 of 22 in its intelligence ranking, against a median of 30 for open-weights models with more than 150B parameters.</li><li><strong>Verbosity:</strong> 86.9k output tokens per index task, against a median of 133k. Artificial Analysis calls it “fairly concise”.</li><li><strong>List pricing (Z.ai):</strong> $1.40 input / $4.40 output per 1M (81% cache discount), against class medians of $0.40 and $1.40. DeepInfra charges $1.19 / $3.74 / $0.221.</li><li><strong>Cost per index task:</strong> $9.25 at Z.ai’s price; $5.49 on DeepInfra.</li><li><strong>Size:</strong> 744B total parameters, 40B active per token (mixture of experts).</li><li><strong>API providers tracked by Artificial Analysis:</strong> 21.</li></ul>
+<p>GLM-5.4 is Z.ai’s new flagship and the first model built on its Loop Transformer architecture. Instead of stacking more layers, it runs 28 layers of the GLM-5 base twice per forward pass with shared weights. A per-token gate controls how much the second pass changes, and the second pass reuses the first pass’s sparse attention indices and keeps only a small sliding-window KV cache, which keeps the cost of serving a 1M-token context down. Z.ai says this gives “intelligence levels comparable to 2T-3T parameter models” at 744B total parameters; that is the vendor’s claim, measured on its own evaluations.</p>
+<p>The independent picture is strong. Artificial Analysis scores it 37, well above the median of 30 for large open-weights models, and it reaches that score with fewer output tokens than most models in its class. The catch is price: Artificial Analysis rates Z.ai’s $1.40 / $4.40 as expensive for the class, and its $9.25 per index task is the highest of the 21 providers it tracks. That makes the provider you pick matter more than usual: cost per task ranges from $3.86 to $16.21 across the 21.</p>
+<p>Two API details shape provider choice. Reasoning is always on and can’t be turned off; <code>reasoning_effort</code> accepts <code>low</code>, <code>high</code> and <code>max</code>, and defaults to <code>max</code>. Z.ai warns that the model can fall into long thinking loops on some prompts, so leave room in <code>max_tokens</code> or use <code>high</code> or <code>low</code> for routine calls. And in multi-turn conversations, send the earlier <code>reasoning_content</code> back with the history.</p>
+<h3>DeepInfra: The Recommended Provider</h3>
+<p>DeepInfra gets the recommendation on price and reliability together. Its list price of $1.19 input, $3.74 output and $0.221 cached per 1M tokens is 15% below Z.ai’s own $1.40 / $4.40 / $0.26 on every token type. Artificial Analysis measures $5.49 per Intelligence Index task on DeepInfra, the fifth-lowest of the 21 providers it tracks and 41% below the $9.25 first-party figure. FriendliAI and Wafer show the same rounded $5.49. The endpoint error rate was 0.0% in the measurement window.</p>
+<p>Four providers come in lower on cost per task: Multiverse Computing ($3.86), GMI ($4.58), Mistral ($4.68) and Baseten ($4.79). Their entries below explain why. If cost per task is your only criterion, test them.</p>
+<p>What DeepInfra adds beyond the price is production hygiene: a 0.0% error rate in Artificial Analysis’s runs, zero data retention, tool calling, JSON mode and structured output, and native support for Claude Code. DeepInfra serves the model in FP4.</p>
+<p>To see what the per-token price means at volume, take 1B tokens a month in the 7:2:1 mix Artificial Analysis uses: 700M cached, 200M input, 100M output. On DeepInfra that is 700M × $0.221 + 200M × $1.19 + 100M × $3.74 = $154.70 + $238 + $374 = <strong>$766.70</strong>. The same mix costs <strong>$902</strong> at Z.ai’s price.</p>
+<p>The endpoint is OpenAI-compatible, and the full parameter list is on the <a href="https://deepinfra.com/zai-org/GLM-5.4/api">GLM-5.4 API page</a>. Set the reasoning effort explicitly, since it defaults to <code>max</code>:</p>
+<pre><code>from openai import OpenAI
+import os
+
+client = OpenAI(
+    api_key=os.environ[&quot;DEEPINFRA_API_KEY&quot;],
+    base_url=&quot;https://api.deepinfra.com/v1/openai&quot;,
+)
+
+resp = client.chat.completions.create(
+    model=&quot;zai-org/GLM-5.4&quot;,
+    messages=[
+        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Review this diff and list any breaking API changes.&quot;},
+    ],
+    temperature=1.0,
+    top_p=0.95,
+    max_tokens=16384,
+    extra_body={&quot;reasoning_effort&quot;: &quot;high&quot;},
+)
+print(resp.choices[0].message.content)</code></pre>
+<p>Serving speeds on new open models tend to shift in the weeks after launch as inference stacks are tuned; we explain why in <a href="https://deepinfra.com/blog/why-open-models-get-faster">Why Open Models Get Faster After Launch</a>. Recheck the Artificial Analysis page before you lock in a provider.</p>
+<ul><li><strong>Blended Price:</strong> $0.77 / 1M ($1.19 in / $3.74 out / $0.221 cached)</li><li><strong>Optimal Workload:</strong> coding agents, long-document and video analysis, and production pipelines that need a below-first-party price, zero retention and reliable tool calls</li></ul>
+<h3>Multiverse Computing: Lowest Cost per Task</h3>
+<p>Multiverse Computing has the lowest cost per Intelligence Index task Artificial Analysis records for GLM-5.4, at $3.86. Its list price is $1.30 input and $4.00 output, above DeepInfra’s, but its cached input is $0.13, the lowest of the providers here, and the index workload is cache-heavy. That is what puts it first on per-task cost. Its error rate was 0.0%.</p>
+<p>If your workload resends long prompts that hit the cache, it’s worth testing. For short, uncached calls, its higher input and output prices count for more.</p>
+<ul><li><strong>Blended Price:</strong> $0.75 / 1M ($1.30 in / $4.00 out / $0.13 cached)</li><li><strong>Optimal Workload:</strong> cache-heavy agent sessions with long, repeated prompts</li></ul>
+<h3>GMI: Lowest List Price</h3>
+<p>GMI has the lowest list price among the providers Artificial Analysis tracks: $0.98 input, $3.08 output and $0.182 cached per 1M tokens, which gives a $0.63 blended price. Its cost per index task is $4.58 and its error rate was 0.0%.</p>
+<p>GMI suits batch and offline work where per-token price is what counts.</p>
+<ul><li><strong>Blended Price:</strong> $0.63 / 1M ($0.98 in / $3.08 out / $0.182 cached)</li><li><strong>Optimal Workload:</strong> batch and offline jobs priced per token</li></ul>
+<h3>FriendliAI: Same List Price as DeepInfra</h3>
+<p>FriendliAI lists GLM-5.4 at exactly DeepInfra’s price, $1.19 / $3.74 / $0.221, and Artificial Analysis shows the same rounded $5.49 per index task. Its error rate was 0.0%.</p>
+<p>With prices identical, the choice between the two comes down to platform: context and output limits, data-retention terms, and which other models you run.</p>
+<ul><li><strong>Blended Price:</strong> $0.77 / 1M ($1.19 in / $3.74 out / $0.221 cached)</li><li><strong>Optimal Workload:</strong> teams already on FriendliAI</li></ul>
+<h3>Z.ai: First-Party Baseline</h3>
+<p>Z.ai’s own API charges $1.40 input, $4.40 output and $0.26 cached per 1M tokens, the price most hosts match and the one Artificial Analysis uses for its model-level figures. At that price, the cost per index task is $9.25, the highest of the 21 providers Artificial Analysis tracks, because fewer of its prompt tokens hit the cache in Artificial Analysis’s runs (89%, against close to 100% on most hosts, DeepInfra included), so more input is billed above the cached rate. Its error rate was 0.0%.</p>
+<p>The first-party route makes sense if you want Z.ai’s own endpoint and support. For the same tokens, DeepInfra’s list price is 15% lower.</p>
+<ul><li><strong>Blended Price:</strong> $0.90 / 1M ($1.40 in / $4.40 out / $0.26 cached)</li><li><strong>Optimal Workload:</strong> teams that want the lab’s own API</li></ul>
+<h2>Conclusion</h2>
+<ul><li><strong>Recommended for production:</strong> DeepInfra. 15% below Z.ai’s list price on every token type, fifth-lowest cost per Intelligence Index task of 21 providers ($5.49), a 0.0% error rate, and zero data retention with tool calling and JSON mode.</li><li><strong>Lowest cost per task:</strong> Multiverse Computing ($3.86), driven by a cheap cached-input rate.</li><li><strong>Lowest list price:</strong> GMI ($0.98 / $3.08).</li><li><strong>Baseline:</strong> Z.ai’s own API at $1.40 / $4.40.</li><li><strong>Before you commit:</strong> set <code>reasoning_effort</code> deliberately. At the default <code>max</code>, every call pays for long reasoning, which multiplies whatever per-token price you choose.</li></ul>
+<p>GLM-5.4 replaces GLM-5.3 as Z.ai’s flagship; for the previous model’s provider data, see our <a href="https://deepinfra.com/blog/glm-5-3-api-provider-benchmarks">GLM-5.3 API provider benchmarks</a>. For coding-focused alternatives, see <a href="https://deepinfra.com/blog/best-open-source-models-for-coding">the best open-source models for coding</a>. The <a href="https://deepinfra.com/blog/glm-5-4-provider-pricing-guide">GLM-5.4 pricing guide</a> works through cost scenarios, the <a href="https://deepinfra.com/blog/glm-5-4-model-overview">GLM-5.4 model overview</a> covers the Loop Transformer and integration, and the <a href="https://deepinfra.com/blog/best-glm-5-4-api-providers">best GLM-5.4 API providers</a> guide compares the wider host field.</p>
+<p>The launch details are in <a href="https://deepinfra.com/blog/glm-5-4-deepinfra">GLM-5.4 on DeepInfra</a>. To get started, call the GLM-5.4 model API, or run it on <a href="https://deepinfra.com/blog/gpu-instances">dedicated GPU instances</a>. Startups can apply for credits through <a href="https://deepinfra.com/deepstart">DeepStart</a>; see <a href="https://deepinfra.com/blog/nvidia-inception-deepstart">how the program works with NVIDIA Inception</a>.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>GLM-5.4 Pricing: API Costs, Providers and 5 Scenarios</title>
+      <link>https://deepinfra.com/blog/glm-5-4-provider-pricing-guide</link>
+      <guid isPermaLink="false">https://deepinfra.com/blog/glm-5-4-provider-pricing-guide?li=1</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/1268ea968b25&amp;lang=en">English</a></p>
+<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/glm-5-4-provider-pricing-guide-header.png" alt="GLM-5.4 Pricing: API Costs, Providers and 5 Scenarios"></p>
+<h2>GLM-5.4 Pricing Executive Summary</h2>
+<p><strong>Pricing as of 2026-12-30.</strong> GLM-5.4 has no promotion on DeepInfra. All prices in this guide are the standard list rate: $1.19 input, $3.74 output and $0.221 cached input per 1M tokens.</p>
+<table><thead><tr><th>Best For</th><th>Provider Recommendation</th><th>Why</th></tr></thead><tbody><tr><td>GLM-5.4 below the first-party price</td><td><strong>DeepInfra</strong></td><td>$1.19 / $3.74 / $0.221 per 1M tokens, about 15% below Z.ai’s own API on input, output and cached input.</td></tr><tr><td>Cache-heavy agents and RAG</td><td><strong>DeepInfra</strong></td><td>Cached input at $0.221, 81% below the input rate. That is below Z.ai’s $0.26 and below Thinking Machines’ $0.24 on OpenRouter.</td></tr><tr><td>Data-sensitive workloads</td><td><strong>DeepInfra</strong></td><td>Zero data retention on this model. SOC 2, ISO 27001, GDPR and HIPAA compliant (BAA on annual contracts).</td></tr><tr><td>First-party access</td><td><strong>Z.ai API</strong></td><td>The lab’s own endpoint at $1.40 / $4.40 / $0.26, served in fp8.</td></tr><tr><td>Lighter steps on a budget</td><td><strong>DeepInfra, GLM-5.3-Flash</strong></td><td>$0.15 / $0.50 per 1M tokens, on the same API key, for high-volume steps that don’t need GLM-5.4’s depth.</td></tr><tr><td>Running it yourself</td><td><strong>Self-hosted GLM-5.4</strong></td><td>Open weights on Hugging Face under the GLM-5.4 License.</td></tr></tbody></table>
+<p>Several OpenRouter hosts list lower token prices, from $0.24 / $2.00 on Thinking Machines. The tradeoff table below lists them.</p>
+<p><strong>Verdict:</strong> DeepInfra charges about 15% less than Z.ai’s own API on every token type. Artificial Analysis puts DeepInfra’s cost per Intelligence Index task at $5.49, fifth-lowest of 21 providers AA tracks (Dec 30, 2026). DeepInfra isn’t the lowest list price for GLM-5.4: five OpenRouter hosts undercut it on input and output, and this guide names them. For most teams the bigger lever is something else. GLM-5.4 always reasons, so the <code>reasoning_effort</code> setting you choose moves the bill more than the choice of host.</p>
+<p>GLM-5.4 is Z.ai’s flagship multimodal model, released in December 2026. It is the first model built on Z.ai’s Loop Transformer architecture, which runs 28 layers of the GLM-5 base twice per forward pass. It is a Mixture-of-Experts model with 744B total and 40B active parameters. Z.ai says this gives it intelligence “comparable to 2T-3T parameter models” (vendor claim). It takes text, image and video input and returns text. <a href="https://deepinfra.com/zai-org/GLM-5.4">DeepInfra serves it</a> in fp4 with a 1,000,000-token context window and a 131,072-token max output. The <a href="https://huggingface.co/zai-org/GLM-5.4">weights are on Hugging Face</a> under the <a href="https://huggingface.co/zai-org/GLM-5.4/blob/main/LICENSE">GLM-5.4 License</a>, which is MIT-style with an added condition for large hosting providers.</p>
+<p>On <a href="https://artificialanalysis.ai/models/glm-5-4">Artificial Analysis</a>, GLM-5.4 (Max) scores 37 on the Intelligence Index, fifth of 22 models in its comparison set. AA calls that “well above average” for open-weight models over 150B parameters, where the median is 30. AA also rates it “fairly concise”: it used 86.9K output tokens per Index task, against a median of 133K. That is concise only by reasoning-model standards. At $3.74 per 1M output tokens, 86.9K tokens is about $0.33 of output for one hard task. So the useful question is whether this model’s price profile fits your workload, and how much thinking you let it do.</p>
+<h2>Understanding Tokens and How You’re Charged</h2>
+<p>You pay for the tokens you send, the tokens the model writes (thinking included), and, at a steep discount, the prompt prefix you send again.</p>
+<table><thead><tr><th>Token type</th><th>What it is</th><th>Why it matters for GLM-5.4</th></tr></thead><tbody><tr><td>Input (uncached)</td><td>New prompt tokens: user text, retrieved documents, tool results, images, video frames</td><td>$1.19 per 1M on DeepInfra. A full 1,000,000-token prompt costs $1.19 uncached.</td></tr><tr><td>Cached input</td><td>A prompt prefix the provider has seen recently: system prompt, tool schemas, repo map, conversation history</td><td>$0.221 per 1M, 18.6% of the input rate. The same 1M-token prefix costs $0.221 when it hits the cache.</td></tr><tr><td>Output</td><td>Generated tokens, including reasoning</td><td>$3.74 per 1M, 3.1× the input rate. Reasoning tokens bill at this rate too.</td></tr><tr><td>Reasoning</td><td>Thinking tokens produced before the answer</td><td>Always on, and it can’t be turned off. <code>reasoning_effort</code> takes <code>low</code>, <code>high</code> or <code>max</code>, and defaults to <code>max</code>.</td></tr><tr><td>Max completion</td><td>The output cap per request</td><td>131,072 tokens on DeepInfra’s listing. There is no 16,384-token output cap.</td></tr><tr><td>Context window</td><td>Prompt plus output, per request</td><td>1,000,000 tokens on DeepInfra.</td></tr></tbody></table>
+<p><strong>What this means for GLM-5.4 specifically:</strong></p>
+<ul><li><strong>Every response includes reasoning tokens.</strong> Other model families let you switch thinking off for easy calls. GLM-5.4 doesn’t. The lightest setting is <code>low</code>, and it still thinks. Every scenario below includes reasoning tokens in its output count.</li><li><strong>The default is the most expensive setting.</strong> If you don’t pass <code>reasoning_effort</code>, you get <code>max</code>. Z.ai’s model card also warns that the model can get caught in long thinking loops. Set <code>max_tokens</code> on every request, and use <code>low</code> or <code>high</code> for routine work.</li><li><strong>The cache discount is large.</strong> Cached input is 81% below the input rate. Agents and RAG systems that resend a stable prefix pay most of their input at $0.221, not $1.19.</li><li><strong>Images and video bill as input.</strong> GLM-5.4 accepts image and video input, and the visual tokens are charged at the input rate. Token counts per image or per second of video depend on resolution and frame sampling, so read the real counts from your usage logs before you forecast a vision workload.</li><li><strong>Multi-turn calls resend reasoning.</strong> Z.ai recommends sending earlier <code>reasoning_content</code> back in the conversation. That reasoning becomes input on the next turn, so it helps a lot when it lands in the cached prefix.</li></ul>
+<h2>Provider Token Cost Tradeoffs</h2>
+<p>Z.ai’s own API charges $1.40 / $4.40 / $0.26, and most of the 27 GLM-5.4 endpoints on OpenRouter list that same price. DeepInfra lists about 15% below it. Five hosts list below DeepInfra on input and output. Prices are per 1M tokens.</p>
+<table><thead><tr><th>Provider / route</th><th>Input</th><th>Output</th><th>Cached</th><th>Advantage</th><th>Disadvantage</th><th>Best fit</th></tr></thead><tbody><tr><td>DeepInfra, Standard</td><td>$1.19</td><td>$3.74</td><td>$0.221</td><td>About 15% below Z.ai’s API on all three token types; $5.49 cost per Intelligence Index task, fifth-lowest of 21 providers AA tracks (Dec 30, 2026); zero data retention; tool calling, JSON mode and structured output; Claude Code native; direct billing on one account with GLM-5.3 and GLM-5.3-Flash</td><td>Five OpenRouter hosts list lower input and output prices; fp4 (Z.ai serves fp8); no Flex or Priority tier; 131,072-token max output, below the 943,718 many OpenRouter hosts list</td><td>Coding agents, cache-heavy RAG, data-sensitive workloads</td></tr><tr><td>DeepInfra Flex</td><td>Not offered</td><td>Not offered</td><td>Not offered</td><td>–</td><td>GLM-5.4 has no Flex tier. GLM-5.3 does, at 0.8×</td><td>Text-only batch work on GLM-5.3</td></tr><tr><td>Z.ai API (first party)</td><td>$1.40</td><td>$4.40</td><td>$0.26</td><td>The lab’s own endpoint; fp8</td><td>About 18% above DeepInfra on every token type</td><td>Teams that want the first-party endpoint</td></tr><tr><td>Thinking Machines (via OpenRouter)</td><td>$0.24</td><td>$2.00</td><td>$0.24</td><td>Listed below DeepInfra’s price on OpenRouter</td><td>fp4; cached input above DeepInfra’s $0.221, and the same price as its uncached input</td><td>–</td></tr><tr><td>InferenceNet (via OpenRouter)</td><td>$0.90</td><td>$2.40</td><td>$0.19</td><td>Listed below DeepInfra’s price on OpenRouter</td><td>fp4</td><td>–</td></tr><tr><td>Pearl Research, Morph, River (via OpenRouter)</td><td>$1.08–$1.12</td><td>$3.40–$3.52</td><td>$0.18–$0.208</td><td>Listed below DeepInfra’s price on OpenRouter</td><td>River caps context at 262,144 tokens and output at 131,072</td><td>–</td></tr><tr><td>Friendli (via OpenRouter)</td><td>$1.19</td><td>$3.74</td><td>$0.221</td><td>Same price as DeepInfra</td><td>–</td><td>–</td></tr><tr><td>Reka, Wafer, Inworld, PrimeIntellect (via OpenRouter)</td><td>$1.20</td><td>$4.00</td><td>$0.22</td><td>Close to DeepInfra’s price</td><td>Output about 7% above DeepInfra</td><td>–</td></tr><tr><td>Amazon Bedrock (via OpenRouter)</td><td>$1.40 global; $1.54 US</td><td>$4.40 global; $4.84 US</td><td>$0.26; $0.286</td><td>A large cloud host, with global and US routes</td><td>First-party price on the global route; 10% above it on the US route</td><td>Teams already routing through AWS</td></tr><tr><td>OpenRouter</td><td>Varies by provider</td><td>Varies</td><td>Varies</td><td>One key across 27 endpoints, with failover</td><td>The routed provider sets price, quantization, context and output cap</td><td>Multi-provider fallback</td></tr><tr><td>Self-hosting</td><td>GPU cost</td><td>GPU cost</td><td>n/a</td><td>Open weights; full control of the serving stack</td><td>744B parameters: at fp8, the weights alone are about 744 GB, before KV cache</td><td>Large, steady volume with an inference team</td></tr></tbody></table>
+<p><strong>Source:</strong> <a href="https://openrouter.ai/z-ai/glm-5.4">OpenRouter GLM-5.4 endpoints</a> and the DeepInfra model page, both re-checked 2026-12-30. Cost per task is from the <a href="https://artificialanalysis.ai/models/glm-5-4/providers">Artificial Analysis providers page</a>, December 30, 2026.</p>
+<p><strong>Takeaways by workload:</strong></p>
+<ul><li><strong>Cache-heavy agents and RAG:</strong> a stable prefix moves most input from $1.19 to $0.221. DeepInfra’s cached rate is below Z.ai’s ($0.26) and Thinking Machines’ ($0.24). Some other OpenRouter hosts list cached input from $0.18.</li><li><strong>Output-heavy work:</strong> output is where a reasoning model spends money. DeepInfra charges $0.66 less per 1M output tokens than Z.ai. That gap adds up quickly at <code>high</code> or <code>max</code> effort.</li><li><strong>Regulated or sensitive data:</strong> DeepInfra serves GLM-5.4 with zero data retention under one compliance set. On OpenRouter, the data policy depends on which provider the request is routed to.</li></ul>
+<p><strong>Cost trap to avoid:</strong> shipping with the default <code>reasoning_effort</code>. In Scenario 4 below, a tool-calling backend costs $3,910.00 a month at <code>low</code>. Leave it at <code>max</code> and let responses grow to 2,000 tokens, and the same traffic costs $15,878.00. Set <code>reasoning_effort</code> and <code>max_tokens</code> per task, not once for the whole app.</p>
+<h2>DeepInfra: A Strong Choice for GLM-5.4</h2>
+<table><thead><tr><th>Model / listing</th><th>Best use case</th><th>Context</th><th>Input (per 1M)</th><th>Output (per 1M)</th></tr></thead><tbody><tr><td>GLM-5.4</td><td>Coding agents, long-context RAG, screenshot and video understanding, multi-step tool use</td><td>1,000,000</td><td>$1.19 ($0.221 cached)</td><td>$3.74</td></tr><tr><td><a href="https://deepinfra.com/zai-org/GLM-5.3">GLM-5.3</a></td><td>Text-only reasoning and coding, batch work on Flex</td><td>1,048,576</td><td>$0.5625 ($0.125 cached)</td><td>$2.50</td></tr><tr><td><a href="https://deepinfra.com/zai-org/GLM-5.3-Flash">GLM-5.3-Flash</a></td><td>High-volume classification, extraction and routing</td><td>1,048,576</td><td>$0.15 ($0.03 cached)</td><td>$0.50</td></tr></tbody></table>
+<p>GLM-5.4 runs behind DeepInfra’s OpenAI-compatible endpoint (<code>https://api.deepinfra.com/v1/openai/chat/completions</code>) with the model ID <code>zai-org/GLM-5.4</code>. It supports tool calling, JSON mode, structured output and image and video input, and it is tagged for native use with Claude Code. It runs with zero data retention and no minimums. DeepInfra owns its GPU infrastructure, and the platform is SOC 2, ISO 27001, GDPR and HIPAA compliant (BAA on annual contracts). Teams that want to run open weights on their own terms can rent capacity through <a href="https://deepinfra.com/blog/gpu-instances">DeepInfra GPU instances</a> on the same account. The <a href="https://deepinfra.com/zai-org/GLM-5.4/api"><code>/api</code> page</a> lists every parameter.</p>
+<p>This request sends a routine coding question with <code>high</code> effort, Z.ai’s recommended sampling settings and a hard output cap:</p>
+<pre><code>import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ[&quot;DEEPINFRA_API_KEY&quot;],
+    base_url=&quot;https://api.deepinfra.com/v1/openai&quot;,
+)
+
+response = client.chat.completions.create(
+    model=&quot;zai-org/GLM-5.4&quot;,
+    messages=[
+        {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You are a senior Python reviewer.&quot;},
+        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Review this function for bugs: ...&quot;},
+    ],
+    max_tokens=8192,   # thinking counts toward this, so leave headroom
+    temperature=1.0,
+    top_p=0.95,
+    extra_body={&quot;reasoning_effort&quot;: &quot;high&quot;},  # low | high | max (default)
+)
+print(response.choices[0].message.content)
+print(response.usage)  # check completion_tokens to see what thinking costs</code></pre>
+<p>To use the same call for a lighter task, set <code>&quot;reasoning_effort&quot;: &quot;low&quot;</code>. To move a lighter step to GLM-5.3-Flash, or a text-only step to GLM-5.3, change the model ID.</p>
+<p><strong>Why this matters:</strong> Z.ai’s API sets the reference price for GLM-5.4 at $1.40 / $4.40 / $0.26. DeepInfra charges 85% of that on every token type, so every scenario below costs exactly 15% less than the same workload on Z.ai. On DeepInfra, GLM-5.4 is about 2.1× GLM-5.3’s input price and 1.5× its output price, and adds image and video input. For text-only work, compare the two models on your own prompts before you upgrade a whole pipeline.</p>
+<h2>Real-World Cost Scenarios for Developers</h2>
+<p>Every scenario uses DeepInfra’s list price ($1.19 / $3.74 / $0.221) and compares it with Z.ai’s API ($1.40 / $4.40 / $0.26). Volumes are monthly, and “M” means million tokens. Because GLM-5.4 always thinks, every output figure includes reasoning tokens at the effort level stated.</p>
+<h3>Scenario 1: Repo-scale coding agent for a 25-person team</h3>
+<table><thead><tr><th>Volume</th><th>Model</th><th>Provider</th><th>Input tokens</th><th>Output tokens</th><th>Monthly cost</th></tr></thead><tbody><tr><td>60,000 agent turns (25 developers × 20 days × 120 turns)</td><td>GLM-5.4</td><td>DeepInfra</td><td>3,000M (2,700M cached, 300M uncached)</td><td>120M</td><td><strong>$1,402.50</strong></td></tr></tbody></table>
+<p>Each turn sends about 50,000 tokens: the repo map, tool schemas and conversation history, most of which repeats. This assumes a 90% cache hit rate. Each turn returns about 2,000 tokens at <code>reasoning_effort: &quot;high&quot;</code>, roughly 1,500 of reasoning plus 500 of code and tool calls.</p>
+<p><strong>Why DeepInfra fits:</strong> the repeated prefix bills at $0.221, it works natively with Claude Code, and output costs 15% less than first party.</p>
+<p><strong>Cost breakdown</strong></p>
+<ul><li>Uncached input: 300M × $1.19/M = $357.00</li><li>Cached input: 2,700M × $0.221/M = $596.70</li><li>Output: 120M × $3.74/M = $448.80</li><li><strong>Total: $1,402.50/month</strong></li></ul>
+<p>Same workload on Z.ai’s API: $420.00 + $702.00 + $528.00 = <strong>$1,650.00</strong>, or $247.50 more.</p>
+<h3>Scenario 2: Long-context RAG over a document library</h3>
+<table><thead><tr><th>Volume</th><th>Model</th><th>Provider</th><th>Input tokens</th><th>Output tokens</th><th>Monthly cost</th></tr></thead><tbody><tr><td>40,000 queries</td><td>GLM-5.4</td><td>DeepInfra</td><td>10,000M (9,000M cached, 1,000M uncached)</td><td>120M</td><td><strong>$3,627.80</strong></td></tr></tbody></table>
+<p>Each query sends a 250,000-token prompt: a 225,000-token cached prefix of instructions and core documents, plus 25,000 freshly retrieved tokens. Each answer is about 3,000 tokens at <code>high</code>, about 2,500 of them reasoning.</p>
+<p><strong>Why DeepInfra fits:</strong> an 81% cache discount on a very large repeated prefix, and zero data retention for internal documents.</p>
+<p><strong>Cost breakdown</strong></p>
+<ul><li>Uncached input: 1,000M × $1.19/M = $1,190.00</li><li>Cached input: 9,000M × $0.221/M = $1,989.00</li><li>Output: 120M × $3.74/M = $448.80</li><li><strong>Total: $3,627.80/month</strong> (about $0.091 per query)</li></ul>
+<p>Same workload on Z.ai’s API: $1,400.00 + $2,340.00 + $528.00 = <strong>$4,268.00</strong>, or $640.20 more. Without any cache hits, the DeepInfra bill would be $11,900.00 + $448.80 = $12,348.80. In this workload, the cache saves more than the choice of provider.</p>
+<h3>Scenario 3: Batch screenshot and video review</h3>
+<table><thead><tr><th>Volume</th><th>Model</th><th>Provider</th><th>Input tokens</th><th>Output tokens</th><th>Monthly cost</th></tr></thead><tbody><tr><td>100,000 review jobs</td><td>GLM-5.4</td><td>DeepInfra</td><td>3,200M (200M cached, 3,000M uncached)</td><td>400M</td><td><strong>$5,110.20</strong></td></tr></tbody></table>
+<p>A QA pipeline sends UI screenshots and short screen recordings and asks for a structured bug report. Each job is about 32,000 input tokens: a 2,000-token cached instruction block, plus about 30,000 tokens of image and video input that changes every time. That visual-token count is an assumption; measure yours. Each report is about 4,000 tokens at <code>high</code>, mostly reasoning. DeepInfra has no Flex tier for GLM-5.4, so batch jobs pay the standard rate. GLM-5.3’s Flex tier doesn’t help here, because GLM-5.3 can’t read images or video.</p>
+<p><strong>Why DeepInfra fits:</strong> image and video input at $1.19 per 1M, 15% below first party, and visual input is most of this bill.</p>
+<p><strong>Cost breakdown</strong></p>
+<ul><li>Uncached input: 3,000M × $1.19/M = $3,570.00</li><li>Cached input: 200M × $0.221/M = $44.20</li><li>Output: 400M × $3.74/M = $1,496.00</li><li><strong>Total: $5,110.20/month</strong> (about $0.051 per job)</li></ul>
+<p>Same workload on Z.ai’s API: $4,200.00 + $52.00 + $1,760.00 = <strong>$6,012.00</strong>, or $901.80 more.</p>
+<h3>Scenario 4: JSON and tool-calling backend</h3>
+<table><thead><tr><th>Volume</th><th>Model</th><th>Provider</th><th>Input tokens</th><th>Output tokens</th><th>Monthly cost</th></tr></thead><tbody><tr><td>2M requests</td><td>GLM-5.4</td><td>DeepInfra</td><td>2,400M (2,000M cached, 400M uncached)</td><td>800M</td><td><strong>$3,910.00</strong></td></tr></tbody></table>
+<p>A backend that turns user requests into tool calls sends the same 1,000-token tool schema every time, plus about 200 tokens of request. Each response is about 400 tokens at <code>reasoning_effort: &quot;low&quot;</code>: about 300 of reasoning and 100 of JSON. Thinking can’t be switched off, so even at <code>low</code> most of the output is reasoning.</p>
+<p><strong>Why DeepInfra fits:</strong> tool calling, JSON mode and structured output, with the schema billed at the $0.221 cached rate.</p>
+<p><strong>Cost breakdown</strong></p>
+<ul><li>Uncached input: 400M × $1.19/M = $476.00</li><li>Cached input: 2,000M × $0.221/M = $442.00</li><li>Output: 800M × $3.74/M = $2,992.00</li><li><strong>Total: $3,910.00/month</strong></li></ul>
+<p>Same workload on Z.ai’s API: $560.00 + $520.00 + $3,520.00 = <strong>$4,600.00</strong>, or $690.00 more. Two other numbers matter more here. If reasoning runs at the default <code>max</code> and responses grow to 2,000 tokens, output becomes 4,000M tokens and the DeepInfra bill becomes $476.00 + $442.00 + $14,960.00 = <strong>$15,878.00</strong>. And if GLM-5.3-Flash is good enough for your schema, the same token mix costs $60.00 + $60.00 + $400.00 = <strong>$520.00</strong> on DeepInfra.</p>
+<h3>Scenario 5: Agent platform that routes between GLM-5.4 and GLM-5.3</h3>
+<table><thead><tr><th>Volume</th><th>Model</th><th>Provider</th><th>Input tokens</th><th>Output tokens</th><th>Monthly cost</th></tr></thead><tbody><tr><td>20% of turns (vision and hardest steps)</td><td>GLM-5.4</td><td>DeepInfra</td><td>1,000M (850M cached, 150M uncached)</td><td>40M</td><td>$515.95</td></tr><tr><td>80% of turns (routine text steps)</td><td>GLM-5.3</td><td>DeepInfra</td><td>4,000M (3,400M cached, 600M uncached)</td><td>160M</td><td>$1,162.50</td></tr><tr><td><strong>Total</strong></td><td></td><td></td><td><strong>5,000M</strong></td><td><strong>200M</strong></td><td><strong>$1,678.45</strong></td></tr></tbody></table>
+<p>An agent platform sends screenshots, video and the hardest planning steps to GLM-5.4, and routine text steps to GLM-5.3 ($0.5625 / $2.50 / $0.125). This assumes an 85% cache hit rate and the same per-turn token mix on both models, reasoning included. Both models share one API key and one prompt format, so routing is a change of model ID.</p>
+<p><strong>Why DeepInfra fits:</strong> both GLM generations on one endpoint and one bill, with GLM-5.4 below first party and GLM-5.3 at under half GLM-5.4’s input price.</p>
+<p><strong>Cost breakdown</strong></p>
+<ul><li>GLM-5.4 uncached input: 150M × $1.19/M = $178.50</li><li>GLM-5.4 cached input: 850M × $0.221/M = $187.85</li><li>GLM-5.4 output: 40M × $3.74/M = $149.60</li><li>GLM-5.3 uncached input: 600M × $0.5625/M = $337.50</li><li>GLM-5.3 cached input: 3,400M × $0.125/M = $425.00</li><li>GLM-5.3 output: 160M × $2.50/M = $400.00</li><li><strong>Total: $1,678.45/month</strong></li></ul>
+<p>Running every turn on GLM-5.4 would cost $892.50 + $939.25 + $748.00 = <strong>$2,579.75</strong> on DeepInfra. The same all-GLM-5.4 workload on Z.ai’s API costs $1,050.00 + $1,105.00 + $880.00 = <strong>$3,035.00</strong>, or $1,356.55 more than the routed setup.</p>
+<h3>What these scenarios say about DeepInfra</h3>
+<ul><li><strong>The first-party gap is a flat 15%.</strong> DeepInfra’s rate is 85% of Z.ai’s on input, output and cached input, so every GLM-5.4 workload above costs 15% less on DeepInfra.</li><li><strong>Reasoning effort is the biggest lever.</strong> In Scenario 4, moving from <code>low</code> to the default <code>max</code> would make the bill four times larger, a far bigger swing than any provider choice.</li><li><strong>Cache discipline comes second.</strong> In Scenario 2, cache hits cut the DeepInfra bill from $12,348.80 to $3,627.80.</li><li><strong>Model routing comes third.</strong> Sending routine text steps to GLM-5.3 cut Scenario 5 by 35% against running everything on GLM-5.4.</li><li><strong>The price claims here are against the first-party API.</strong> Some OpenRouter hosts list lower token prices. DeepInfra’s case is the 15% discount on Z.ai’s price, a low cached rate, a cost per Intelligence Index task that is fifth-lowest of 21 providers AA tracks (Dec 30, 2026), zero retention and compliance, and GLM-5.3 and GLM-5.3-Flash on the same account.</li></ul>
+<h2>Conclusion</h2>
+<p>Three numbers decide a GLM-5.4 bill: the output rate, because every response includes thinking; the cached rate, because agents and RAG resend large prefixes; and the effort setting, because the default is <code>max</code>. On DeepInfra those are $3.74 output and $0.221 cached, about 15% below Z.ai’s own API, with no Flex tier for this model. Five OpenRouter hosts list lower raw prices. If you consider them, check their quantization, data policy and limits before you move production traffic.</p>
+<p>For the work itself: set <code>reasoning_effort</code> per task, keep stable prefixes at the front of the prompt so they hit the cache, and route text-only steps to GLM-5.3 (which has Flex for batch jobs) and lighter high-volume steps to GLM-5.3-Flash. If you’re upgrading from the previous generation, the <a href="https://deepinfra.com/blog/glm-5-3-provider-pricing-guide">GLM-5.3 provider pricing guide</a> has the comparable numbers. The <a href="https://deepinfra.com/blog/best-open-source-models-for-coding">best open-source models for coding</a> roundup compares GLM with other open models on the same API.</p>
+<p>For what GLM-5.4 is and how to call it, see the <a href="https://deepinfra.com/blog/glm-5-4-model-overview">GLM-5.4 model overview</a> and the <a href="https://deepinfra.com/blog/glm-5-4-deepinfra">launch post</a>. For measured results by host, see the <a href="https://deepinfra.com/blog/glm-5-4-api-benchmarks">GLM-5.4 API provider benchmarks</a> and the <a href="https://deepinfra.com/blog/best-glm-5-4-api-providers">best GLM-5.4 API providers</a>.</p>
+<p>Start with GLM-5.4 on DeepInfra, run your real prompt mix for a week at the effort level you plan to ship, and read your cached-token share and completion tokens from the usage page before you commit to a forecast. Startups can apply for free credits through <a href="https://deepinfra.com/deepstart">DeepStart</a>.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>GLM-5.4 on DeepInfra: Pricing, Specs &amp; API</title>
+      <link>https://deepinfra.com/blog/glm-5-4-deepinfra</link>
+      <guid isPermaLink="false">https://deepinfra.com/blog/glm-5-4-deepinfra?li=1</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/2041ed275850&amp;lang=en">English</a></p>
+<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/glm-5-4-deepinfra-header.png" alt="GLM-5.4 on DeepInfra: Pricing, Specs &amp; API"></p>
+<p>Z.ai says GLM-5.4 reaches intelligence comparable to 2T-3T parameter models while holding 744B total parameters and 40B active, according to the <a href="https://huggingface.co/zai-org/GLM-5.4">GLM-5.4 model card</a>. Independent testing backs up the step forward: GLM-5.4 scores 37 on the <a href="https://artificialanalysis.ai/models/glm-5-4">Artificial Analysis Intelligence Index</a>, against a median of 30 for open-weight models above 150B parameters.</p>
+<p><a href="https://deepinfra.com/zai-org/GLM-5.4">GLM-5.4 is now available on DeepInfra</a>. It is Z.ai’s new flagship and the first model built on its <a href="https://deepinfra.com/blog/glm-5-4-model-overview">Loop Transformer architecture</a>, which runs a shared block of layers twice per token instead of once. Z.ai released it in December 2026. It takes text, image and video input, returns text, and has a 1M-token context window. Z.ai built it for coding, from large-scale software engineering to code that generates video, games and 3D models.</p>
+<p>On DeepInfra, GLM-5.4 costs $1.19 per 1M input tokens and $3.74 per 1M output tokens, <a href="https://deepinfra.com/blog/best-glm-5-4-api-providers">about 15% below Z.ai’s own API</a> ($1.40 / $4.40 on <a href="https://openrouter.ai/z-ai/glm-5.4">OpenRouter</a>). It runs with zero data retention.</p>
+<h2>GLM-5.4 vs GLM-5.3 on DeepInfra</h2>
+<p>GLM-5.3 is still served on DeepInfra, so the practical question for most teams is whether the upgrade is worth the price.</p>
+<table><thead><tr><th>Spec on DeepInfra</th><th>GLM-5.3</th><th>GLM-5.4</th><th>Δ</th></tr></thead><tbody><tr><td>Input / 1M tokens</td><td>$0.5625</td><td>$1.19</td><td>about 2.1×</td></tr><tr><td>Output / 1M tokens</td><td>$2.50</td><td>$3.74</td><td>about 1.5×</td></tr><tr><td>Cached input / 1M tokens</td><td>$0.125</td><td>$0.221</td><td>about 1.8×</td></tr><tr><td>Input types</td><td>Text</td><td>Text, image, video</td><td>+ image and video</td></tr><tr><td>Context window</td><td>1,048,576</td><td>1,000,000</td><td>about the same</td></tr><tr><td>Max output</td><td>131,072</td><td>131,072</td><td>same</td></tr><tr><td>Quantization</td><td>fp4</td><td>fp4</td><td>same</td></tr><tr><td>Flex tier (0.8×)</td><td>Yes</td><td>No</td><td></td></tr></tbody></table>
+<p><em>Per 1M tokens. Pricing as of 2026-12-30. Source: the GLM-5.4 and <a href="https://deepinfra.com/zai-org/GLM-5.3">GLM-5.3</a> model pages.</em></p>
+<p>And here is how Artificial Analysis measured GLM-5.4 (Max) on December 30, 2026:</p>
+<table><thead><tr><th>Artificial Analysis metric</th><th>GLM-5.4 (Max)</th><th>Comparison</th></tr></thead><tbody><tr><td>Intelligence Index</td><td>37</td><td>Median 30 for open-weight models above 150B</td></tr><tr><td>Output tokens per Index task</td><td>86.9K</td><td>Median 133K (“fairly concise”)</td></tr><tr><td>Cost per Index task on DeepInfra</td><td>$5.49</td><td>$9.25 at Z.ai’s prices</td></tr></tbody></table>
+<p>GLM-5.4 is a clear step up in what it can take in. GLM-5.3 reads text only, while GLM-5.4 accepts images and video, which matters for the “generalized coding” work Z.ai is aiming at: turning a screenshot, a diagram or a clip into working code. It also thinks more efficiently than its size would suggest. Artificial Analysis rates it fairly concise, at 86.9K output tokens per Index task against a 133K median, and DeepInfra’s cost per Index task is <a href="https://deepinfra.com/blog/glm-5-4-api-benchmarks">the fifth-lowest among the 21 providers Artificial Analysis tracks</a> (December 30, 2026).</p>
+<p>Where it trails is price. GLM-5.4 costs about twice as much as GLM-5.3 per input token and about 1.5 times as much per output token, and it has no Flex tier. For text-only workloads where GLM-5.3 already does the job, the older model is still the cheaper choice. Z.ai’s efficiency figures and the 2T-3T comparison are vendor claims. The Intelligence Index score and the token and cost measurements are independent results from Artificial Analysis.</p>
+<h2>What Makes GLM-5.4 Different</h2>
+<h3>The Loop Transformer</h3>
+<p>In a standard transformer, each layer runs once per forward pass. GLM-5.4 takes 28 layers of the GLM-5 base and runs them twice, so the second pass refines what the first one built. The parameter count stays at 744B total with 40B active. Z.ai describes three changes that make this work at scale, all from the model card:</p>
+<ul><li><strong>Gated progressive updates.</strong> Each pass has a per-token gate that controls how much of its update is written back. The first pass builds global context and the second refines the output.</li><li><strong>Hybrid KV cache.</strong> The second loop reuses the sparse KV picked in the first pass and keeps its own KV only inside a small sliding window. This is what keeps 1M-token serving costs under control.</li><li><strong>Sparse attention index reuse.</strong> The second loop reuses the attention indices from the first, so there’s no extra indexing cost.</li></ul>
+<p>Z.ai reports that it validated the loop design at 1B, 4B, 30B and roughly 750B parameters. In its 30B ablation at the same parameter count, looping cost about 10% more compute and cut output length by 10-14% on GPQA-Diamond and MMLU-Pro. These are Z.ai’s figures.</p>
+<h3>Thinking is always on</h3>
+<p>GLM-5.4 always reasons before it answers, and that can’t be turned off. You control the depth with <code>reasoning_effort</code>, set to <code>low</code>, <code>high</code> or <code>max</code>. If you don’t pass it, the model uses <code>max</code>. Z.ai warns that the model can get caught in very long thinking loops on some prompts, so leave room in <code>max_tokens</code> and use <code>high</code> or <code>low</code> for routine calls.</p>
+<p>This also matters for cost. Reasoning tokens are billed as output, and Artificial Analysis measured 86.9K output tokens per Intelligence Index task at max effort. Setting <code>reasoning_effort</code> is the most direct way to <a href="https://deepinfra.com/blog/glm-5-4-provider-pricing-guide">control your bill</a> on this model.</p>
+<h3>Multi-turn conversations keep their reasoning</h3>
+<p>For multi-turn chats, send the earlier <code>reasoning_content</code> back with the conversation. The chat template keeps it by default (<code>clear_thinking</code> is <code>false</code>). Z.ai recommends <code>temperature=1.0</code> and <code>top_p=0.95</code>. Frequency and presence penalties are disabled on DeepInfra for this model.</p>
+<h3>Open weights and licence</h3>
+<p>The weights are public on Hugging Face under the <a href="https://huggingface.co/zai-org/GLM-5.4/blob/main/LICENSE">GLM-5.4 License</a> (MIT-style, with an added condition for large hosting providers). Read the licence before you plan a self-hosted deployment.</p>
+<h2>Getting Started on DeepInfra</h2>
+<p>Use the model ID <code>zai-org/GLM-5.4</code>. Pricing on DeepInfra:</p>
+<table><thead><tr><th>Tier</th><th>Input</th><th>Output</th><th>Cached input</th></tr></thead><tbody><tr><td>Standard</td><td>$1.19</td><td>$3.74</td><td>$0.221</td></tr></tbody></table>
+<p><em>Per 1M tokens. Flex and Priority tiers aren’t offered on this model.</em></p>
+<p>As an example, a call with 10,000 input tokens and 2,000 output tokens costs $0.01938, or $19.38 per 1,000 calls. If 8,000 of those input tokens hit the cache, the call drops to about $0.0116, or $11.63 per 1,000 calls. Reasoning tokens count toward output, so your real output will depend on the <code>reasoning_effort</code> you set.</p>
+<p>On DeepInfra, GLM-5.4 runs at fp4 with a 1M-token context window and up to 131,072 output tokens. There is no 16,384-token output cap. It supports function calling, JSON mode and structured output, and it’s tagged for native use with Claude Code. The endpoint is OpenAI-compatible. Point your client at <code>https://api.deepinfra.com/v1/openai</code>, call <code>/chat/completions</code> and authenticate with <code>Authorization: Bearer $DEEPINFRA_API_KEY</code>. DeepInfra is SOC 2, ISO 27001, GDPR and HIPAA compliant (BAA on annual contracts).</p>
+<p>Here’s a first call with the OpenAI Python SDK:</p>
+<h3>Python</h3>
+<pre><code>import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ[&quot;DEEPINFRA_API_KEY&quot;],
+    base_url=&quot;https://api.deepinfra.com/v1/openai&quot;,
+)
+
+response = client.chat.completions.create(
+    model=&quot;zai-org/GLM-5.4&quot;,
+    messages=[
+        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a Python function that parses an ISO 8601 duration string into seconds.&quot;}
+    ],
+    reasoning_effort=&quot;high&quot;,  # low, high or max (default: max)
+    temperature=1.0,
+    top_p=0.95,
+    max_tokens=16384,
+)
+
+message = response.choices[0].message
+print(getattr(message, &quot;reasoning_content&quot;, None))  # the model's thinking
+print(message.content)  # the final answer</code></pre>
+<p>You can also try GLM-5.4 in the browser on the model page, read the full parameter list on the <a href="https://deepinfra.com/zai-org/GLM-5.4/api">API page</a>, or deploy a private endpoint from the model page if you need dedicated capacity.</p>
+<h2>Conclusion</h2>
+<p>GLM-5.4 is the GLM model to evaluate for coding work that starts from more than text: UI from screenshots, code that produces video or 3D output, and agents that need to read images or clips along the way. Teams already using Claude Code can test it there directly. Start with <code>reasoning_effort</code> set to <code>high</code> or <code>low</code> and move to <code>max</code> only where your evaluations show it pays off, since thinking tokens drive the cost.</p>
+<p>For text-only steps, <a href="https://deepinfra.com/blog/glm-5-3-deepinfra">GLM-5.3</a> is still served at $0.5625 / $2.50 with a Flex tier. For simple, high-volume work, <a href="https://deepinfra.com/blog/glm-5-3-flash-deepinfra">GLM-5.3-Flash</a> costs $0.15 / $0.50 per 1M tokens.</p>
+<p>If you’re an early-stage startup, <a href="https://deepinfra.com/deepstart">DeepStart</a> gives you free tokens to test GLM-5.4 and the rest of the DeepInfra catalog. Sign up and make your first call today.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Private LLM Hosting: Best Open-Weight Providers (2027)</title>
       <link>https://deepinfra.com/blog/private-llm-hosting-open-weight-models</link>
@@ -4316,425 +4730,6 @@ def option_probs(prompt, options, model=&quot;Qwen/Qwen3.5-9B&quot;):
 <p>Yes, slowly. Strands Decider 2B runs on CPU at about 1.6 seconds per short input on an eight-thread Xeon in <a href="https://www.eesel.ai/blog/strands-decider">published tests</a>, and 16 to 18 seconds at around 3,000 tokens. That suits batch jobs, not gates a user waits on.</p>
 <h2>Start with the decider you already have</h2>
 <p>Even the fastest decision model needs something to write the reply. If that something is an open model on DeepInfra, start there: <a href="https://deepinfra.com/Qwen/Qwen3.5-9B">Qwen3.5-9B on DeepInfra</a>, an enum schema, and the <a href="https://deepinfra.com/docs">DeepInfra docs</a>. To try the model you already run, change the model string; the schema stays the same, and so does the guarantee that every answer comes from your list. Tell us what you route with it at <a href="mailto:feedback@deepinfra.com">feedback@deepinfra.com</a>, on <a href="https://discord.gg/deepinfra">Discord</a>, or on <a href="https://x.com/DeepInfra">X</a>.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>From Recordings to Records: NVIDIA Nemotron 3.5 Transcribe o…</title>
-      <link>https://deepinfra.com/blog/nvidia-nemotron-3-5-transcribe-release</link>
-      <guid isPermaLink="false">https://deepinfra.com/blog/nvidia-nemotron-3-5-transcribe-release?li=1</guid>
-      <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Full title: From Recordings to Records: NVIDIA Nemotron 3.5 Transcribe on DeepInfra</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/ac7e91ee6697&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/ac7e91ee6697&amp;lang=en">English</a></p>
-<p><img src="https://deepinfra.com/blog/nvidia-nemotron-3-5-transcribe-release.png" alt="From Recordings to Records: NVIDIA Nemotron 3.5 Transcribe on DeepInfra"></p>
-<p><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B">NVIDIA Nemotron 3.5 Transcribe</a> is now available on <a href="https://deepinfra.com/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B">DeepInfra</a>, from day zero of its release. It's an open-weight speech model that handles transcription, speaker attribution, speech translation, contextual biasing, and audio understanding in one model. On DeepInfra it's served through the OpenAI-compatible speech-to-text API, with transcription, word and segment timestamps, contextual prompts, and translation into English available today. Speaker attribution in the API is coming soon.</p>
-<p>Teams building call analytics, meeting tools, and media products need more than a raw transcript. They need to know who said what, get domain terms right, handle multilingual recordings, and pull answers out of the audio. One way to build this is to chain an ASR model, a diarization model, a translation model, and an LLM. That works, but it adds integration work and makes the pipeline harder to evaluate.</p>
-<p>Nemotron 3.5 Transcribe brings those tasks into one model, so a single request can return a transcript shaped for your application.</p>
-<h2>What makes Nemotron 3.5 Transcribe different?</h2>
-<p><strong>Many speech tasks, one model.</strong> NVIDIA reports 11 speech tasks in a single checkpoint, including multilingual ASR, speech translation, code-switching, speaker attribution, word timestamps, rich transcription with punctuation and casing, and audio understanding. You orchestrate one model instead of several.</p>
-<p><strong>Context-aware transcription.</strong> Pass domain terms and product names in a short prompt. The model uses that context to help recognize names that general-purpose ASR often misses, such as drug names, product names, or customer names.</p>
-<p><strong>Multilingual.</strong> NVIDIA reports transcription in 40 languages, speech translation between English and 31 languages, and code-switching across 13 languages. On DeepInfra, translation into English is available through the OpenAI-compatible <code>/audio/translations</code> endpoint.</p>
-<p><strong>Long recordings in one request.</strong> Send up to 60 minutes of audio in a single request, with no chunking or stitching on your side.</p>
-<p><strong>An efficient Mixture-of-Experts (MoE) design.</strong> Nemotron 3.5 Transcribe is a Speech-Augmented Language Model (SALM): speech and speaker encoders feed the autoregressive Nemotron 3.5 Lightning MoE backbone. The 30B-A4B design activates about 4B parameters per token.</p>
-<p><strong>Built for recorded audio.</strong> It's an offline (non-streaming) model, the choice when you're processing recorded calls, meetings, and media, or running a second pass on live-call transcripts.</p>
-<h2>How it performs</h2>
-<p>NVIDIA reports that Nemotron 3.5 Transcribe delivers transcription accuracy on par with leading proprietary speech APIs, with full results in its <a href="https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf">technical report</a>.</p>
-<p>Independent results point the same way. On <a href="https://www.cekura.ai/">Cekura</a>'s speech-to-text leaderboard, Nemotron 3.5 Transcribe ranks <strong>#1 on Ocular WER</strong>, an exclusive private dataset Cekura procured, with a 2.48% word error rate, ahead of every proprietary API on the board. A private set is the closest proxy for your own recordings, since no model could have been tuned on it.</p>
-<p><img src="https://deepinfra.com/blog/nemotron-3-5-transcribe-cekura-ocular-wer.webp" alt="Cekura Ocular WER leaderboard: NVIDIA Nemotron 3.5 Transcribe ranks first at 2.48% WER"></p>
-<p>On Cekura's public Pipecat WER set, it scores 2.32%, within about half a point of the leader and ahead of Cartesia Ink 2, Speechmatics Linden, Soniox STT-RT v5, and Deepgram Nova-3.</p>
-<p><img src="https://deepinfra.com/blog/nemotron-3-5-transcribe-cekura-pipecat-wer.webp" alt="Cekura Pipecat WER leaderboard: NVIDIA Nemotron 3.5 Transcribe at 2.32% WER"></p>
-<p>It's the only open-weight model on either leaderboard, so this accuracy comes with weights you can inspect, fine-tune, or run yourself.</p>
-<h2>What you can build</h2>
-<ul><li><strong>Contact center analytics:</strong> turn recorded support calls into timestamped transcripts for QA and post-call analysis, with product names supplied as context.</li><li><strong>Meeting and notetaking tools:</strong> transcribe meetings up to 60 minutes long, ready for summaries and action items.</li><li><strong>Media and captioning:</strong> transcribe recorded media or translate it into English, with word timestamps for captions, search, and navigation.</li><li><strong>Searchable audio archives:</strong> pair transcripts with <a href="https://deepinfra.com/nvidia/Nemotron-3.5-Embed-8B-BF16">NVIDIA Nemotron 3.5 Embed</a> and <a href="https://deepinfra.com/nvidia/Nemotron-3.5-Rerank-8B-BF16">Nemotron 3.5 Rerank</a> on DeepInfra to retrieve the right moment from thousands of calls.</li></ul>
-<h2>Getting started</h2>
-<p>Nemotron 3.5 Transcribe runs on DeepInfra's OpenAI-compatible speech-to-text endpoint. Point the OpenAI SDK at DeepInfra, send an audio file, and add a short prompt with the terms that matter for your domain.</p>
-<pre><code>import os
-
-from openai import OpenAI
-
-client = OpenAI(
-    api_key=os.environ[&quot;DEEPINFRA_API_KEY&quot;],
-    base_url=&quot;https://api.deepinfra.com/v1/openai&quot;,
-)
-
-with open(&quot;support_call.mp3&quot;, &quot;rb&quot;) as audio:
-    transcript = client.audio.transcriptions.create(
-        model=&quot;nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B&quot;,
-        file=audio,
-        prompt=&quot;Customer support call about a GPU cloud bill. &quot;
-               &quot;Terms: DeepInfra, Nemotron.&quot;,
-    )
-
-print(transcript.text)</code></pre>
-<p>For captions or search, ask for word and segment timestamps:</p>
-<pre><code>with open(&quot;support_call.mp3&quot;, &quot;rb&quot;) as audio:
-    transcript = client.audio.transcriptions.create(
-        model=&quot;nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B&quot;,
-        file=audio,
-        response_format=&quot;verbose_json&quot;,
-        timestamp_granularities=[&quot;word&quot;, &quot;segment&quot;],
-    )
-
-for segment in transcript.segments:
-    print(f&quot;[{segment.start:.1f}s - {segment.end:.1f}s] {segment.text}&quot;)</code></pre>
-<p><code>srt</code> and <code>vtt</code> response formats are supported too. To translate speech into English, call <code>client.audio.translations.create</code> with the same model.</p>
-<h2>Pricing</h2>
-<p>Nemotron 3.5 Transcribe costs $0.002 per minute of audio ($0.12 per hour). See the <a href="https://deepinfra.com/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B">model page</a> and <a href="https://deepinfra.com/pricing">pricing page</a> for current rates.</p>
-<h2>Enterprise security</h2>
-<p>DeepInfra runs this model with zero data retention: your audio and transcripts aren't stored after the request completes. For details on our security and compliance practices, see the <a href="https://trust.deepinfra.com/">DeepInfra Trust Center</a>.</p>
-<h2>Try Nemotron 3.5 Transcribe on DeepInfra</h2>
-<p>Explore the <a href="https://deepinfra.com/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B">model</a>, check current <a href="https://deepinfra.com/pricing">pricing</a>, and make your first API request.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Best API Providers for Wan 3.0 Integration</title>
-      <link>https://deepinfra.com/blog/best-api-providers-wan-3-0-integration</link>
-      <guid isPermaLink="false">https://deepinfra.com/blog/best-api-providers-wan-3-0-integration?li=1</guid>
-      <pubDate>Fri, 23 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/dcd6bbf681b1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/dcd6bbf681b1&amp;lang=en">English</a></p>
-<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/10/integration.png" alt="Best API Providers for Wan 3.0 Integration"></p>
-<p>Wan3.0 is Alibaba’s all-in-one video generation model. It accepts text, images, video, audio, documents, and web pages, and it produces up to 30 seconds of 1080P video with synchronized audio.</p>
-<p>Production use raises practical questions. Video jobs run asynchronously, reference inputs can be large, and each provider exposes a different slice of the model’s features and bills it differently.</p>
-<p>This guide compares the main API providers and SaaS platforms for Wan3.0, with what each one actually charges. Match one to your integration, compliance needs, and budget. For measured speed and latency, see our <a href="https://deepinfra.com/blog/wan-3-0-api-benchmarks">Wan 3.0 API benchmarks</a>.</p>
-<h2><strong>Summary of the Best Wan3.0 Providers</strong></h2>
-<p>Here is a quick summary of the platforms covered below:</p>
-<table><thead><tr><th><strong>Provider</strong></th><th><strong>Best for</strong></th></tr></thead><tbody><tr><td>DeepInfra</td><td>Teams that want one API across several Wan generations and other video models, with zero data retention</td></tr><tr><td>Alibaba Cloud</td><td>Enterprise teams that want first-party access and regional pricing</td></tr><tr><td>Atlas Cloud</td><td>Teams that need SOC 2 Type II certification and HIPAA-aligned hosting</td></tr><tr><td>Runware</td><td>Developers who want first-frame, last-frame, and reference image control through one inference API</td></tr><tr><td>fal</td><td>Web developers who want a typed JavaScript client with queue progress updates</td></tr><tr><td>PoYo</td><td>Developers who prefer credit-based billing with credits that never expire</td></tr><tr><td>MuAPI</td><td>Developers who want polling or webhook delivery and access to Standard, Prime, and Spicy variants</td></tr></tbody></table>
-<h2><strong>Detailed Provider Reviews</strong></h2>
-<h3><strong>DeepInfra</strong></h3>
-<p>DeepInfra hosts <a href="https://deepinfra.com/Wan-AI/Wan3.0-Video">Wan-AI/Wan3.0-Video</a> as an all-in-one endpoint. One model identifier covers reference-based generation, editing, replication, and driving, and the media array you send decides which workflow runs.</p>
-<h4>Key features</h4>
-<ul><li>Media types for first_frame, last_frame, reference_image, reference_video, reference_audio, file, and link, all in one array</li><li>Controls for duration (2 to 30 seconds, or -1 for a model-chosen length), resolution, aspect ratio, audio, prompt extension, watermark, and seed</li><li>A JSON response with a video_url plus an inference_status object that reports status, runtime, and cost</li><li>A <a href="https://deepinfra.com/blog/data-sovereignty-ai-open-weight-adoption">zero-retention policy</a> for inputs, outputs, and user data, with SOC 2 and ISO 27001 certification</li></ul>
-<h4>Differentiators for Wan3.0</h4>
-<p>DeepInfra serves the Wan family from Wan2.2 through Wan3.0 behind one API, including <a href="https://deepinfra.com/Wan-AI/Wan2.7-R2V">Wan2.7 reference-to-video</a> and <a href="https://deepinfra.com/Wan-AI/Wan2.6-I2V">Wan2.6 image-to-video</a>. Teams can compare generations, or step down to a cheaper model for drafts, without changing vendors.</p>
-<p>The same account also reaches other labs’ video models, such as <a href="https://deepinfra.com/ByteDance/Seedance-2.0">ByteDance Seedance 2.0</a>. A single integration can route between Wan3.0 and alternatives for an A/B test.</p>
-<h4>Pricing</h4>
-<p>Wan3.0-Video is billed at a single flat rate of $0.20 per second of generated video, with no separate charge by resolution. A 5-second clip costs $1.00, a 10-second clip costs $2.00, and a full 30-second generation costs $6.00.</p>
-<p>Lighter Wan models stay on the same account at lower rates: Wan2.7 and Wan2.6 cost $0.10 per second, and <a href="https://deepinfra.com/Wan-AI/Wan2.2-T2V-A14B">Wan2.2-T2V-A14B</a> costs $0.075 per second. Since Wan3.0’s flat rate equals Alibaba’s own 1080P price, it fits final renders better than low-resolution drafts, which cost less elsewhere.</p>
-<h3><strong>Alibaba Cloud (Model Studio)</strong></h3>
-<p>Alibaba Cloud is the creator of Wan3.0 and offers it through Model Studio under the model name wan3.0-video. A faster wan3.0-video-prime tier uses the same parameters and media rules.</p>
-<h4>Key features</h4>
-<ul><li>Text, image, video, audio, file, and link inputs, with one document (up to 100MB or 50 pages) or one web link per request</li><li>Output at 480P, 720P, or 1080P, up to 30 seconds, with smart duration recommendation</li><li>Video editing that changes visuals, plot, or dialogue without regenerating the full clip</li><li>First-frame and first-and-last-frame image-to-video</li><li>A limit of 300 requests per minute in every listed region</li></ul>
-<h4>Differentiators for Wan3.0</h4>
-<p>As the first-party host, Alibaba Cloud ships new Wan3.0 capabilities before any reseller, including editing and extension from the same generation API. The trade-off is a narrower feature set: no function calling, structured output, web search, prefix completion, context caching, batch inference, or fine-tuning for this model.</p>
-<h4>Pricing</h4>
-<p>Pricing is regional. Singapore lists $0.05, $0.10, and $0.20 per second at 480P, 720P, and 1080P. The US, Germany, Japan, and China regions list a flat $0.041256, $0.082513, and $0.165025, around 20% below Singapore at every tier.</p>
-<p>The Prime tier costs more: Singapore lists $0.068, $0.14, and $0.28 per second, and the other regions list $0.0636, $0.127199, and $0.254399. These are listed as original prices and exclude any promotion. A <a href="https://deepinfra.com/blog/qwen3-8-27b-pricing-deepinfra-vs-alibaba">separate comparison of DeepInfra and Alibaba pricing</a> on a shared language model shows the same first-party-versus-reseller pattern.</p>
-<h3><strong>Atlas Cloud</strong></h3>
-<p>Atlas Cloud lists Wan 3.0 and Wan 3.0 Prime with text-to-video, image-to-video, and reference-to-video endpoints. It shares a unified key with its other Wan versions, so Wan 2.5, 2.6, and 2.7 users switch by changing only the model name.</p>
-<h4>Key features</h4>
-<ul><li>Up to 20 mixed references per request: 10 images, 5 videos capped at 15 seconds total, and 5 audio clips capped at 15 seconds total</li><li>One document, up to 100MB or 50 pages, or one webpage through a deep thinking mode</li><li>Native audio on by default, and native duration up to 30 seconds with smart duration (-1)</li><li>SOC 2 Type II certification and HIPAA alignment</li></ul>
-<h4>Differentiators for Wan3.0</h4>
-<p>Atlas Cloud pairs compliance listings with discounted rates rather than a published per-resolution breakdown. The bill runs lower alongside SOC 2 Type II and HIPAA documentation, and both instruction-based and reference-based editing match Alibaba’s own feature set.</p>
-<h4>Pricing</h4>
-<p>Wan 3.0 standard lists at $0.05 per second, shown at $0.04 after a 20% discount. Wan 3.0 Prime lists at $0.068 per second, shown at $0.061 after a 10% discount. Atlas Cloud does not publish a separate rate per resolution tier, so confirm the current per-second price against your target resolution before committing to volume.</p>
-<h3><strong>Runware</strong></h3>
-<p>Runware is an inference platform that exposes Wan3.0 under the model ID alibaba:wan@3.0. Its overview lists text-to-video, image-to-video, video-to-video, audio-to-video, edit, and extend modes behind that one identifier.</p>
-<h4>Key features</h4>
-<ul><li>frameImages for a first frame, or a first and last frame for a morph, as a UUID, URL, data URI, or Base64 string</li><li>referenceImages for up to 10 images that guide subject or product identity without appearing in the output</li><li>referenceImages combinable with referenceVideos and referenceAudios in the same request</li><li>Resolutions of 480p, 720p, or 1080p, with 1080p as the default when none is set</li></ul>
-<h4>Differentiators for Wan3.0</h4>
-<p>Runware’s schema keeps the controls explicit and catches mistakes before a job runs. frameImages and referenceImages are mutually exclusive, and sending both returns a validation error rather than an ambiguous result. width and height are rejected once an input image is attached, since only pure text-to-video takes explicit dimensions.</p>
-<h4>Pricing</h4>
-<p>Runware’s model reference for Wan3.0 does not publish a per-second or per-resolution rate on the page. Pricing is set through the account dashboard, so confirm the live rate there before estimating a monthly cost.</p>
-<h3><strong>fal</strong></h3>
-<p>fal is a generative media platform that serves Wan 3.0 and Wan 3.0 Prime through the alibaba/wan-3.0 and alibaba/wan-3.0-prime endpoints. Its parameter set stays close to Alibaba’s own API.</p>
-<h4>Key features</h4>
-<ul><li>A JavaScript client published as @fal-ai/client, with queue progress callbacks and a request ID on every call</li><li>enable_prompt_expansion, on by default; turning it off can save roughly 20 to 60 seconds of latency at some cost to quality</li><li>enable_thinking for enhanced reasoning before generation, off by default</li><li>enable_safety_checker, on by default; disabling it requires account authorization, and unauthorized requests are checked regardless</li></ul>
-<h4>Differentiators for Wan3.0</h4>
-<p>fal’s queue-based client returns a request ID immediately and reports progress through onQueueUpdate. This suits browser applications that show generation status rather than block on one long request. The thinking and safety-checker toggles give finer control over latency and moderation than most resellers expose.</p>
-<h4>Pricing</h4>
-<p>Standard pricing is $0.05, $0.10, and $0.20 per second at 480p, 720p, and 1080p, the same as Alibaba’s Singapore rate. Prime pricing is $0.068, $0.14, and $0.28 per second. A 5-second 720p Prime clip costs $0.70. fal notes that pricing is subject to change.</p>
-<h3><strong>PoYo</strong></h3>
-<p>PoYo is an API platform that bills in credits rather than a metered per-second rate. Its Wan 3.0 card lists 10 credits per call, and credits never expire once purchased.</p>
-<h4>Key features</h4>
-<ul><li>Text-to-video, first and last frame control, and multimodal references in one API</li><li>Reference inputs that include images, video, audio, documents, and links</li><li>Videos up to 30 seconds</li><li>A separate Wan 3.0 Video Prime tier at 13.6 credits per call, with optional generated audio</li></ul>
-<h4>Differentiators for Wan3.0</h4>
-<p>Credit billing gives teams a fixed number to budget against before each call, rather than a rate that scales silently with resolution or duration. Developers who prefer prepaid balances over metered invoices will find the model simple to track. The trade-off is that PoYo does not expose a per-second cost comparable to the other providers here.</p>
-<h4>Pricing</h4>
-<p>Wan 3.0 costs 10 credits per generation, and Wan 3.0 Video Prime costs 13.6 credits per generation. PoYo does not publish a per-second rate, so the per-video cost depends on the credit package you buy rather than on resolution or duration.</p>
-<h3><strong>MuAPI</strong></h3>
-<p>MuAPI offers Wan 3.0 as Standard, Prime, and Spicy variants. Each variant covers text-to-video, image-to-video, and reference-to-video, with endpoints such as wan3.0-text-to-video and wan3.0-prime-text-to-video.</p>
-<h4>Key features</h4>
-<ul><li>A REST API with an x-api-key header that returns a request ID</li><li>Results by polling the prediction result endpoint, or by a webhook_url that notifies you when the video is ready</li><li>Reference-to-video with up to 10 images, 5 videos, and 5 audio clips, the same limits for Standard and Prime</li><li>thinking_mode for complex or multi-step prompts, and a Wan 3.0 node pack for ComfyUI</li></ul>
-<h4>Differentiators for Wan3.0</h4>
-<p>MuAPI gives backend teams a choice between polling and webhook delivery, which matters for workers that cannot hold an open connection for a multi-minute generation. The Spicy variant produces higher-contrast, higher-motion output from the same three workflows, and the ComfyUI node pack extends that choice to visual pipelines.</p>
-<h4>Pricing</h4>
-<p>Prime is billed by resolution and duration, from $0.136 per generation at 720p and 2 seconds (the original’s example conflicts with its stated $0.14/s 720p rate, which would give $0.28; verify the actual rate) up to $8.40 at 1080p and 30 seconds. The per-second math matches fal and Atlas Cloud Prime: $0.068, $0.14, and $0.28. Standard and Spicy are pay-per-second, with the exact rate shown in the completed task response.</p>
-<h2><strong>Conclusion and Recommendations</strong></h2>
-<p>Integrating Wan3.0 means weighing your infrastructure, compliance needs, and developer tooling against each provider’s pricing. The per-second rate alone does not tell the whole story.</p>
-<ul><li><strong>Enterprise and compliance:</strong> Atlas Cloud lists SOC 2 Type II and HIPAA alignment at a discount. Alibaba Cloud offers first-party access with regional pricing and the earliest access to new features.</li><li><strong>Workflow control:</strong> Runware’s explicit frame and reference schema suits pipelines that mix first frames, reference images, video, and audio. Confirm pricing in the dashboard, since the model page does not list it.</li><li><strong>Web development:</strong> fal’s JavaScript client, queue updates, and separate thinking and safety-checker toggles suit browser-based products that need visible generation status.</li><li><strong>Budgeting and delivery options:</strong> PoYo’s credits simplify spend tracking before each call. MuAPI supports polling or webhooks, with Standard, Prime, and Spicy variants at matching per-second Prime rates.</li></ul>
-<p>DeepInfra is a strong default when you want one API across Wan generations, zero data retention, and a single listed rate for 1080P renders. A similar guide covers the <a href="https://deepinfra.com/blog/best-kimi-k3-saas-tools-api-platforms">SaaS tools and API platforms for Kimi K3</a>.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Best API Providers for Granite-4.2-8B in 2026</title>
-      <link>https://deepinfra.com/blog/best-api-providers-granite-4-2-8b</link>
-      <guid isPermaLink="false">https://deepinfra.com/blog/best-api-providers-granite-4-2-8b?li=1</guid>
-      <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/e2401ecc7749&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/e2401ecc7749&amp;lang=en">English</a></p>
-<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/10/best-api-providers.png" alt="Best API Providers for Granite-4.2-8B in 2026"></p>
-<p><a href="https://deepinfra.com/ibm-granite/granite-4.2-8b">IBM’s Granite-4.2-8b</a> is an 8-billion-parameter reasoning model built for enterprise and developer use cases. It offers a 131,072-token context window and an Apache 2.0 license, which suits complex reasoning and long-context data processing in production.</p>
-<p>Running an 8B model with a long context window means balancing inference cost, output throughput, time to first token (TTFT), and compliance needs. The right provider depends on which of those matters most.</p>
-<p>This guide compares the top API providers, gateways, and deployment platforms for Granite-4.2-8b so you can match one to your architecture and budget. For a closer look at the two hosts Artificial Analysis tracks, see our <a href="https://deepinfra.com/blog/granite-4-2-8b-api-review">Granite 4.2 8B API review</a>.</p>
-<h2><strong>Summary of Top Providers for Granite-4.2-8b</strong></h2>
-<p>Here is a quick summary of the best platforms for Granite-4.2-8b, by need:</p>
-<ul><li><strong>DeepInfra:</strong> Best overall for cost and developers who want the most affordable API access.</li><li><strong>CoreWeave:</strong> Best for output-heavy workloads, with the lowest output price and the lowest first-chunk latency.</li><li><strong>OpenRouter:</strong> Best for developers who want a single endpoint to access the model and compare it with others.</li><li><strong>IBM:</strong> Best for enterprise workloads that need contractual protections and on-premises deployment.</li><li><strong>Vultr:</strong> Best for organizations that want to self-host on high-performance cloud GPUs.</li><li><strong>Hugging Face:</strong> Best for researchers and developers who want to download the open weights for local deployment or fine-tuning.</li><li><strong>TrustedRouter:</strong> Best for production routing where prompts are not stored and provider failover matters.</li><li><strong>LLM Gateway:</strong> Best for developers who want an alternative gateway with listed token prices.</li></ul>
-<h2><strong>Detailed Company Reviews</strong></h2>
-<h3><strong>DeepInfra</strong></h3>
-<p><a href="https://deepinfra.com/ibm-granite/granite-4.2-8b">Granite-4.2-8b on DeepInfra</a> combines the lowest blended price with the highest measured output speed of the two providers Artificial Analysis tracks. Developers building cost-sensitive applications get a managed API for an 8B reasoning model without running any infrastructure.</p>
-<p><strong>Key features</strong></p>
-<ul><li>Lowest <a href="https://deepinfra.com/blog/pricing-101-token-math-cost-per-completion">blended price</a> at $0.05 per 1M tokens, per Artificial Analysis</li><li>Input tokens at $0.06/M and output tokens at $0.25/M</li><li>Cached input tokens at $0.015/M, a 75% discount from the input rate</li><li>Highest measured output speed of the two tracked providers, at 120 tokens per second</li><li>Support for <a href="https://deepinfra.com/blog/json-mode">JSON output</a> and <a href="https://deepinfra.com/blog/deepinfra-function-calling-guide">function calling</a></li><li>Zero data retention and private endpoint deployments</li><li>100% uptime on OpenRouter’s tracking of the DeepInfra endpoint</li></ul>
-<p><strong>Differentiators for Granite-4.2-8b</strong></p>
-<p>Prompt caching suits the model’s 131K context window. At $0.015/M, cached input lets you resend large documents or system prompts without inflating your inference budget.</p>
-<p>Output speed matters for a verbose reasoning model. Artificial Analysis measured 130M output tokens across its Intelligence Index runs, against a median of 82M for comparable models.</p>
-<h3><strong>CoreWeave</strong></h3>
-<p>CoreWeave is a GPU cloud that serves Granite-4.2-8b through an API. It suits workloads where output volume drives the bill.</p>
-<p><strong>Key features</strong></p>
-<ul><li>Lowest output price at $0.15/M</li><li>Input tokens at $0.10/M and cached input at $0.05/M</li><li>Lowest median first-chunk latency of the two tracked providers, at 0.74 seconds</li><li>Support for tool calling and structured outputs</li></ul>
-<p><strong>Differentiators for Granite-4.2-8b</strong></p>
-<p>A reasoning model writes a lot of output, so a $0.15/M output rate can offset the higher input price on output-heavy workloads. Tool calling and structured outputs suit agentic workflows and interactive chatbots.</p>
-<p>Output speed is lower than DeepInfra’s, at 89 tokens per second against 120. CoreWeave fits cost-driven, output-heavy use better than speed-critical use.</p>
-<h3><strong>OpenRouter</strong></h3>
-<p>OpenRouter is a unified API aggregator that serves Granite-4.2-8b alongside many other models. It provides a single standardized endpoint with built-in routing.</p>
-<p><strong>Key features</strong></p>
-<ul><li>OpenAI-compatible unified API</li><li>Input at $0.06/M and output at $0.25/M on the DeepInfra route, or $0.10/M and $0.15/M on the CoreWeave route</li><li>Support for the full 131,072-token context window</li><li>Automatic failover between providers, plus Balanced, Nitro, Floor, and Exacto routing modes</li></ul>
-<p><strong>Differentiators for Granite-4.2-8b</strong></p>
-<p>Teams experimenting with different models can swap Granite-4.2-8b into an existing OpenAI-compatible stack. If one underlying provider goes down, requests route to the other, which preserves application stability.</p>
-<p>OpenRouter reports 99.98% availability for the model over the last 72 hours.</p>
-<h3><strong>IBM</strong></h3>
-<p>IBM created Granite-4.2-8b and offers it through its enterprise AI platform, watsonx.ai. IBM aims this ecosystem at large organizations that need data privacy and legal protections.</p>
-<p><strong>Key features</strong></p>
-<ul><li>Standard contractual intellectual property indemnification for IBM-developed models</li><li>Granite Guardian models that detect malicious content and harmful outputs</li><li>Transparency into training data and processes</li><li>On-premises deployment, which IBM describes as powering secure, on-prem AI</li></ul>
-<p><strong>Differentiators for Granite-4.2-8b</strong></p>
-<p>Because IBM built the model, it extends its standard IP indemnification to Granite and documents its training data and processes. Organizations that need on-premises deployment with guardrails get both from IBM’s native ecosystem.</p>
-<h3><strong>Vultr</strong></h3>
-<p>Vultr is a cloud infrastructure provider for teams that prefer to self-host Granite-4.2-8b instead of using a managed API.</p>
-<p><strong>Key features</strong></p>
-<ul><li>Private inference endpoints on NVIDIA HGX B200 GPUs</li><li>Support for the vLLM and SGLang inference engines</li><li>Starting price of $3.50 per GPU per hour</li><li>Support for the 128K native context window, with extension to 512K</li></ul>
-<p><strong>Differentiators for Granite-4.2-8b</strong></p>
-<p>Self-hosting a model with a 131K context window needs ample GPU memory and memory bandwidth. Vultr pairs B200 GPUs with modern inference engines, and its benchmarks for the model were measured on B200 with vLLM.</p>
-<h3><strong>Hugging Face</strong></h3>
-<p>Hugging Face is the primary hub for the raw assets of Granite-4.2-8b. It is the starting point for any team that wants to inspect, download, or fine-tune the model.</p>
-<p><strong>Key features</strong></p>
-<ul><li>Apache 2.0 licensed model weights</li><li>Quantized variants in FP8, NVFP4, MXFP4, and GGUF, published by IBM alongside the bfloat16 weights</li><li>Official launch post and model card with benchmark scores</li><li>Integration with Transformers, vLLM, and SGLang</li></ul>
-<p><strong>Differentiators for Granite-4.2-8b</strong></p>
-<p>Multiple quantization formats let you run the model on edge devices, consumer-grade hardware, or optimized production servers. You can trade precision against memory footprint to fit your hardware.</p>
-<h3><strong>TrustedRouter</strong></h3>
-<p>TrustedRouter is an API gateway for production environments where privacy, failover, and provider choice matter.</p>
-<p><strong>Key features</strong></p>
-<ul><li>OpenAI-compatible API, so you keep the OpenAI SDK and change the base URL</li><li>No stored prompt or output content at the gateway</li><li>Provider failover for requests that hit an unhealthy provider</li><li>Provider prices listed side by side, with the cheapest Granite-4.2-8b route at $0.1055/M input and $0.15825/M output</li><li>Pricing set at provider cost plus a 5.5% markup</li></ul>
-<p><strong>Differentiators for Granite-4.2-8b</strong></p>
-<p>Privacy-conscious applications benefit from the gateway’s policy of storing no prompt or output content. The attestation covers the TrustedRouter gateway, not the underlying providers, so check each provider’s own policy.</p>
-<h3><strong>LLM Gateway</strong></h3>
-<p>LLM Gateway is an alternative API gateway with listed per-token rates for foundation models.</p>
-<p><strong>Key features</strong></p>
-<ul><li>Input at $0.06/M, output at $0.25/M, and cached input at $0.015/M</li><li>Support for the 131,072-token context window and up to 131,072 output tokens</li><li>Reasoning and tool calling capabilities</li><li>DevPass, a flat monthly subscription for developers who code with AI agents</li></ul>
-<p><strong>Differentiators for Granite-4.2-8b</strong></p>
-<p>LLM Gateway lists the same token rates as DeepInfra and the full 131,072-token window. It suits developers who want a gateway with published pricing and an optional subscription plan for agent-based coding.</p>
-<h2><strong>Conclusion and Recommendations</strong></h2>
-<p>Integrating Granite-4.2-8b into your application means aligning your infrastructure choice with your performance, privacy, and budget requirements.</p>
-<ul><li><strong>Enterprise and compliance:</strong> IBM fits organizations that need IP indemnification, training data transparency, and on-premises deployment.</li><li><strong>Self-hosting and fine-tuning:</strong> Download the weights from Hugging Face and deploy them on GPU infrastructure such as Vultr’s B200 endpoints.</li><li><strong>Output-heavy workloads:</strong> CoreWeave offers the lowest output price and the lowest median first-chunk latency of the tracked providers.</li><li><strong>Routing and redundancy:</strong> OpenRouter and TrustedRouter add automatic failover, and TrustedRouter stores no prompt or output content at its gateway.</li></ul>
-<p>DeepInfra offers the strongest balance of cost, reliability, and feature support for most teams. It combines a $0.05 blended price, $0.015/M cached input, 100% uptime on OpenRouter’s tracking, and the highest measured output speed. Because reasoning models shift spend toward output tokens, model your real <a href="https://deepinfra.com/blog/inference-economics-ai-costs-at-scale">inference costs</a> against your own token ratios before you commit.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Wan 3.0: Model Documentation &amp; Integration Guide</title>
-      <link>https://deepinfra.com/blog/wan-3-0-model-documentation-integration-guide</link>
-      <guid isPermaLink="false">https://deepinfra.com/blog/wan-3-0-model-documentation-integration-guide?li=1</guid>
-      <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/3ca388ae19ec&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/3ca388ae19ec&amp;lang=en">English</a></p>
-<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/10/model.png" alt="Wan 3.0: Model Documentation &amp; Integration Guide"></p>
-<p><a href="https://deepinfra.com/Wan-AI/Wan3.0-Video">Wan3.0</a> is an all-in-one video generation model from Wan-AI, hosted on DeepInfra. It covers reference-based generation, editing, replication, and driving in a single model, and it accepts images, video clips, audio, documents, and web links as input.</p>
-<p>Use it for cinematic storytelling, social media content, and video editing. Every generation includes synchronized audio by default, and the model keeps characters stable and recognizable across a clip.</p>
-<h2>Key Capabilities</h2>
-<ul><li><strong>Omni-modal reference:</strong> Parses documents, web pages, and complex images to drive video generation.</li><li><strong>Long clips with audio:</strong> Generates up to 30 seconds of video with a synchronized audio track by default.</li><li><strong>Character consistency:</strong> Keeps subjects stable and recognizable for the full duration of a video.</li><li><strong>Editing and extension:</strong> Handles style transfers such as clay art conversions, and extends existing videos forward or backward.</li></ul>
-<h2>Technical Specifications and Benchmarks</h2>
-<h3>Standard specifications</h3>
-<table><thead><tr><th><strong>Metric</strong></th><th><strong>Specification</strong></th><th><strong>Notes</strong></th></tr></thead><tbody><tr><td>Maximum resolution</td><td>1080P</td><td>480P, 720P, and 1080P tiers</td></tr><tr><td>Frame rate</td><td>30 fps</td><td>Output is an MP4 video</td></tr><tr><td>Duration</td><td>2 to 30 seconds</td><td>Set -1 to let the model choose</td></tr><tr><td>Audio</td><td>Generated by default</td><td>Set audio to false for silent output</td></tr><tr><td>Reference inputs</td><td>Images, video, audio, files, links</td><td>Up to 20 reference assets per request</td></tr></tbody></table>
-<h3>Quality benchmark</h3>
-<p>Artificial Analysis measures video quality through blind user votes in its Video Arena. Wan3.0 ranks first on both of its text-to-video leaderboards.</p>
-<table><thead><tr><th><strong>Leaderboard</strong></th><th><strong>Elo</strong></th><th><strong>Rank</strong></th></tr></thead><tbody><tr><td>Text-to-video with audio</td><td>1,173 (95% interval 1,157 to 1,189)</td><td>1</td></tr><tr><td>Text-to-video without audio</td><td>1,134</td><td>1</td></tr></tbody></table>
-<p>On the with-audio board, Wan3.0 leads Utopai X at 1,166 and Dreamina Seedance 2.5 at 1,159. The rank interval spans first to third, so the top models sit close together.</p>
-<h3>Comparison with Wan2.7</h3>
-<table><thead><tr><th><strong>Feature</strong></th><th><strong>Wan2.7</strong></th><th><strong>Wan3.0</strong></th></tr></thead><tbody><tr><td>Input types</td><td>Image or reference video, depending on the model</td><td>Text, images, video, audio, files, and web links</td></tr><tr><td>Maximum duration</td><td>15 seconds</td><td>30 seconds</td></tr><tr><td>Models on DeepInfra</td><td>Separate image-to-video and reference-to-video models</td><td>One model for every workflow</td></tr><tr><td>Price on DeepInfra</td><td>$0.10 per second</td><td>$0.20 per second</td></tr></tbody></table>
-<p>Both Wan2.7 models remain available, including <a href="https://deepinfra.com/Wan-AI/Wan2.7-I2V">Wan2.7 image-to-video</a>. Alibaba introduced video editing in Wan2.7, and Wan3.0 carries it forward.</p>
-<h2>Getting Started</h2>
-<p>To use <a href="https://deepinfra.com/Wan-AI/Wan3.0-Video">Wan3.0-Video</a>, you need a DeepInfra account and an API key. DeepInfra applies a <a href="https://deepinfra.com/blog/data-sovereignty-ai-open-weight-adoption">zero-retention policy</a> to inputs and outputs.</p>
-<h3>Authentication</h3>
-<p>Create a key in the <a href="https://deepinfra.com/dash/api_keys">DeepInfra dashboard</a> and pass it in the Authorization header of every request:</p>
-<p><code>Authorization: Bearer &lt;DEEPINFRA_API_KEY&gt;</code></p>
-<h3>API endpoint basics</h3>
-<ul><li>Base URL: https://api.deepinfra.com/v1/inference</li><li>Model path: /Wan-AI/Wan3.0-Video</li><li>HTTP method: POST</li><li>Content type: application/json</li></ul>
-<h3>Making your first API call</h3>
-<p>The example below generates a short video with Python.</p>
-<pre><code>import os
-import requests
-
-url = &quot;https://api.deepinfra.com/v1/inference/Wan-AI/Wan3.0-Video&quot;
-headers = {
-    &quot;Authorization&quot;: f&quot;Bearer {os.environ['DEEPINFRA_API_KEY']}&quot;,
-    &quot;Content-Type&quot;: &quot;application/json&quot;,
-}
-
-payload = {
-    &quot;prompt&quot;: &quot;A cinematic drone shot flying over a misty pine forest at sunrise&quot;,
-    &quot;duration&quot;: 5,
-    &quot;resolution&quot;: &quot;720P&quot;,
-    &quot;audio&quot;: True,
-    &quot;prompt_extend&quot;: True,
-}
-
-response = requests.post(url, headers=headers, json=payload)
-print(response.json()[&quot;video_url&quot;])</code></pre>
-<p>To guide a generation with reference media, add a media array. Refer to each asset in the prompt as Image 1, Video 1, and so on, numbered in the order the assets appear in the array.</p>
-<pre><code>payload = {
-    &quot;prompt&quot;: &quot;Image 1 walks through a rainy neon street at night&quot;,
-    &quot;media&quot;: [
-        {&quot;type&quot;: &quot;reference_image&quot;, &quot;url&quot;: &quot;https://example.com/character.png&quot;}
-    ],
-    &quot;duration&quot;: 8,
-}</code></pre>
-<h2>Configuration and Parameters</h2>
-<p>Each request needs either a prompt or media.</p>
-<h3>Common parameters</h3>
-<table><thead><tr><th><strong>Parameter</strong></th><th><strong>Type</strong></th><th><strong>Default</strong></th><th><strong>Description</strong></th></tr></thead><tbody><tr><td>prompt</td><td>string</td><td>Empty</td><td>Text description of the video. Use Image n or Video n to reference assets in the media array.</td></tr><tr><td>media</td><td>array</td><td>Empty</td><td>Input media objects, each with a type and a url.</td></tr><tr><td>duration</td><td>integer</td><td>5</td><td>Video length from 2 to 30 seconds. Set -1 for a model-chosen duration.</td></tr><tr><td>resolution</td><td>string</td><td>1080P</td><td>Output tier: 480P, 720P, or 1080P.</td></tr><tr><td>ratio</td><td>string</td><td>adaptive</td><td>Aspect ratio such as 16:9 or 9:16. Adaptive derives the ratio from input media.</td></tr><tr><td>audio</td><td>boolean</td><td>true</td><td>Generates a synchronized audio track.</td></tr><tr><td>prompt_extend</td><td>boolean</td><td>true</td><td>Rewrites the prompt to improve output quality.</td></tr><tr><td>watermark</td><td>boolean</td><td>false</td><td>Adds an AI-generated watermark.</td></tr><tr><td>seed</td><td>integer</td><td>None</td><td>Value from 0 to 2147483647 for reproducible outputs.</td></tr></tbody></table>
-<p>Media entries use one of these types: first_frame, last_frame, reference_image, reference_video, reference_audio, file, or link. Reference types cannot be combined with first_frame or last_frame. When a request includes a reference_video, the input and output durations together must stay within 30 seconds.</p>
-<h3>Input limits</h3>
-<table><thead><tr><th><strong>Input type</strong></th><th><strong>Limit</strong></th><th><strong>Formats and notes</strong></th></tr></thead><tbody><tr><td>Text prompt</td><td>20,000 characters</td><td>Describes the scene, motion, and audio</td></tr><tr><td>Reference images</td><td>10 images</td><td>JPEG, PNG, BMP, and WEBP, up to 20 MB each</td></tr><tr><td>Reference videos</td><td>5 clips, 15 seconds total</td><td>MP4 and MOV, up to 100 MB each</td></tr><tr><td>Reference audio</td><td>5 clips, 15 seconds total</td><td>WAV and MP3, up to 15 MB each</td></tr><tr><td>Documents</td><td>1 file, up to 50 pages</td><td>PDF, DOCX, PPTX, and Markdown, up to 100 MB</td></tr><tr><td>Web links</td><td>1 link</td><td>Public URLs that do not require a login</td></tr></tbody></table>
-<h2>Response Format</h2>
-<p>The API returns a JSON payload with a link to the generated video. An inference_status object reports the status, runtime, and cost of the request.</p>
-<pre><code>{
-  &quot;video_url&quot;: &quot;https://example.com/video.mp4&quot;,
-  &quot;request_id&quot;: null,
-  &quot;inference_status&quot;: {
-    &quot;status&quot;: &quot;succeeded&quot;,
-    &quot;runtime_ms&quot;: 0,
-    &quot;cost&quot;: 0.0
-  }
-}</code></pre>
-<h2>Pricing</h2>
-<p>Wan3.0-Video is billed at $0.20 per second of generated video. A 10-second clip costs $2.00, and a 30-second clip costs $6.00. DeepInfra lists the rate per second of generated output. For how that compares with Alibaba and OpenRouter, see our <a href="https://deepinfra.com/blog/wan-3-0-pricing-guide">Wan 3.0 pricing guide</a>.</p>
-<h2>Conclusion</h2>
-<p>Wan3.0-Video combines omni-modal input with audio and video output in one model. Creators can turn text, images, and documents into finished video without assembling a multi-model pipeline.</p>
-<ul><li><strong>Range:</strong> Generates up to 30 seconds of video with integrated audio and multi-modal references.</li><li><strong>Control:</strong> Offers prompt_extend, adaptive aspect ratios, seeds, and optional watermarks.</li><li><strong>Simple billing:</strong> Charges a single per-second rate for generated video.</li></ul>
-<p>DeepInfra also hosts other video models that accept reference inputs, such as <a href="https://deepinfra.com/ByteDance/Seedance-2.0">ByteDance Seedance 2.0</a>, so you can compare outputs through the same API.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Granite 4.2 8B: Model Overview &amp; Integration Guide</title>
-      <link>https://deepinfra.com/blog/granite-4-2-8b-model-overview-integration-guide</link>
-      <guid isPermaLink="false">https://deepinfra.com/blog/granite-4-2-8b-model-overview-integration-guide?li=1</guid>
-      <pubDate>Wed, 21 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/7d3d36caf4de&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/7d3d36caf4de&amp;lang=en">English</a></p>
-<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/10/Granite-4.2-Model-Integration-Guide.png" alt="Granite 4.2 8B: Model Overview &amp; Integration Guide"></p>
-<p><a href="https://deepinfra.com/ibm-granite/granite-4.2-8b">Granite 4.2 8B</a> is an 8-billion-parameter dense transformer reasoning model developed by IBM. As the mid-size member of the Granite 4.2 family, it balances reasoning depth with operational efficiency.</p>
-<p>Released under the Apache 2.0 license, the model is built for complex reasoning, code generation, tool calling, and structured data output.</p>
-<p>Its defining feature is native chain-of-thought reasoning. Granite 4.2 8B performs step-by-step logical processing inside <code>&lt;think&gt;…&lt;/think&gt;</code> tags before producing a final answer.</p>
-<p>This supports applications that need deep logic, such as mathematical problem solving, agentic workflows, and software engineering tasks.</p>
-<h2>Capabilities and Performance</h2>
-<h3>Native Reasoning and Flexible Thinking Modes</h3>
-<p>To give developers control over latency and computational depth, the model supports three thinking modes that can be toggled on a per-query basis:</p>
-<ul><li><strong>Full Thinking (default):</strong> maximizes reasoning depth for complex queries and generates comprehensive chain-of-thought tokens</li><li><strong>Low-Effort Thinking:</strong> provides brief reasoning for simpler queries, reducing time to first token</li><li><strong>Non-Thinking:</strong> disables the reasoning phase entirely for the lowest possible latency</li></ul>
-<h3>Benchmarks</h3>
-<p>The model has been tested across reasoning, knowledge, instruction following, and coding tasks:</p>
-<table><thead><tr><th><strong>Category</strong></th><th><strong>Benchmark</strong></th><th><strong>Score</strong></th><th><strong>Metric</strong></th></tr></thead><tbody><tr><td>Reasoning</td><td>AIME 2025</td><td>86.67</td><td>Accuracy</td></tr><tr><td>Reasoning</td><td>GPQA</td><td>64.14</td><td>Accuracy</td></tr><tr><td>Knowledge</td><td>MMLU-Pro</td><td>74.04</td><td>Accuracy</td></tr><tr><td>Instruction Following</td><td>Arena-Hard-V2</td><td>65.19</td><td>Score</td></tr><tr><td>Coding</td><td>SWE-Bench Verified</td><td>47.67</td><td>Resolved Issues</td></tr></tbody></table>
-<p>Compared to Granite 4.2 3B, the 8B variant offers greater reasoning depth. Compared to the 30B flagship, it remains more resource-efficient, making it a middle option for enterprise deployments.</p>
-<h3>Context Window and Multilingual Support</h3>
-<p>Granite 4.2 8B natively supports a 128K token context window, extendable to 512K tokens for long-context tasks.</p>
-<p>This makes it capable of analyzing long documents and large codebases.</p>
-<p>The model officially supports 12 languages, including English, French, Japanese, Arabic, Spanish, and Chinese.</p>
-<h2>Getting Started With the API</h2>
-<p>Granite 4.2 8B is hosted on DeepInfra, with an OpenAI-compatible interface for integration into existing workflows.</p>
-<h3>Authentication</h3>
-<p>The API requires a DeepInfra API key. Include it in the HTTP Authorization header as a bearer token:</p>
-<p><code>Authorization: Bearer &lt;YOUR_DEEPINFRA_API_KEY&gt;</code></p>
-<p>Content-Type: application/json</p>
-<h3>API Endpoint Basics</h3>
-<ul><li><strong>Base URL:</strong> https://api.deepinfra.com/v1/openai</li><li><strong>Path:</strong> /chat/completions</li><li><strong>Model Identifier:</strong> ibm-granite/granite-4.2-8b</li></ul>
-<h3>cURL Example</h3>
-<pre><code>curl -X POST &quot;https://api.deepinfra.com/v1/openai/chat/completions&quot; \
-
-  -H &quot;Authorization: Bearer $DEEPINFRA_API_KEY&quot; \
-
-  -H &quot;Content-Type: application/json&quot; \
-
-  -d '{
-
-    &quot;model&quot;: &quot;ibm-granite/granite-4.2-8b&quot;,
-
-    &quot;messages&quot;: [
-
-      {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Solve: If a store sells 12 pens for $18, how much do 30 pens cost?&quot;}
-
-    ],
-
-    &quot;temperature&quot;: 0.7
-
-  }'</code></pre>
-<h3>Python Example</h3>
-<pre><code>import os
-
-import requests
-
-api_key = os.environ.get(&quot;DEEPINFRA_API_KEY&quot;)
-
-url = &quot;https://api.deepinfra.com/v1/openai/chat/completions&quot;
-
-payload = {
-
-    &quot;model&quot;: &quot;ibm-granite/granite-4.2-8b&quot;,
-
-    &quot;messages&quot;: [
-
-        {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;Be a helpful assistant.&quot;},
-
-        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a Python function to check if a string is a palindrome.&quot;}
-
-    ],
-
-    &quot;temperature&quot;: 0.7,
-
-    &quot;max_tokens&quot;: 1024
-
-}
-
-response = requests.post(url, headers={&quot;Authorization&quot;: f&quot;Bearer {api_key}&quot;}, json=payload)
-
-print(response.json())</code></pre>
-<h2>Configuration and Parameters</h2>
-<p>The API supports the following parameters to fine-tune model behavior:</p>
-<table><thead><tr><th><strong>Parameter</strong></th><th><strong>Type</strong></th><th><strong>Default</strong></th><th><strong>Description</strong></th></tr></thead><tbody><tr><td>max_tokens</td><td>integer</td><td>not set</td><td>Maximum new tokens to generate, capped by the model’s context length</td></tr><tr><td>temperature</td><td>float</td><td>1</td><td>Controls randomness (0 is deterministic, higher is more creative)</td></tr><tr><td>top_p</td><td>float</td><td>1</td><td>Nucleus sampling probability cutoff</td></tr><tr><td>repetition_penalty</td><td>float</td><td>1</td><td>Discourages repetitive text generation</td></tr><tr><td>stop</td><td>array</td><td>not set</td><td>Sequences that halt token generation</td></tr><tr><td>response_format</td><td>object</td><td>text</td><td>Set to json_object or json_schema for structured JSON output</td></tr><tr><td>tools / tool_choice</td><td>array / string</td><td>not set</td><td>Defines callable functions and controls tool invocation</td></tr><tr><td>prompt_cache_key</td><td>string</td><td>not set</td><td>Explicit key for reusing cached prompt state across requests</td></tr></tbody></table>
-<p>The <em>tools / tool_choice</em> parameters are what make <a href="https://deepinfra.com/blog/deepinfra-function-calling-guide">tool calling</a> work: the model decides which function to invoke and supplies arguments that match its schema.</p>
-<p>The <em>response_format</em> parameter is how you request reliable <a href="https://deepinfra.com/blog/json-mode">structured data output</a> instead of free-form text.</p>
-<h3>Response Format</h3>
-<p>Because Granite 4.2 8B is a reasoning model, <a href="https://deepinfra.com/blog/deepinfra-json-only-responses">the content field in the response</a> includes the reasoning steps followed by the final answer:</p>
-<pre><code>{
-
-  &quot;choices&quot;: [
-
-    {
-
-      &quot;message&quot;: {
-
-        &quot;role&quot;: &quot;assistant&quot;,
-
-        &quot;content&quot;: &quot;&lt;think&gt;\n12 pens cost $18, so 1 pen is $1.50. 30 * $1.50 = $45.\n&lt;/think&gt;\n30 pens will cost $45.&quot;
-
-      }
-
-    }
-
-  ]
-
-}</code></pre>
-<h2>Pricing and Usage</h2>
-<p>DeepInfra prices Granite 4.2 8B on a <a href="https://deepinfra.com/blog/inference-economics-ai-costs-at-scale">per-token basis</a>:</p>
-<ul><li><strong>Input tokens:</strong> $0.06 per 1 million tokens</li><li><strong>Output tokens:</strong> $0.25 per 1 million tokens</li><li><a href="https://deepinfra.com/blog/pricing-101-token-math-cost-per-completion"><strong>Prompt caching:</strong></a> $0.015 per 1 million cached tokens, which reduces costs for repeated system prompts or large context windows</li></ul>
-<p>Private endpoint deployments and dedicated hosting are available for high-volume enterprise needs.</p>
-<h2>Technical Background</h2>
-<p>Granite 4.2 8B was post-trained from Granite 4.1 8B Base using a three-stage pipeline. The final stage used Group Relative Policy Optimization, a reinforcement learning technique, run on an NVIDIA GB200 NVL72 cluster.</p>
-<p>This training supports what IBM calls <a href="https://deepinfra.com/blog/function-calling-feature">reasoning-augmented tool calling</a>, where the model reasons about which tool to use and why it fits the task.</p>
-<h2>Related Models on DeepInfra</h2>
-<p>Granite 4.2 8B sits alongside other efficient models on DeepInfra that handle tool calling and agentic workloads:</p>
-<ul><li><a href="https://deepinfra.com/google/gemma-4-26B-A4B-it"><strong>Gemma 4 26B A4B IT:</strong></a> a mixture-of-experts model with 25.2B total and 3.8B active parameters. It offers a 262,144-token context window and supports JSON output, function calling, and multimodal input</li><li><a href="https://deepinfra.com/Qwen/Qwen3.6-35B-A3B"><strong>Qwen3.6-35B-A3B:</strong></a> a multimodal mixture-of-experts model with 35B total and 3B active parameters and a native 262,144-token context window</li><li><a href="https://deepinfra.com/zai-org/GLM-5.3-Flash"><strong>GLM-5.3-Flash:</strong></a> a natively multimodal model with a 1,048,576-token context window and support for JSON output and function calling</li><li><a href="https://deepinfra.com/deepseek-ai/DeepSeek-V4-Flash-0731"><strong>DeepSeek-V4-Flash-0731:</strong></a> a model with a 1,048,576-token context window and support for JSON output and function calling</li></ul>
-<h2>Conclusion</h2>
-<p>Granite 4.2 8B bridges lightweight efficiency and deep logical processing. Its native chain-of-thought, large context window, and flexible thinking modes make it a fit for <a href="https://deepinfra.com/blog/decision-models-ai-agent-infrastructure">agentic workflows</a> and enterprise coding tasks.</p>
-<p>Key takeaways:</p>
-<ul><li><strong>Reasoning:</strong> strong scores on AIME 2025 and SWE-Bench Verified</li><li><strong>Flexibility:</strong> toggle between full reasoning and low-latency modes</li><li><strong>Cost:</strong> usage-based pricing with prompt caching discounts</li></ul>
-<p>Get an API key and try <a href="https://deepinfra.com/ibm-granite/granite-4.2-8b">Granite 4.2 8B on DeepInfra</a>.</p>]]></content:encoded>
     </item>
   </channel>
 </rss>
