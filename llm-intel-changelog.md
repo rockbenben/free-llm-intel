@@ -3,6 +3,20 @@
 > **产物**（逐日追加）：AI 核查每日采纳的免费额度事实变化，带前值 → 后值，最新在前。
 > 保留完整事实历史，周报和月报引用不随 RSS 展示上限裁剪；人工修订请直接改本文件（格式合法的改动会随重写保留）。
 
+## 2027-01-02
+### DeepInfra（`deepinfra`）
+- 摘要：Gemini 3.7 Flash 按量输入及输出单价上调；现行免费权益不变。
+- `notes`：旧“注册送 $1.80”说法在现行官方页面无据；接口兼容 OpenAI。 → 旧“注册送 $1.80”说法在现行官方页面无据；接口兼容 OpenAI。当前定价页 gemini-3.7-flash 输入 $1.50、输出 $7.50/百万 tokens，均按量付费。
+<!-- intel-events:v1 {"record_id":"bd6f582ec511668e50c657dd11b94c7d20a1d22dd533c6ef58adb207c9aa6c54","evidence":[{"url":"https://deepinfra.com/pricing","quote":"gemini-3.7-flash\n976k\n$1.50\n$7.50"}],"events":[{"type":"usage_terms","scope":{"models":["gemini-3.7-flash"],"capabilities":["chat"]},"free_access":"paid_only","status":"confirmed","effective":{},"summary":"gemini-3.7-flash 每百万 tokens 输入 $0.75→$1.50、输出 $3.75→$7.50。","before":"输入 $0.75、输出 $3.75/百万 tokens","after":"输入 $1.50、输出 $7.50/百万 tokens","evidence_refs":[0]}]} -->
+### Inference.net（`inference_net`）
+- 摘要：Kimi K3.1 Pro 和 GLM-5.3 的按量价格上调，DeepSeek V4.1 Flash 1214 价格不变。
+- `notes`：平台已从早期的 Gateway 观测平台转型为托管 Serverless LLM API 平台。提供 OpenAI 兼容端点（`/v1/chat/completions`、`/v1/responses`）以及 Anthropic 原生端点（`/v1/messages`），支持 Prompt Caching，默认开启零数据留存（ZDR）。 广告支持模型涉及向广告合作伙伴分享请求与响应，不等同免费推理。 GLM-5.3 按量价目（每百万 token）为 $0.336 输入 / $0.089 缓存 / $1.96 输出。 DeepSeek V4.1 Flash 1214 当前价目（每百万 tokens）：$0.147 输入、$0.007 缓存、$0.161 输出。 → 平台已从早期的 Gateway 观测平台转型为托管 Serverless LLM API 平台。提供 OpenAI 兼容端点（`/v1/chat/completions`、`/v1/responses`）以及 Anthropic 原生端点（`/v1/messages`），支持 Prompt Caching，默认开启零数据留存（ZDR）。 广告支持模型涉及向广告合作伙伴分享请求与响应，不等同免费推理。 GLM-5.3 按量价目（每百万 token）为 $0.352 输入 / $0.093 缓存 / $2.06 输出；Kimi K3.1 Pro 为 $1.48 / $0.148 / $7.44。 DeepSeek V4.1 Flash 1214 当前价目（每百万 tokens）：$0.147 输入、$0.007 缓存、$0.161 输出。
+<!-- intel-events:v1 {"record_id":"e45ac0cf4becccb055d8c701e4e8bdbe89402c1aae4e8a829721736a5ce4fa85","evidence":[{"url":"https://inference.net/subscription/","quote":"Kimi K3.1 Pro$1.48$0.148$7.44\nGLM-5.3$0.352$0.093$2.06"}],"events":[{"type":"usage_terms","scope":{},"free_access":"paid_only","status":"confirmed","effective":{},"summary":"按量每百万 tokens：Kimi K3.1 Pro 输入/缓存/输出 $1.41/$0.141/$7.09→$1.48/$0.148/$7.44；GLM-5.3 $0.336/$0.089/$1.96→$0.352/$0.093/$2.06。","evidence_refs":[0]}]} -->
+### Munito AI（`munito_ai`）
+- 摘要：官方 Free 档限额文档新增 OCR 页数规则：两个 OCR 模型分别按组织限速，无每日页数上限。
+- `free_models`：deepseek-ai/deepseek-v4.1-flash-1214 —— Free 档每日 100 万 tokens；单次输入输出合计最多 256,000 tokens；模型文档当前为 2.5 RPM、输入 250K TPM、输出 2K TPM。、deepseek-ai/deepseek-v4.1-flash-1017 —— 当前限额页仍列每日 100 万 tokens，已标弃用，旧 ID、别名、替换模型不重复计额。2026-12-22 公告曾列 GLM-5.3-Flash 同为每日 100 万 tokens，现行明确限额名单和模型目录已不再列该型号，实际可用状态及额度待核。其他适用聊天模型文档列每日 400 万，上线与资格以现行目录为准。 → deepseek-ai/deepseek-v4.1-flash-1214 —— Free 档每日 100 万 tokens；单次输入输出合计最多 256,000 tokens；模型文档当前为 2.5 RPM、输入 250K TPM、输出 2K TPM。、deepseek-ai/deepseek-v4.1-flash-1017 —— 当前限额页仍列每日 100 万 tokens，已标弃用，旧 ID、别名、替换模型不重复计额。2026-12-22 公告曾列 GLM-5.3-Flash 同为每日 100 万 tokens，现行明确限额名单和模型目录已不再列该型号，实际可用状态及额度待核。其他适用聊天模型文档列每日 400 万，上线与资格以现行目录为准。、OCR：`lightonai/lightonocr-3-4b`、`munito/ocr-auto`，Free 档每组织每模型每分钟 1 页，闲置容量充足时各最高 4 页/分钟；单文档超过 4 页返回 429，无每日页数上限。
+<!-- intel-events:v1 {"record_id":"01716437512c58cdc3c70aa05bc9d836dcb845c1a63e48e1042ad68f2da3a5f9","evidence":[{"url":"https://docs.munito.ai/rate-limits","quote":"OCR pages. Each organization can read 1 page a minute with lightonai/lightonocr-3-4b and 1 with munito/ocr-auto, and up to 4 pages a minute with each on spare capacity. A document with more than 4 pages gets 429. There is no daily page limit."}],"events":[{"type":"usage_terms","scope":{"models":["lightonai/lightonocr-3-4b","munito/ocr-auto"]},"free_access":"affected","status":"confirmed","effective":{},"summary":"Free 档每组织每个 OCR 模型每分钟 1 页，闲置容量时各最多 4 页/分钟；文档超过 4 页返回 429，无每日页数上限。","evidence_refs":[0]}]} -->
+
 ## 2027-01-01
 ### Fireworks AI（`fireworks_ai`）
 - 摘要：Kimi K3.2 Flash Flex 缓存输入限时零价至 2027-01-31，输入输出仍按量付费。

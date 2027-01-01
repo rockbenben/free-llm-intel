@@ -1,5 +1,5 @@
 {
-  "count": 191,
+  "count": 194,
   "fields": [
     "date",
     "kind",
@@ -10,6 +10,33 @@
     "url"
   ],
   "items": [
+    [
+      "2027-01-02",
+      "quota",
+      "deepinfra",
+      "DeepInfra",
+      "额度变化 · DeepInfra：Gemini 3.7 Flash 按量输入及输出单价上调；现行免费权益不变。",
+      "notes：旧“注册送 $1.80”说法在现行官方页面无据；接口兼容 OpenAI。 → 旧“注册送 $1.80”说法在现行官方页面无据；接口兼容 OpenAI。当前定价页 gemini-3.7-flash 输入 $1.50、输出 $7.50/百万 tokens，均按量付费。",
+      "https://github.com/rockbenben/free-llm-intel#42-deepinfra"
+    ],
+    [
+      "2027-01-02",
+      "quota",
+      "inference_net",
+      "Inference.net",
+      "额度变化 · Inference.net：Kimi K3.1 Pro 和 GLM-5.3 的按量价格上调，DeepSeek V4.1 Flash 1214 价格不变。",
+      "notes：平台已从早期的 Gateway 观测平台转型为托管 Serverless LLM API 平台。提供 OpenAI 兼容端点（`/v1/chat/completions`、`/v1/responses`）以及 Anthropic 原生端点（`/v1/messages`），支持 Prompt Caching，默认开启零数据留存（ZDR）。 广告支持模型涉及向广告合作伙伴分享请求与响应，不等同免费推理。 GLM-5.3 按量价目（每百万 token）为 $0.336 输入 / $0.089 缓存 / $1.96 输出。 DeepSeek V4.1 Flash 1214 当前价目（每百万 tokens）：$0.147 输入、$0.007 缓存、$0.161 输出。 → 平台已从早期的 Gateway 观测平台转型为托管 Serverless LLM API 平台。提供 OpenAI 兼容端点（`/v1/chat/completions`、`/v1/responses`）以及 Anthropic 原生端点（`/v1/messages`），支持 Prompt Caching，默认开启零数据留存（ZDR）。 广告支持模型涉及向广告合作伙伴分享请求与响应，不等同免费推理。 GLM-5.3 按量价目（每百万 token）为 $0.352 输入 / $0.093 缓存 / $2.06 输出；Kimi K3.1 Pro 为 $1.48 / $0.148 / $7.44。 DeepSeek V4.1 Flash 1214 当前价目（每百万 tokens）：$0.147 输入、$0.007 缓存、$0.161 输出。",
+      "https://github.com/rockbenben/free-llm-intel#54-inferencenet"
+    ],
+    [
+      "2027-01-02",
+      "quota",
+      "munito_ai",
+      "Munito AI",
+      "额度变化 · Munito AI：官方 Free 档限额文档新增 OCR 页数规则：两个 OCR 模型分别按组织限速，无每日页数上限。",
+      "free_models：deepseek-ai/deepseek-v4.1-flash-1214 —— Free 档每日 100 万 tokens；单次输入输出合计最多 256,000 tokens；模型文档当前为 2.5 RPM、输入 250K TPM、输出 2K TPM。、deepseek-ai/deepseek-v4.1-flash-1017 —— 当前限额页仍列每日 100 万 tokens，已标弃用，旧 ID、别名、替换模型不重复计额。2026-12-22 公告曾列 GLM-5.3-Flash 同为每日 100 万 tokens，现行明确限额名单和模型目录已不再列该型号，实际可用状态及额度待核。其他适用聊天模型文档列每日 400 万，上线与资格以现行目录为准。 → deepseek-ai/deepseek-v4.1-flash-1214 —— Free 档每日 100 万 tokens；单次输入输出合计最多 256,000 tokens；模型文档当前为 2.5 RPM、输入 250K TPM、输出 2K TPM。、deepseek-ai/deepseek-v4.1-flash-1017 —— 当前限额页仍列每日 100 万 tokens，已标弃用，旧 ID、别名、替换模型不重复计额。2026-12-22 公告曾列 GLM-5.3-Flash 同为每日 100 万 tokens，现行明确限额名单和模型目录已不再列该型号，实际可用状态及额度待核。其他适用聊天模型文档列每日 400 万，上线与资格以现行目录为准。、OCR：`lightonai/lightonocr-3-4b`、`munito/ocr-auto`，Free 档每组织每模型每分钟 1 页，闲置容量充足时各最高 4 页/分钟；单文档超过 4 页返回 429，无每日页数上限。",
+      "https://github.com/rockbenben/free-llm-intel#52-munito-ai"
+    ],
     [
       "2027-01-01",
       "quota",
@@ -1733,1153 +1760,1242 @@
   "event_schema_version": 1,
   "event_records": [
     {
+      "record_id": "bd6f582ec511668e50c657dd11b94c7d20a1d22dd533c6ef58adb207c9aa6c54",
+      "parent_guid": "changelog-2027-01-02-deepinfra",
+      "item_index": 0,
+      "status": "reviewed"
+    },
+    {
+      "record_id": "e45ac0cf4becccb055d8c701e4e8bdbe89402c1aae4e8a829721736a5ce4fa85",
+      "parent_guid": "changelog-2027-01-02-inference_net",
+      "item_index": 1,
+      "status": "reviewed"
+    },
+    {
+      "record_id": "01716437512c58cdc3c70aa05bc9d836dcb845c1a63e48e1042ad68f2da3a5f9",
+      "parent_guid": "changelog-2027-01-02-munito_ai",
+      "item_index": 2,
+      "status": "reviewed"
+    },
+    {
       "record_id": "3aa88f2c64e41de7376a3b283dec299c0d73325e9c5663dafd50163c639ae0d3",
       "parent_guid": "changelog-2027-01-01-fireworks_ai",
-      "item_index": 0,
+      "item_index": 3,
       "status": "reviewed"
     },
     {
       "record_id": "736207528a1d8a6f13357455dadcd74a3d722c285da4c5878d34d0d1b48d425e",
       "parent_guid": "changelog-2027-01-01-inference_net",
-      "item_index": 1,
+      "item_index": 4,
       "status": "reviewed"
     },
     {
       "record_id": "7c914dc72d5a2215e407982d58fef086fbd36950750d719c6f7819061af58ea7",
       "parent_guid": "changelog-2027-01-01-ppio",
-      "item_index": 2,
+      "item_index": 5,
       "status": "reviewed"
     },
     {
       "record_id": "f8cf197fddf35e0ca2d26ad81d768372264258e1dca3cb495007900315639246",
       "parent_guid": "changelog-2027-01-01-v0_vercel",
-      "item_index": 3,
+      "item_index": 6,
       "status": "reviewed"
     },
     {
       "record_id": "30ce376f2518bdda9d90cfbb9325fbb4e5c55cd8a7fcb6b17de23fa0018dbe5b",
       "parent_guid": "changelog-2027-01-01-xai_grok",
-      "item_index": 4,
+      "item_index": 7,
       "status": "unclassified"
     },
     {
       "record_id": "835b6f9929c0c68afea30113205e0b9f286fc0eb387f10f33062d9a225030421",
       "parent_guid": "changelog-2026-12-31-fireworks_ai",
-      "item_index": 5,
+      "item_index": 8,
       "status": "reviewed"
     },
     {
       "record_id": "fb770e961b4a88fdd73c933144c40ec2cc4227390aee6c5c0fa65935d3bdbaa6",
       "parent_guid": "changelog-2026-12-31-google_gemini",
-      "item_index": 6,
+      "item_index": 9,
       "status": "unclassified"
     },
     {
       "record_id": "2f46db5f7f87f412cdb96457e7c3ac207fa9d071369805c3d311fb427e23f767",
       "parent_guid": "changelog-2026-12-31-inference_net",
-      "item_index": 7,
+      "item_index": 10,
       "status": "reviewed"
     },
     {
       "record_id": "25846f15dcc7352c1552a415ac5ff53c6ddad231264bad4f8a5654df4b834930",
       "parent_guid": "changelog-2026-12-31-modal",
-      "item_index": 8,
+      "item_index": 11,
       "status": "reviewed"
     },
     {
       "record_id": "c918c5dfc7854a61ac223346692b19d8aa63462cf332045976811f39fd347ec4",
       "parent_guid": "changelog-2026-12-31-moss",
-      "item_index": 9,
+      "item_index": 12,
       "status": "reviewed"
     },
     {
       "record_id": "85e54d6e5ce77df872b9016e346f1978d96ba2d63a970a8ebe5239fbdf224de6",
       "parent_guid": "changelog-2026-12-31-qiniu",
-      "item_index": 10,
+      "item_index": 13,
       "status": "unclassified"
     },
     {
       "record_id": "5e6f9d7d3740a707d7dd3ad6b0d29c61d926955a62d2ca45d20eaad823d779cf",
       "parent_guid": "changelog-2026-12-31-together_ai",
-      "item_index": 11,
+      "item_index": 14,
       "status": "reviewed"
     },
     {
       "record_id": "e936a8456a281c13fd9c359ad19616a8fb1987c782685c4f22f157409059d436",
       "parent_guid": "changelog-2026-12-31-volcengine_doubao",
-      "item_index": 12,
+      "item_index": 15,
       "status": "reviewed"
     },
     {
       "record_id": "5920c83aee3719c57c96766db2f139357c7eb6c5f740a879765ab133690c9387",
       "parent_guid": "changelog-2026-12-30-deepinfra",
-      "item_index": 13,
+      "item_index": 16,
       "status": "unclassified"
     },
     {
       "record_id": "ac61343a2108999ceec059d68ac106fe1fea80683395339ea0401e0a80abe4ee",
       "parent_guid": "changelog-2026-12-30-iflytek_maas",
-      "item_index": 14,
+      "item_index": 17,
       "status": "unclassified"
     },
     {
       "record_id": "b412da711f4f484bbe7d8a4f9ae9ec475350546ae2c6ac2cf6fae7e9a2a66e7d",
       "parent_guid": "changelog-2026-12-30-munito_ai",
-      "item_index": 15,
+      "item_index": 18,
       "status": "unclassified"
     },
     {
       "record_id": "4cf4309e9def93129d7ea45ce55a38fefaf254b20355271208b15ce6327c42a2",
       "parent_guid": "changelog-2026-12-30-novita_ai",
-      "item_index": 16,
+      "item_index": 19,
       "status": "reviewed"
     },
     {
       "record_id": "9d2750ebdf33955e21bbdcabe6f43319c8c6c2f9d02950b85e54d9667902f0ee",
       "parent_guid": "changelog-2026-12-30-relace",
-      "item_index": 17,
+      "item_index": 20,
       "status": "reviewed"
     },
     {
       "record_id": "73a5a26d8bcb7743eb88966f0b179fd0fb83359a9b1c35760a54711da9c75d2f",
       "parent_guid": "changelog-2026-12-30-volcengine_doubao",
-      "item_index": 18,
+      "item_index": 21,
       "status": "reviewed"
     },
     {
       "record_id": "c82efa777c2249ee67a5d07abce23cd4e79992280b902f5db71573bd0123effb",
       "parent_guid": "changelog-2026-12-29-inference_net",
-      "item_index": 19,
+      "item_index": 22,
       "status": "unclassified"
     },
     {
       "record_id": "f3c9dfc731a35975aaab6bd7e81bffdc4e5468001ffb9fdec5f5783072c7c925",
       "parent_guid": "changelog-2026-12-29-moonshot_kimi",
-      "item_index": 20,
+      "item_index": 23,
       "status": "reviewed"
     },
     {
       "record_id": "e710ad024419df9c9092185ca82d5bd5b7e1580269768a0a6a673a6851cb474b",
       "parent_guid": "changelog-2026-12-29-moss",
-      "item_index": 21,
+      "item_index": 24,
       "status": "reviewed"
     },
     {
       "record_id": "f783711a2c04f12c58a95a98ccd23383ec92ee8c82362971911bfd119f1fa9ce",
       "parent_guid": "changelog-2026-12-29-siliconflow",
-      "item_index": 22,
+      "item_index": 25,
       "status": "unclassified"
     },
     {
       "record_id": "1baadc0a259b0868cf5fa5489873c73ec57824ab26ccc9f8658ffebd9fd60510",
       "parent_guid": "changelog-2026-12-29-volcengine_doubao",
-      "item_index": 23,
+      "item_index": 26,
       "status": "unclassified"
     },
     {
       "record_id": "22f5408afc2732f22345594444d92f8cf9e171f068f129fe9eb04d313be314d5",
       "parent_guid": "changelog-2026-12-29-anthropic",
-      "item_index": 24,
+      "item_index": 27,
       "status": "unclassified"
     },
     {
       "record_id": "76a0e64d86965cae7fc11a49a4f0327bab5664b6a08cde0af2c153d2f4d80a51",
       "parent_guid": "changelog-2026-12-29-google_gemini",
-      "item_index": 25,
+      "item_index": 28,
       "status": "unclassified"
     },
     {
       "record_id": "b21826ce98336d0a2dfcbff25e1d21817b6052494eb1a6ba2add4a44925ea3c3",
       "parent_guid": "changelog-2026-12-28-jina_ai",
-      "item_index": 26,
+      "item_index": 29,
       "status": "reviewed"
     },
     {
       "record_id": "8d686fc8fb32d6a59e9020cda204f1fde38a0e493364d824bd7e9f45281e8ef6",
       "parent_guid": "changelog-2026-12-28-volcengine_doubao",
-      "item_index": 27,
+      "item_index": 30,
       "status": "reviewed"
     },
     {
       "record_id": "61b229f4c1ea38d2d6278e884e6a264b76079bbcebaf5b3285b540204da56511",
       "parent_guid": "changelog-2026-12-28-aliyun_qwen",
-      "item_index": 28,
+      "item_index": 31,
       "status": "reviewed"
     },
     {
       "record_id": "040b2caa98f4a18a6049624e53d7cc2c6939b4b076dff0750a1f88fa4d0034eb",
       "parent_guid": "changelog-2026-12-28-moonshot_kimi",
-      "item_index": 29,
+      "item_index": 32,
       "status": "reviewed"
     },
     {
       "record_id": "55d6974200915c5b69cfa4af8f9c8dadad2a964af993ca7b50c1a43a39a80b2e",
       "parent_guid": "changelog-2026-12-28-fireworks_ai",
-      "item_index": 30,
+      "item_index": 33,
       "status": "reviewed"
     },
     {
       "record_id": "d32526d5f985a16277d51168b252d469590c753be73b7366693d45ec3fe1a14b",
       "parent_guid": "changelog-2026-12-28-ppio",
-      "item_index": 31,
+      "item_index": 34,
       "status": "reviewed"
     },
     {
       "record_id": "c4e21bbd0b491522f0d4391cbc6699e2fd7894afefc78b99b86311722b691ca8",
       "parent_guid": "changelog-2026-12-28-morph_labs",
-      "item_index": 32,
+      "item_index": 35,
       "status": "reviewed"
     },
     {
       "record_id": "15f5480771ce9937845cb27011dc459f41d6b7b4fc40198040e9b6c25508a075",
       "parent_guid": "changelog-2026-12-28-moss",
-      "item_index": 33,
+      "item_index": 36,
       "status": "reviewed"
     },
     {
       "record_id": "e7f808fa366191879b0a8cd23bbe17d95e89e533c1771268f3fb27ef41c8a67b",
       "parent_guid": "changelog-2026-12-27-cloudflare_workers_ai",
-      "item_index": 34,
+      "item_index": 37,
       "status": "reviewed"
     },
     {
       "record_id": "b372946d099f312cbacf8adef11dd0b8c27095d9a7fe25195b589e482762dbf0",
       "parent_guid": "changelog-2026-12-27-cohere",
-      "item_index": 35,
+      "item_index": 38,
       "status": "reviewed"
     },
     {
       "record_id": "1eebadda5d960f7c966b35214177071e94718c998e40bf0f7733d6b8c0e3b5c5",
       "parent_guid": "changelog-2026-12-27-github_copilot",
-      "item_index": 36,
+      "item_index": 39,
       "status": "reviewed"
     },
     {
       "record_id": "82ce15c3cae038c0dead67bd530ac7286786b21f6ce62fd5c8bc6304dde85432",
       "parent_guid": "changelog-2026-12-27-google_gemini",
-      "item_index": 37,
+      "item_index": 40,
       "status": "reviewed"
     },
     {
       "record_id": "e771232a1e6f5bb3265ad94b4b6e8e5708980661f8de0bcf977e4ca0d4b64cfe",
       "parent_guid": "changelog-2026-12-27-infini_ai",
-      "item_index": 38,
+      "item_index": 41,
       "status": "reviewed"
     },
     {
       "record_id": "95ab42d89ab1948013a29235effbc8e10d3308ba8f3dd1f58fad5f97ec335cb5",
       "parent_guid": "changelog-2026-12-27-jina_ai",
-      "item_index": 39,
+      "item_index": 42,
       "status": "reviewed"
     },
     {
       "record_id": "edad965452022e2989d53b391b333612e5e31f38dea462fceb2a17f7b706ea0d",
       "parent_guid": "changelog-2026-12-27-kiro",
-      "item_index": 40,
+      "item_index": 43,
       "status": "reviewed"
     },
     {
       "record_id": "35cdd95038fecb398f14d1f32032eac6f096fdadb930e87340de98054ad9056e",
       "parent_guid": "changelog-2026-12-27-siliconflow",
-      "item_index": 41,
+      "item_index": 44,
       "status": "reviewed"
     },
     {
       "record_id": "ca25544dff649e788ab57d18218615d911ef45a3f15dc0660d444c2bbdaa33b9",
       "parent_guid": "changelog-2026-12-27-stepfun",
-      "item_index": 42,
+      "item_index": 45,
       "status": "reviewed"
     },
     {
       "record_id": "04156a81ede7518dfd446541cf184f51e7f5ecb9b6de9b4b0baa6b13aad47f2f",
       "parent_guid": "changelog-2026-12-27-xiaomi_mimo",
-      "item_index": 43,
+      "item_index": 46,
       "status": "reviewed"
     },
     {
       "record_id": "4618c4810ea50ab94637eb0835650fa15450b8a8fe3eb232750b0778c43e03ae",
       "parent_guid": "changelog-2026-12-26-iflytek_maas",
-      "item_index": 44,
+      "item_index": 47,
       "status": "reviewed"
     },
     {
       "record_id": "b8a6767febca3850c832da0e43344fcb07f94c88a7146d10cd8181e4d744fd05",
       "parent_guid": "changelog-2026-12-26-inference_net",
-      "item_index": 45,
+      "item_index": 48,
       "status": "reviewed"
     },
     {
       "record_id": "bd8fa4f11ce9d063e719370536a9122f850a3262025a2ca87702bd43ac26542b",
       "parent_guid": "changelog-2026-12-26-moss",
-      "item_index": 46,
+      "item_index": 49,
       "status": "reviewed"
     },
     {
       "record_id": "7126b5f2d823b333afefdd3dec23b3a8357deb846213ff0ff994dd47407e669d",
       "parent_guid": "changelog-2026-12-26-siliconflow",
-      "item_index": 47,
+      "item_index": 50,
       "status": "reviewed"
     },
     {
       "record_id": "622e2c1be2530ec0a11b98b33593eda87e011f0b7d817b87fb328055324b44f2",
       "parent_guid": "changelog-2026-12-26-together_ai",
-      "item_index": 48,
+      "item_index": 51,
       "status": "reviewed"
     },
     {
       "record_id": "8078019b27a1a62f2781ce76fddf68b321ac2b7c40f01c2a8882b1efcebed2ae",
       "parent_guid": "changelog-2026-12-26-siliconflow",
-      "item_index": 49,
+      "item_index": 52,
       "status": "reviewed"
     },
     {
       "record_id": "d9c90e30c3a8f5ad8841d45683f5df790d1908cbdd74d7a16792c08f6fc28f2d",
       "parent_guid": "changelog-2026-12-26-together_ai",
-      "item_index": 50,
+      "item_index": 53,
       "status": "reviewed"
     },
     {
       "record_id": "3d34ca5600b09283f5bb7cbb6aa1f9cb887f73820ca1d47864a0fb52f384a4c7",
       "parent_guid": "changelog-2026-12-25-deepinfra",
-      "item_index": 51,
+      "item_index": 54,
       "status": "reviewed"
     },
     {
       "record_id": "3d1fdd22037ba40727ad67d52d82551236c99afd54c72b6d7addcbd8c4ce3adb",
       "parent_guid": "changelog-2026-12-25-novita_ai",
-      "item_index": 52,
+      "item_index": 55,
       "status": "reviewed"
     },
     {
       "record_id": "34d149e7b550fd226c9b58475249ca0bc35f858c6832cc1cc812fcb199f6e684",
       "parent_guid": "changelog-2026-12-25-openrouter",
-      "item_index": 53,
+      "item_index": 56,
       "status": "reviewed"
     },
     {
       "record_id": "7bcd3c811d46836638b83826333fedafeed07a6030453ee671fae5a21226e118",
       "parent_guid": "changelog-2026-12-25-parallel_ai",
-      "item_index": 54,
+      "item_index": 57,
       "status": "reviewed"
     },
     {
       "record_id": "60ef0b722af32dc422fa9ebe61c66a07dbd65dc0eaa02e7bd18e6e869a9f0c82",
       "parent_guid": "changelog-2026-12-25-stepfun",
-      "item_index": 55,
+      "item_index": 58,
       "status": "reviewed"
     },
     {
       "record_id": "16d5b3d1c5d87f07e41a3c859de67d201f43bd7aa4dc2df8b89f37fe47b1495a",
       "parent_guid": "changelog-2026-12-25-morph_labs",
-      "item_index": 56,
+      "item_index": 59,
       "status": "reviewed"
     },
     {
       "record_id": "859779dca6ffd183dd24b79d8841c0b83d845c2fbe11fef2c5af33c806a22c0b",
       "parent_guid": "changelog-2026-12-23-tencent_hunyuan",
-      "item_index": 57,
+      "item_index": 60,
       "status": "reviewed"
     },
     {
       "record_id": "eddc955b92fefac4d37460b21b96d6b86d08e341a9ac80c82b333e31b25e619f",
       "parent_guid": "changelog-2026-12-23-anthropic",
-      "item_index": 58,
+      "item_index": 61,
       "status": "reviewed"
     },
     {
       "record_id": "d3f62e8f873045595ddb437ab65aced20f6497d1f1fe555378d4c96d72850180",
       "parent_guid": "changelog-2026-12-23-groq",
-      "item_index": 59,
+      "item_index": 62,
       "status": "reviewed"
     },
     {
       "record_id": "813ea86edc68acf0cb0fbd83be622bb0dc82123a43f47fc092816a5c9017bfde",
       "parent_guid": "changelog-2026-12-23-ai21_labs",
-      "item_index": 60,
+      "item_index": 63,
       "status": "reviewed"
     },
     {
       "record_id": "87eab4dc33b06bca0db449f7eb7ca33ee59f0cb8f042a8fe8ef3c890a91f8b26",
       "parent_guid": "changelog-2026-12-23-inference_net",
-      "item_index": 61,
+      "item_index": 64,
       "status": "reviewed"
     },
     {
       "record_id": "60929a2c9a113a3fcb9f508ba0c793d57e7331b91a20f4582a29958a7e29c73d",
       "parent_guid": "changelog-2026-12-20-modal",
-      "item_index": 62,
+      "item_index": 65,
       "status": "reviewed"
     },
     {
       "record_id": "6f36648f3d62897946fd272be19c0be2e3d37455fe294c411b628132e897bbd8",
       "parent_guid": "changelog-2026-12-19-aliyun_qwen",
-      "item_index": 63,
+      "item_index": 66,
       "status": "reviewed"
     },
     {
       "record_id": "784ef145ffd46b54d7846c49485141b0dec30f0a0f7e1ec0c84129076018e933",
       "parent_guid": "changelog-2026-12-19-kiro",
-      "item_index": 64,
+      "item_index": 67,
       "status": "reviewed"
     },
     {
       "record_id": "64b6c96ef55d2046975e1bf1bb8c8cb5af9325700ec4119f51b5f41b247fcc5e",
       "parent_guid": "changelog-2026-12-18-moss",
-      "item_index": 65,
+      "item_index": 68,
       "status": "reviewed"
     },
     {
       "record_id": "ec8971dd7e145db4344961d5bff4012cee6e32bacf57ff85965d8f799630b109",
       "parent_guid": "changelog-2026-12-18-inference_net",
-      "item_index": 66,
+      "item_index": 69,
       "status": "reviewed"
     },
     {
       "record_id": "046199524963a451059e31e751b3eeabc92047ee9955db48858160a1bea8aa25",
       "parent_guid": "changelog-2026-12-18-dify",
-      "item_index": 67,
+      "item_index": 70,
       "status": "reviewed"
     },
     {
       "record_id": "37abdbb715c6f09c58ba32d24450207b910de21d4db1944bbe3162add4bceac1",
       "parent_guid": "changelog-2026-12-17-moss",
-      "item_index": 68,
+      "item_index": 71,
       "status": "reviewed"
     },
     {
       "record_id": "c110cc8207c381e875e416b8b0772187992444958ed313688fe34c2821f7e972",
       "parent_guid": "changelog-2026-12-17-stability_ai",
-      "item_index": 69,
+      "item_index": 72,
       "status": "reviewed"
     },
     {
       "record_id": "cf1623f9d0db2e348371c87168a463c00e5f55d5d9992d98e71c1fb2b686464d",
       "parent_guid": "changelog-2026-12-17-inference_net",
-      "item_index": 70,
+      "item_index": 73,
       "status": "reviewed"
     },
     {
       "record_id": "640a39b48e6f62da499193c8428715246d29658d84cc4258d0ba2fc649bf2c63",
       "parent_guid": "changelog-2026-12-17-nango",
-      "item_index": 71,
+      "item_index": 74,
       "status": "reviewed"
     },
     {
       "record_id": "6686a9fc9625eb719d69f1501f4d4907114d0cd204f55c5abfb4493d0e81190e",
       "parent_guid": "changelog-2026-12-16-google_gemini",
-      "item_index": 72,
+      "item_index": 75,
       "status": "reviewed"
     },
     {
       "record_id": "11ba782c89ffc13027ff575081a55cab39cbdf2ec8f40383eb12f596db74de7b",
       "parent_guid": "changelog-2026-12-16-deepseek",
-      "item_index": 73,
+      "item_index": 76,
       "status": "reviewed"
     },
     {
       "record_id": "27812afed09129f79029b38e9ff0f4e50fa981cfbbdc1a9f432ff28444a9206e",
       "parent_guid": "changelog-2026-12-16-moonshot_kimi",
-      "item_index": 74,
+      "item_index": 77,
       "status": "reviewed"
     },
     {
       "record_id": "bbf5193047eb704e07b87324a8da939a3c8c84ddf6c4819befcb87c05207a6ec",
       "parent_guid": "changelog-2026-12-14-moss",
-      "item_index": 75,
+      "item_index": 78,
       "status": "reviewed"
     },
     {
       "record_id": "efba93bd54b625b64a8a88f019842ed74c4ee0bd7b638194721601dcdaf2c2cd",
       "parent_guid": "changelog-2026-12-14-siliconflow",
-      "item_index": 76,
+      "item_index": 79,
       "status": "reviewed"
     },
     {
       "record_id": "c137f2010cd22d6f5c7e8ddf0545bab5ff5c4769be3d09bb0958cb05a4f05892",
       "parent_guid": "changelog-2026-12-12-aliyun_qwen",
-      "item_index": 77,
+      "item_index": 80,
       "status": "reviewed"
     },
     {
       "record_id": "cf69bf694dabc22ee8b1857a6404e058c2bd7f0d5dd4831ab893679fb12532f2",
       "parent_guid": "changelog-2026-12-12-cloudflare_workers_ai",
-      "item_index": 78,
+      "item_index": 81,
       "status": "reviewed"
     },
     {
       "record_id": "e22605a18be52db786ddc14489d686be278afd37aaa0d0859fcae9c36f7c8ddc",
       "parent_guid": "changelog-2026-12-12-cerebras",
-      "item_index": 79,
+      "item_index": 82,
       "status": "reviewed"
     },
     {
       "record_id": "d0daacedc27d97894570a635ee3a5902916c978fe3c41890272b1078d6aff26f",
       "parent_guid": "changelog-2026-12-12-inference_net",
-      "item_index": 80,
+      "item_index": 83,
       "status": "reviewed"
     },
     {
       "record_id": "683ce1e1a900682643bd9118243bc67c4ea740f96148a646eb7319c3b2a060ac",
       "parent_guid": "changelog-2026-12-12-iflytek_spark",
-      "item_index": 81,
+      "item_index": 84,
       "status": "reviewed"
     },
     {
       "record_id": "e0e957e7f5ce436dffd66c84aa6c08602702455b63009bc219addaaa9b938644",
       "parent_guid": "changelog-2026-12-12-inception_labs",
-      "item_index": 82,
+      "item_index": 85,
       "status": "reviewed"
     },
     {
       "record_id": "e8b4ae796c0f236949468fe542dcbac76ff576fc6ea242736d84c42eca41c196",
       "parent_guid": "changelog-2026-12-11-google_gemini",
-      "item_index": 83,
+      "item_index": 86,
       "status": "reviewed"
     },
     {
       "record_id": "d59f554ac27385555b2dfa17b9066ab92855fd99827ef695f6ec39035b738ac9",
       "parent_guid": "changelog-2026-12-10-fireworks_ai",
-      "item_index": 84,
+      "item_index": 87,
       "status": "reviewed"
     },
     {
       "record_id": "c342ed8e3677a29f55add25807371b629c7d5f5dcee8bc6aba32faadf342d0c1",
       "parent_guid": "changelog-2026-12-10-anyscale",
-      "item_index": 85,
+      "item_index": 88,
       "status": "reviewed"
     },
     {
       "record_id": "11d9580fdd553dace043f890659a062b12a702ce106f9b2712f8329e78e22a95",
       "parent_guid": "changelog-2026-12-10-inference_net",
-      "item_index": 86,
+      "item_index": 89,
       "status": "reviewed"
     },
     {
       "record_id": "a7db1a6cece1a1114b1495457979c1c651835030e150df9e8b4eeb0d90f6fc04",
       "parent_guid": "changelog-2026-12-10-lightning_ai",
-      "item_index": 87,
+      "item_index": 90,
       "status": "reviewed"
     },
     {
       "record_id": "75ba8fbd7e5858165f652b9639e867cf5d0c63349ba80cb714c6ce97c276a0b3",
       "parent_guid": "changelog-2026-12-10-ai21_labs",
-      "item_index": 88,
+      "item_index": 91,
       "status": "reviewed"
     },
     {
       "record_id": "d7628b819b66bd5193d8e09c63ee426313429032a5c7f6cbd52b81696a6cab63",
       "parent_guid": "changelog-2026-12-10-stability_ai",
-      "item_index": 89,
+      "item_index": 92,
       "status": "reviewed"
     },
     {
       "record_id": "a1ab7994b7833bece33b5f688cb1096f50907a93ae1ff101e9e80fef3825077d",
       "parent_guid": "changelog-2026-12-09-moss",
-      "item_index": 90,
+      "item_index": 93,
       "status": "reviewed"
     },
     {
       "record_id": "8de4adecde365ece5a0dadc529327ce24dbaea56a587ec8838327579c8612957",
       "parent_guid": "changelog-2026-12-09-fireworks_ai",
-      "item_index": 91,
+      "item_index": 94,
       "status": "reviewed"
     },
     {
       "record_id": "4930478b1bece3bd72b867faf9f088f7132f51a1e5e7c618fd5d2c5d480b59a4",
       "parent_guid": "changelog-2026-12-09-inference_net",
-      "item_index": 92,
+      "item_index": 95,
       "status": "reviewed"
     },
     {
       "record_id": "c9e4e6080012e690763bd2966b59407542aee1f9299bd9b1db224f8fc7fc5e46",
       "parent_guid": "changelog-2026-12-06-morph_labs",
-      "item_index": 93,
+      "item_index": 96,
       "status": "reviewed"
     },
     {
       "record_id": "68a4b294f18bc27339a0c8c111f8316364bcfa0a640b3fbb04996b1de7cbacfe",
       "parent_guid": "changelog-2026-12-06-zed",
-      "item_index": 94,
+      "item_index": 97,
       "status": "reviewed"
     },
     {
       "record_id": "38682e1a250028e5b754f065e2cf2eb12296cf000501a69c88c065b56af5d2d3",
       "parent_guid": "changelog-2026-12-05-cohere",
-      "item_index": 95,
+      "item_index": 98,
       "status": "reviewed"
     },
     {
       "record_id": "b12eb502932f1fd953a4c7f0bbfe88b98a94965b6809ac15d205a18c94307d21",
       "parent_guid": "changelog-2026-12-04-moss",
-      "item_index": 96,
+      "item_index": 99,
       "status": "reviewed"
     },
     {
       "record_id": "45dec92787183750845416bfcc7566bbfa26a8932e53234e7fadb6a13abcadf7",
       "parent_guid": "changelog-2026-12-04-cohere",
-      "item_index": 97,
+      "item_index": 100,
       "status": "reviewed"
     },
     {
       "record_id": "8299e5ba7167292409e41efbdaaa6a3a41c0a2e6d8ff17508e5a2a4f5051f21e",
       "parent_guid": "changelog-2026-12-04-nebius",
-      "item_index": 98,
+      "item_index": 101,
       "status": "reviewed"
     },
     {
       "record_id": "27099f5cf6bc02455740fc5993a86c2d60f24d01b3f511fbfa27ed1be851dbf1",
       "parent_guid": "changelog-2026-12-03-google_gemini",
-      "item_index": 99,
+      "item_index": 102,
       "status": "reviewed"
     },
     {
       "record_id": "ef555543760cffa0b9a41733adee24aeb050d31f6954ee632e48503453c59c94",
       "parent_guid": "changelog-2026-12-03-openrouter",
-      "item_index": 100,
+      "item_index": 103,
       "status": "reviewed"
     },
     {
       "record_id": "3aea81377a586e28256f950d81fbb0faf1ea73700435b2ba3fe9916bf4890630",
       "parent_guid": "changelog-2026-12-03-morph_labs",
-      "item_index": 101,
+      "item_index": 104,
       "status": "reviewed"
     },
     {
       "record_id": "8d91b6abd2e072879f9f0a9c9ecf3ca419b0df5a3f452f215781dc349859d9de",
       "parent_guid": "changelog-2026-12-01-kiro",
-      "item_index": 102,
+      "item_index": 105,
       "status": "reviewed"
     },
     {
       "record_id": "0623781e6685d9acd409e9bd25dc5ba9d71a2c66f2f14619f0a5ed3f90c3717b",
       "parent_guid": "changelog-2026-12-01-parallel_ai",
-      "item_index": 103,
+      "item_index": 106,
       "status": "reviewed"
     },
     {
       "record_id": "c02220991e883e3f7f27d9870c21b56e1aefa6ae22836df74a7032ade15ad7c5",
       "parent_guid": "changelog-2026-12-01-zhipu_glm",
-      "item_index": 104,
+      "item_index": 107,
       "status": "reviewed"
     },
     {
       "record_id": "74000b632f5c69d52dc695dfadb93cdba014a3cb35b52443b66a4d41f961a7b4",
       "parent_guid": "changelog-2026-11-30-morph_labs",
-      "item_index": 105,
+      "item_index": 108,
       "status": "reviewed"
     },
     {
       "record_id": "65557630b7841988417e835377e0727e0d92bb04a41672d53b3e32102d215e05",
       "parent_guid": "changelog-2026-11-29-cerebras",
-      "item_index": 106,
+      "item_index": 109,
       "status": "reviewed"
     },
     {
       "record_id": "f1a109b3e821ed3c27aadb7d039aa64ed52d754b3a8a620287884bf3f373bf84",
       "parent_guid": "changelog-2026-11-28-moss",
-      "item_index": 107,
+      "item_index": 110,
       "status": "reviewed"
     },
     {
       "record_id": "72ed5ee6a8733ae609c101b7a6980b45e1a58ec83024d38fef7a3d6d870161af",
       "parent_guid": "changelog-2026-11-28-onkernel",
-      "item_index": 108,
+      "item_index": 111,
       "status": "reviewed"
     },
     {
       "record_id": "405a70e45c8931197d0966f6752e238271d53fc12e486339cac58e0ade12b4dc",
       "parent_guid": "changelog-2026-11-28-groq",
-      "item_index": 109,
+      "item_index": 112,
       "status": "reviewed"
     },
     {
       "record_id": "93cc0245a971c3360d3bce2c0442f967b7e91b95b007bb204b93d03c628291d8",
       "parent_guid": "changelog-2026-11-27-qiniu",
-      "item_index": 110,
+      "item_index": 113,
       "status": "reviewed"
     },
     {
       "record_id": "c2fe7db63a1d5a7361b50f2412d9e2d5ce71af5dca15799eafea90d552e6c988",
       "parent_guid": "changelog-2026-11-27-morph_labs",
-      "item_index": 111,
+      "item_index": 114,
       "status": "reviewed"
     },
     {
       "record_id": "c5b24e21ad7c17941f9ef78d7a4f519986a041bb4475f2a8df52fe77b71ae591",
       "parent_guid": "changelog-2026-11-26-openai",
-      "item_index": 112,
+      "item_index": 115,
       "status": "reviewed"
     },
     {
       "record_id": "d2d298578b394077d17d214d31e8700685b8795311ec856331d4dddec3e2b7f3",
       "parent_guid": "changelog-2026-11-24-aliyun_qwen",
-      "item_index": 113,
+      "item_index": 116,
       "status": "reviewed"
     },
     {
       "record_id": "80fa12b649629097eb725fbefd3982c56af6346b7bedcfeae8fa83da9a98f5e2",
       "parent_guid": "changelog-2026-11-24-moss",
-      "item_index": 114,
+      "item_index": 117,
       "status": "reviewed"
     },
     {
       "record_id": "123407fe6002abeb2a78463ecc2782396d89a2c16daa48568106192ef74d223d",
       "parent_guid": "changelog-2026-11-24-siliconflow",
-      "item_index": 115,
+      "item_index": 118,
       "status": "reviewed"
     },
     {
       "record_id": "ca5bbecafa4568d7d8411fa3c0637712b8de3b5850fc0bdf6830dfea485a00c7",
       "parent_guid": "changelog-2026-11-22-trae",
-      "item_index": 116,
+      "item_index": 119,
       "status": "reviewed"
     },
     {
       "record_id": "8ae4581cd1fa428b990b0cff79b431905790d9ec7c2efb64758b62bff1e425f6",
       "parent_guid": "changelog-2026-11-21-moss",
-      "item_index": 117,
+      "item_index": 120,
       "status": "reviewed"
     },
     {
       "record_id": "8608ae9a70d0bf889a16d0068c861c1aa31e19d24f09910808a254b0213b3ca0",
       "parent_guid": "changelog-2026-11-21-mistral",
-      "item_index": 118,
+      "item_index": 121,
       "status": "reviewed"
     },
     {
       "record_id": "878ec1f4a2baaf7742084f0293b2d1148d88aed92906e3a2156610190cbcc300",
       "parent_guid": "changelog-2026-11-21-unisound_shanhai",
-      "item_index": 119,
+      "item_index": 122,
       "status": "reviewed"
     },
     {
       "record_id": "d1a8ca5c21c1ecc28393af118a5937ed9acb7adbb3e8e3e4f05dbf513fc4a522",
       "parent_guid": "changelog-2026-11-21-nango",
-      "item_index": 120,
+      "item_index": 123,
       "status": "reviewed"
     },
     {
       "record_id": "9235dcc516f41827d8b9ab3ec985de3f1bac3f337b421add7b0bc04a14c20ae6",
       "parent_guid": "changelog-2026-11-20-google_gemini",
-      "item_index": 121,
+      "item_index": 124,
       "status": "reviewed"
     },
     {
       "record_id": "72b7034cb57c5a6fb47fb075f5d616f3eaaaaebea1e68057b7bd4eff830159d9",
       "parent_guid": "changelog-2026-11-20-deepseek",
-      "item_index": 122,
+      "item_index": 125,
       "status": "reviewed"
     },
     {
       "record_id": "a7ddbfc73de71e84d2410ee0f7bc9cba09f9879d2a4bd86289ab0131ad595b3b",
       "parent_guid": "changelog-2026-11-20-moss",
-      "item_index": 123,
+      "item_index": 126,
       "status": "reviewed"
     },
     {
       "record_id": "5ebb4e34a4b51c2502412c487f945c2e95ff16a51f07810871972d102e46859f",
       "parent_guid": "changelog-2026-11-20-qoder",
-      "item_index": 124,
+      "item_index": 127,
       "status": "reviewed"
     },
     {
       "record_id": "0e919ff13ca4a1f469ae7f4375c4b134c9d22977b678447fe0cc2ae41d601713",
       "parent_guid": "changelog-2026-11-17-google_gemini",
-      "item_index": 125,
+      "item_index": 128,
       "status": "reviewed"
     },
     {
       "record_id": "3c03be297d96e7f398f6187fbf1d85437704b2bcdac2581b5f3612dc6ee86c22",
       "parent_guid": "changelog-2026-11-17-gcp_vertex_ai",
-      "item_index": 126,
+      "item_index": 129,
       "status": "reviewed"
     },
     {
       "record_id": "799d75826e705fad666bcae7fa2df9c5410ec333d8939c27d826d825abac5c26",
       "parent_guid": "changelog-2026-11-17-morph_labs",
-      "item_index": 127,
+      "item_index": 130,
       "status": "reviewed"
     },
     {
       "record_id": "1ed64d6bfc86950f4c7931553976f11d8c5c24817342139722a5250a58451c46",
       "parent_guid": "changelog-2026-11-17-anyscale",
-      "item_index": 128,
+      "item_index": 131,
       "status": "reviewed"
     },
     {
       "record_id": "16b5c297d59cd30051879b16a6f3f393101d6930e79ed756b11ac55b196688cb",
       "parent_guid": "changelog-2026-11-17-parallel_ai",
-      "item_index": 129,
+      "item_index": 132,
       "status": "reviewed"
     },
     {
       "record_id": "23bf38b2bf857cba30cd04942fe6b86fc2dc7361e4662356fef633f1ee567666",
       "parent_guid": "changelog-2026-11-17-stepfun",
-      "item_index": 130,
+      "item_index": 133,
       "status": "reviewed"
     },
     {
       "record_id": "4c3be42252ea535a2e128161af6e4a3236c42ee8be5257cf7a90e9c6ed30356c",
       "parent_guid": "changelog-2026-11-17-relace",
-      "item_index": 131,
+      "item_index": 134,
       "status": "reviewed"
     },
     {
       "record_id": "ca399b58885c13b75529cff12faef65e5b7faa3e80945c7739708bf0493bcea1",
       "parent_guid": "changelog-2026-11-16-aliyun_qwen",
-      "item_index": 132,
+      "item_index": 135,
       "status": "reviewed"
     },
     {
       "record_id": "194cf84dbb9c2039eedc84ff6bb9156f07d2033bfeeadb59ed13c288bc0dcbf5",
       "parent_guid": "changelog-2026-11-16-moss",
-      "item_index": 133,
+      "item_index": 136,
       "status": "reviewed"
     },
     {
       "record_id": "5719df0278ad64e4b3930c913b55a5da76c84c9a07ae25584213f0eadc739ff2",
       "parent_guid": "changelog-2026-11-16-together_ai",
-      "item_index": 134,
+      "item_index": 137,
       "status": "reviewed"
     },
     {
       "record_id": "2e1cd4d6f3bf39f0c58da0a373bc979a2feadf976256a1aac5b4039e44849ace",
       "parent_guid": "changelog-2026-11-16-zhinao_360",
-      "item_index": 135,
+      "item_index": 138,
       "status": "reviewed"
     },
     {
       "record_id": "f8c0bbc301a061ec81bdd379d0c05ff9478a821d551e882a75ad9fc29044ed46",
       "parent_guid": "changelog-2026-11-15-deepseek",
-      "item_index": 136,
+      "item_index": 139,
       "status": "reviewed"
     },
     {
       "record_id": "c7742a4de65c0d1b068b66d1c72bcf91e788aed06ec9cc757ec6bcb710f1d866",
       "parent_guid": "changelog-2026-11-09-morph_labs",
-      "item_index": 137,
+      "item_index": 140,
       "status": "reviewed"
     },
     {
       "record_id": "8c9e4a8a589c757ebd5ad634a02b01998a02f3e583e20044a2e5e1ffe6243116",
       "parent_guid": "changelog-2026-11-09-github_copilot",
-      "item_index": 138,
+      "item_index": 141,
       "status": "reviewed"
     },
     {
       "record_id": "b350ba3ffbc9dd3702983904e3487049d77fe309040645494dcf098ea6423927",
       "parent_guid": "changelog-2026-11-08-google_gemini",
-      "item_index": 139,
+      "item_index": 142,
       "status": "reviewed"
     },
     {
       "record_id": "ca3d9a1ef0611c3a18715d0c2caabe86897959ffe434e3981b968aea399b6daa",
       "parent_guid": "changelog-2026-11-08-moonshot_kimi",
-      "item_index": 140,
+      "item_index": 143,
       "status": "reviewed"
     },
     {
       "record_id": "ad7c990b41208796552d913cb24620bca030514d0308b9a0b66bd42e5ad4b599",
       "parent_guid": "changelog-2026-11-04-deepseek",
-      "item_index": 141,
+      "item_index": 144,
       "status": "reviewed"
     },
     {
       "record_id": "2bf08ae1d3e17ada60d5616be0a72662952cd9b608299ac97418f496d2e69ee2",
       "parent_guid": "changelog-2026-11-02-aliyun_qwen",
-      "item_index": 142,
+      "item_index": 145,
       "status": "reviewed"
     },
     {
       "record_id": "85d565d61c6076b010b997f3bdcdc2b1a5dbfd628c88fff0347ea5b49fe1e765",
       "parent_guid": "changelog-2026-11-02-unisound_shanhai",
-      "item_index": 143,
+      "item_index": 146,
       "status": "reviewed"
     },
     {
       "record_id": "7fb9f58a0878fd83485f09d68ca786d83666f53be4084bfd8824cddcf10f4b5c",
       "parent_guid": "changelog-2026-11-02-xiaomi_mimo",
-      "item_index": 144,
+      "item_index": 147,
       "status": "reviewed"
     },
     {
       "record_id": "608806f246668bd4dfa1b0396efff55fbca436e48caee9b5b0794a58ccffd197",
       "parent_guid": "changelog-2026-11-01-anthropic",
-      "item_index": 145,
+      "item_index": 148,
       "status": "reviewed"
     },
     {
       "record_id": "b43ca1be31ff12d7f9a271ab7eef3e57088870ff3f8a2a71e918b74f66a8663e",
       "parent_guid": "changelog-2026-10-30-aliyun_qwen",
-      "item_index": 146,
+      "item_index": 149,
       "status": "reviewed"
     },
     {
       "record_id": "dd0e6b456a8235f05c51e9e820b190bbfa63f9eafd469ebc40757955de566aae",
       "parent_guid": "changelog-2026-10-26-unisound_shanhai",
-      "item_index": 147,
+      "item_index": 150,
       "status": "reviewed"
     },
     {
       "record_id": "f7a652c6c574ad2b80ae951c296a113c5695452b8d71a6f9437733ec7dfe0b9c",
       "parent_guid": "changelog-2026-10-24-moonshot_kimi",
-      "item_index": 148,
+      "item_index": 151,
       "status": "reviewed"
     },
     {
       "record_id": "98ab083f434fdcb1ea823cd3f5f102622577790f8eca4f448e589a6b4e1bbb1b",
       "parent_guid": "changelog-2026-10-21-cloudflare_workers_ai",
-      "item_index": 149,
+      "item_index": 152,
       "status": "reviewed"
     },
     {
       "record_id": "2b3580bc0cc2e353491fe0590729c869f3b964bacb18dc8257696e1f388ef595",
       "parent_guid": "changelog-2026-10-20-together_ai",
-      "item_index": 150,
+      "item_index": 153,
       "status": "reviewed"
     },
     {
       "record_id": "b11007379bc04a79be83f4707a9961a1bd236e543b72b26c3822c5f143bc335b",
       "parent_guid": "changelog-2026-10-20-inception_labs",
-      "item_index": 151,
+      "item_index": 154,
       "status": "reviewed"
     },
     {
       "record_id": "1c6403c68d08764afb13622792872200adfd45980f92cff0ed4e95b040a8844a",
       "parent_guid": "changelog-2026-10-20-mancer",
-      "item_index": 152,
+      "item_index": 155,
       "status": "reviewed"
     },
     {
       "record_id": "ffe8130d9bb28a6b42a539fb8e7944a9661072e4b2df816f8ce6a7abc2e39217",
       "parent_guid": "changelog-2026-10-20-iflytek_spark",
-      "item_index": 153,
+      "item_index": 156,
       "status": "reviewed"
     },
     {
       "record_id": "aef25915059451f1ec208900ca0ef772bdd1eae7b199424397a8a02ed4e745de",
       "parent_guid": "changelog-2026-10-20-nvidia_nim",
-      "item_index": 154,
+      "item_index": 157,
       "status": "reviewed"
     },
     {
       "record_id": "9389990f13fdbf6c9f7788363a0ee321be5fdad4b070ba0e97db0d6875bf24c2",
       "parent_guid": "changelog-2026-10-18-deepseek",
-      "item_index": 155,
+      "item_index": 158,
       "status": "reviewed"
     },
     {
       "record_id": "ed35d58d81dbd91b7e3df253d9aa0f4a315df052a15669eb82398b6da6437c9f",
       "parent_guid": "changelog-2026-10-18-together_ai",
-      "item_index": 156,
+      "item_index": 159,
       "status": "reviewed"
     },
     {
       "record_id": "685cd72a9a7916d88f582e11120f30c343ac9760fb48f72c6697e3f5a6960307",
       "parent_guid": "changelog-2026-10-17-xai_grok",
-      "item_index": 157,
+      "item_index": 160,
       "status": "reviewed"
     },
     {
       "record_id": "fc6a2f277dca29cd7e6000932e5e2daa1d3a385345668edbe76f057b6677884c",
       "parent_guid": "changelog-2026-10-17-deepseek",
-      "item_index": 158,
+      "item_index": 161,
       "status": "reviewed"
     },
     {
       "record_id": "138193178414d080aee708605ada3e994579cca7dbf0dbde693fc711f3dfa4e8",
       "parent_guid": "changelog-2026-10-17-huggingface",
-      "item_index": 159,
+      "item_index": 162,
       "status": "reviewed"
     },
     {
       "record_id": "1d8a2c887d51e38522953ca1228366fece0786128126dcf1fd5f994211cde31c",
       "parent_guid": "changelog-2026-10-17-openrouter",
-      "item_index": 160,
+      "item_index": 163,
       "status": "reviewed"
     },
     {
       "record_id": "720543b3d8e4b64a45125b6889d6f0fa8b7e7a8769082c6392d75bb7e05ae030",
       "parent_guid": "changelog-2026-10-17-fireworks_ai",
-      "item_index": 161,
+      "item_index": 164,
       "status": "reviewed"
     },
     {
       "record_id": "79928478fb2bf00c28cb5d310f49cd1e2e51874e979fa7d2a30b5ef79a95680a",
       "parent_guid": "changelog-2026-10-14-google_gemini",
-      "item_index": 162,
+      "item_index": 165,
       "status": "reviewed"
     },
     {
       "record_id": "13805e7a44da1b17828eed7f04f43a200c671f2ce4a4c0f558a166c06f6631a8",
       "parent_guid": "changelog-2026-10-14-minimax",
-      "item_index": 163,
+      "item_index": 166,
       "status": "reviewed"
     },
     {
       "record_id": "adbc5043922f8c2356f9288c5f8bbea927fa396b20959f8ae6342eb0339ce189",
       "parent_guid": "changelog-2026-10-14-fireworks_ai",
-      "item_index": 164,
+      "item_index": 167,
       "status": "reviewed"
     },
     {
       "record_id": "9dbd94ac0b2bdbb3a9a76118de1afffaa91855b484306c8987febf978ffdcb06",
       "parent_guid": "changelog-2026-10-13-cursor_ide",
-      "item_index": 165,
+      "item_index": 168,
       "status": "reviewed"
     },
     {
       "record_id": "1c247eb42f4fe7007f67ecb5016b3f258783d250c77ad65979726fface6a9e01",
       "parent_guid": "changelog-2026-10-13-dmxapi",
-      "item_index": 166,
+      "item_index": 169,
       "status": "reviewed"
     },
     {
       "record_id": "5de89e2e15abe0cd31ceca40dc3c611e58e3b4933425d191c0f73662207230c8",
       "parent_guid": "changelog-2026-10-12-siliconflow",
-      "item_index": 167,
+      "item_index": 170,
       "status": "reviewed"
     },
     {
       "record_id": "baa11a0a569bd16a1218b75db9e8922f9dabe17c7d6d0873286fef8da77e9874",
       "parent_guid": "changelog-2026-10-12-nebius",
-      "item_index": 168,
+      "item_index": 171,
       "status": "reviewed"
     },
     {
       "record_id": "0719302b30eb1458c0b05ca92d401b7c06568727e3be4ccca44c7ccf5215423f",
       "parent_guid": "changelog-2026-10-11-qoder",
-      "item_index": 169,
+      "item_index": 172,
       "status": "reviewed"
     },
     {
       "record_id": "b8828ed232b5d7592b8146cbe28e6763b6f90bc890948dc3d3301d788d103f25",
       "parent_guid": "changelog-2026-10-11-comate",
-      "item_index": 170,
+      "item_index": 173,
       "status": "reviewed"
     },
     {
       "record_id": "087f2c1787e0768f81df8cc4b7d6dfea7ed58c84a2b86f109cbec35f9ce2f31a",
       "parent_guid": "changelog-2026-10-11-zed",
-      "item_index": 171,
+      "item_index": 174,
       "status": "reviewed"
     },
     {
       "record_id": "1eebbf9c3228077b289ef0b44ba56d565c867a8688a41f79728ef510ad87dc54",
       "parent_guid": "changelog-2026-10-11-baidu_qianfan",
-      "item_index": 172,
+      "item_index": 175,
       "status": "reviewed"
     },
     {
       "record_id": "8b1e98d4965630dbd6ce0d7ad2dbd6f746cd520e947fb9e64032a70b30e21442",
       "parent_guid": "changelog-2026-10-11-tencent_hunyuan",
-      "item_index": 173,
+      "item_index": 176,
       "status": "reviewed"
     },
     {
       "record_id": "ca7567a739ae7e2d4bf9f76c18be4f6bb0727c9f9bf1729d8aeee3cd91cf5798",
       "parent_guid": "changelog-2026-10-10-anthropic",
-      "item_index": 174,
+      "item_index": 177,
       "status": "reviewed"
     },
     {
       "record_id": "74afff459e53fc9c5f9cc36198b6091266ddd6a115c9738e738b29232a57eb9a",
       "parent_guid": "changelog-2026-10-10-together_ai",
-      "item_index": 175,
+      "item_index": 178,
       "status": "reviewed"
     },
     {
       "record_id": "8fc32c828bddff739780db19588cb7eef8c0b8e56dcf182b53cc55928d9dc17c",
       "parent_guid": "changelog-2026-10-10-unisound_shanhai",
-      "item_index": 176,
+      "item_index": 179,
       "status": "reviewed"
     },
     {
       "record_id": "b1e975323185f0b354519100f615ea3e87eaefc34e8c2d82afcea81ae09d55c9",
       "parent_guid": "changelog-2026-10-10-inception_labs",
-      "item_index": 177,
+      "item_index": 180,
       "status": "reviewed"
     },
     {
       "record_id": "ca2ec899047d0ed3cffbfefca112d36b3c6d4447c1bfc03a7b5386e6aabd62ab",
       "parent_guid": "changelog-2026-10-08-mistral",
-      "item_index": 178,
+      "item_index": 181,
       "status": "reviewed"
     },
     {
       "record_id": "17263d1537d7979b3b1fbbdb6ba57acc1a6ca2d7d39605ad3ac83a72b8aeea65",
       "parent_guid": "changelog-2026-10-04-together_ai",
-      "item_index": 179,
+      "item_index": 182,
       "status": "reviewed"
     },
     {
       "record_id": "97224ddfb56bbc57470ad6491595ba60e21e9d3c00229a946e864e1330807d84",
       "parent_guid": "changelog-2026-09-28-anthropic",
-      "item_index": 180,
+      "item_index": 183,
       "status": "reviewed"
     },
     {
       "record_id": "bcc1f4cf1c4a8a09a7f90f8ff718e67940994a647939b71434720c69478d333e",
       "parent_guid": "changelog-2026-09-27-anthropic",
-      "item_index": 181,
+      "item_index": 184,
       "status": "reviewed"
     },
     {
       "record_id": "5990f8fc071bc8e3c803425b5c74b4a92facc16726d76392cfb4f9a3d6419632",
       "parent_guid": "changelog-2026-09-27-aws_bedrock",
-      "item_index": 182,
+      "item_index": 185,
       "status": "reviewed"
     },
     {
       "record_id": "1fd08c0eca41f7ed9a8a9612ea6deaa919d66a11670197d28bbe13b70f720910",
       "parent_guid": "changelog-2026-09-27-china_telecom_tianyi",
-      "item_index": 183,
+      "item_index": 186,
       "status": "reviewed"
     },
     {
       "record_id": "d10d1a8ed944dfa5a14868c4403880bd1b2070dace2597317a58b49d55b4789d",
       "parent_guid": "changelog-2026-09-27-cloudflare_workers_ai",
-      "item_index": 184,
+      "item_index": 187,
       "status": "reviewed"
     },
     {
       "record_id": "d13f99235cdf8c9052ffe320e1f1e7eb542bdf4917dc4d58d22cf970142e4976",
       "parent_guid": "changelog-2026-09-27-morph_labs",
-      "item_index": 185,
+      "item_index": 188,
       "status": "reviewed"
     },
     {
       "record_id": "7c3611135908d63be4bbae98e03c38848631dfbbfde90381fb4c0c2174b16591",
       "parent_guid": "changelog-2026-09-27-nebius",
-      "item_index": 186,
+      "item_index": 189,
       "status": "reviewed"
     },
     {
       "record_id": "9229a188bec13d92ae5d9d169d06d4f3aeb1b5b1b3a7e2ef983db9aa891663bb",
       "parent_guid": "changelog-2026-09-27-together_ai",
-      "item_index": 187,
+      "item_index": 190,
       "status": "reviewed"
     },
     {
       "record_id": "47fd6c16d8c723ef43dc63be890f2741fd18a3146751fc6729d248c29eab131e",
       "parent_guid": "changelog-2026-09-27-unisound_shanhai",
-      "item_index": 188,
+      "item_index": 191,
       "status": "reviewed"
     },
     {
       "record_id": "b95288fc004233b791e38561f136fb60e3cad44bc9d2975a9eafbf0227a1e88b",
       "parent_guid": "changelog-2026-09-27-aliyun_qwen",
-      "item_index": 189,
+      "item_index": 192,
       "status": "reviewed"
     },
     {
       "record_id": "9690b8a3c03e71178edd203f9f612b772c80a69c917bb9b92d2d6585b0c33f53",
       "parent_guid": "changelog-2026-09-27-volcengine_doubao",
-      "item_index": 190,
+      "item_index": 193,
       "status": "reviewed"
     }
   ],
   "events": [
+    {
+      "id": "6e9c0d31d29b3c67f6bf94d6155a387169006cc233ffcc41f0f9862299268788",
+      "record_id": "bd6f582ec511668e50c657dd11b94c7d20a1d22dd533c6ef58adb207c9aa6c54",
+      "parent_guid": "changelog-2027-01-02-deepinfra",
+      "observed_on": "2027-01-02",
+      "vendor": "deepinfra",
+      "type": "usage_terms",
+      "scope": {
+        "models": [
+          "gemini-3.7-flash"
+        ],
+        "capabilities": [
+          "chat"
+        ]
+      },
+      "free_access": "paid_only",
+      "status": "confirmed",
+      "effective": {},
+      "summary": "gemini-3.7-flash 每百万 tokens 输入 $0.75→$1.50、输出 $3.75→$7.50。",
+      "before": "输入 $0.75、输出 $3.75/百万 tokens",
+      "after": "输入 $1.50、输出 $7.50/百万 tokens",
+      "evidence": [
+        {
+          "url": "https://deepinfra.com/pricing",
+          "quote": "gemini-3.7-flash\n976k\n$1.50\n$7.50"
+        }
+      ]
+    },
+    {
+      "id": "5897c161649ba7d592f58fe86ba26b00bdc6445b0c76d1880778e9e1a3137e3d",
+      "record_id": "e45ac0cf4becccb055d8c701e4e8bdbe89402c1aae4e8a829721736a5ce4fa85",
+      "parent_guid": "changelog-2027-01-02-inference_net",
+      "observed_on": "2027-01-02",
+      "vendor": "inference_net",
+      "type": "usage_terms",
+      "scope": {},
+      "free_access": "paid_only",
+      "status": "confirmed",
+      "effective": {},
+      "summary": "按量每百万 tokens：Kimi K3.1 Pro 输入/缓存/输出 $1.41/$0.141/$7.09→$1.48/$0.148/$7.44；GLM-5.3 $0.336/$0.089/$1.96→$0.352/$0.093/$2.06。",
+      "evidence": [
+        {
+          "url": "https://inference.net/subscription/",
+          "quote": "Kimi K3.1 Pro$1.48$0.148$7.44\nGLM-5.3$0.352$0.093$2.06"
+        }
+      ]
+    },
+    {
+      "id": "0fa39b4299c973bdeab86458af3d22fd213fb27624711494f0db4990fa2d8799",
+      "record_id": "01716437512c58cdc3c70aa05bc9d836dcb845c1a63e48e1042ad68f2da3a5f9",
+      "parent_guid": "changelog-2027-01-02-munito_ai",
+      "observed_on": "2027-01-02",
+      "vendor": "munito_ai",
+      "type": "usage_terms",
+      "scope": {
+        "models": [
+          "lightonai/lightonocr-3-4b",
+          "munito/ocr-auto"
+        ]
+      },
+      "free_access": "affected",
+      "status": "confirmed",
+      "effective": {},
+      "summary": "Free 档每组织每个 OCR 模型每分钟 1 页，闲置容量时各最多 4 页/分钟；文档超过 4 页返回 429，无每日页数上限。",
+      "evidence": [
+        {
+          "url": "https://docs.munito.ai/rate-limits",
+          "quote": "OCR pages. Each organization can read 1 page a minute with lightonai/lightonocr-3-4b and 1 with munito/ocr-auto, and up to 4 pages a minute with each on spare capacity. A document with more than 4 pages gets 429. There is no daily page limit."
+        }
+      ]
+    },
     {
       "id": "99e73ea571ad5604249c3c272d621c47f4f109ca9a3f981c890be16e2d3294f9",
       "record_id": "3aa88f2c64e41de7376a3b283dec299c0d73325e9c5663dafd50163c639ae0d3",
