@@ -1,6 +1,6 @@
 # xAI Grok 文章归档
 
-> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2027-01-01**（标题自动汉化、附发布日期与原文链接）。
+> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2027-01-02**（标题自动汉化、附发布日期与原文链接）。
 > 厂商：xAI Grok（`xai_grok`） ｜ [返回订阅源总览](../llm-news-feeds.md)
 
 ## 订阅入口
@@ -10,7 +10,7 @@
 
 ## 全部文章（共 130 篇，按日期倒序；无日期条目列于最后）
 
-1. [Introducing Grok 5](https://spacexsi.com/news/grok-5)（2026-12-31）
+1. [Introducing Grok 5](https://spacexsi.com/news/grok-5)（2026-12-31） <!--orig:Introducing Grok 5-->
 2. [让智能体有序协作：一个月内为 Android 完成 6,806 个 PR](https://grok.com/news/how-we-built-grok-android)（2026-12-22） <!--orig:Bringing order to agents: 6,806 PRs in a month for Android-->
 3. [Grok Build 新增 Mac 虚拟机和 Android 模拟器支持](https://grok.com/news/grok-build-adds-mac-vms)（2026-12-17） <!--orig:Grok Build adds Mac VMs and Android emulator support-->
 4. [Grok Build 企业版更新：Windows 虚拟机、自定义 RBAC 等](https://grok.com/news/grok-build-enterprise-updates)（2026-12-16） <!--orig:Grok Build enterprise updates: Windows VMs, custom RBAC, and more-->
@@ -122,7 +122,7 @@
 110. [推出 Grok Code Fast 1](https://spacexsi.com/news/grok-code-fast-1)（2025-08-28） <!--orig:Grok Code Fast 1--> <!--url:https://x.ai/news/grok-code-fast-1-->
 111. [宣布为政府提供 xAI](https://x.ai/news#d-2025-08-28-69)（2025-08-28）
 112. [宣布 xAI for Government](https://spacexsi.com/news/government)（2025-07-14） <!--orig:Announcing xAI for Government--> <!--url:https://x.ai/news/government-->
-113. [Grok 4](https://spacexsi.com/news/grok-4)（2025-07-09） <!--orig:Grok 4-->
+113. [Grok 4](https://spacexsi.com/news/grok-4)（2025-07-09）
 114. [Grok 3 Beta——推理智能体的时代](https://x.ai/news#d-2025-07-09-70)（2025-07-09）
 115. [Grok 3 Beta — 推理智能体时代](https://spacexsi.com/news/grok-3)（2025-02-19） <!--orig:Grok 3 Beta — The Age of Reasoning Agents--> <!--url:https://x.ai/news/grok-3-->
 116. [xAI 完成 60 亿美元 C 轮融资](https://spacexsi.com/news/series-c)（2024-12-23） <!--orig:xAI raises $6B Series C--> <!--url:https://x.ai/news/series-c-->

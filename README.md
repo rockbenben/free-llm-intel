@@ -196,9 +196,9 @@
 <!-- LLM-INTEL:BEGIN  本章节由 crawler_llm_intel.py 自动生成，请勿手工修改 -->
 
 > 实时追踪国内外大语言模型（LLM）厂商官方公开的**免费 API 额度**、**永久免费模型**与**限时活动调用**情报。
-> 本区块由 `crawler_llm_intel.py` 在**每次运行时**实时巡检官方页面生成（非人工编辑、非服务端持续监控），最近一次巡检：**2027-01-01 06:19:50**；本地手动运行与 GitHub Actions 定时刷新的方法见文首「快速开始 / 更新机制」。
+> 本区块由 `crawler_llm_intel.py` 在**每次运行时**实时巡检官方页面生成（非人工编辑、非服务端持续监控），最近一次巡检：**2027-01-02 06:12:55**；本地手动运行与 GitHub Actions 定时刷新的方法见文首「快速开始 / 更新机制」。
 >
-> 💡 **核心特性**：覆盖 **89 家厂商**（深度抓取 **212 个情报页 + 53 个动态页**）；海外一手情报自动汉化（品牌与型号名保留原文）；自动过滤页面抓取状态噪点，直接展示具体额度（Tokens/代金券/免费层）、可用模型、有效期与限制条件。
+> 💡 **核心特性**：覆盖 **89 家厂商**（深度抓取 **200 个情报页 + 53 个动态页**）；海外一手情报自动汉化（品牌与型号名保留原文）；自动过滤页面抓取状态噪点，直接展示具体额度（Tokens/代金券/免费层）、可用模型、有效期与限制条件。
 > 📡 **博客动态订阅**：各厂商官方技术博客与更新日志单独维护至 [`llm-news-feeds.md`](llm-news-feeds.md)（共 36 个厂商），可导入 [`llm-news-feeds.opml`](llm-news-feeds.opml) 至 RSS 阅读器跟踪官方动态。
 > 📡 **自建 RSS**（官方没有原生订阅源的厂商也能订）：[网页浏览 / 一键订阅](https://free-llm-intel.aishort.top/) ｜ [全厂商精选资讯（中文）](https://free-llm-intel.aishort.top/feeds/llm-news-all.xml) ｜ [全厂商精选资讯（英文）](https://free-llm-intel.aishort.top/feeds/llm-news-all.en.xml) ｜ 单厂商源 `https://free-llm-intel.aishort.top/feeds/llm-news-{vendor_id}.xml`（英文加 `.en.xml`）。精选资讯排除常规服务公告与企业动态；精选资讯与单厂商完整动态都带 `<content:encoded>` 全文（正文来自 `docs/articles/`），阅读器里就地读完；feed 正文顶部也带在线阅读（中 / EN）链接；浏览页每条都有独立的中 / EN 深链（单语条目只给存在的一版，`?read=` 可分享），点开即就地读对应语言正文；中英两版按语言偏好**二选一**订阅（同订会看到重复条目，`guid` 已用 `?li=1` 区分）。
 > 🛰 **额度变化订阅**（新活动 / 额度调整，前值 → 后值）：[llm-intel-changes.xml](https://free-llm-intel.aishort.top/feeds/llm-intel-changes.xml)
@@ -527,6 +527,7 @@
 | **额度有效期** | 合作渠道活动的领取期限、券有效期及抵扣范围尚未核实。 |
 | **前置条件 / 限制** | 手机号或支持账号注册；未实名认证调用限 1 RPM，购买资源与部署受限，按量付费。 |
 | **邀请 / 特惠活动** | 提供付费 Token Plan。OpenDesign、Nod、Kilo Code、OMP、Strix、Zed 六份官方接入指南宣传渠道专属 50 元券，注册页仅展示通用受邀 5 元文案；实际到账、叠加、期限与范围待核。Trae 接入教程另称邀请码可领 15 元，现行资格待核。 |
+| **实时巡检证据** | • 请您务必在 **2025年12月26日公告发布后至停服日前** 将业务迁移至推荐替代模型，新模型在推理能力、上下文理解及稳定性上均有显著优化。停服后原 API 调用将返回错误代码，为避免业务中断，请立即联系专属客户经理或提交工单处理技术迁…<br>• 覆盖主流旗舰模型，含 DeepSeek、GLM、Qwen、Kimi、MiniMax 等厂商，符合折扣标准的新模型上线后会纳入套餐，无需额外开通。<br>• 每次 API 调用按「实际 Token 用量 × 该模型抵扣系数」从套餐融合 Token 余额中扣除，输入（命中/未命中缓存）和输出分别计算。 |
 | **官方直达** | [Kilo Code 官方接入指南（渠道券待核）](https://ppio.com/docs/third-party/kilo-code.md) ｜ [OpenDesign 官方接入指南（渠道券待核）](https://ppio.com/docs/third-party/open-design.md) ｜ [Nod 官方接入指南（渠道券待核）](https://ppio.com/docs/third-party/nod-use.md) ｜ [大模型 API 定价与模型清单](https://ppio.com/ai-computing/llm-api) ｜ [官方公告（活动记录）](https://ppio.com/docs/announcement/announcement.md) ｜ [Token Plan](https://ppio.com/token-plan) |
 | **特别说明** | 分布式 GPU 云，OpenAI 兼容接口，国内多节点加速。官方已公告将在北京时间 2027-01-19 10:00 下线 `qwen/qwen3.5-397b-a17b`、`qwen/qwen3.6-35b-a3b`，分别建议迁移至 `qwen/qwen3.8-flash`、`qwen/qwen4-35b-a3b`；不代表所有模型下线或免费资格变化。 |
 
@@ -584,7 +585,7 @@
 | **前置条件 / 限制** | 需绑定阿里云账号并完成实名 |
 | **免费层限制 / 注意事项** | • 旧口径「每天 2000 次免费调用」已作废（2026-08 魔粒制上线），第三方文档仍在流传——勿按 2000 次/天排期<br>• 魔粒是按次消耗的积分：每日登录奖励当日（短期魔粒 24 小时）有效、不累计；勿按固定调用次数或累计余额排期，余额随每次调用下降<br>• 必须绑定阿里云账号并实名，否则 API 返回 401（please bind your alibaba cloud account before use）<br>• 官方警告：勿用于需要高并发与 SLA 保障的线上任务；并发为动态限流，无公开 RPM/TPM 数字（以控制台为准）<br>• 老模型会从 API-Inference 下架；魔粒余额与 AIGC 生图、模型训练共用<br>• 系统原因导致的推理/训练失败全额返还魔粒；用户主动取消：训练仍扣、推理返还<br>• 国际站入口 https://api-inference.modelscope.ai/ ，token 页 https://modelscope.ai/my/myaccesstoken<br>• 收录依据：ModelScope 平台自身提供 API-Inference 推理服务（官方文档称免费推理由阿里云提供算力支持），服务对象是平台托管的开源模型——非转售上游闭源模型 API 的中转站 |
 | **邀请 / 特惠活动** | — |
-| **实时巡检证据** | • ModelScope旨在打造下一代开源的模型即服务共享平台，为泛AI开发者提供灵活、易用、低成本的一站式模型服务产品，让模型应用更简单！ ModelScope社区于 2022 年 11 月初正式发布，是一个模型开源社区及创新平台，由阿里巴… |
+| **实时巡检证据** | • ModelScope旨在打造下一代开源的模型即服务共享平台，为泛AI开发者提供灵活、易用、低成本的一站式模型服务产品，让模型应用更简单！ ModelScope社区于 2022 年 11 月初正式发布，是一个模型开源社区及创新平台，由阿里巴…<br>• 注意：账号注册后需绑定阿里云账号，并且通过实名认证后才可使用API-Inference。 |
 | **官方直达** | [魔粒计费文档](https://modelscope.cn/docs/magicube/intro) ｜ [魔粒公告](https://modelscope.cn/headlines/detail/342) |
 
 ### 26. 阶跃星辰 StepFun
@@ -666,6 +667,7 @@
 | **前置条件 / 限制** | 开发者 API 需注册 xAI 控制台并充值；Grok Build 通过 Grok 账号使用，旧 Cursor 订阅管理见官方帮助页。 |
 | **免费层限制 / 注意事项** | • Grok Build 免费使用不是开放模型 API，不能据此把 Grok API 列为免费或免绑卡。<br>• 第三方模型的使用与费用按对应付费套餐规则另行核对。 |
 | **邀请 / 特惠活动** | 统一订阅 Plus $8/月、Premium $30/月、Super $100/月、Ultra $200/月；Premium 及以上第三方模型另行收费。开发者 API 计费以实际 API 账户与官方价表为准。 |
+| **实时巡检证据** | • 在 console.x.ai 注册一个帐户，然后加载积分以开始使用 API。<br>• Grok 5 Beta（促销价格：测试期间标价优惠 50%；显示折扣率。）测试期间 API 访问仅限于选定的企业团队。球队没有...<br>• 每个付费计划都包含 Grok Build 模型（Grok 4.7、Grok 4.6、Grok 4.5 和 Composer 2.5）的每周使用池，在 Grok Build 和 Grok 之间共享。另外运行这些模型...... |
 | **官方直达** | [Grok Build 产品页](https://grok.com/product/build) ｜ [统一订阅定价](https://grok.com/pricing) ｜ [API 定价](https://docs.grok.com/developers/pricing) ｜ [开发者控制台](https://console.x.ai/home) ｜ [API 快速开始](https://docs.grok.com/developers/quickstart) ｜ [套餐与旧账号说明](https://grok.com/help/account-and-billing/pricing) |
 | **特别说明** | Cursor 已于 2026-11-30 更名为 Grok Build。既有 Cursor 订阅和统一订阅权益不应混用，Free 不含公开模型 API；旧“$25 免费额度/30 天”无据。 |
 
@@ -827,6 +829,7 @@
 | **前置条件 / 限制** | 常规服务采用预付费积分制，使用时扣减额度。官方定价页已移除免费训练「免信用卡」的说明。 |
 | **免费层限制 / 注意事项** | • 活动覆盖 Inkling 2 Small 与 GLM-5.3-Flash 的训练。推理调用按 Serverless 规则另计费。 |
 | **邀请 / 特惠活动** | Inkling 2 Small 与 GLM-5.3-Flash 免费训练活动截止 2027-01-07。Batch 批处理推理按 Serverless 定价的 5 折计费。 |
+| **实时巡检证据** | • 免费训练 Inkling 2 Small 和 GLM-5.3-Flash<br>• 缓存是自动的，无需设置，也无需写入费用。默认情况下，缓存输入账单可享受 50% 的折扣，部分型号可享受更大的折扣。<br>• 默认情况下，空闲部署在一小时后缩减为零。区域限制部署的价格为 1.5x。预留 GPU，通常为一年，以保证容量，更高...... |
 | **官方直达** | [API Key 控制台直达](https://app.fireworks.ai/settings/users/api-keys) ｜ [官方主页](https://fireworks.ai/) ｜ [定价说明](https://fireworks.ai/pricing) ｜ [Serverless 计费文档](https://docs.fireworks.ai/serverless/pricing) ｜ [Inkling 2 Small 与 GLM-5.3-Flash 免费训练公告](https://fireworks.ai/blog/train-inkling-2-small-and-glm-5.3-flash-for-free) |
 | **特别说明** | 现行 serverless 价目表中已无 Llama 聊天模型单列（未列名模型按尺寸档位计费）。 新列 Standard 费率（输入/缓存/输出，美元/百万 tokens）：Kimi K3.2 Flash $0.30/$0.006/$1.20；Muse Spark Open Ultra-fast (Preview) $3.125/$0.375/$10.625；NVIDIA Nemotron 3.5 Super VL $0.20/$0.04/$0.50。标准 Muse Spark Open 仅美国容量且免 50% US-only 附加费，Ultra-fast Preview 不限于美国容量。 Kimi K3.2 Flash 的 Flex 缓存输入限时为 $0.00/百万 tokens（至 2027-01-31），之后恢复为 $0.003/百万 tokens；仅适用 Flex，不适用 Standard 或 Spot。Flex 输入 $0.15、输出 $0.60/百万 tokens 仍按量付费，不等于免费推理。 |
 
@@ -1016,6 +1019,7 @@
 | **前置条件 / 限制** | 注册账号，只有出现 Credits banner 且团队符合资格才可领手机号验证赠额；其他账户须充值或订阅。 |
 | **免费层限制 / 注意事项** | • 用户资格与手机验证码实际可用性以控制台为准；余额为零且无其他可用额度时返回 402。 |
 | **邀请 / 特惠活动** | 首次符合资格的付款赠 $5；Inference Pass Starter $20/月、Pro $100/月、Fleet $200/月，均为付费订阅。 |
+| **实时巡检证据** | • 跨 24 个托管模型和前沿模型的每月推理订阅。专为 Claude Code、OpenCode、Codex 和 Cursor 构建。 |
 | **官方直达** | [官方定价](https://inference.net/subscription/) ｜ [API 快速开始](https://inference.net/docs/api/quickstart/) ｜ [数据保留政策](https://inference.net/docs/data-retention/) ｜ [官方主页](https://inference.net/) |
 | **特别说明** | 平台已从早期的 Gateway 观测平台转型为托管 Serverless LLM API 平台。提供 OpenAI 兼容端点（`/v1/chat/completions`、`/v1/responses`）以及 Anthropic 原生端点（`/v1/messages`），支持 Prompt Caching，默认开启零数据留存（ZDR）。 广告支持模型涉及向广告合作伙伴分享请求与响应，不等同免费推理。 GLM-5.3 按量价目（每百万 token）为 $0.336 输入 / $0.089 缓存 / $1.96 输出。 DeepSeek V4.1 Flash 1214 当前价目（每百万 tokens）：$0.147 输入、$0.007 缓存、$0.161 输出。 |
 
@@ -1539,6 +1543,7 @@
 | **前置条件 / 限制** | 注册 Vercel/v0 账号即可；官方定价页未写需要邀请或企业资质，是否需绑卡官方未说明 |
 | **免费层限制 / 注意事项** | • 免费账户的每日条数是限制，不保证有足够 credits；付费计划每日 $2 登录赠额不适用于 Free。<br>• 部署产物的流量与函数按 Vercel 独立计费。 |
 | **邀请 / 特惠活动** | — |
+| **实时巡检证据** | • 在免费计划中，每日消息限制以两种方式适用：免费团队的成员每天共享 7 条消息，并且每个人每天最多可以在其所有...中发送 7 条消息。<br>• 根据一次性免费积分优惠注册的新用户，每个个人或团队帐户中的每位用户可获得一次 5 美元的奖励。现有免费用户保留每月 5 美元的津贴。该项目…<br>• 在付费计划中，未使用的每月积分将转入下一个计费周期，并在 65 天后过期。看看当您转向免费后会发生什么。 |
 | **官方直达** | [定价页](https://v0.app/pricing) |
 
 <!-- LLM-INTEL:END -->

@@ -1,6 +1,6 @@
 # Kimi (月之暗面) 文章归档
 
-> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2027-01-01**（标题自动汉化、附发布日期与原文链接）。
+> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2027-01-02**（标题自动汉化、附发布日期与原文链接）。
 > 厂商：Kimi (月之暗面)（`moonshot_kimi`） ｜ [返回订阅源总览](../llm-news-feeds.md)
 
 ## 订阅入口
@@ -23,7 +23,7 @@
 12. [Kimi K2](https://www.kimi.com/blog/kimi-k2)（2025-07-11）
 13. [Kimi-Researcher](https://www.kimi.com/blog/kimi-researcher)（2025-06-20） <!--orig:Kimi-Researcher: End-to-End RL Training for Emerging Agentic Capabilities-->
 14. [Kimi-Dev](https://www.kimi.com/blog/kimi-dev)（2025-06-17）
-15. [Kimi-Audio](https://www.kimi.com/blog/kimi-audio)（2025-04-26） <!--orig:Kimi-Audio-->
+15. [Kimi-Audio](https://www.kimi.com/blog/kimi-audio)（2025-04-26）
 16. [Kimina-Prover Preview](https://www.kimi.com/blog/kimina-prover-preview)（2025-04-15）
 17. [Kimi-VL](https://www.kimi.com/blog/kimi-vl)（2025-04-10） <!--orig:Kimi-VL Technical Report-->
 18. [Muon 可扩展用于 LLM 训练](https://www.kimi.com/blog/moonlight)（2025-02-23） <!--orig:Muon is Scalable for LLM Training-->
