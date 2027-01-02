@@ -11,7 +11,7 @@
 ## 全部文章（共 995 篇，按日期倒序；无日期条目列于最后）
 
 1. [Agentic Resource Discovery 1.0 和 Banyan：将代理连接到世界的开放数据](https://huggingface.co/blog/agentic-resource-discovery)（2026-12-30） <!--orig:Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data-->
-2. [Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters](https://huggingface.co/blog/LiquidAI/lfm3-dflash2)（2026-12-21） <!--orig:Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters-->
+2. [Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters](https://huggingface.co/blog/LiquidAI/lfm3-dflash2)（2026-12-21）
 3. [从提示到行动：Isaac Sim 和 Jetson Orin Nano 中 Microduck 的代理控制](https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck)（2026-12-21） <!--orig:From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano-->
 4. [最优秀的 Qwen4 harness 适配器：一个 LoRA 适配器，高效支持各个推理级别的智能体编程](https://huggingface.co/blog/qwen4-harness-adapters)（2026-12-18） <!--orig:The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level-->
 5. [使用 NVIDIA Nemotron 3.5 Transcribe 进行阿拉伯语 ASR：提示词语言为何重要](https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts)（2026-12-18） <!--orig:Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters-->
@@ -67,10 +67,10 @@
 55. [RoboTrack：面向真实环境中机器人操作的点跟踪](https://huggingface.co/blog/allenai/robotrack)（2026-11-23） <!--orig:RoboTrack: Point tracking for real-world robotic manipulation-->
 56. [欢迎 Inkling 2 Mini：为本地部署带来前沿性能](https://huggingface.co/blog/inkling2mini)（2026-11-20） <!--orig:Welcome Inkling 2 Mini, Cutting-edge Performance for your Local Setup-->
 57. [推出 harness adapters：把常用模型适配到你的 harness，提升性能并优化成本](https://huggingface.co/blog/harness-adapters-at-scale)（2026-11-20） <!--orig:Introducing harness adapters: adapt your favorite model to your harness to improve performance and cost-->
-58. [DaisyRose-27B: Pushing the Frontier of Post-Training Efficiency](https://huggingface.co/blog/RadixArk/daisyrose-27b-pushing-the-frontier-of-post-trainin)（2026-11-18） <!--orig:DaisyRose-27B: Pushing the Frontier of Post-Training Efficiency-->
+58. [DaisyRose-27B: Pushing the Frontier of Post-Training Efficiency](https://huggingface.co/blog/RadixArk/daisyrose-27b-pushing-the-frontier-of-post-trainin)（2026-11-18）
 59. [为什么你的微调工作花费的时间比 FLOP 所说的要长](https://huggingface.co/blog/Dharma-AI/predicting-fine-tuning-time)（2026-11-18） <!--orig:Why your fine-tuning job takes longer than the FLOPs say-->
-60. [180B Parameters, 32GB of RAM: Pushing MoE Inference to the Limit with Transformers](https://huggingface.co/blog/moe-expert-streaming)（2026-11-18） <!--orig:180B Parameters, 32GB of RAM: Pushing MoE Inference to the Limit with Transformers-->
-61. [Rumble-2-Flash: an open 0.5B speech model for 40+ languages](https://huggingface.co/blog/rumble-2-flash)（2026-11-18） <!--orig:Rumble-2-Flash: an open 0.5B speech model for 40+ languages-->
+60. [180B Parameters, 32GB of RAM: Pushing MoE Inference to the Limit with Transformers](https://huggingface.co/blog/moe-expert-streaming)（2026-11-18）
+61. [Rumble-2-Flash: an open 0.5B speech model for 40+ languages](https://huggingface.co/blog/rumble-2-flash)（2026-11-18）
 62. [Streamhouse 中的时间序列模型：新领域和用例](https://huggingface.co/blog/ibm-research/time-series-powered-streamhouse)（2026-11-18） <!--orig:Time-Series Models in the Streamhouse: A New Frontier and Use Cases-->
 63. [Hugging Face 与 OpenRouter 联手，让开放权重模型更易运行](https://huggingface.co/blog/openrouter)（2026-11-16） <!--orig:Hugging Face and OpenRouter join forces to make open-weight models easy to run-->
 64. [llama.cpp v1.0.0：为本地 AI 生态奠定更坚实的基础](https://huggingface.co/blog/ggml-org/llama-cpp-v1)（2026-11-13） <!--orig:llama.cpp v1.0.0 : A stronger foundation for the local AI ecosystem-->
